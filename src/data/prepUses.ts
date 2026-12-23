@@ -32,7 +32,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Resto a casa.', 'Jeg bliver hjemme.'], ['Imparo la canzone a memoria.', 'Jeg lærer sangen udenad.'], ['Il bagno è a sinistra.', 'Badeværelset er til venstre.']],
   },
   {
-    rule: 'Nogle verber tager a foran et udsagnsord i grundform, fx imparare, cominciare, continuare, riuscire og aiutare.', ids: 'a9 a18 a19 a40 a41',
+    rule: 'Nogle verber tager a foran et verbum i grundform, fx imparare, cominciare, continuare, riuscire og aiutare.', ids: 'a9 a18 a19 a40 a41',
     examples: [['Imparo a nuotare.', 'Jeg lærer at svømme.'], ['Comincia a piovere.', 'Det begynder at regne.'], ['Mi aiuti a cercare le chiavi?', 'Hjælper du mig med at lede efter nøglerne?']],
   },
   {
@@ -127,7 +127,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Sono contento del viaggio.', 'Jeg er glad for rejsen.'], ['Ho voglia di un gelato.', 'Jeg har lyst til en is.'], ['La Sicilia è ricca di storia.', 'Sicilien er rig på historie.']],
   },
   {
-    rule: 'Mange verber tager di foran et udsagnsord i grundform, fx finire, cercare, decidere, sperare og chiedere.', ids: 'di7 di15 di16 di24 di27 di28 di29 di41 di44',
+    rule: 'Mange verber tager di foran et verbum i grundform, fx finire, cercare, decidere, sperare og chiedere.', ids: 'di7 di15 di16 di24 di27 di28 di29 di41 di44',
     examples: [['Spero di vederti presto.', 'Jeg håber at se dig snart.'], ['Abbiamo deciso di restare.', 'Vi har besluttet at blive.'], ['Cerco di capire.', 'Jeg prøver at forstå.']],
   },
   { rule: 'Di sì og di no bruges efter verber som penso, credo og dico.', ids: 'di8', examples: [['Credo di no.', 'Det tror jeg ikke.'], ['Marco dice di sì.', 'Marco siger ja.']] },
@@ -149,7 +149,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Vado dal meccanico.', 'Jeg tager til mekanikeren.'], ['Dormo da un amico.', 'Jeg sover hos en ven.'], ['Siamo dai nonni.', 'Vi er hos bedsteforældrene.']],
   },
   {
-    rule: 'Noget, der begyndte før og stadig foregår, står i nutid + da.', ids: 'da3 da12 da13 da26 da27 da28',
+    rule: 'Noget, der begyndte før og stadig foregår, står i presente + da.', ids: 'da3 da12 da13 da26 da27 da28',
     examples: [['Lavoro qui da un mese.', 'Jeg har arbejdet her i en måned.'], ['Piove da ieri.', 'Det har regnet siden i går.'], ['Ti aspetto dalle tre.', 'Jeg har ventet på dig siden klokken tre.']],
   },
   {

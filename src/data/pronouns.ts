@@ -20,7 +20,7 @@ export const PRONOUN_SUBS: Record<string, string> = {
   combinati: 'Kombinerede',
   ne: 'ne',
   ci: 'ci',
-  infinito: 'Med infinitiv og gerundio',
+  infinito: 'Med grundform og gerundio',
   betonati: 'Ubundne (io, me, te, lui …)',
   imperativo: 'Bydeform og ecco',
   cortesia: 'Høflig tiltale (Lei)',
@@ -139,11 +139,11 @@ export const PRONOUNS: GapData[] = [
   { id: 'ci13', sub: 'ci', source: 'Mi porti alla stazione?', da: 'Kører du mig derhen?', task: '___ porti?', answers: ['mi ci'], explain: 'Alla stazione er et sted → ci. Sammen med mi, ti og vi står stedets ci sidst, og intet ændres: mi ci porti?' },
   { id: 'ci14', sub: 'ci', da: 'Er Anna der? (når man ringer på)', task: 'Anna ___?', answers: ['c\'è'], explain: 'Esserci betyder at være der eller være hjemme. Ci bliver til c’ foran è: c’è.' },
 
-  // Efter infinitiv
-  { id: 'f1', sub: 'infinito', source: 'Voglio vedere il film.', da: 'Jeg vil se den.', task: 'Voglio veder___.', answers: ['lo'], explain: 'Voglio vedere il film: il film er akkusativ → lo. Efter en infinitiv hæftes pronomenet bag på, og infinitivens -e falder: vedere → veder + lo = vederlo. Man kan også sætte det foran voglio: lo voglio vedere.' },
-  { id: 'f2', sub: 'infinito', source: 'Devo telefonare a Maria.', da: 'Jeg skal ringe til hende.', task: 'Devo telefonar___.', answers: ['le'], explain: 'Devo telefonare a Maria: telefonare tager a, så Maria er dativ → le. Hæftet på infinitiven (-e falder): telefonarle. Eller foran devo: le devo telefonare.' },
-  { id: 'f3', sub: 'infinito', source: 'Vado a comprare il pane.', da: 'Jeg går ud for at købe det.', task: 'Vado a comprar___.', answers: ['lo'], explain: 'Vado a comprare il pane: il pane er akkusativ → lo. Hæftet på infinitiven (-e falder): comprare → comprar + lo = comprarlo.' },
-  { id: 'f4', sub: 'infinito', source: 'Posso dare il libro a Marco?', da: 'Må jeg give ham den?', task: 'Posso dar___?', answers: ['glielo'], explain: 'Posso dare il libro a Marco: a Marco (gli, dativ) og bogen (lo, akkusativ) bliver til glielo, som hæftes på infinitiven: dare → dar + glielo = darglielo. Eller foran posso: glielo posso dare.' },
+  // Efter grundform
+  { id: 'f1', sub: 'infinito', source: 'Voglio vedere il film.', da: 'Jeg vil se den.', task: 'Voglio veder___.', answers: ['lo'], explain: 'Voglio vedere il film: il film er akkusativ → lo. Efter en grundform hæftes pronomenet bag på, og grundformens -e falder: vedere → veder + lo = vederlo. Man kan også sætte det foran voglio: lo voglio vedere.' },
+  { id: 'f2', sub: 'infinito', source: 'Devo telefonare a Maria.', da: 'Jeg skal ringe til hende.', task: 'Devo telefonar___.', answers: ['le'], explain: 'Devo telefonare a Maria: telefonare tager a, så Maria er dativ → le. Hæftet på grundformen (-e falder): telefonarle. Eller foran devo: le devo telefonare.' },
+  { id: 'f3', sub: 'infinito', source: 'Vado a comprare il pane.', da: 'Jeg går ud for at købe det.', task: 'Vado a comprar___.', answers: ['lo'], explain: 'Vado a comprare il pane: il pane er akkusativ → lo. Hæftet på grundformen (-e falder): comprare → comprar + lo = comprarlo.' },
+  { id: 'f4', sub: 'infinito', source: 'Posso dare il libro a Marco?', da: 'Må jeg give ham den?', task: 'Posso dar___?', answers: ['glielo'], explain: 'Posso dare il libro a Marco: a Marco (gli, dativ) og bogen (lo, akkusativ) bliver til glielo, som hæftes på grundformen: dare → dar + glielo = darglielo. Eller foran posso: glielo posso dare.' },
   { id: 'f5', sub: 'infinito', source: 'Voglio parlare a te.', da: 'Jeg vil tale med dig.', task: 'Voglio parlar___.', answers: ['ti'], explain: 'Parlare a te er dativ → ti. Pronomenet hæftes på grundformen, som mister -e: parlarti. Ti voglio parlare betyder det samme.' },
   { id: 'f6', sub: 'infinito', source: 'Devo comprare i biglietti.', da: '(pronomenet først) Jeg skal købe dem.', task: '___ devo comprare.', answers: ['li'], explain: 'I biglietti er akkusativ, hankøn flertal → li. Med dovere, potere, volere og sapere kan pronomenet stå foran: li devo comprare. Devo comprarli betyder det samme.' },
   { id: 'f7', sub: 'infinito', source: 'Sto leggendo il giornale.', da: '(pronomenet først) Jeg er i gang med at læse den.', task: '___ sto leggendo.', answers: ['lo'], explain: 'Il giornale er akkusativ → lo. Med stare + gerundio kan pronomenet stå foran stare: lo sto leggendo. Sto leggendolo er også rigtigt.' },

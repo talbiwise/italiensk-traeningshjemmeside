@@ -7,7 +7,7 @@ import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES } from './pronounUses'
 import { TENSE_INTROS } from './tenses'
-import { AREAS, ITEMS } from '../lib/items'
+import { ITEMS } from '../lib/items'
 
 describe('opslagsdata', () => {
   it('har 50 forskellige uregelmæssige verber', () => {
@@ -86,8 +86,12 @@ describe('præpositioner på hjælpesiden', () => {
       for (const [it] of u.examples) expect(tasks.has(it), it).toBe(false)
     }
   })
-  it('hedder præposition overalt', () => {
-    expect(JSON.stringify([ITEMS, PREP_RULES, AREAS, PREP_USES])).not.toMatch(/forholdsord/i)
+  it('bruger samme fagord overalt', () => {
+    const files = import.meta.glob(['../**/*.{ts,tsx}', '!../**/*.test.ts'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+    expect(Object.keys(files).length).toBeGreaterThan(20)
+    for (const [file, text] of Object.entries(files)) {
+      expect(text.match(/forholdsord|udsagnsord|stedord|substantiv|adjektiv|infinitiv(?!e)\p{L}*|infinitiven\p{L}*/giu), file).toBeNull()
+    }
   })
 })
 

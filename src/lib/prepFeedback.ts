@@ -48,15 +48,15 @@ const MEANING: Record<string, string> = {
   fra: 'betyder det samme som tra: «mellem», «blandt» eller «om» (tid fra nu)',
 }
 
-// Foran et udsagnsord i grundform bruges præpositionerne anderledes, så dér er det denne brug, der forklares.
+// Foran et verbum i grundform bruges præpositionerne anderledes, så dér er det denne brug, der forklares.
 const BEFORE_INFINITIVE: Record<string, string> = {
-  a: 'Foran et udsagnsord i grundform bruges a efter bestemte verber, fx cominciare, imparare og riuscire, og efter andare og venire (vado a dormire).',
-  di: 'Foran et udsagnsord i grundform bruges di efter bestemte verber og udtryk, fx finire di, cercare di og avere voglia di.',
+  a: 'Foran et verbum i grundform bruges a efter bestemte verber, fx cominciare, imparare og riuscire, og efter andare og venire (vado a dormire).',
+  di: 'Foran et verbum i grundform bruges di efter bestemte verber og udtryk, fx finire di, cercare di og avere voglia di.',
   da: 'Da + grundform beskriver en ting, der skal gøres noget ved, og hører til ordet lige før: qualcosa da bere (noget, der skal drikkes), una casa da affittare (et hus, der skal lejes ud).',
-  per: 'Foran et udsagnsord i grundform betyder per «for at»: studio per imparare (jeg læser for at lære).',
+  per: 'Foran et verbum i grundform betyder per «for at»: studio per imparare (jeg læser for at lære).',
 }
 
-/** Står der et udsagnsord i grundform lige efter hullet? (Navneord som mare har artikel i svaret.) */
+/** Står der et verbum i grundform lige efter hullet? (Navneord som mare har artikel i svaret.) */
 export function beforeInfinitive(item: Item): boolean {
   return 'task' in item && item.display in BEFORE_INFINITIVE && /___ \p{L}+(?:[aei]re|[aei]r(?:mi|ti|si|ci|vi|lo|la|li|le|ne))(?!\p{L})/u.test(item.task)
 }
