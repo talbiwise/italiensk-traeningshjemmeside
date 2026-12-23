@@ -313,6 +313,7 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
             <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer">{c.what}</a>, foto: {c.by} ({c.changed})</li>
           ))}
         </ul>
+        <p>I historierne står fotografen under hvert billede. De fotos har samme licens og er beskåret.</p>
         <p>De andre billeder er lavet med AI (Recraft). De er inspireret af Palermo og viser ikke bestemte steder.</p>
       </details>
     </div>

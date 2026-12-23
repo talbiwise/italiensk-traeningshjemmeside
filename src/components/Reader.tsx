@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTER_BY_ID, chapterLevel } from '../data/stories'
+import { STORY_PHOTOS, storyPhotoSrc } from '../data/storyPhotos'
 
 interface Gloss {
   da: string
@@ -60,6 +61,20 @@ interface Props {
   onBack: () => void
 }
 
+/** Et billede i historien med billedtekst og fotograf (eller at det er lavet med AI). */
+function StoryFigure({ id, first }: { id: string; first: boolean }) {
+  const photo = STORY_PHOTOS[id]
+  return (
+    <figure className="story-photo" lang="da">
+      <img src={storyPhotoSrc(id)} alt={photo.caption} width="960" height="640" loading={first ? 'eager' : 'lazy'} />
+      <figcaption className="muted small">
+        {photo.caption}.{' '}
+        {photo.by ? <>Foto: <a href={photo.url} target="_blank" rel="noreferrer">{photo.by}</a></> : 'Lavet med AI'}
+      </figcaption>
+    </figure>
+  )
+}
+
 /** Hele kapitlet med italiensk og dansk afsnit for afsnit – ligesom hjælpesiden lægger den sig oven på. */
 function TranslationView({ title, paragraphs, translations, start, onClose }: {
   title: string
@@ -100,6 +115,9 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
   const [selected, setSelected] = useState<{ text: string; gloss: Gloss } | null>(null)
   const [translateFrom, setTranslateFrom] = useState<number | null>(null)
 
+  // Begynd øverst ved titlen og det første billede, også når forsiden var rullet ned.
+  useEffect(() => window.scrollTo(0, 0), [chapterId])
+
   const glossMap = useMemo(() => {
     const m = new Map<string, Gloss>()
     for (const [form, da] of Object.entries(chapter.glosses)) m.set(form.toLowerCase(), { da, key: false })
@@ -108,6 +126,9 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
   }, [chapter])
 
   const paragraphs = useMemo(() => chapter.paragraphs.map((p) => splitParagraph(p, glossMap)), [chapter, glossMap])
+
+  const photosAfter = (n: number) =>
+    chapter.photos.filter((p) => p.after === n).map((p) => <StoryFigure key={p.key} id={p.key} first={n === 0} />)
 
   return (
     <div className="screen reader">
@@ -125,25 +146,29 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
       </p>
 
       <div className="story" lang="it">
+        {photosAfter(0)}
         {paragraphs.map((pieces, pi) => (
-          <p key={pi}>
-            {pieces.map((piece, i) =>
-              piece.gloss ? (
-                <button
-                  key={i}
-                  className={`w ${piece.gloss.key ? 'key' : ''} ${selected?.text === piece.text ? 'sel' : ''}`}
-                  onClick={() => setSelected({ text: piece.text, gloss: piece.gloss! })}
-                >
-                  {piece.text}
-                </button>
-              ) : (
-                <span key={i}>{piece.text}</span>
-              ),
-            )}{' '}
-            <button className="link small tr-btn" onClick={() => setTranslateFrom(pi)} aria-label={`Oversæt afsnit ${pi + 1}`}>
-              Oversæt
-            </button>
-          </p>
+          <Fragment key={pi}>
+            <p>
+              {pieces.map((piece, i) =>
+                piece.gloss ? (
+                  <button
+                    key={i}
+                    className={`w ${piece.gloss.key ? 'key' : ''} ${selected?.text === piece.text ? 'sel' : ''}`}
+                    onClick={() => setSelected({ text: piece.text, gloss: piece.gloss! })}
+                  >
+                    {piece.text}
+                  </button>
+                ) : (
+                  <span key={i}>{piece.text}</span>
+                ),
+              )}{' '}
+              <button className="link small tr-btn" onClick={() => setTranslateFrom(pi)} aria-label={`Oversæt afsnit ${pi + 1}`}>
+                Oversæt
+              </button>
+            </p>
+            {photosAfter(pi + 1)}
+          </Fragment>
         ))}
       </div>
 

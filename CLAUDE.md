@@ -160,6 +160,9 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
   - Tryk på et ord giver dansk betydning (`Reader.tsx`). Nøgleord er fremhævet.
   - «Oversæt» efter hvert afsnit åbner hele kapitlet med italiensk og dansk afsnit for afsnit (som hjælpesiden).
     Hvert kapitel har `translations` med ét dansk afsnit per afsnit (testet).
+  - Billeder i teksten (brugerens ønske): mindst 2 per kapitel (testet), `photos: [{ key, after }]`, hvor `after` er antal afsnit før billedet.
+    Lageret er `src/data/storyPhotos.ts` med filer i `src/assets/photos/storie/`. Fotografen står under billedet, eller «Lavet med AI».
+    Billedet skal passe til det afsnit, det står ved, og må ikke røbe noget, der først sker senere.
   - Spørgsmål til handlingen med «Vis svar» (tæller ikke i status).
   - Efter kapitlet: nøgleordene i nye sætninger med hul (område `letture`, id `lw:<kapitel>:<nr>`), derefter
     i den daglige repetition. Læst kapitel gemmes som markør-rækken `read:<kapitel>`.
@@ -211,6 +214,10 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
   Gentag ikke et emne, der allerede er brugt.
 - **Format** som de andre kapitler: 6 nøgleord, hvert mindst 3 gange; mindst halvdelen af forrige Palermo-kapitels
   nøgleord kommer igen; 3 spørgsmål på dansk; én øvelse per nøgleord i samme rækkefølge; dansk oversættelse af hvert afsnit (`translations`); ca. 300 ord (A2) / 500 ord (B1).
+- **Billeder:** 2–4 per kapitel fra lageret i `storyPhotos.ts`, mindst ét, der ikke er brugt i serien før. Vælg emne, så der er et rigtigt foto af stedet.
+  Lageret dækker bl.a. Cappella Palatina, Monreale, Teatro Massimo, Politeama, la Zisa, San Cataldo, la Martorana, Quattro Canti, Piazza Pretoria,
+  Orto Botanico, Mondello, La Cala, Villa Giulia, San Giovanni degli Eremiti, San Domenico, katedralen, posthuset, pupi, cannoli og cassata.
+  Et nyt foto kræver licensen CC BY 2.0 (eller friere), fotograf og link. Kald aldrig et billede noget, det ikke viser.
 - Kør `npm ci`, `npm test`, `npm run lint`, `npm run build`, commit på dansk til `main`, push og tjek udgivelsen.
 
 ## Arbejdsform med brugeren
