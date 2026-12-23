@@ -5,6 +5,7 @@ import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
+import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
 import { StepTubes } from './Tubes'
@@ -114,6 +115,24 @@ export function Prompt({ item, given }: { item: Item; given?: Given }) {
   )
 }
 
+/** To verber med samme betydning, der styrer forskelligt, stillet op under hinanden. */
+function PairBox({ pair }: { pair: VerbPair }) {
+  return (
+    <div className="prep-more prep-use">
+      <p><strong>{pair.title}</strong> {pair.intro}</p>
+      {pair.sides.map((s) => (
+        <div key={s.verb}>
+          <p><strong lang="it">{s.verb}</strong>: {s.takes}</p>
+          <ul>
+            {s.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
+          </ul>
+        </div>
+      ))}
+      {pair.tip && <p>{pair.tip}</p>}
+    </div>
+  )
+}
+
 export function Practice({ title, initial, progress, store, onProgress, onExit, record = true, onDone, endNote, onExplain }: Props) {
   const [queue, setQueue] = useState<Item[]>(initial)
   const [pos, setPos] = useState(0)
@@ -125,6 +144,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const nextRef = useRef<HTMLButtonElement>(null)
 
   const item = queue[pos]
+  const pair = item && VERB_PAIR_BY_ID.get(item.id)
   const done = pos >= queue.length
 
   const retries = useRef<Record<string, number>>({})
@@ -249,6 +269,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             <p className="full" lang="it">{fillGap(item.task, acceptedAnswer(item, input))}</p>
           )}
           <p className="explain">{item.explain}</p>
+          {pair && <PairBox pair={pair} />}
           {(item.area === 'preposizioni' || item.area === 'pronomi') && (() => {
             const fb = (item.area === 'pronomi' ? pronounFeedback : prepFeedback)(item, input, result.correct)
             return (
