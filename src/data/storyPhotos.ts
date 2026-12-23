@@ -38,6 +38,7 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
   'katedral-indgang': { caption: 'Indgangen til Palermos katedral', by: 'Mishkabear', url: 'https://www.flickr.com/photos/mishkabear/5385324436' },
   'posthus': { caption: 'Trappen til posthuset Palazzo delle Poste', by: 'seier+seier', url: 'https://www.flickr.com/photos/seier/3661979013' },
   'pupi': { caption: 'Marionetter på museet for marionetter i Palermo', by: 'Dan Bock', url: 'https://www.flickr.com/photos/91828644@N00/2626321253' },
+  'arancine': { caption: 'Arancine med ris, kødsauce og ærter', by: 'Francesco Zaia', url: 'https://www.flickr.com/photos/rohypnol/3525951155' },
   'cannoli': { caption: 'Cannoli siciliani', by: 'Stefano Mortellaro', url: 'https://www.flickr.com/photos/fazen/4397582' },
   'cassata': { caption: 'Cassata siciliana', by: 'Kimberly Vardeman', url: 'https://www.flickr.com/photos/kimberlykv/3163357645' },
   'gade-aften': { caption: 'En gade i Palermo om aftenen', by: 'Mishkabear', url: 'https://www.flickr.com/photos/mishkabear/5385309264' },
@@ -45,9 +46,8 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
 
   // Lavet med AI
   'pestskib': { caption: 'Et sejlskib på vej ind i havnen' },
-  'arancine': { caption: 'To varme arancine på en bar' },
   'fiskebod': { caption: 'Rejer og guldbrasener på en fiskebod' },
-  'panelle': { caption: 'Brød med panelle' },
+  'panelle': { caption: 'Brød med panelle, tynde skiver af friturestegt kikærtedej' },
   'anna-ankomst': { caption: 'Anna står foran porten med sine to kufferter' },
   'cornetto': { caption: 'Marco lægger en cornetto i en pose' },
   'anna-skrivebord': { caption: 'Annas skrivebord ved vinduet' },
