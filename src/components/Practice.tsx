@@ -5,6 +5,7 @@ import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
+import { pronounHelpSub } from '../data/pronounUses'
 import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
@@ -294,7 +295,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             )
           })()}
           {onExplain && (!result.correct || item.area === 'preposizioni' || item.area === 'pronomi') && (
-            <p><button className="link" onClick={() => onExplain(item)}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[item.sub].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
+            <p><button className="link" onClick={() => onExplain(item)}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[pronounHelpSub(item)].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
           )}
         </div>
       )}

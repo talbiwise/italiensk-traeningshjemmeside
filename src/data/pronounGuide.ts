@@ -46,15 +46,16 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     title: 'Akkusativ: lo, la, li, le',
     short: 'Brug akkusativ om den eller det, handlingen går direkte ud over. Jeg ser Marco → jeg ser ham → lo vedo.',
     steps: [
-      'Find verbet, og spørg «hvem?» eller «hvad?». Jeg køber … hvad? Pizzaen.',
-      'Se på det italienske ords køn og tal: la pizza er hunkøn ental.',
-      'Vælg: lo (il), la (la), li (i), le (le). Altså la compro.',
+      'Find verbet, og spørg «hvem?» eller «hvad?». Tag det! … hvad? Il pane.',
+      'Se på artiklen foran det italienske ord. Il pane har il, så det er hankøn ental.',
+      'Vælg formen i tabellen: il → lo. Altså prendilo! Pas på: il bliver til lo, ikke til il.',
+      'Lad dig ikke styre af dansk «den», «det» og «dem». «Brødet» og «kødet» er begge «det», men il pane → lo og la carne → la.',
     ],
-    examples: [['Il treno? Lo prendo alle otto.', 'Toget? Det tager jeg klokken otte.'], ['La torta? La mangio dopo.', 'Kagen? Den spiser jeg bagefter.'], ['I biglietti? Li compro io.', 'Billetterne? Dem køber jeg.'], ['Le scarpe? Le compro domani.', 'Skoene? Dem køber jeg i morgen.']],
+    examples: [['Il pane? Lo compro io.', 'Brødet? Det køber jeg.'], ['La carne? La mangio dopo.', 'Kødet? Det spiser jeg bagefter.'], ['I biglietti? Li compro io.', 'Billetterne? Dem køber jeg.'], ['Le scarpe? Le compro domani.', 'Skoene? Dem køber jeg i morgen.']],
     more: [
       'Lo og la bliver normalt til l’ foran en vokal og foran ho, hai, ha: l’ho visto. Li og le forkortes aldrig.',
       'I passato prossimo får participiet samme endelse som pronomenet: l’ho comprata, li ho comprati, le ho comprate.',
-      'Lo kan også betyde «det» i almindelighed: non lo so (det ved jeg ikke).',
+      'Er «det» ikke en bestemt ting, men noget, man har sagt, hedder det altid lo: non lo so (det ved jeg ikke).',
       'Mi, ti og vi kan også forkortes (m’aspetti), men det behøver du ikke.',
       'Får eller lader du nogen gøre noget, står personen i akkusativ: la faccio entrare (jeg lader hende komme ind).',
       'Er der også en ting med, bliver personen dativ: gli faccio leggere il libro (jeg får ham til at læse bogen).',
@@ -228,6 +229,19 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
   },
 ]
+
+/** Fra det italienske ords artikel til pronomenet i akkusativ. */
+export const ARTICLE_TABLE = {
+  head: ['Artikel', 'Pronomen', 'Eksempel'],
+  rows: [
+    ['il, lo', 'lo', 'il pane → prendilo!'],
+    ['la', 'la', 'la carne → prendila!'],
+    ['i, gli', 'li', 'i libri → prendili!'],
+    ['le', 'le', 'le arance → prendile!'],
+    ['l’ (hankøn)', 'lo', 'l’olio → prendilo!'],
+    ['l’ (hunkøn)', 'la', 'l’acqua → prendila!'],
+  ],
+}
 
 export const COMBINED_TABLE = {
   head: ['', 'lo', 'la', 'li', 'le', 'ne'],

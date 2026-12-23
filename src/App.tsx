@@ -1,3 +1,4 @@
+import { pronounHelpSub } from './data/pronounUses'
 import { useEffect, useMemo, useState } from 'react'
 import { reloadIfNewer } from './lib/update'
 import type { Session } from '@supabase/supabase-js'
@@ -93,7 +94,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
   const [explain, setExplain] = useState<{ area: Area; tense?: Tense; prep?: string } | null>(null)
 
   function explainItem(item: Item) {
-    setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' || item.area === 'pronomi' ? item.sub : undefined })
+    setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
   }
 
   useEffect(() => {

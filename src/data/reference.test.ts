@@ -5,7 +5,7 @@ import { PREP_SUBS } from './prepositions'
 import { PREP_USES } from './prepUses'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
-import { PRONOUN_USES } from './pronounUses'
+import { PRONOUN_USES, pronounHelpSub } from './pronounUses'
 import { VERB_PAIRS } from './verbPairs'
 import { TENSE_INTROS } from './tenses'
 import { ITEMS } from '../lib/items'
@@ -127,6 +127,28 @@ describe('verbumpar', () => {
     for (const i of ITEMS) {
       if (i.kind !== 'gap' || !['preposizioni', 'pronomi'].includes(i.area)) continue
       if (/ring(er|e)? til|ring til/i.test(i.da)) expect(shown.has(i.id), i.id).toBe(true)
+    }
+  })
+})
+
+describe('pronominer forklarer det, man selv skal vælge', () => {
+  const pool = ITEMS.filter((i) => i.area === 'pronomi' && i.kind === 'gap')
+  const PRON = '(?:mi|ti|si|ci|vi|lo|la|li|le|gli|ne|me|te|se|ce|ve|glie)'
+  const onlyPronoun = (a: string) => new RegExp(`^${PRON}(?: ?${PRON})*$`).test(a)
+  const place = /hæftes|(?:pronomenet|pronominerne|begge)[^.:]*(?:står|stå|sættes) (?:foran|bagpå)/i
+
+  it('reglen og forklaringen handler ikke om pladsen, når den er givet i opgaven', () => {
+    for (const i of pool.filter((x) => onlyPronoun(x.answers[0]))) {
+      const use = PRONOUN_USES.find((u) => u.ids.split(' ').includes(i.id.slice(3)))!
+      expect(use.rule, i.id).not.toMatch(place)
+      if (i.sub !== 'espressioni') expect(i.explain, i.id).not.toMatch(place)
+      expect(pronounHelpSub(i), i.id).not.toMatch(/infinito|imperativo/)
+    }
+  })
+  it('forklaringen siger køn og tal, når svaret er lo, la, li eller le', () => {
+    for (const i of pool) {
+      if (!('source' in i) || !i.source || !/(?:^|\W|glie|me|te|ce|ve|se)(?:lo|la|li|le)$/.test(i.answers[0]) || i.id === 'pr:d18') continue
+      expect(i.explain, i.id).toMatch(/hankøn|hunkøn|en mand|en kvinde|De/i)
     }
   })
 })

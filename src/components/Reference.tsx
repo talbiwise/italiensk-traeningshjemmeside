@@ -8,7 +8,7 @@ import { ARTICULATED_TABLE } from '../data/prepositions'
 import {
   COMPOUND_RULES, EXTRA_DI, HEAVY_PREPS, LIGHT_HEAVY, PREP_CHOICE, PREP_INTRO, PREP_PAIRS, PREP_PHRASES, PREP_ROLES, PREP_SHORT, REPEAT_RULES, type Phrase,
 } from '../data/prepositionGuide'
-import { COMBINED_TABLE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS } from '../data/pronounGuide'
+import { ARTICLE_TABLE, COMBINED_TABLE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
@@ -265,6 +265,7 @@ function Pronominer({ focus }: { focus?: string }) {
         <section key={s.id} id={pronId(s.id)} className={`card ref-section ${s.id === section ? 'focus' : ''}`}>
           <h2>{s.title}</h2>
           <Lesson short={s.short} steps={s.steps} examples={s.examples} />
+          {s.id === 'diretti' && <FormTable {...ARTICLE_TABLE} />}
           {s.id === 'combinati' && <FormTable {...COMBINED_TABLE} />}
           {s.id === 'possessivi' && <FormTable {...POSSESSIVE_TABLE} />}
           {s.more && <More><ul className="plain">{s.more.map((x) => <li key={x}>{x}</li>)}</ul></More>}

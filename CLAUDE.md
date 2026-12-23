@@ -129,6 +129,9 @@ og skriv princippet her, hvis det er nyt.
    «grundform», ikke «infinitiv»; «presente» om den italienske tid, ikke «nutid»; navneord, tillægsord, pronomen og bydeform. Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
 9. **To verber med samme betydning, der styrer forskelligt, stilles op mod hinanden** med hele sætninger, også med pronomen:
    telefono a Giulia / le telefono, men chiamo Giulia / la chiamo. En parentes er ikke nok. Parrene står i `src/data/verbPairs.ts` og vises under svaret.
+10. **Forklar det, der skal vælges i hullet, ikke det, der er givet.** Prendi___! handler om, hvorfor il pane giver lo (il = hankøn ental),
+   ikke om at pronomenet hæftes på. Det gælder forklaringen, reglen, eksemplerne og linket til hjælpesiden (`help` i `pronounUses.ts`). Pladsen
+   forklares kun, når brugeren selv skriver hele formen (dillo, non comprarlo). Testet.
 
 ## Hjælpesider (altid tilgængelige)
 
