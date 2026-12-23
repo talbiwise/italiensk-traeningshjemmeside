@@ -25,6 +25,8 @@ export interface WordExercise {
 export interface Chapter {
   id: string
   title: string
+  /** Billeder i teksten: nøgle i STORY_PHOTOS, og hvor mange afsnit der står før billedet (0 = øverst). Mindst 2. */
+  photos: { key: string; after: number }[]
   paragraphs: string[]
   /** Dansk oversættelse, ét afsnit for hvert afsnit i paragraphs. */
   translations: string[]
@@ -69,6 +71,7 @@ export const STORIES: Story[] = [
       {
         id: 'a2-bologna-1',
         title: 'L’arrivo',
+        photos: [{ key: 'anna-ankomst', after: 0 }, { key: 'bologna-tage', after: 6 }],
         paragraphs: [
           'Anna è danese e ha trentadue anni. Vive a Copenaghen, ma da lunedì lavora a Bologna, in un’azienda di design. Oggi arriva in treno con due valigie grandi e una borsa piccola.',
           'La stazione è piena di gente. Anna è stanca, perché il viaggio è stato lungo: dodici ore di treno. Prende un taxi e dà al tassista l’indirizzo: via del Pratello 14. «È un bel quartiere», dice il tassista. «Ci sono tanti bar e tante osterie. La sera c’è sempre gente in strada.»',
@@ -123,6 +126,7 @@ export const STORIES: Story[] = [
       {
         id: 'a2-bologna-2',
         title: 'Il primo giorno di lavoro',
+        photos: [{ key: 'cornetto', after: 2 }, { key: 'anna-skrivebord', after: 4 }],
         paragraphs: [
           'Lunedì mattina la sveglia suona alle sette. Anna si alza, fa la doccia e si veste. Ma non trova le chiavi! Le cerca in cucina, in camera, nella borsa… Alla fine le trova nella valigia, sotto un maglione. Sono già le otto e mezza. «Devo sbrigarmi», pensa, «o arrivo in ritardo il primo giorno!»',
           'Scende le scale di corsa. Davanti al forno c’è Marco. «Buongiorno! Vuoi un cornetto?» «Grazie, ma non ho tempo, sono in ritardo!» risponde Anna. Marco ride e le dà un cornetto in un sacchetto. «Lo mangi per strada. Sbrigati!»',
@@ -176,6 +180,7 @@ export const STORIES: Story[] = [
       {
         id: 'a2-bologna-3',
         title: 'La festa sul terrazzo',
+        photos: [{ key: 'gave', after: 3 }, { key: 'fest-terrasse', after: 6 }],
         paragraphs: [
           'Venerdì Chiara arriva alla scrivania di Anna con un sorriso. «Sai che Marco, il ragazzo del forno, è mio cugino? Domani è il suo compleanno e vuole festeggiare sul terrazzo del vostro palazzo. Ti invita alla festa!»',
           'Anna è contenta, ma anche un po’ timida: non conosce quasi nessuno. «Cosa posso portare?» chiede. «Un piccolo regalo», risponde Chiara. «Io porto la torta. Marco fa il pane tutto il giorno, ma non sa fare le torte!»',
@@ -237,6 +242,7 @@ export const STORIES: Story[] = [
       {
         id: 'b1-villa-1',
         title: 'La busta gialla',
+        photos: [{ key: 'gul-konvolut', after: 2 }, { key: 'villa-rosa', after: 7 }],
         paragraphs: [
           'Giulia Neri faceva la giornalista per un piccolo giornale di Firenze da quasi dieci anni. Scriveva soprattutto di cultura e di cronaca locale, e di solito il suo lavoro era tranquillo. Ma un martedì di ottobre, quando è arrivata in redazione, ha trovato sulla scrivania una busta gialla, senza francobollo e senza mittente.',
           'Dentro la busta c’erano una vecchia fotografia in bianco e nero e un biglietto scritto a mano: «Villa Rosa non è vuota. Venga a vedere.» Nella foto si vedeva una grande casa di campagna con un cancello di ferro e, davanti al cancello, una bambina con un vestito chiaro. Sul retro qualcuno aveva scritto una data: 1962.',
@@ -297,6 +303,7 @@ export const STORIES: Story[] = [
       {
         id: 'b1-villa-2',
         title: 'Domenica alle dieci',
+        photos: [{ key: 'villa-korridor', after: 2 }, { key: 'villa-loft', after: 7 }],
         paragraphs: [
           'Per tutta la settimana Giulia ha pensato alla villa. Ogni giorno controllava la posta, ma non c’erano altre buste. Di notte non riusciva a dormire. Doveva tornare o no? Franco le ripeteva: «Non andarci da sola. Non sai chi ha scritto quei biglietti. Non ti puoi fidare di uno sconosciuto.» Giulia aveva qualche dubbio, ma la curiosità era più forte. Alla fine hanno deciso così: lei sarebbe entrata da sola, e Franco l’avrebbe aspettata in macchina vicino al cancello.',
           'Domenica, alle dieci in punto, Giulia ha attraversato il giardino abbandonato. Questa volta la porta della villa era aperta. Dentro, l’aria era fredda e sapeva di polvere. «Sono qui», ha detto ad alta voce. Dopo qualche secondo una donna anziana si è avvicinata dal fondo del corridoio. Era piccola e magra, con i capelli bianchi raccolti e gli occhi molto chiari.',
@@ -356,6 +363,7 @@ export const STORIES: Story[] = [
       {
         id: 'b1-villa-3',
         title: 'La verità',
+        photos: [{ key: 'klokketaarn', after: 6 }, { key: 'landsbyfest', after: 8 }],
         paragraphs: [
           'Quella sera, nella cucina della villa, Giulia ha letto ad alta voce il diario trovato in soffitta. Rosa ascoltava in silenzio, con le mani strette. Nelle ultime pagine il dottor Valli raccontava tutto. Una notte di febbraio aveva visto un ragazzo uscire dalla chiesa con un pacco sotto il braccio: era Pietro Bellini, il figlio diciassettenne del sindaco. Pietro aveva debiti di gioco e voleva vendere il quadro a Firenze. Era la prova che Rosa aspettava da sessant’anni.',
           'Il giorno dopo il dottore aveva parlato con lui. «Il ragazzo piangeva», aveva scritto. «Mi ha confessato tutto. Ha nascosto il quadro nel campanile, dietro la vecchia campana. Gli ho detto di riportarlo entro una settimana. Non voglio rovinargli la vita: ha diciassette anni, e suo padre è gravemente malato. Non è tutta colpa sua.» Ma Pietro non aveva riportato il quadro. Anzi, per paura, aveva detto ai carabinieri di aver visto il dottore uscire dalla chiesa.',

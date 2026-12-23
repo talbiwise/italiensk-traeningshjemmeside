@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS, STORIES } from './stories'
+import { STORY_PHOTOS, storyPhotoSrc } from './storyPhotos'
 
 function count(text: string, forms: string[]): number {
   const t = text.toLowerCase().replace(/'/g, '’')
@@ -60,6 +61,26 @@ describe('noveller', () => {
     for (const c of CHAPTERS) {
       expect(c.translations.length, c.id).toBe(c.paragraphs.length)
       for (const t of c.translations) expect(t.trim().length, c.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('hvert kapitel har mindst to billeder, som findes og har billedtekst', () => {
+    for (const c of CHAPTERS) {
+      expect(c.photos.length, c.id).toBeGreaterThanOrEqual(2)
+      expect(new Set(c.photos.map((p) => p.key)).size, c.id).toBe(c.photos.length)
+      for (const p of c.photos) {
+        expect(STORY_PHOTOS[p.key], p.key).toBeTruthy()
+        expect(p.after, `${c.id} ${p.key}`).toBeGreaterThanOrEqual(0)
+        expect(p.after, `${c.id} ${p.key}`).toBeLessThanOrEqual(c.paragraphs.length)
+      }
+    }
+  })
+
+  it('hvert billede i lageret har en fil, og fotografen har et link', () => {
+    for (const [key, p] of Object.entries(STORY_PHOTOS)) {
+      expect(storyPhotoSrc(key), key).toBeTruthy()
+      expect(p.caption, key).toBeTruthy()
+      expect(Boolean(p.by), key).toBe(Boolean(p.url))
     }
   })
 })

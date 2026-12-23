@@ -16,6 +16,7 @@ export const PALERMO: Story = {
       date: '2026-12-21',
       level: 'A2',
       title: 'La santa sul monte',
+      photos: [{ key: 'monte-pellegrino', after: 0 }, { key: 'pestskib', after: 4 }, { key: 'arancine', after: 9 }],
       paragraphs: [
         'Sofie è danese e abita a Palermo da una settimana. È venuta in Sicilia con una valigia grande e poche parole d’italiano. Oggi è domenica. Prende le chiavi, chiude la porta ed esce. Per strada saluta Pietro, il vicino. Pietro abita nel quartiere da sessant’anni.',
         '«Dove vai?» chiede Pietro. «Vado sul Monte Pellegrino», risponde Sofie. «Una collega mi ha detto che lì c’è una grotta famosa.» «È la grotta di santa Rosalia!» dice Pietro. «Vengo con te.»',
@@ -86,6 +87,7 @@ export const PALERMO: Story = {
       date: '2026-12-22',
       level: 'A2',
       title: 'Le voci di Ballarò',
+      photos: [{ key: 'ballaro-gade', after: 0 }, { key: 'ballaro', after: 3 }, { key: 'fiskebod', after: 6 }, { key: 'panelle', after: 7 }],
       paragraphs: [
         'È il 22 dicembre. Sofie si sveglia presto, perché oggi va al mercato con Pietro, il vicino. Pietro è stato malato per tre giorni, ma ieri è guarito. «Sono guarito e ho fame!» ha detto ieri sera al telefono. Alle nove Sofie esce di casa e va da Pietro.',
         '«Andiamo a Ballarò», dice Pietro. «È il mercato più antico di Palermo. Mia madre mi ha portato lì per la prima volta tanti anni fa.» Camminano per dieci minuti nelle strade strette del quartiere.',
