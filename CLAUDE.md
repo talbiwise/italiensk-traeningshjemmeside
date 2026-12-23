@@ -127,6 +127,8 @@ og skriv princippet her, hvis det er nyt.
 7. **Pronominer:** forklar med akkusativ og dativ.
 8. **Ordvalg:** ét fagord for samme ting i hele appen (testet): «præposition», ikke «forholdsord»; «verbum», ikke «udsagnsord»;
    «grundform», ikke «infinitiv»; «presente» om den italienske tid, ikke «nutid»; navneord, tillægsord, pronomen og bydeform. Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
+9. **To verber med samme betydning, der styrer forskelligt, stilles op mod hinanden** med hele sætninger, også med pronomen:
+   telefono a Giulia / le telefono, men chiamo Giulia / la chiamo. En parentes er ikke nok. Parrene står i `src/data/verbPairs.ts` og vises under svaret.
 
 ## Hjælpesider (altid tilgængelige)
 

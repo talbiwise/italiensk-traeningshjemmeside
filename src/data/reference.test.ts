@@ -6,6 +6,7 @@ import { PREP_USES } from './prepUses'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES } from './pronounUses'
+import { VERB_PAIRS } from './verbPairs'
 import { TENSE_INTROS } from './tenses'
 import { ITEMS } from '../lib/items'
 
@@ -110,6 +111,22 @@ describe('forklaringer', () => {
     const norm = (x: string) => x.toLowerCase().replace(/’/g, "'")
     for (const i of ITEMS.filter((x) => ['pronomi', 'riflessivi', 'preposizioni'].includes(x.area))) {
       expect(norm(i.explain), i.id).toContain(norm(i.answers[0]))
+    }
+  })
+})
+
+describe('verbumpar', () => {
+  it('hvert par hører til øvelser, der findes, og en øvelse har højst ét par', () => {
+    const items = new Map(ITEMS.map((i) => [i.id, i]))
+    const ids = VERB_PAIRS.flatMap((p) => p.ids.split(' '))
+    for (const id of ids) expect(items.has(id), id).toBe(true)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+  it('alle øvelser med telefonare, og med chiamare om at ringe til nogen, viser forskellen', () => {
+    const shown = new Set(VERB_PAIRS[0].ids.split(' '))
+    for (const i of ITEMS) {
+      if (i.kind !== 'gap' || !['preposizioni', 'pronomi'].includes(i.area)) continue
+      if (/ring(er|e)? til|ring til/i.test(i.da)) expect(shown.has(i.id), i.id).toBe(true)
     }
   })
 })

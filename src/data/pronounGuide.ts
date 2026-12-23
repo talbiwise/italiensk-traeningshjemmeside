@@ -72,7 +72,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
     examples: [['Vedo Maria. La vedo.', 'Jeg ser hende. (akkusativ, ingen a)'], ['Scrivo a Maria. Le scrivo.', 'Jeg skriver til hende. (dativ, der står a)'], ['Vedo Marco. Lo vedo.', 'Jeg ser ham. (akkusativ)'], ['Rispondo a Marco. Gli rispondo.', 'Jeg svarer ham. (dativ)']],
     more: [
-      'Stol på italiensk, ikke på dansk. «Svare nogen» er rispondere a qualcuno, altså dativ. «Ringe til nogen» er chiamare qualcuno, altså akkusativ.',
+      'Stol på italiensk, ikke på dansk. «Svare nogen» er rispondere a qualcuno, altså dativ. «Ringe til nogen» har to verber: telefonare a qualcuno tager dativ (le telefono), men chiamare qualcuno tager akkusativ (la chiamo).',
       'Le kan være to ting: le scrivo (til hende, dativ) og le vedo (dem, kun kvinder eller hunkønsord, akkusativ).',
       'Ved piacere er det omvendt af dansk: mi piace il mare betyder ordret «havet behager mig».',
       'Ved kropsdele viser dativ, hvem det går ud over: mi fa male la testa (jeg har ondt i hovedet).',
