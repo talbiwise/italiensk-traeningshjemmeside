@@ -1,0 +1,284 @@
+import { endPhoto } from '../data/photos'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { AREAS, type Item } from '../lib/items'
+import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
+import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
+import { pronounFeedback } from '../lib/pronounFeedback'
+import { PRONOUN_HELP } from '../data/pronounGuide'
+import { review, type Progress, type ProgressMap } from '../lib/srs'
+import type { Store } from '../lib/store'
+import { StepTubes } from './Tubes'
+
+const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"]
+
+interface Props {
+  title: string
+  initial: Item[]
+  progress: ProgressMap
+  store: Store
+  onProgress: (p: Progress) => void
+  onExit: () => void
+  /** false = opvarmning: svarene gemmes ikke og påvirker ikke status. */
+  record?: boolean
+  /** Kaldes én gang, når runden er gennemført. */
+  onDone?: () => void
+  /** Ekstra tekst på slutskærmen. */
+  endNote?: string
+  /** Åbner forklaringen for den aktuelle øvelse uden at afbryde runden. */
+  onExplain?: (item: Item) => void
+}
+
+const MAX_RETRIES = 2
+
+export const MIXED_NOTE = 'Blandet øvelse føles sværere end én tid ad gangen – men du husker mere bagefter.'
+
+/** Sætter svaret ind i hullet, med stort bogstav når hullet begynder en sætning. */
+function fillGap(task: string, answer: string) {
+  const start = /(^|[.!?]\s+)$/.test(task.split('___')[0])
+  return task.replace('___', start ? answer[0].toUpperCase() + answer.slice(1) : answer)
+}
+
+interface Given {
+  text: string
+  ok: boolean
+}
+
+/** Hullet: tomt, eller med brugerens svar efter tjek. */
+function Gap({ given }: { given?: Given }) {
+  if (!given) return <span className="gap">_____</span>
+  return <span className={given.ok ? 'gap filled ok' : 'gap filled bad'}>{given.text}</span>
+}
+
+const AREA_LABEL = new Map(AREAS.map((a) => [a.id, a.label]))
+
+/**
+ * Området øvelsen hører til, og fx tiden eller samtalen. Vises på alle øvelser, så man kan se det i den blandede
+ * repetition. Delen (`sub`) vises ikke for præpositioner og pronominer, for den kan afsløre svaret.
+ */
+function AreaTag({ item }: { item: Item }) {
+  const detail = item.kind === 'gap' ? item.badge : item.tenseLabel
+  return (
+    <p className="area-tag">
+      <span className="badge">{AREA_LABEL.get(item.area)}</span>
+      {detail && <span className="muted">{detail}</span>}
+    </p>
+  )
+}
+
+export function Prompt({ item, given }: { item: Item; given?: Given }) {
+  if (item.kind === 'verb') {
+    const reflexive = item.verb.endsWith('si')
+    return (
+      <div className="prompt">
+        <AreaTag item={item} />
+        <div className="verb">
+          {item.verb} <span className="muted">({item.verbDa})</span>
+        </div>
+        <div className="person">{item.person} {given ? <Gap given={given} /> : '…'}</div>
+        <p className="hint">
+          {item.sub === 'passato' ? 'Skriv hjælpeverbum + participium. ' : ''}
+          {reflexive ? 'Skriv med refleksivt pronomen (mi, ti, si …).' : ''}
+        </p>
+      </div>
+    )
+  }
+  if (item.kind === 'sentence') {
+    const [b, a] = item.task.split('___')
+    return (
+      <div className="prompt">
+        <AreaTag item={item} />
+        <div className="small muted">
+          {item.verb} ({item.verbDa})
+        </div>
+        <div className="da">{item.da}</div>
+        <div className="task">
+          {b}
+          <Gap given={given} />
+          {a}
+        </div>
+      </div>
+    )
+  }
+  const [before, after] = item.task.split('___')
+  return (
+    <div className="prompt">
+      <AreaTag item={item} />
+      {item.source && <div className="source">{item.source}</div>}
+      <div className="da">{item.da}</div>
+      <div className="task">
+        {before}
+        <Gap given={given} />
+        {after}
+      </div>
+    </div>
+  )
+}
+
+export function Practice({ title, initial, progress, store, onProgress, onExit, record = true, onDone, endNote, onExplain }: Props) {
+  const [queue, setQueue] = useState<Item[]>(initial)
+  const [pos, setPos] = useState(0)
+  const [input, setInput] = useState('')
+  const [result, setResult] = useState<CheckResult | null>(null)
+  const [score, setScore] = useState({ answered: 0, correct: 0 })
+  const [saveError, setSaveError] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+
+  const item = queue[pos]
+  const done = pos >= queue.length
+
+  const retries = useRef<Record<string, number>>({})
+  const doneCalled = useRef(false)
+  useEffect(() => {
+    if (done && !doneCalled.current) {
+      doneCalled.current = true
+      onDone?.()
+    }
+  }, [done, onDone])
+
+  useEffect(() => {
+    if (result) nextRef.current?.focus()
+    else inputRef.current?.focus()
+  }, [result, pos])
+
+  function submit(e: FormEvent) {
+    e.preventDefault()
+    if (!item || result || !input.trim()) return
+    const r = checkAnswer(item, input)
+    setResult(r)
+    setScore((s) => ({ answered: s.answered + 1, correct: s.correct + (r.correct ? 1 : 0) }))
+    if (record) {
+      const p = review(progress[item.id], item.id, r.correct, Date.now(), r.errorType)
+      onProgress(p)
+      store.save(p).catch((err) => setSaveError(String(err.message ?? err)))
+      store.log({ itemId: item.id, correct: r.correct, answer: input, errorType: r.errorType }).catch(() => {})
+    }
+    if (!r.correct && (retries.current[item.id] ?? 0) < MAX_RETRIES) {
+      // Forkerte svar kommer igen om lidt i samme runde (højst to gange).
+      retries.current[item.id] = (retries.current[item.id] ?? 0) + 1
+      setQueue((q) => {
+        const copy = [...q]
+        copy.splice(Math.min(pos + 4, copy.length), 0, item)
+        return copy
+      })
+    }
+  }
+
+  function next() {
+    setResult(null)
+    setInput('')
+    setPos((p) => p + 1)
+  }
+
+  function addChar(c: string) {
+    const el = inputRef.current
+    if (!el) return setInput((v) => v + c)
+    const start = el.selectionStart ?? input.length
+    const end = el.selectionEnd ?? input.length
+    const v = input.slice(0, start) + c + input.slice(end)
+    setInput(v)
+    requestAnimationFrame(() => {
+      el.focus()
+      el.setSelectionRange(start + c.length, start + c.length)
+    })
+  }
+
+  if (done) {
+    const pct = score.answered ? Math.round((score.correct / score.answered) * 100) : 0
+    return (
+      <div className="screen done">
+        <img className="card-photo" src={endPhoto(initial)} alt="" />
+        <h2>Runden er slut</h2>
+        <p className="big">{pct}% rigtige</p>
+        <p className="muted">
+          {score.correct} af {score.answered} svar var rigtige.{' '}
+          {record
+            ? 'De forkerte kommer igen snart, de rigtige først om nogle dage.'
+            : 'Opvarmningen tæller ikke med i din status.'}
+        </p>
+        {endNote && <p className="note">{endNote}</p>}
+        <button className="primary" onClick={onExit}>Tilbage til oversigten</button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="screen practice">
+      <div className="practice-head">
+        <button className="link" onClick={onExit}>← Stop</button>
+        <StepTubes pos={pos} total={queue.length} />
+        {onExplain && <button className="link" onClick={() => onExplain(item)}>Hjælp</button>}
+      </div>
+      <p className="muted small practice-title">{title} · {pos + 1} af {queue.length}</p>
+
+      <Prompt item={item} given={result ? { text: input.trim(), ok: result.correct } : undefined} />
+
+      {!result && <form onSubmit={submit}>
+        <input
+          ref={inputRef}
+          className="answer"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          lang="it"
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={item.area === 'preposizioni' ? 'Præposition, evt. med artikel' : 'Dit svar'}
+        />
+        <div className="accents">
+          {ACCENTS.map((c) => (
+            <button type="button" key={c} onClick={() => addChar(c)}>{c}</button>
+          ))}
+        </div>
+        <button className="primary wide" type="submit">Tjek</button>
+      </form>}
+
+      {result && (
+        <div className={`feedback ${result.correct ? 'ok' : 'bad'}`}>
+          {result.correct ? (
+            <p className="verdict">Rigtigt!</p>
+          ) : (
+            <>
+              <p className="verdict">{item.area === 'preposizioni' && (result.errorType ?? 'other') === 'other' ? 'Forkert præposition' : item.sub === 'tunge' && result.errorType === 'article' ? 'Næsten rigtigt' : ERROR_LABELS[result.errorType ?? 'other']}</p>
+              <p>Rigtigt svar: <strong>{item.display}</strong></p>
+            </>
+          )}
+          {item.kind === 'sentence' && <p className="full">{item.full}</p>}
+          {item.kind === 'gap' && item.task.includes('___') && (
+            <p className="full" lang="it">{fillGap(item.task, acceptedAnswer(item, input))}</p>
+          )}
+          <p className="explain">{item.explain}</p>
+          {(item.area === 'preposizioni' || item.area === 'pronomi') && (() => {
+            const fb = (item.area === 'pronomi' ? pronounFeedback : prepFeedback)(item, input, result.correct)
+            return (
+              <div className="prep-more">
+                {fb.contraction && <p>{fb.contraction}</p>}
+                {fb.yours && <p>{fb.yours}</p>}
+                {fb.use && (
+                  <div className="prep-use">
+                    <p><strong>Regel:</strong> {fb.use.rule}</p>
+                    <ul>
+                      {fb.use.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
+                    </ul>
+                  </div>
+                )}
+                {fb.rules && (
+                  <details className="small">
+                    <summary>{fb.ruleTitle}</summary>
+                    <ul className="plain">{fb.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+                  </details>
+                )}
+              </div>
+            )
+          })()}
+          {onExplain && (!result.correct || item.area === 'preposizioni' || item.area === 'pronomi') && (
+            <p><button className="link" onClick={() => onExplain(item)}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[item.sub].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
+          )}
+        </div>
+      )}
+      {result && <button ref={nextRef} className="primary wide" onClick={next}>Næste</button>}
+      {saveError && <p className="msg">Kunne ikke gemme: {saveError}</p>}
+    </div>
+  )
+}

@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { CHAPTERS, STORIES } from './stories'
+
+function count(text: string, forms: string[]): number {
+  const t = text.toLowerCase().replace(/'/g, '’')
+  let n = 0
+  for (const f of new Set(forms.map((x) => x.toLowerCase().replace(/'/g, '’')))) {
+    const re = new RegExp(`(^|[^a-zà-ÿ])${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^a-zà-ÿ])`, 'g')
+    n += [...t.matchAll(re)].length
+  }
+  return n
+}
+
+describe('noveller', () => {
+  it('har unikke kapitel-id’er og én øvelse per nøgleord', () => {
+    expect(new Set(CHAPTERS.map((c) => c.id)).size).toBe(CHAPTERS.length)
+    for (const c of CHAPTERS) {
+      expect(c.exercises.length, c.id).toBe(c.keys.length)
+      for (const e of c.exercises) expect(e.task.split('___'), e.task).toHaveLength(2)
+    }
+  })
+
+  it('hvert nøgleord står mindst 3 gange i sit kapitel', () => {
+    for (const c of CHAPTERS) {
+      const text = c.paragraphs.join(' ')
+      for (const k of c.keys) expect(count(text, k.forms), `${c.id}: ${k.lemma}`).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('mindst halvdelen af nøgleordene kommer igen i næste kapitel', () => {
+    for (const s of STORIES) {
+      for (let i = 0; i + 1 < s.chapters.length; i++) {
+        const next = s.chapters[i + 1].paragraphs.join(' ')
+        const again = s.chapters[i].keys.filter((k) => count(next, k.forms) > 0)
+        expect(again.length, s.chapters[i].id).toBeGreaterThanOrEqual(s.chapters[i].keys.length / 2)
+      }
+    }
+  })
+
+  it('svaret i øvelsen er en form af nøgleordet', () => {
+    for (const c of CHAPTERS) {
+      c.exercises.forEach((e, i) => {
+        const forms = c.keys[i].forms.map((f) => f.toLowerCase().replace(/’/g, "'"))
+        expect(forms.some((f) => e.answers[0].toLowerCase() === f) || c.keys[i].lemma.includes(e.answers[0]), `${c.id} ${e.answers[0]}`).toBe(true)
+      })
+    }
+  })
+
+  it('Palermo-kapitler har niveau, dato, note om fakta og kilder', () => {
+    for (const c of CHAPTERS.filter((x) => x.story.adaptive)) {
+      expect(c.id, c.id).toMatch(/^palermo-\d{4}-\d{2}-\d{2}$/)
+      expect(c.level, c.id).toBeTruthy()
+      expect(c.date, c.id).toBe(c.id.slice('palermo-'.length))
+      expect(c.facts, c.id).toBeTruthy()
+      expect(c.sources?.length, c.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('hvert afsnit har en dansk oversættelse', () => {
+    for (const c of CHAPTERS) {
+      expect(c.translations.length, c.id).toBe(c.paragraphs.length)
+      for (const t of c.translations) expect(t.trim().length, c.id).toBeGreaterThan(0)
+    }
+  })
+})

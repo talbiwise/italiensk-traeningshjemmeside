@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest'
+import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES } from './reference'
+import { PREP_PHRASES, PREP_SHORT } from './prepositionGuide'
+import { PREP_SUBS } from './prepositions'
+import { PREP_USES } from './prepUses'
+import { PRONOUN_SUBS } from './pronouns'
+import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
+import { PRONOUN_USES } from './pronounUses'
+import { TENSE_INTROS } from './tenses'
+import { AREAS, ITEMS } from '../lib/items'
+
+describe('opslagsdata', () => {
+  it('har 50 forskellige uregelmæssige verber', () => {
+    expect(IRREGULAR_VERBS).toHaveLength(50)
+    expect(new Set(IRREGULAR_VERBS.map((v) => v.inf)).size).toBe(50)
+  })
+
+  it('presente har 6 former, når den er angivet', () => {
+    for (const v of IRREGULAR_VERBS) {
+      if (!v.presente) continue
+      const forms = v.presente.includes(',') ? v.presente.split(',') : v.presente.split(' ')
+      expect(forms, v.inf).toHaveLength(6)
+    }
+  })
+
+  it('essere-verber i listen findes i essere-grupperne', () => {
+    const all = new Set(ESSERE_GROUPS.flatMap((g) => g.verbs.map((v) => v.inf)))
+    for (const v of IRREGULAR_VERBS.filter((v) => v.aux !== 'avere')) {
+      expect(all.has(v.inf), v.inf).toBe(true)
+    }
+  })
+
+  it('participiet er det samme i begge lister', () => {
+    const essere = new Map(ESSERE_GROUPS.flatMap((g) => g.verbs.map((v) => [v.inf, v.participio])))
+    for (const v of IRREGULAR_VERBS) {
+      if (essere.has(v.inf)) expect(essere.get(v.inf), v.inf).toBe(v.participio)
+    }
+  })
+
+  it('alle verber i tidernes tabeller har en dansk betydning', () => {
+    const known = new Set(IRREGULAR_VERBS.map((v) => v.inf))
+    for (const intro of Object.values(TENSE_INTROS)) {
+      for (const [inf] of intro.irregular) expect(known.has(inf), inf).toBe(true)
+    }
+  })
+
+  it('participierne i passato-tabellen svarer til listen', () => {
+    const part = new Map(IRREGULAR_VERBS.map((v) => [v.inf, v.participio]))
+    for (const [inf, form] of TENSE_INTROS.passato.irregular) expect(form, inf).toBe(part.get(inf))
+  })
+})
+
+describe('refleksive verber', () => {
+  it('har unikke id’er, ét hul og svar, der starter med det rigtige pronomen', async () => {
+    const { buildReflexiveItems, REFL_SENTENCES } = await import('./reflexives')
+    const items = buildReflexiveItems()
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
+    for (const i of items) {
+      expect(i.task.split('___'), i.id).toHaveLength(2)
+      expect(i.answers.length, i.id).toBeGreaterThan(0)
+      for (const a of i.answers) expect(a, i.id).toMatch(/\b(mi|ti|si|ci|vi)\b|(mi|ti|si|ci|vi)$/)
+    }
+    const s = REFL_SENTENCES.find((x) => x.id === 'pp3')!
+    expect(items.find((i) => i.id === s.id)!.answers).toEqual(['si è seduta'])
+    expect(items.find((i) => i.id === 'i1')!.answers).toEqual(['devo alzarmi', 'mi devo alzare'])
+    expect(items.find((i) => i.id === 'pp1')!.answers).toEqual(['mi sono alzato', 'mi sono alzata'])
+  })
+})
+
+describe('præpositioner på hjælpesiden', () => {
+  it('har et afsnit med regel for hver præposition, og udtrykkene hører til et af dem', () => {
+    const keys = PREP_EXAMPLES.map((e) => e.prep.split('/')[0])
+    expect([...keys, 'tunge'].sort()).toEqual(Object.keys(PREP_SUBS).sort())
+    for (const k of keys) expect(PREP_RULES.some((r) => r.startsWith(`${k}:`)), k).toBe(true)
+    expect(Object.keys(PREP_SHORT).sort()).toEqual([...keys].sort())
+    for (const k of Object.keys(PREP_PHRASES)) expect(keys).toContain(k)
+  })
+  it.each([['preposizioni', PREP_USES], ['pronomi', PRONOUN_USES]] as const)('hver øvelse i %s har netop én regel med mindst to andre eksempler', (area, uses) => {
+    const ids = uses.flatMap((u) => u.ids.split(' '))
+    expect(new Set(ids).size).toBe(ids.length)
+    const pool = ITEMS.filter((i) => i.area === area)
+    expect([...ids].sort()).toEqual(pool.map((i) => i.id.slice(3)).sort())
+    const tasks = new Set(pool.map((i) => ('task' in i ? i.task.replace('___', i.display) : '')))
+    for (const u of uses) {
+      expect(u.examples.length, u.rule).toBeGreaterThanOrEqual(2)
+      for (const [it] of u.examples) expect(tasks.has(it), it).toBe(false)
+    }
+  })
+  it('hedder præposition overalt', () => {
+    expect(JSON.stringify([ITEMS, PREP_RULES, AREAS, PREP_USES])).not.toMatch(/forholdsord/i)
+  })
+})
+
+describe('pronominer på hjælpesiden', () => {
+  it('hver del af pronominerne har et afsnit', () => {
+    const sections = PRONOUN_SECTIONS.map((s) => s.id)
+    for (const sub of Object.keys(PRONOUN_SUBS)) expect(sections, sub).toContain(PRONOUN_HELP[sub]?.section)
+  })
+  it('alle øvelser har netop ét hul', () => {
+    for (const i of ITEMS) if (i.area === 'pronomi' && i.kind === 'gap') expect(i.task.split('___'), i.id).toHaveLength(2)
+  })
+})
+
+describe('forklaringer', () => {
+  it('hver forklaring til pronominer, refleksive verber og præpositioner nævner det rigtige svar', () => {
+    const norm = (x: string) => x.toLowerCase().replace(/’/g, "'")
+    for (const i of ITEMS.filter((x) => ['pronomi', 'riflessivi', 'preposizioni'].includes(x.area))) {
+      expect(norm(i.explain), i.id).toContain(norm(i.answers[0]))
+    }
+  })
+})

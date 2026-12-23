@@ -1,0 +1,236 @@
+# Rigatonny – træningsside til italiensk grammatik
+
+Webside til at træne italienske verbalbøjninger, pronominer og præpositioner. Den bruges på computer og telefon.
+Brugeren er logget ind, siden husker status per område, og den spørger igen om det, brugeren har svært ved.
+Al tekst i siden og i dette repo er på dansk.
+
+## Drift
+
+- **Udgivet:** https://talbiwise.github.io/italiensk-traeningshjemmeside/ (GitHub Pages, offentligt repo).
+  `.github/workflows/deploy.yml` tester, bygger og udgiver ved hvert push til `main`.
+  Netlify blev prøvet og fravalgt, da repoet blev gjort offentligt.
+- **Supabase:** projektet `italiano` (ref `htrebopzczgeakcphtqz`, region eu-west-1).
+  Adresse og *publishable key* står i `src/lib/supabase.ts`. De må gerne være offentlige,
+  fordi Row Level Security sikrer, at hver bruger kun ser sine egne rækker.
+  Den hemmelige nøgle (`secret`/`service_role`) må aldrig komme i repoet.
+- **Database:** `supabase/schema.sql` er tabellerne `progress` (én række per bruger og øvelse:
+  kasse, forfaldsdato, rigtige/forkerte, seneste fejltype) og `attempts` (log over alle svar).
+  Skemaet er kørt på projektet som migrationen `create_progress_and_attempts`.
+- **Auth:** e-mail og adgangskode. Site URL og Redirect URL i Supabase er sidens adresse.
+- Uden Supabase-adgang kører siden i demo-tilstand med `localStorage` (`LocalStore`).
+
+## Stack og struktur
+
+React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
+
+- `src/data/verbs.ts`: 32 verber. Presente, imperfetto, futuro og condizionale er skrevet fuldt ud
+  (6 former hver). Passato prossimo dannes af hjælpeverbum + participium; essere-verber accepterer -o/-a og -i/-e.
+- `src/data/reflexives.ts`: refleksive verber i hele sætninger (område `riflessivi`, id `rf:...`). Dele: presente,
+  passato prossimo, andre tider, med modalverbum (begge pladser godtages) og «hinanden». Svar for presente,
+  passato og modalverbum regnes ud fra verbets data; i passato godtages begge køn, når sætningen ikke viser det.
+- `src/data/pronouns.ts`, `src/data/prepositions.ts`: hul-øvelser (`___`) med dansk oversættelse og en kort regel.
+  Præpositioner: mindst 15 øvelser per præposition (284 lette og 31 tunge, også con og tra/fra; tra og fra godtages begge). Ved hvert svar vises hele sætningen, reglen,
+  sammentrækningen (fx dal = da + il), hvad brugerens forkerte præposition ellers bruges til, og «Alt om …»
+  (`src/lib/prepFeedback.ts`, bygger på `PREP_RULES`). Under svaret står også reglen bag netop den øvelse med 2–3 andre eksempler
+  (`src/data/prepUses.ts`); en ny præpositionsøvelse skal have sit id med dér (testet).
+  Tunge præpositioner (senza, sotto, davanti a …) har egne øvelser i `src/data/heavyPrepositions.ts` (del `tunge`, id `pp:h…`).
+- Forklaringer (præpositioner, pronominer, refleksive verber) er skrevet til hver enkelt sætning: hvorfor netop dette svar,
+  sammentrækning/bøjning, og hvor dansk leder på vildspor. Refleksive: `REFL_EXPLAIN` i `reflexives.ts`. Testet: hver
+  forklaring nævner det rigtige svar.
+- Pronominer forklares med **akkusativ** og **dativ** (brugerens egne ord), ikke «direkte/indirekte objekt». Det gælder også i samtalerne: sig kasus, spørgsmålet (hvem/hvad?) og ordets køn og tal.
+- Hver pronominøvelse har en regel med 2–3 andre eksempler (`src/data/pronounUses.ts`, testet) og en forklaring af brugerens eget svar
+  (`src/lib/pronounFeedback.ts`). Emner: akkusativ, dativ, ubundne, refleksive, to pronominer, ne, ci, plads, bydeform, høflig tiltale,
+  possessive og faste udtryk. Huskeregel fra brugeren: akkusativ = direkte påvirket, dativ = indirekte påvirket.
+  Ved possessive hører artiklen med til svaret (`il mio`), for den er en del af det, der øves. Questo og quello venter, til brugeren siger til.
+- Artiklen må aldrig stå synligt efter hullet i præpositioner (testet), for så kan man gætte per/con/tra. Den hører med til svaret: `con la`.
+- Viser sætningen ikke kønnet, godtages begge: fx dal/dalla dentista (ord på -ista, collega, cliente, insegnante …). Forklaringen siger hvorfor.
+- Nye øvelser i et område fordeles på skift mellem delene (`interleaveBy` på `sub`), så man ikke kun får de første i listen.
+- `src/lib/items.ts`: bygger alle øvelser. **Id'er må ikke ændres**, for status i databasen er knyttet til dem.
+- `src/lib/check.ts`: svartjek. Tjekket ignorerer store/små bogstaver og mellemrum. Accentfejl tæller som fejl.
+  Det finder fejltyperne accent, hjælpeverbum, participiets endelse, præposition med/uden artikel og "andet".
+- `src/lib/srs.ts`: Leitner-kasser med intervallerne 0, 1, 3, 7, 14, 30 og 60 dage. Ved forkert svar
+  kommer øvelsen i kasse 0 og igen senere i samme runde. "Lært" betyder kasse 4 eller højere.
+  Forfald regnes i hele dage (`isDue`), så antallet ligger fast fra morgenen.
+- `src/lib/goal.ts`: dagligt mål for repetition (`DAILY_GOAL` = 40). Antal gentaget i dag gemmes som `goal:repetition`.
+  Når målet er nået, siger forsiden det, og resten venter til de næste dage; man kan altid tage en runde mere.
+- `src/lib/store.ts`: lagring i Supabase eller lokalt.
+- `src/components/`: `Auth`, `Home` (områder og status), `Practice` (øvelse og feedback), `StatsView` (svære øvelser).
+
+Kommandoer: `npm test`, `npm run build`, `npm run lint`, `npm run dev`.
+Kør test og build før hvert push.
+
+## Læringsmetode (aftalt med brugeren)
+
+Grundprincipper:
+
+- Brugeren skriver selv svaret. Der er ingen multiple choice.
+- Gentagelse med stigende mellemrum.
+- Rettelse med det samme: det rigtige svar, en kort regel og fejltypen.
+- Korte daglige runder.
+
+Forskningen, der er læst, og hvad den betyder:
+
+- **Pan m.fl. 2024 (Learning and Instruction)** og **Pan m.fl. 2019 (J. Educ. Psych.)**: Blandede tider gav
+  bedre bøjning en uge senere end én tid ad gangen (d ≈ 0,5). Opstillingen var en kort introduktion til
+  reglerne efterfulgt af blandede sætningsøvelser med hul. At blande allerede under introduktionen var skadeligt.
+  Deltagerne syntes selv, at blandet øvelse var sværere og gav mindre, selv om den gav mest.
+- **Pan m.fl. 2019b (JARMAC)**: Når reglerne læres, skal tiderne vises side om side i fast rækkefølge.
+  Når der øves, skal rækkefølgen være tilfældig. Ren tilfældighed alene eller fast vekslen alene virkede ikke.
+- **Serrano 2022 (SSLLT)**: Flere sessioner er bedre end én. For produktion af grammatiske former er korte
+  pauser (1–3½ dag) lige så gode eller bedre end 7 dage.
+- **Nikouee & Oba 2025 (TESL Canada)**: Skriftlige sætninger med hul og mundtlige øvelser gav samme
+  præcision, men mundtlig øvelse gav mere flydende tale.
+- **Sato & McDonough 2019 (SSLA, kun sammendrag)**: Kendskab til reglen hjælper i starten.
+  Rigtige svar under øvelsen hænger sammen med fremgang.
+- Ikke læst (blokeret eller betalingsmur): Schenck 2020, Gao & Ma 2019, Kim & Webb 2022, metaanalysen
+  i Educational Psychology Review om spaced retrieval.
+
+Plan for verberne (bygget):
+
+1. **Ny tid:** først en kort introduktion med regel, eksempler og bøjningsskema, vist side om side med de
+   tider, brugeren allerede kender. Derefter én kort runde med bøjningsskemaet.
+2. **Hovedtræning:** dansk sætning plus italiensk sætning med hul, hvor brugeren skriver verbet.
+   Tiden står altid på opgaven. Sætningerne er neutrale og uden subjektpronomen (personen fremgår af den
+   danske sætning). Planen er cirka 3–4 sætninger per verbum og tid.
+3. **Bland med det samme:** efter introduktionen blandes den nye tid med de kendte tider i tilfældig
+   rækkefølge, også i "Dagens repetition".
+4. **Bøjningsskemaet** er kun opvarmning. Det indgår ikke i den daglige repetition. Status bygger på sætningerne.
+5. **Siden skal sige det ligeud:** blandet øvelse føles sværere, men giver mere.
+6. **Måske senere:** mundtlige svar med mikrofon.
+
+Status: bygget. Flowet er:
+- Forsiden viser tiderne. En tid, der ikke er startet, åbner `TenseView` med regler og skemaer side om side
+  (`src/data/tenses.ts`), derefter "Opvarmning: bøjningsskema" (10 former af almindelige verber, tæller ikke
+  i status) eller "Spring over – jeg kender tiden".
+- Når opvarmningen er færdig, eller der springes over, gemmes rækken `intro:<tid>`. Så er tiden "introduceret".
+- "Øv verber (blandet)" og "Dagens repetition" bruger kun sætninger (`vs:verbum:tid:nr`) fra introducerede
+  tider, blandet på skift mellem tiderne (`roundRobin` i `srs.ts`).
+- Forkerte svar kommer igen højst 2 gange per runde.
+- Bøjningsskema-id'erne (`v:verbum:tid:person`) bruges kun til opvarmning.
+
+## Principper fra brugerens rettelser
+
+Gælder alle nye og gamle øvelser, samtaler og kapitler. Når brugeren retter noget: find princippet, ret alle sætninger af samme slags,
+og skriv princippet her, hvis det er nyt.
+
+1. **Er det «forkerte» svar også rigtigt?** Tjek det, før en øvelse udgives, og godtag det, folk faktisk siger:
+   dal/dalla dentista, tra/fra, esco per/a comprare, nel/sul libro, sul/nel giornale.
+2. **Sig, hvad der afgør præpositionen.** Er det verbet, så begynd med det: scrivere a qualcuno, aiutare qualcuno a fare, partire per.
+   Modtageren står i dativ.
+3. **Ved undtagelser får den almindelige regel først ret:** landsdele tager normalt in (andiamo in Sicilia), men partire tager per.
+4. **Forklaringen af brugerens eget svar skal passe til netop den sætning.** Den må ikke udelade den brug, der ligner mest
+   (a foran grundform, su om avis og internet), og må ikke være så bred, at den også passer på sætningen
+   («noget, der skal gøres» om da passede også på traslocare).
+   Den må heller ikke lave en regel, der er for snæver: su = «om» står ikke kun efter navneord (leggo qualcosa su Palermo). Brug feltet `wrong` til en særlig note, og vis gerne, hvad svaret ville betyde.
+5. **Afslør ikke svaret:** ingen artikel synlig efter hullet, og nævn den kun i svaret.
+6. **Sig, når der er to præpositioner:** conto su di te, men conto su Marco.
+7. **Pronominer:** forklar med akkusativ og dativ.
+8. **Ordvalg:** skriv «præposition», ikke «forholdsord». Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
+
+## Hjælpesider (altid tilgængelige)
+
+**Pædagogisk først (brugerens ønske 23/12-2026).** Hvert afsnit om pronominer og præpositioner
+begynder med «kort fortalt» i almindeligt sprog, derefter højst 4 trin («Sådan gør du») og få eksempler med dansk. Undtagelser og detaljer
+foldes ud. Fagord må gerne bruges, men skal forklares. Højst én ny ting per punkt, og altid et eksempel. Skriv altid med egne ord.
+Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
+
+- Én hjælpeside per område: verber, refleksive verber, pronominer, præpositioner. Den åbnes med "Hjælp" i toppen, ved hvert område
+  på forsiden og i hver øvelse. Ved forkert svar står der "Se hjælpesiden", som åbner det rigtige område
+  (verber: ved den rigtige tid). Siden lægger sig oven på, så en igangværende runde ikke mistes.
+- Verbesiden: tiderne, 50 uregelmæssige verber og verber med essere. Verbelister står i tabeller med
+  grundform, participium og dansk betydning (de 50 også med hjælpeverbum).
+- Pronominsiden (`src/data/pronounGuide.ts`): et afsnit per emne, akkusativ mod dativ og tabeller over verber med dativ (verbum, eksempel, dansk). Efter et svar åbner linket ved det rigtige afsnit.
+- Præpositionssiden (`src/data/prepositionGuide.ts`): grundregler (genitiv = di, dativ = a, agens = da), sammentrækninger, ét afsnit per præposition
+  (brug, eksempler, faste udtryk, tillægsord), par der ligner hinanden, og tunge og sammensatte præpositioner. Efter et svar åbner linket ved den rigtige præposition.
+  Regler og eksempler skrives med egne ord.
+- Data i `src/data/reference.ts`, visning i `src/components/Reference.tsx`.
+- De 50 verber er Claudes udvalg af almindelige uregelmæssige verber, ikke en bestemt frekvensliste.
+
+## Læsning: noveller (bygget)
+
+- Nyt område efter verbeøvelserne: små noveller med historier, som Claude skriver til brugeren.
+  Det skal ikke være korte læsetekster.
+- Niveau til at starte med: A2–B1 på den europæiske skala (CEFR: A1–A2 begynder, B1–B2 selvstændig, C1–C2 avanceret).
+  Der skal kunne vælges mellem flere sværhedsgrader.
+- Bygget efter forslag, som brugeren sagde ja til (december 2026):
+  - `src/data/stories.ts`: én serie per niveau med samme personer. A2 «Una nuova vita a Bologna» (3 kapitler,
+    ca. 300 ord), B1 «Il segreto di Villa Rosa» (3 kapitler, ca. 500 ord). Flere kapitler/serier tilføjes sidst.
+  - 6 nøgleord per kapitel, mindst 3 gange i kapitlet; mindst halvdelen kommer igen i næste kapitel (testet).
+  - Tryk på et ord giver dansk betydning (`Reader.tsx`). Nøgleord er fremhævet.
+  - «Oversæt» efter hvert afsnit åbner hele kapitlet med italiensk og dansk afsnit for afsnit (som hjælpesiden).
+    Hvert kapitel har `translations` med ét dansk afsnit per afsnit (testet).
+  - Spørgsmål til handlingen med «Vis svar» (tæller ikke i status).
+  - Efter kapitlet: nøgleordene i nye sætninger med hul (område `letture`, id `lw:<kapitel>:<nr>`), derefter
+    i den daglige repetition. Læst kapitel gemmes som markør-rækken `read:<kapitel>`.
+  - Kapitlernes længde er Claudes bud, ikke et tal fra forskningen.
+
+Forskning om historier og ordindlæring (læst december 2026):
+
+- **Webb, Uchihara & Yanagisawa 2023 (Language Teaching, metaanalyse, 24 studier, læst i fuld tekst):** Ved at læse
+  alene lærer man kun ca. 15–17 % af de nye ord (målt efter en tid). Fortællende tekster giver mere end faglige
+  tekster, og tekster skrevet til sprogelever giver mere end tekster til modersmålstalere. Læsning fordelt over
+  flere sessioner giver bedre hukommelse end én session. Læsning, lytning og læsning med lyd giver omtrent det samme.
+- **Yanagisawa & Webb 2021 (SSLA, "ILH Plus", 42 studier, læst i fuld tekst):** Det, der giver mest, er at have
+  brug for ordet, at vurdere hvordan det bruges, og især selv at bruge ordene i egne sætninger eller en sammenhængende
+  tekst. Hvert ekstra møde med ordet hjælper. At slå ord op selv (ordbog) gav dårligere hukommelse end at få
+  forklaringen givet.
+- **Yanagisawa, Webb & Uchihara 2020 (SSLA, metaanalyse om ordforklaringer, kun sammendrag):** Tekst med
+  ordforklaringer gav mere end uden (45 % mod 27 % straks, 33 % mod 20 % senere). Forklaring på modersmålet
+  virkede bedre end på målsproget.
+- **Kontekstvariation (SSLA, kun sammendrag):** Ord mødt i forskellige slags tekster huskedes bedre, men kun for
+  elever med større ordforråd; for svagere elever kunne det skade.
+- **Waring & Takaki 2003, Brown m.fl. 2008, Hu & Nation 2000 (kun sammendrag og omtale, fuld tekst blokeret):**
+  Én bog alene giver få nye ord; der skal læses meget. Teksten skal være næsten helt kendt (Hu & Nation: de fleste
+  skulle kende ca. 98 % af ordene; en replikation fra 2023 kunne ikke genfinde tallet præcist).
+- **Serier med samme personer (små studier, kun omtale):** Ord gentages mere på tværs af kapitler, men
+  gentagelsen kan mest være navne, så nøgleordene skal gentages med vilje.
+
+## Samtaler (hverdagen i Palermo)
+
+- Område `dialoghi`, data i `src/data/dialogues.ts` (8 samtaler, 47 svar), visning i `src/components/Conversation.tsx`.
+- Først spilles samtalen: den anden taler, og brugeren skriver selv hele svaret ud fra en dansk besked. `src/lib/reply.ts`
+  sammenligner med kendte svar. Et ukendt svar kaldes ikke forkert, men vises ved siden af forslaget. Tæller ikke i status.
+- Derefter øves ét hul fra hvert svar (id `dl:<samtale>:<nr>`), også i den daglige repetition. Gennemført samtale gemmes som `talk:<samtale>`.
+- Svarene er skrevet, så de passer uanset brugerens køn. Ruter, priser og tider må ikke stå som fakta uden at være tjekket.
+
+## Palermo-serien (daglig planlagt opgave)
+
+Brugeren skal snart bo 4 uger i Palermo. En planlagt opgave skriver hver morgen kl. 6:45 (dansk tid) et nyt kapitel
+til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`, nyeste sidst).
+
+- **Kun brugerens egne svar:** Supabase læses kun (ingen skrivning), og altid med `where user_id = '<brugerens id>'`.
+  Id'et står i opgavens prompt, ikke her. Andre brugeres data må aldrig bruges.
+- **Springes over,** hvis det nyeste Palermo-kapitel ikke er læst endnu (ingen `read:`-række), så kapitlerne ikke hober sig op.
+- **Niveau:** start på A2. Gå mod B1, når svarene viser det (fx mindst ca. 80 % rigtige de seneste dage og de forrige
+  Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`).
+- **Grammatik:** kun tider, der er introduceret (`intro:<tid>`-rækker); presente er altid tilladt.
+  Ord og strukturer, brugeren svarede forkert på dagen før, flettes ind i teksten.
+- **Sandt indhold:** virkelige begivenheder, personer og steder i Palermo, tjekket med websøgning. Personerne, der
+  oplever det, må gerne være digtede. `facts` siger på dansk, hvad der er sandt og hvad der er digtet; `sources` har links.
+  Gentag ikke et emne, der allerede er brugt.
+- **Format** som de andre kapitler: 6 nøgleord, hvert mindst 3 gange; mindst halvdelen af forrige Palermo-kapitels
+  nøgleord kommer igen; 3 spørgsmål på dansk; én øvelse per nøgleord i samme rækkefølge; dansk oversættelse af hvert afsnit (`translations`); ca. 300 ord (A2) / 500 ord (B1).
+- Kør `npm ci`, `npm test`, `npm run lint`, `npm run build`, commit på dansk til `main`, push og tjek udgivelsen.
+
+## Arbejdsform med brugeren
+
+- Én ting ad gangen og trin for trin, når brugeren selv skal gøre noget (konti, indstillinger).
+- Øvelserne og forklaringerne er skrevet af Claude. Brugeren tjekker dem, og fejl rettes, når de findes.
+
+## Udseende
+
+- Altid sort bund (ingen lys tilstand), grønne knapper og links, lys rød til det, der er i gang. Aldrig blå. Enkelt og uden rammer.
+- Status og runder vises som rigatoni-rør (`src/components/Tubes.tsx`): grøn = lært/klaret, lys rød = i gang, mørk = ny.
+- Skrifter: Bricolage Grotesque (overskrifter og opgaver) og Figtree (tekst), pakket med appen via `@fontsource-variable`.
+- Hver øvelse viser øverst, hvilket område den hører til (`AreaTag`), også i dagens repetition. For præpositioner og pronominer vises delen ikke, da den kan afsløre svaret.
+- Forsiden: hilsen, dagens repetition, næste samtale og ét område per række, som foldes ud.
+- Rejsedatoen sættes af brugeren på forsiden og gemmes i brugerens egen status som `trip:palermo` (`src/lib/trip.ts`), ikke i repoet.
+- Forsiden åbner med et foto fra Palermo og et bølgende italiensk flag (`Flag.tsx`). Områderne har hver sit lille foto. Øvelser og læsning har kun en tynd stribe i flagets farver, så der er ro.
+- Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, `samtale-<id>.webp`; en ny samtale skal have et, testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
+- Billeder ligger i `src/assets/photos/`, og `src/data/photos.ts` har kilder. Kun billeder med en licens, der tillader brug i et offentligt repo. Hvor stedet betyder noget, bruges rigtige fotos (Quattro Canti, katedralen, Mondello, Ballarò og en gade); fotograf og ændringer nævnes i `PHOTO_CREDITS` og under «Om billederne». Recraft må gerne forbedre lys og farver ud fra et rigtigt foto, men stedet skal kunne kendes, og ændringen skal nævnes. Resten er lavet med Recraft på brugerens betalte plan; billeder fra gratisplanen må ikke bruges her. AI-billeder må ikke kaldes fotos af bestemte steder.
+- Udkastet i Claude Design blev godkendt af brugeren, før det blev bygget.
+
+## Automatisk opdatering
+
+Hver build skriver `version.json` med et id (commit-sha). `src/lib/update.ts` tjekker den ved sideskift og når appen åbnes igen,
+og genindlæser med `?v=<id>` (omgår GitHub Pages' 10-minutters cache af index.html). Aldrig midt i en øvelse; hvert id forsøges kun én gang.
