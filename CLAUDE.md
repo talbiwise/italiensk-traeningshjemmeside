@@ -163,8 +163,8 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
   - Billeder i teksten (brugerens ønske): mindst 2 per kapitel (testet), `photos: [{ key, after }]`, hvor `after` er antal afsnit før billedet.
     Lageret er `src/data/storyPhotos.ts` med filer i `src/assets/photos/storie/`. Fotografen står under billedet, eller «Lavet med AI».
     Billedet skal passe til det afsnit, det står ved, og må ikke røbe noget, der først sker senere.
-    Bestemte retter og steder skal ligne det virkelige: brug helst et rigtigt foto. Er det AI, så tjek mod en beskrivelse eller et foto, før det udgives
-    (panelle er tynde, flade skiver i flere lag, ikke stænger; orata er en høj, oval fisk med guldbånd mellem øjnene).
+    Bestemte retter og steder skal ligne det virkelige: brug helst et rigtigt foto (Open Images eller Wikimedia Commons; Commons svarer tit 429, så hent
+    500px-udgaven med pauser). Er det AI, så se først på rigtige fotos af det, og sammenlign, før det udgives (orata er en høj, oval fisk med guldbånd mellem øjnene).
   - Spørgsmål til handlingen med «Vis svar» (tæller ikke i status).
   - Efter kapitlet: nøgleordene i nye sætninger med hul (område `letture`, id `lw:<kapitel>:<nr>`), derefter
     i den daglige repetition. Læst kapitel gemmes som markør-rækken `read:<kapitel>`.
