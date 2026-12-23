@@ -64,12 +64,13 @@ interface Props {
 /** Et billede i historien med billedtekst og fotograf (eller at det er lavet med AI). */
 function StoryFigure({ id, first }: { id: string; first: boolean }) {
   const photo = STORY_PHOTOS[id]
+  const notes = [photo.license, photo.changed].filter(Boolean).join(', ')
   return (
     <figure className="story-photo" lang="da">
       <img src={storyPhotoSrc(id)} alt={photo.caption} width="960" height="640" loading={first ? 'eager' : 'lazy'} />
       <figcaption className="muted small">
         {photo.caption}.{' '}
-        {photo.by ? <>Foto: <a href={photo.url} target="_blank" rel="noreferrer">{photo.by}</a></> : 'Lavet med AI'}
+        {photo.by ? <>Foto: <a href={photo.url} target="_blank" rel="noreferrer">{photo.by}</a>{notes && ` (${notes})`}</> : 'Lavet med AI'}
       </figcaption>
     </figure>
   )
