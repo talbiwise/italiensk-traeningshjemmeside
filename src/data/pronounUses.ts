@@ -1,24 +1,34 @@
 import type { PrepUse } from './prepUses'
 
+export interface PronounUse extends PrepUse {
+  /** Afsnit på hjælpesiden (nøgle i PRONOUN_HELP), når det ikke er øvelsens egen del. */
+  help?: string
+}
+
 // Reglen bag hver pronominøvelse med flere eksempler. Den vises under svaret, også når det er rigtigt.
 // `ids` er øvelsernes id'er i pronouns.ts. Testet: hver øvelse har netop én regel.
+// Reglen skal handle om det, brugeren selv skriver i hullet. Er pladsen givet i opgaven, hører den ikke til reglen (testet).
 
-export const PRONOUN_USES: PrepUse[] = [
+export const PRONOUN_USES: PronounUse[] = [
   // Akkusativ
   {
-    rule: 'Akkusativ er den eller det, der er direkte påvirket. Spørg «hvem?» eller «hvad?». Der står ingen a på italiensk. Formerne er mi, ti, lo/la, ci, vi, li/le.', ids: 'd1 d2 d3 d6 d7 d10',
-    examples: [['Conosci Anna? Sì, la conosco.', 'Kender du Anna? Ja, jeg kender hende.'], ['Mangi i biscotti? Sì, li mangio.', 'Spiser du småkagerne? Ja, jeg spiser dem.'], ['Lo prendo.', 'Jeg tager den.']],
+    rule: 'Dansk «den», «det» og «dem» afgør ikke formen. Se på artiklen i det italienske ord: il eller lo → lo, la → la, i eller gli → li, le → le. En mand → lo, en kvinde → la. Ved l’ skal du kende ordets køn.', ids: 'd1 d2 d3 d10 f1 f3 f6 f7 f9 f11 m1 m2 m10 m13 m14 m16', help: 'diretti',
+    examples: [['Il latte? Lo bevo.', 'Mælken? Den drikker jeg.'], ['La chiave? La cerco.', 'Nøglen? Den leder jeg efter.'], ['Gli spaghetti? Li cucino.', 'Spaghettien? Den laver jeg.'], ['Le olive? Le mangio.', 'Olivenerne? Dem spiser jeg.']],
   },
   {
-    rule: 'Nogle verber tager akkusativ på italiensk, selv om dansk har en præposition: chiamare, aspettare, cercare, ascoltare og guardare. Ringraziare tager også akkusativ.', ids: 'd4 d5 d15 d16',
+    rule: 'Akkusativ er den, der er direkte påvirket. «Mig, dig, os, jer» hedder mi, ti, ci og vi sammen med et verbum. Me, te, noi og voi er de ubundne former.', ids: 'd6 d7 m15 l10', help: 'diretti',
+    examples: [['Mi vedi?', 'Kan du se mig?'], ['Ci aiutano sempre.', 'De hjælper os altid.'], ['Vi accompagno.', 'Jeg følger jer.']],
+  },
+  {
+    rule: 'Nogle verber tager akkusativ på italiensk, selv om dansk har en præposition: chiamare, aspettare, cercare, ascoltare og guardare. Ringraziare tager også akkusativ.', ids: 'd4 d5 d15 d16 m3', help: 'diretti',
     examples: [['La chiamo stasera.', 'Jeg ringer til hende i aften.'], ['Li cerco da un’ora.', 'Jeg har ledt efter dem i en time.'], ['Vi ascolto.', 'Jeg lytter til jer.']],
   },
   {
-    rule: 'Lo og la bliver normalt til l’ foran en vokal og foran ho, hai, ha osv. Li og le forkortes aldrig.', ids: 'd17',
+    rule: 'Lo og la bliver normalt til l’ foran en vokal og foran ho, hai, ha osv. Li og le forkortes aldrig.', ids: 'd8 d9 d14 d17',
     examples: [['L’ascolto spesso.', 'Jeg lytter tit til den.'], ['Li aspetto.', 'Jeg venter på dem.']],
   },
   {
-    rule: 'I passato prossimo står pronomenet foran hjælpeverbet, og participiet bøjes efter lo, la, li og le.', ids: 'd8 d9 d12 d13 d14',
+    rule: 'Når lo, la, li eller le står foran ho, hai, ha osv., bøjes participiet efter dem: -o, -a, -i, -e.', ids: 'd12 d13',
     examples: [['La lettera? L’ho scritta ieri.', 'Brevet? Det skrev jeg i går.'], ['I biscotti? Li ho mangiati.', 'Småkagerne? Dem har jeg spist.'], ['Il film? L’ho visto.', 'Filmen? Den har jeg set.']],
   },
   {
@@ -26,12 +36,12 @@ export const PRONOUN_USES: PrepUse[] = [
     examples: [['Lo so.', 'Det ved jeg.'], ['Lo dico sempre.', 'Det siger jeg altid.'], ['Sono stanchi? No, non lo sono.', 'Er de trætte? Nej, det er de ikke.']],
   },
   {
-    rule: 'Med fare og lasciare (få til, lade) og med vedere og sentire + grundform er personen akkusativ. Pronomenet står foran det bøjede verbum.', ids: 'd19 d20 d21',
+    rule: 'Med fare og lasciare (få til, lade) og med vedere og sentire + grundform er personen akkusativ: lo, la, li, le.', ids: 'd19 d20 d21',
     examples: [['La faccio entrare.', 'Jeg lader hende komme ind.'], ['Li vedo giocare.', 'Jeg ser dem lege.'], ['Lo lascio parlare.', 'Jeg lader ham tale.']],
   },
   // Dativ
   {
-    rule: 'Dativ er den, der er indirekte påvirket, altså modtageren. På italiensk står der a foran personen. Formerne er mi, ti, gli/le, ci, vi, gli.', ids: 'i1 i2 i4 i5 i8 i15 i19',
+    rule: 'Dativ er den, der er indirekte påvirket, altså modtageren. På italiensk står der a foran personen. Formerne er mi, ti, gli/le, ci, vi, gli.', ids: 'i1 i2 i4 i5 i8 i15 i19 f2 f5 f8 m4', help: 'indiretti',
     examples: [['Le offro un caffè.', 'Jeg byder hende på en kaffe.'], ['Gli mando una foto.', 'Jeg sender ham et billede.'], ['Ti spiego tutto.', 'Jeg forklarer dig det hele.']],
   },
   {
@@ -39,7 +49,7 @@ export const PRONOUN_USES: PrepUse[] = [
     examples: [['Le chiedo il nome.', 'Jeg spørger hende om navnet.'], ['Non ti rispondo.', 'Jeg svarer dig ikke.'], ['Gli domando l’ora.', 'Jeg spørger ham, hvad klokken er.']],
   },
   {
-    rule: 'Ved piacere, mancare og servire er tingen subjekt, og personen står i dativ. Verbet bøjes efter tingen.', ids: 'i6 i7 i14 i18',
+    rule: 'Ved piacere, mancare og servire er tingen subjekt, og personen står i dativ: mi, ti, gli/le, ci, vi, gli.', ids: 'i6 i7 i14 i18',
     examples: [['Mi piacciono le olive.', 'Jeg kan lide oliven.'], ['Le manca la Danimarca.', 'Hun savner Danmark.'], ['Gli servono due sedie.', 'Han har brug for to stole.']],
   },
   {
@@ -51,7 +61,7 @@ export const PRONOUN_USES: PrepUse[] = [
     examples: [['Gli scrivo una lettera.', 'Jeg skriver et brev til dem.'], ['Scrivo loro una lettera.', 'Jeg skriver et brev til dem. (formelt)']],
   },
   {
-    rule: 'Participiet bøjes efter akkusativ (lo, la, li, le), men ikke efter dativ. Gli og le forkortes ikke foran ho.', ids: 'i17',
+    rule: 'Gli og le i dativ forkortes aldrig, heller ikke foran ho. Kun lo og la (akkusativ) bliver til l’.', ids: 'i17',
     examples: [['Le ho telefonato.', 'Jeg har ringet til hende.'], ['Gli ho parlato.', 'Jeg har talt med ham.'], ['L’ho chiamata.', 'Jeg har ringet til hende. (akkusativ)']],
   },
   // Ubundne
@@ -85,7 +95,7 @@ export const PRONOUN_USES: PrepUse[] = [
     examples: [['Ti svegli presto?', 'Vågner du tidligt?'], ['Ci riposiamo un po’.', 'Vi hviler os lidt.'], ['Si vestono.', 'De tager tøj på.']],
   },
   {
-    rule: 'Refleksive verber danner passato prossimo med essere, og participiet bøjes efter subjektet.', ids: 'r6',
+    rule: 'Refleksive verber danner passato prossimo med essere: mi sono, ti sei, si è, ci siamo, vi siete, si sono.', ids: 'r6',
     examples: [['Paolo si è alzato.', 'Paolo er stået op.'], ['Le ragazze si sono divertite.', 'Pigerne morede sig.']],
   },
   {
@@ -110,23 +120,23 @@ export const PRONOUN_USES: PrepUse[] = [
   },
   // To pronominer
   {
-    rule: 'Når to pronominer mødes, står dativ først. Mi, ti, ci og vi bliver til me, te, ce og ve foran lo, la, li og le.', ids: 'c3 c4 c5 c6 c10 c11 c16',
+    rule: 'Når to pronominer mødes, står dativ først. Mi, ti, ci og vi bliver til me, te, ce og ve foran lo, la, li og le.', ids: 'c3 c4 c5 c6 c10 c11 c12 c16 f10 m18', help: 'combinati',
     examples: [['La foto? Te la mando.', 'Billedet? Jeg sender dig det.'], ['Il vino? Ve lo porto subito.', 'Vinen? Jeg kommer med den til jer med det samme.'], ['Me li compri?', 'Køber du dem til mig?']],
   },
   {
-    rule: 'Både gli og le (dativ) bliver til glie- og skrives sammen med lo, la, li, le: glielo, gliela, glieli, gliele.', ids: 'c1 c2 c9',
+    rule: 'Både gli og le (dativ) bliver til glie- og skrives sammen med lo, la, li, le: glielo, gliela, glieli, gliele.', ids: 'c1 c2 c9 f4', help: 'combinati',
     examples: [['Le chiavi? Gliele do domani.', 'Nøglerne? Jeg giver ham dem i morgen.'], ['Glielo dico io.', 'Det siger jeg til hende.'], ['I biglietti? Glieli mando.', 'Billetterne? Jeg sender dem til dem.']],
   },
   {
-    rule: 'I passato prossimo står begge pronominer foran hjælpeverbet, og participiet bøjes efter akkusativen.', ids: 'c7 c12',
-    examples: [['La foto? Gliel’ho mandata.', 'Billedet? Jeg har sendt ham det.'], ['I libri? Me li ha prestati.', 'Bøgerne? Dem har han lånt mig.']],
+    rule: 'Glielo og gliela bliver til gliel’ foran ho, hai, ha osv. Glieli og gliele forkortes ikke.', ids: 'c7',
+    examples: [['La foto? Gliel’ho mandata.', 'Billedet? Jeg har sendt ham det.'], ['Le chiavi? Gliele ho date.', 'Nøglerne? Jeg har givet hende dem.']],
   },
   {
     rule: 'Foran ne bliver mi, ti, ci og vi til me, te, ce og ve, og gli eller le bliver til gliene.', ids: 'c13 c14',
     examples: [['Te ne porto due.', 'Jeg kommer med to til dig.'], ['Gliene parlo stasera.', 'Jeg taler med ham om det i aften.']],
   },
   {
-    rule: 'Får man nogen til at gøre noget ved en ting, står personen i dativ og tingen i akkusativ. Begge står foran fare.', ids: 'c15',
+    rule: 'Får man nogen til at gøre noget ved en ting, står personen i dativ og tingen i akkusativ.', ids: 'c15',
     examples: [['Gli faccio leggere il libro.', 'Jeg får ham til at læse bogen.'], ['Glielo faccio leggere.', 'Jeg får ham til at læse den.']],
   },
   // ne og ci
@@ -215,19 +225,7 @@ export const PRONOUN_USES: PrepUse[] = [
     rule: 'I miei, i tuoi og i suoi alene kan betyde forældrene eller den nærmeste familie.', ids: 'po25',
     examples: [['Vivo con i miei.', 'Jeg bor hos mine forældre.'], ['Come stanno i tuoi?', 'Hvordan har din familie det?']],
   },
-  // Plads
-  {
-    rule: 'Efter en grundform hæftes pronomenet på, og grundformen mister -e. Med volere, dovere, potere og sapere kan det også stå foran det bøjede verbum.', ids: 'f1 f2 f3 f4 f5 f6 f9 f10 f11',
-    examples: [['Posso aiutarti?', 'Kan jeg hjælpe dig?'], ['Ti posso aiutare?', 'Kan jeg hjælpe dig?'], ['È bello vedervi.', 'Det er dejligt at se jer.']],
-  },
-  {
-    rule: 'Med stare + gerundio kan pronomenet stå foran stare eller hæftes på gerundio.', ids: 'f7 f8',
-    examples: [['La sto cercando.', 'Jeg er i gang med at lede efter den.'], ['Sto cercandola.', 'Jeg er i gang med at lede efter den.']],
-  },
-  {
-    rule: 'I bydeform til «du», «I» og «lad os» hæftes pronomenet på verbet.', ids: 'm1 m2 m3 m4 m10',
-    examples: [['Aspettami!', 'Vent på mig!'], ['Scusateci!', 'Undskyld os!'], ['Facciamolo!', 'Lad os gøre det!']],
-  },
+  // Bydeform, hvor man selv skriver hele formen
   {
     rule: 'Efter de korte bydeformer da’, di’, fa’, sta’ og va’ fordobles pronomenets første bogstav. Kun gli fordobles ikke.', ids: 'm5 m6 m7 m8 m9',
     examples: [['Dimmi tutto!', 'Fortæl mig det hele!'], ['Fammi un favore!', 'Gør mig en tjeneste!'], ['Digli la verità!', 'Sig sandheden til ham!']],
@@ -237,15 +235,7 @@ export const PRONOUN_USES: PrepUse[] = [
     examples: [['Non farlo!', 'Gør det ikke!'], ['Non lo fare!', 'Gør det ikke!'], ['Non dirgli niente!', 'Sig ikke noget til ham!']],
   },
   {
-    rule: 'Ecco (her er) får pronomenet hæftet på i akkusativ.', ids: 'm13 m14 m15',
-    examples: [['Eccomi!', 'Her er jeg!'], ['Il conto? Eccolo.', 'Regningen? Her er den.'], ['Eccoli!', 'Der er de!']],
-  },
-  {
-    rule: 'I høflig bydeform (De) står pronomenet foran verbet.', ids: 'm16 l10',
-    examples: [['Mi dica!', 'Sig frem!'], ['Si accomodi!', 'Værsgo at sidde ned!'], ['Mi dia un caffè, per favore.', 'Giv mig en kaffe, tak.']],
-  },
-  {
-    rule: 'To pronominer hæftes på bydeformen i ét ord, med dativ først.', ids: 'm17 m18',
+    rule: 'To pronominer hæftes på bydeformen i ét ord, med dativ først.', ids: 'm17', help: 'combinati',
     examples: [['Dimmelo!', 'Sig det til mig!'], ['Mandameli!', 'Send mig dem!'], ['Compraglielo!', 'Køb den til ham!']],
   },
   // Høflig tiltale
@@ -273,3 +263,8 @@ export const PRONOUN_USES: PrepUse[] = [
 ]
 
 export const PRONOUN_USE_BY_ID = new Map(PRONOUN_USES.flatMap((u) => u.ids.split(' ').map((id) => [id, u] as const)))
+
+/** Den del af hjælpesiden (nøgle i PRONOUN_HELP), der forklarer det, brugeren skulle vælge i øvelsen. */
+export function pronounHelpSub(item: { id: string; sub: string }): string {
+  return PRONOUN_USE_BY_ID.get(item.id.replace(/^pr:/, ''))?.help ?? item.sub
+}
