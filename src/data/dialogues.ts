@@ -306,7 +306,7 @@ export const DIALOGUES: Dialogue[] = [
         reply: 'Mezzo litro di vino della casa e una bottiglia d’acqua.', replyDa: 'En halv liter af husets vin og en flaske vand.',
         alts: ['Mezzo litro di vino della casa e una bottiglia d’acqua, per favore.', 'Vorrei mezzo litro di vino della casa e una bottiglia d’acqua.', 'Vorremmo mezzo litro di vino della casa e una bottiglia d’acqua.'],
         task: 'Mezzo litro di vino ___ e una bottiglia d’acqua.', answers: ['della casa'],
-        explain: 'Vino della casa = husets vin. Ejeforhold udtrykkes med di, og di + la bliver til della. Italiensk har ikke noget ejefalds-s.',
+        explain: 'Vino della casa = husets vin. Ejeforhold udtrykkes med di, og di + la bliver til della. Italiensk har ikke noget genitiv-s.',
       },
       {
         them: 'Va tutto bene?', themDa: 'Er alt, som det skal være?',
@@ -349,7 +349,7 @@ export const DIALOGUES: Dialogue[] = [
         reply: 'Sto male da tre giorni.', replyDa: 'Jeg har haft det dårligt i tre dage.',
         alts: ['Tre giorni fa.', 'È cominciato tre giorni fa.', 'Da tre giorni.'],
         task: 'Sto male ___ tre giorni.', answers: ['da'],
-        explain: 'Da + presente bruges om noget, der er begyndt og stadig varer ved: sto male da tre giorni. Dansk siger «har haft», men italiensk bruger nutid.',
+        explain: 'Da + presente bruges om noget, der er begyndt og stadig varer ved: sto male da tre giorni. Dansk siger «har haft», men italiensk bruger presente.',
       },
       {
         them: 'Ha anche la tosse?', themDa: 'Har De også hoste?',
@@ -440,7 +440,7 @@ export const DIALOGUES: Dialogue[] = [
         reply: 'Grazie! Lo studio da qualche mese.', replyDa: 'Tak! Jeg har lært det i nogle måneder.',
         alts: ['Grazie, lo studio da alcuni mesi.', 'Grazie! Studio italiano da qualche mese.', 'Grazie! Studio l’italiano da qualche mese.', 'Grazie, lo sto studiando da qualche mese.', 'Grazie! Lo imparo da qualche mese.'],
         task: 'Grazie! ___ da qualche mese.', answers: ['lo studio', 'lo sto studiando', 'lo imparo', 'studio italiano', 'studio l’italiano'],
-        explain: 'Lo studio da qualche mese: nutid + da, fordi du stadig er i gang. Lo er akkusativ (hvad studerer jeg?) og står for l’italiano, hankøn ental. Efter qualche står ordet i ental: qualche mese.',
+        explain: 'Lo studio da qualche mese: presente + da, fordi du stadig er i gang. Lo er akkusativ (hvad studerer jeg?) og står for l’italiano, hankøn ental. Efter qualche står ordet i ental: qualche mese.',
       },
     ],
     end: { them: 'Complimenti! Buona giornata!', themDa: 'Flot klaret! Hav en god dag!' },

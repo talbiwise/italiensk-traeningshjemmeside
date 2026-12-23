@@ -79,7 +79,7 @@ export const TENSE_INTROS: Record<SentenceTense, TenseIntro> = {
       'Passato prossimo fortæller, hvad der skete. Imperfetto fortæller, hvordan det var.',
     ],
     form: [
-      'Næsten altid regelmæssig: tag infinitiven, fjern -re, og tilføj -vo, -vi, -va, -vamo, -vate, -vano.',
+      'Næsten altid regelmæssig: tag grundformen, fjern -re, og tilføj -vo, -vi, -va, -vamo, -vate, -vano.',
       'parlare → parlavo, prendere → prendevo, dormire → dormivo.',
     ],
     irregularHead: 'io',
@@ -98,7 +98,7 @@ export const TENSE_INTROS: Record<SentenceTense, TenseIntro> = {
       'På dansk siger man ofte bare nutid: "I morgen går jeg til lægen".',
     ],
     form: [
-      'Infinitiv uden -e + -ò, -ai, -à, -emo, -ete, -anno.',
+      'Grundformen uden -e + -ò, -ai, -à, -emo, -ete, -anno.',
       '-are bliver til -er-: parlare → parlerò.',
       '-care/-gare får h: cercare → cercherò. -ciare/-giare mister i: mangiare → mangerò.',
     ],

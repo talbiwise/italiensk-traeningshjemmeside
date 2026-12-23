@@ -77,7 +77,7 @@ export interface EssereVerb {
   inf: string
   participio: string
   da: string
-  /** Tager avere, når der er et direkte objekt. */
+  /** Tager avere, når der er et objekt i akkusativ. */
   avereWithObject?: boolean
 }
 
@@ -150,8 +150,8 @@ export const ESSERE_GROUPS: EssereGroup[] = [
 export const ESSERE_RULES = [
   'Med essere bøjes participiet efter subjektet: Marco è andato, Maria è andata, siamo andati, le ragazze sono andate.',
   'Med avere bøjes participiet ikke: ho mangiato, abbiamo mangiato. Undtagelse: når lo/la/li/le står foran (l’ho vista, le ho comprate).',
-  'Verber med * tager avere, når der er et direkte objekt: Il film è finito, men Ho finito il libro.',
-  'Huskeregel: verber, der ikke kan have et direkte objekt og handler om bevægelse, tilstand eller forandring, tager essere.',
+  'Verber med * tager avere, når der er et objekt i akkusativ: Il film è finito, men Ho finito il libro.',
+  'Huskeregel: verber, der ikke kan have et objekt i akkusativ og handler om bevægelse, tilstand eller forandring, tager essere.',
 ]
 
 export const PRONOUN_TABLE = {
@@ -168,7 +168,7 @@ export const PRONOUN_TABLE = {
 }
 
 export const PREP_RULES = [
-  'a: byer og små øer (a Roma, a Ustica), klokkeslæt (alle otto), dativ, altså modtageren (do il libro a Marco, chiedo al professore), steder man går hen til (al bar, al mare), faste udtryk (a casa, a scuola, a teatro, a letto, a piedi), etager (al terzo piano), hvor ofte (due volte al giorno), afstand (a due chilometri), alder (a vent’anni), smag og tilberedning af mad (gelato al limone, pasta alla norma), visse tillægsord (abituato a, disposto a), verbum + a + infinitiv (imparo a nuotare, comincio a capire, vado a dormire).',
+  'a: byer og små øer (a Roma, a Ustica), klokkeslæt (alle otto), dativ, altså modtageren (do il libro a Marco, chiedo al professore), steder man går hen til (al bar, al mare), faste udtryk (a casa, a scuola, a teatro, a letto, a piedi), etager (al terzo piano), hvor ofte (due volte al giorno), afstand (a due chilometri), alder (a vent’anni), smag og tilberedning af mad (gelato al limone, pasta alla norma), visse tillægsord (abituato a, disposto a), verbum + a + grundform (imparo a nuotare, comincio a capire, vado a dormire).',
   'in: lande, landsdele og store øer (in Italia, in Toscana, in Sicilia; men partire tager per: parto per la Sicilia), transportmidler (in treno, in macchina), steder uden artikel (in cucina, in ufficio, in banca, in centro, in città, in montagna), sprog (in italiano), årstider og måneder (in estate, in maggio), årstal (nel 2020), inde i en bestemt ting (nella borsa), faste udtryk (in ritardo).',
   'di: genitiv, altså ejer og tilhør (il libro di Marco, le strade di Roma), materiale (di legno), indhold og mængde (una tazza di caffè), oprindelse (sono di Roma, il pane di Monreale), navnet på et sted (la città di Palermo), emne og mening (parlare di, cosa pensi di), sammenligning og mål (più alto di me, più di due metri), mange tillægsord (contento di, stanco di, sicuro di), tid på dagen (di sera), verbum/udtryk + di (finisco di lavorare, cerco di, ho paura di), «noget» (del pane).',
   'da: fra et sted eller en person (vengo da Roma, dalla Danimarca, dal medico), hen til eller hos en person (vado dal medico, sono da Marco), siden/i om noget der stadig foregår (studio da due anni), formål (occhiali da sole, tazza da caffè), en ting der skal gøres noget ved (qualcosa da bere, una casa da affittare), som (da bambino), agens, altså «af» i passiv (scritto da Dante), fra … til (da lunedì a venerdì).',
@@ -280,7 +280,7 @@ export const PREP_EXAMPLES: PrepExamples[] = [
       ['til en person (dativ)', 'Do il libro a Marco.', 'Jeg giver bogen til Marco.'],
       ['faste udtryk', 'Stasera resto a casa.', 'I aften bliver jeg hjemme.'],
       ['til fods', 'Vado a piedi.', 'Jeg går (til fods).'],
-      ['verbum + a + infinitiv', 'Imparo a nuotare.', 'Jeg lærer at svømme.'],
+      ['verbum + a + grundform', 'Imparo a nuotare.', 'Jeg lærer at svømme.'],
       ['for at (efter bevægelse)', 'Vado a mangiare.', 'Jeg går hen og spiser.'],
       ['smag og tilbehør', 'Un gelato al cioccolato.', 'En chokoladeis.'],
       ['afstand', 'È a dieci minuti da qui.', 'Det ligger ti minutter herfra.'],
@@ -315,7 +315,7 @@ export const PREP_EXAMPLES: PrepExamples[] = [
       ['navnet på et sted', 'La città di Palermo.', 'Byen Palermo.'],
       ['tillægsord med di', 'Sono contento del viaggio.', 'Jeg er glad for rejsen.'],
       ['noget (med artikel)', 'Compro del pane.', 'Jeg køber noget brød.'],
-      ['verbum + di + infinitiv', 'Ho deciso di partire.', 'Jeg har besluttet at rejse.'],
+      ['verbum + di + grundform', 'Ho deciso di partire.', 'Jeg har besluttet at rejse.'],
       ['tid på døgnet', 'Di sera leggo.', 'Om aftenen læser jeg.'],
     ],
   },
@@ -354,7 +354,7 @@ export const PREP_EXAMPLES: PrepExamples[] = [
       ['varighed', 'Ho dormito per otto ore.', 'Jeg sov i otte timer.'],
       ['gennem', 'Passiamo per Firenze.', 'Vi kører gennem Firenze.'],
       ['ind gennem', 'Il gatto entra per la finestra.', 'Katten kommer ind gennem vinduet.'],
-      ['for at + infinitiv', 'Studio per imparare.', 'Jeg studerer for at lære.'],
+      ['for at + grundform', 'Studio per imparare.', 'Jeg studerer for at lære.'],
       ['årsag/tak', 'Grazie per l’aiuto.', 'Tak for hjælpen.'],
       ['middel', 'Te lo mando per email.', 'Jeg sender det til dig på mail.'],
     ],

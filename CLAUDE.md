@@ -125,7 +125,8 @@ og skriv princippet her, hvis det er nyt.
 5. **Afslør ikke svaret:** ingen artikel synlig efter hullet, og nævn den kun i svaret.
 6. **Sig, når der er to præpositioner:** conto su di te, men conto su Marco.
 7. **Pronominer:** forklar med akkusativ og dativ.
-8. **Ordvalg:** skriv «præposition», ikke «forholdsord». Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
+8. **Ordvalg:** ét fagord for samme ting i hele appen (testet): «præposition», ikke «forholdsord»; «verbum», ikke «udsagnsord»;
+   «grundform», ikke «infinitiv»; «presente» om den italienske tid, ikke «nutid»; navneord, tillægsord, pronomen og bydeform. Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
 
 ## Hjælpesider (altid tilgængelige)
 

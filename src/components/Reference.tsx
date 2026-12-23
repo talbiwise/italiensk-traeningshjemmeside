@@ -188,7 +188,7 @@ function Essere() {
           </div>
         </div>
       ))}
-      <p className="muted small">* tager avere, når der er et direkte objekt.</p>
+      <p className="muted small">* tager avere, når der er et objekt i akkusativ.</p>
     </section>
   )
 }
