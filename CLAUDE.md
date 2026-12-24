@@ -135,6 +135,8 @@ og skriv princippet her, hvis det er nyt.
    forklares kun, når brugeren selv skriver hele formen (dillo, non comprarlo). Testet.
 11. **Er svaret et bøjet verbum, så vis bøjningen og sig, hvem der er subjekt.** Ti ringrazio: verbet følger io (underforstået), ikke ti,
    som er den, der bliver takket. Skriv det udeladte subjekt i parentes: (io) ti ringrazio. Gælder også læseøvelserne: `explain` og `conj` på øvelsen (tid, person 0–5 og seks former). Testet, så nye kapitler skal have det med.
+12. **Er noget af svaret rigtigt, skal det ses med det samme.** `src/lib/partial.ts` deler svaret op: grønt på det rigtige, rødt på resten,
+   og øverst i svaret «✓ Rigtigt: præpositionen di» og «✗ Ret: artiklen la mangler». Det gælder alle områder. Øvelsen tæller stadig som forkert, så den kommer igen.
 
 ## Hjælpesider (altid tilgængelige)
 

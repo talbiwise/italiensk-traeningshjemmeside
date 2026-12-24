@@ -34,8 +34,8 @@ export const AREAS: { id: Area; label: string; subs: Record<string, string> }[] 
 ]
 
 export const PERSONS = ['io', 'tu', 'lui/lei', 'noi', 'voi', 'loro']
-const REFLEXIVE = ['mi', 'ti', 'si', 'ci', 'vi', 'si']
-const AUX_FORMS = {
+export const REFLEXIVE = ['mi', 'ti', 'si', 'ci', 'vi', 'si']
+export const AUX_FORMS = {
   avere: ['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno'],
   essere: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'],
 }
@@ -54,6 +54,8 @@ export interface VerbItem extends BaseItem {
   verb: string
   verbDa: string
   person: string
+  /** 0 = io … 5 = loro. */
+  p: number
   tenseLabel: string
 }
 
@@ -75,6 +77,8 @@ export interface SentenceItem extends BaseItem {
   verb: string
   verbDa: string
   tenseLabel: string
+  /** 0 = io … 5 = loro. */
+  p: number
   da: string
   task: string
   full: string
@@ -113,7 +117,7 @@ export function passatoForms(v: VerbData, p: number, g?: 'm' | 'f'): { answers: 
   return { answers, display }
 }
 
-const TENSE_LABEL = AREAS[0].subs
+export const TENSE_LABEL = AREAS[0].subs
 export const TENSES: Tense[] = ['presente', 'passato', 'imperfetto', 'futuro', 'condizionale']
 
 /** Svar, vist form og forklaring for ét verbum, én tid og én person. */
@@ -142,7 +146,7 @@ function formItems(): VerbItem[] {
       for (let p = 0; p < 6; p++) {
         items.push({
           kind: 'verb', id: `v:${v.inf}:${tense}:${p}`, area: 'verbi', sub: tense,
-          verb: v.inf, verbDa: v.da, person: PERSONS[p], tenseLabel: TENSE_LABEL[tense],
+          verb: v.inf, verbDa: v.da, person: PERSONS[p], p, tenseLabel: TENSE_LABEL[tense],
           ...verbForm(v, tense, p),
         })
       }
@@ -161,7 +165,7 @@ function sentenceItems(): SentenceItem[] {
         const f = verbForm(v, tense, p, g)
         items.push({
           kind: 'sentence', id: `vs:${v.inf}:${tense}:${i}`, area: 'verbi', sub: tense,
-          verb: v.inf, verbDa: v.da, tenseLabel: TENSE_LABEL[tense],
+          verb: v.inf, verbDa: v.da, tenseLabel: TENSE_LABEL[tense], p,
           da, task: it, full: it.replace('___', f.display), ...f,
         })
       })
