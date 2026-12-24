@@ -74,9 +74,9 @@ describe('noveller', () => {
 
   it('Palermo-kapitler har niveau, dato, note om fakta og kilder', () => {
     for (const c of CHAPTERS.filter((x) => x.story.adaptive)) {
-      expect(c.id, c.id).toMatch(/^palermo-\d{4}-\d{2}-\d{2}$/)
+      expect(c.id, c.id).toMatch(/^palermo-\d{4}-\d{2}-\d{2}(?:-\d)?$/)
       expect(c.level, c.id).toBeTruthy()
-      expect(c.date, c.id).toBe(c.id.slice('palermo-'.length))
+      expect(c.date, c.id).toBe(c.id.slice('palermo-'.length, 'palermo-ÅÅÅÅ-MM-DD'.length))
       expect(c.facts, c.id).toBeTruthy()
       expect(c.sources?.length, c.id).toBeGreaterThan(0)
     }

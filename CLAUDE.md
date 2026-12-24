@@ -212,10 +212,11 @@ Forskning om historier og ordindlæring (læst december 2026):
 ## Palermo-serien (daglig planlagt opgave)
 
 Brugeren skal snart bo 4 uger i Palermo. En planlagt opgave skriver hver morgen kl. 6:45 (dansk tid) et nyt kapitel
-til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`, nyeste sidst).
+til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`, flere samme dag med `-2`, `-3` …; nyeste sidst).
 
 - **Kun brugerens egne svar:** Supabase læses kun (ingen skrivning), og altid med `where user_id = '<brugerens id>'`.
   Id'et står i opgavens prompt, ikke her. Andre brugeres data må aldrig bruges.
+- **Emner:** en blanding af byens historie, seværdigheder og dagligdag (brugerens ønske 24/12-2026).
 - **Springes over,** hvis det nyeste Palermo-kapitel ikke er læst endnu (ingen `read:`-række), så kapitlerne ikke hober sig op.
 - **Niveau:** start på A2. Gå mod B1, når svarene viser det (fx mindst ca. 80 % rigtige de seneste dage og de forrige
   Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`).
