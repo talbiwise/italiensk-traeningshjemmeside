@@ -41,6 +41,7 @@ React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
 - Hver pronominøvelse har en regel med 2–3 andre eksempler (`src/data/pronounUses.ts`, testet) og en forklaring af brugerens eget svar
   (`src/lib/pronounFeedback.ts`). Emner: akkusativ, dativ, ubundne, refleksive, to pronominer, ne, ci, plads, bydeform, høflig tiltale,
   possessive og faste udtryk. Huskeregel fra brugeren: akkusativ = direkte påvirket, dativ = indirekte påvirket.
+  Piacere hører til under dativ, ikke i et særskilt afsnit (brugerens valg 24/12-2026): alle personer, piace/piacciono, grundform, mi piaci og passato prossimo.
   Ved possessive hører artiklen med til svaret (`il mio`), for den er en del af det, der øves. Questo og quello venter, til brugeren siger til.
 - Artiklen må aldrig stå synligt efter hullet i præpositioner (testet), for så kan man gætte per/con/tra. Den hører med til svaret: `con la`.
 - Viser sætningen ikke kønnet, godtages begge: fx dal/dalla dentista (ord på -ista, collega, cliente, insegnante …). Forklaringen siger hvorfor.

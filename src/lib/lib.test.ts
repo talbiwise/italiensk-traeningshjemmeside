@@ -217,6 +217,14 @@ describe('pronominer', () => {
     expect(yours('b1', 'mi')).toMatch(/sammen med et verbum/)
     expect(yours('b1', 'me')).toBeUndefined()
   })
+  it('forklarer fejl med piacere', () => {
+    expect(yours('i20', 'lo piace')).toBe('Du skrev «lo piace». «lo» er akkusativ, men med piacere står personen i dativ → gli.')
+    expect(yours('i24', 'gli piacciono')).toMatch(/følger det, man kan lide, ikke personen/)
+    expect(yours('i25', 'mi piace')).toMatch(/flertal, så verbet hedder piacciono/)
+    expect(yours('i25', 'piacciono')).toMatch(/Pronomenet mangler/)
+    expect(yours('i30', 'ha piaciuto')).toMatch(/essere, ikke avere/)
+    expect(yours('i21', 'a te piace')).toBeUndefined()
+  })
   it('forklarer fejl i possessive pronominer', () => {
     expect(yours('po11', 'il mio')).toBe('Du skrev «il mio». Ordet er rigtigt, men her skal der ingen artikel stå: mio.')
     expect(yours('po1', 'mio')).toMatch(/artiklen mangler: il mio/)
