@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES } from './reference'
+import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABLE } from './reference'
 import { PREP_PHRASES, PREP_SHORT } from './prepositionGuide'
 import { PREP_SUBS } from './prepositions'
 import { PREP_USES } from './prepUses'
@@ -97,6 +97,10 @@ describe('præpositioner på hjælpesiden', () => {
 })
 
 describe('pronominer på hjælpesiden', () => {
+  it('viser den og det ved både lo og la, og dem ved både li og le', () => {
+    for (const p of ['li', 'le']) expect(PRONOUN_TABLE.rows.some((r) => r[1] === p && /dem/.test(r[0])), p).toBe(true)
+    for (const p of ['lo', 'la']) expect(PRONOUN_TABLE.rows.some((r) => r[1] === p && /den, det/.test(r[0])), p).toBe(true)
+  })
   it('hver del af pronominerne har et afsnit', () => {
     const sections = PRONOUN_SECTIONS.map((s) => s.id)
     for (const sub of Object.keys(PRONOUN_SUBS)) expect(sections, sub).toContain(PRONOUN_HELP[sub]?.section)

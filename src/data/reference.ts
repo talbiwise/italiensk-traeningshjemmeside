@@ -159,11 +159,13 @@ export const PRONOUN_TABLE = {
   rows: [
     ['mig', 'mi', 'mi', 'me'],
     ['dig', 'ti', 'ti', 'te'],
-    ['ham', 'lo', 'gli', 'lui'],
-    ['hende / Dem', 'la', 'le', 'lei'],
+    ['ham, den, det', 'lo', 'gli', 'lui'],
+    ['hende, den, det', 'la', 'le', 'lei'],
+    ['Dem (høfligt)', 'la', 'le', 'lei'],
     ['os', 'ci', 'ci', 'noi'],
     ['jer', 'vi', 'vi', 'voi'],
-    ['dem', 'li / le', 'gli', 'loro'],
+    ['dem (hankøn)', 'li', 'gli', 'loro'],
+    ['dem (hunkøn)', 'le', 'gli', 'loro'],
   ],
 }
 
