@@ -75,7 +75,6 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     more: [
       'Stol på italiensk, ikke på dansk. «Svare nogen» er rispondere a qualcuno, altså dativ. «Ringe til nogen» har to verber: telefonare a qualcuno tager dativ (le telefono), men chiamare qualcuno tager akkusativ (la chiamo).',
       'Le kan være to ting: le scrivo (til hende, dativ) og le vedo (dem, kun kvinder eller hunkønsord, akkusativ).',
-      'Ved piacere er det omvendt af dansk: mi piace il mare betyder ordret «havet behager mig».',
       'Ved kropsdele viser dativ, hvem det går ud over: mi fa male la testa (jeg har ondt i hovedet).',
       'I passato prossimo ændrer participiet sig ikke efter dativ: le ho scritto.',
       'I formelt sprog kan «dem» hedde loro og stå efter verbet: scrivo loro.',
@@ -229,6 +228,27 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
   },
 ]
+
+/** «Kan lide»: vises i afsnittet om dativ. */
+export const PIACERE = {
+  title: 'Kan lide: mi piace',
+  short: 'Med piacere står den, der kan lide noget, altid i dativ. Mi piace il mare betyder ordret «havet behager mig». Verbet følger derfor det, man kan lide: én ting eller et verbum → piace, flere ting → piacciono.',
+  table: {
+    head: ['', 'Én ting eller at …', 'Flere ting'],
+    rows: [['jeg', 'mi'], ['du', 'ti'], ['han', 'gli'], ['hun', 'le'], ['vi', 'ci'], ['I', 'vi'], ['de', 'gli'], ['De (høfligt)', 'le']].map(([da, it]) => [da, `${it} piace`, `${it} piacciono`]),
+  },
+  examples: [
+    ['Le piace il parco.', 'Hun kan lide parken.'], ['Le piacciono i parchi.', 'Hun kan lide parker.'], ['Ci piace cucinare.', 'Vi kan lide at lave mad.'],
+    ['Ad Anna piace cucinare.', 'Anna kan lide at lave mad.'],
+  ] as Phrase[],
+  more: [
+    'Med et navn eller et navneord bruger du a i stedet for pronomenet: a Marco piace il pesce, ai bambini piacciono i dolci.',
+    'Vil du lægge tryk på personen, siger du a me, a te, a lui osv.: a me piace, ma a lui no (jeg kan lide det, men det kan han ikke).',
+    'Nej: non står foran pronomenet: non mi piace aspettare (jeg kan ikke lide at vente).',
+    'Er det en person, man kan lide, er den person subjekt: mi piaci (jeg kan lide dig), ti piaccio? (kan du lide mig?). Det siges mest, når man er lidt forelsket. Om en ven kan du sige mi sei simpatico eller mi sei simpatica.',
+    'I passato prossimo bruges essere, og participiet følger det, man kan lide: il film mi è piaciuto, la città mi è piaciuta, i regali mi sono piaciuti.',
+  ],
+}
 
 /** Fra det italienske ords artikel til pronomenet i akkusativ. */
 export const ARTICLE_TABLE = {

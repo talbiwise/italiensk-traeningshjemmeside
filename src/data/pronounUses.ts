@@ -49,8 +49,24 @@ export const PRONOUN_USES: PronounUse[] = [
     examples: [['Le chiedo il nome.', 'Jeg spørger hende om navnet.'], ['Non ti rispondo.', 'Jeg svarer dig ikke.'], ['Gli domando l’ora.', 'Jeg spørger ham, hvad klokken er.']],
   },
   {
-    rule: 'Ved piacere, mancare og servire er tingen subjekt, og personen står i dativ: mi, ti, gli/le, ci, vi, gli.', ids: 'i6 i7 i14 i18',
-    examples: [['Mi piacciono le olive.', 'Jeg kan lide oliven.'], ['Le manca la Danimarca.', 'Hun savner Danmark.'], ['Gli servono due sedie.', 'Han har brug for to stole.']],
+    rule: 'Med piacere står den, der kan lide noget, altid i dativ: mi, ti, gli/le, ci, vi, gli. Er det én ting eller et verbum i grundform, man kan lide, hedder det piace.', ids: 'i6 i20 i21 i22 i24 i27 i33',
+    examples: [['Le piace leggere.', 'Hun kan lide at læse.'], ['Mi piace il mare.', 'Jeg kan lide havet.'], ['Vi piace Palermo?', 'Kan I lide Palermo?']],
+  },
+  {
+    rule: 'Er det flere ting, man kan lide, hedder det piacciono. Personen står stadig i dativ: mi, ti, gli/le, ci, vi, gli.', ids: 'i7 i23 i25 i26',
+    examples: [['Mi piacciono le olive.', 'Jeg kan lide oliven.'], ['Ti piacciono i gatti?', 'Kan du lide katte?'], ['Gli piacciono i dolci.', 'Han kan lide søde sager.']],
+  },
+  {
+    rule: 'Er det en person, man kan lide, er den person subjekt: piaccio (jeg), piaci (du), piace (han, hun). Den, der kan lide, står i dativ.', ids: 'i28 i29',
+    examples: [['Gli piaci.', 'Han kan lide dig.'], ['Mi piace Anna.', 'Jeg kan lide Anna.'], ['Non le piaccio.', 'Hun kan ikke lide mig.']],
+  },
+  {
+    rule: 'Piacere danner passato prossimo med essere, og participiet følger det, man kan lide: è piaciuto, è piaciuta, sono piaciuti, sono piaciute.', ids: 'i30 i31 i32',
+    examples: [['Ti è piaciuta la cena?', 'Kunne du lide middagen?'], ['Mi sono piaciute le arancine.', 'Jeg kunne godt lide arancinerne.'], ['Gli è piaciuto il concerto.', 'Han kunne godt lide koncerten.']],
+  },
+  {
+    rule: 'Ved mancare og servire er tingen subjekt, og personen står i dativ: mi, ti, gli/le, ci, vi, gli.', ids: 'i14 i18',
+    examples: [['Le manca la Danimarca.', 'Hun savner Danmark.'], ['Gli servono due sedie.', 'Han har brug for to stole.']],
   },
   {
     rule: 'Ved kropsdele og tøj viser italiensk tit ejeren med dativ, og kropsdelen får bestemt artikel.', ids: 'i11 i12 i13',

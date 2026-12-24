@@ -8,7 +8,7 @@ import { ARTICULATED_TABLE } from '../data/prepositions'
 import {
   COMPOUND_RULES, EXTRA_DI, HEAVY_PREPS, LIGHT_HEAVY, PREP_CHOICE, PREP_INTRO, PREP_PAIRS, PREP_PHRASES, PREP_ROLES, PREP_SHORT, REPEAT_RULES, type Phrase,
 } from '../data/prepositionGuide'
-import { ARTICLE_TABLE, COMBINED_TABLE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS } from '../data/pronounGuide'
+import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
@@ -266,6 +266,15 @@ function Pronominer({ focus }: { focus?: string }) {
           <h2>{s.title}</h2>
           <Lesson short={s.short} steps={s.steps} examples={s.examples} />
           {s.id === 'diretti' && <FormTable {...ARTICLE_TABLE} />}
+          {s.id === 'indiretti' && (
+            <>
+              <h3>{PIACERE.title}</h3>
+              <p>{PIACERE.short}</p>
+              <FormTable {...PIACERE.table} />
+              <PhraseTable rows={PIACERE.examples} head="Eksempel" />
+              <More title="Mere om piacere"><ul className="plain">{PIACERE.more.map((x) => <li key={x}>{x}</li>)}</ul></More>
+            </>
+          )}
           {s.id === 'combinati' && <FormTable {...COMBINED_TABLE} />}
           {s.id === 'possessivi' && <FormTable {...POSSESSIVE_TABLE} />}
           {s.more && <More><ul className="plain">{s.more.map((x) => <li key={x}>{x}</li>)}</ul></More>}

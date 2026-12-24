@@ -73,10 +73,34 @@ function explainPossessive(g: string, display: string): string | undefined {
   return `Ejeren er rigtig, men formen skal passe til det, der ejes: ${display}.`
 }
 
+/** Piacere: er det personen (dativ), verbets tal eller hjælpeverbet, der er galt? */
+function explainPiacere(g: string, display: string): string | undefined {
+  const parts = (s: string) => /^(?:(?!(?:è|sono|ha|ho|hanno) )(\p{L}+) )?((?:è |sono |ha |ho |hanno )?piac\p{L}+)$/u.exec(s)
+  const yours = parts(g)
+  const right = parts(normalize(display))
+  if (!yours || !right) return undefined
+  const [, who, verb] = yours
+  const [, rightWho, rightVerb] = right
+  const said: string[] = []
+  if (rightWho && who !== rightWho) {
+    if (!who) said.push(`Pronomenet mangler: den, der kan lide noget, står i dativ → ${rightWho}.`)
+    else if (['lo', 'la', 'li'].includes(who)) said.push(`«${who}» er akkusativ, men med piacere står personen i dativ → ${rightWho}.`)
+    else if (MEANING[who]) said.push(`«${who}» er ${MEANING[who]}. Her skal personen stå i dativ → ${rightWho}.`)
+  }
+  if (verb !== rightVerb) {
+    if (/^(?:ha|ho|hanno) /.test(verb)) said.push(`Piacere tager essere, ikke avere: ${rightVerb}.`)
+    else if (/^(?:è|sono) /.test(rightVerb)) said.push(`Verbet og participiet følger det, man kan lide: ${rightVerb}.`)
+    else if (rightVerb === 'piacciono') said.push('Det, man kan lide, er flertal, så verbet hedder piacciono.')
+    else if (rightVerb === 'piace') said.push('Verbet følger det, man kan lide, ikke personen. Om én ting eller et verbum i grundform hedder det piace.')
+    else if (rightVerb === 'piaci') said.push('Det er «du», der er subjekt, så verbet hedder piaci.')
+  }
+  return said.length ? said.join(' ') : undefined
+}
+
 export function pronounFeedback(item: Item, input: string, correct: boolean): PrepFeedback {
   const use = PRONOUN_USE_BY_ID.get(item.id.replace(/^pr:/, ''))
   const g = normalize(input)
-  const said = correct || !g ? undefined : (item.sub === 'possessivi' ? explainPossessive : explainInput)(g, item.display)
+  const said = correct || !g ? undefined : (item.sub === 'possessivi' ? explainPossessive : normalize(item.display).includes('piac') ? explainPiacere : explainInput)(g, item.display)
   return {
     yours: said && `Du skrev «${g}». ${said}`,
     use: use && { rule: use.rule, examples: use.examples },
