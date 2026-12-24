@@ -9,7 +9,7 @@ export interface StoryPhoto {
   by?: string
   url?: string
   /** Kun når licensen ikke er CC BY 2.0. */
-  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC0'
+  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC0' | 'offentlig ejendom'
   /** Andre ændringer end beskæring. */
   changed?: string
 }
@@ -42,6 +42,10 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
   'katedral-indgang': { caption: 'Indgangen til Palermos katedral', by: 'Mishkabear', url: 'https://www.flickr.com/photos/mishkabear/5385324436' },
   'posthus': { caption: 'Trappen til posthuset Palazzo delle Poste', by: 'seier+seier', url: 'https://www.flickr.com/photos/seier/3661979013' },
   'pupi': { caption: 'Marionetter på museet for marionetter i Palermo', by: 'Dan Bock', url: 'https://www.flickr.com/photos/91828644@N00/2626321253' },
+  'san-lorenzo': {
+    caption: 'Oratorio di San Lorenzo i 2009, da rammen over alteret stadig var tom', by: 'Amrita',
+    url: 'https://commons.wikimedia.org/wiki/File:Oratorio_di_San_Lorenzo.JPG', license: 'offentlig ejendom',
+  },
   'arancine': { caption: 'Arancine med ris, kødsauce og ærter', by: 'Francesco Zaia', url: 'https://www.flickr.com/photos/rohypnol/3525951155' },
   'panelle': {
     caption: 'Brød med panelle, tynde stykker friturestegt kikærtedej, fra Palermo', by: 'Dedda71',
