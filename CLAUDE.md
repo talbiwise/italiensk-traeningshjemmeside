@@ -133,6 +133,8 @@ og skriv princippet her, hvis det er nyt.
 10. **Forklar det, der skal vælges i hullet, ikke det, der er givet.** Prendi___! handler om, hvorfor il pane giver lo (il = hankøn ental),
    ikke om at pronomenet hæftes på. Det gælder forklaringen, reglen, eksemplerne og linket til hjælpesiden (`help` i `pronounUses.ts`). Pladsen
    forklares kun, når brugeren selv skriver hele formen (dillo, non comprarlo). Testet.
+11. **Er svaret et bøjet verbum, så vis bøjningen og sig, hvem der er subjekt.** Ti ringrazio: verbet følger io (underforstået), ikke ti,
+   som er den, der bliver takket. Skriv det udeladte subjekt i parentes: (io) ti ringrazio. Gælder også læseøvelserne: `explain` og `conj` på øvelsen (tid, person 0–5 og seks former). Testet, så nye kapitler skal have det med.
 
 ## Hjælpesider (altid tilgængelige)
 
@@ -221,7 +223,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
   oplever det, må gerne være digtede. `facts` siger på dansk, hvad der er sandt og hvad der er digtet; `sources` har links.
   Gentag ikke et emne, der allerede er brugt.
 - **Format** som de andre kapitler: 6 nøgleord, hvert mindst 3 gange; mindst halvdelen af forrige Palermo-kapitels
-  nøgleord kommer igen; 3 spørgsmål på dansk; én øvelse per nøgleord i samme rækkefølge; dansk oversættelse af hvert afsnit (`translations`); ca. 300 ord (A2) / 500 ord (B1).
+  nøgleord kommer igen; 3 spørgsmål på dansk; én øvelse per nøgleord i samme rækkefølge (verber med `explain` og `conj`, tillægsord med `explain`); dansk oversættelse af hvert afsnit (`translations`); ca. 300 ord (A2) / 500 ord (B1).
 - **Billeder:** 2–4 per kapitel fra lageret i `storyPhotos.ts`, mindst ét, der ikke er brugt i serien før. Vælg emne, så der er et rigtigt foto af stedet.
   Lageret dækker bl.a. Cappella Palatina, Monreale, Teatro Massimo, Politeama, la Zisa, San Cataldo, la Martorana, Quattro Canti, Piazza Pretoria,
   Orto Botanico, Mondello, La Cala, Villa Giulia, San Giovanni degli Eremiti, San Domenico, katedralen, posthuset, pupi, cannoli og cassata.

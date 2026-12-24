@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS, STORIES } from './stories'
+import { conjForms, wrongPerson } from '../lib/conjugation'
 import { STORY_PHOTOS, storyPhotoSrc } from './storyPhotos'
 
 function count(text: string, forms: string[]): number {
@@ -45,6 +46,30 @@ describe('noveller', () => {
         expect(forms.some((f) => e.answers[0].toLowerCase() === f) || c.keys[i].lemma.includes(e.answers[0]), `${c.id} ${e.answers[0]}`).toBe(true)
       })
     }
+  })
+
+  it('et verbum som svar har forklaring og bøjning med seks former', () => {
+    for (const c of CHAPTERS) {
+      c.exercises.forEach((e, i) => {
+        const verb = /^\S+(?:are|ere|ire|arsi|ersi|irsi)(?: \(\S+\))?$/.test(c.keys[i].lemma)
+        expect(Boolean(e.conj), `${c.id}: ${c.keys[i].lemma}`).toBe(verb)
+        if (e.answers[0] !== c.keys[i].lemma.split(' ').pop() && !/^(?:il|lo|la|i|gli|le|l’|in) ?/.test(c.keys[i].lemma)) expect(e.explain ?? c.keys[i].lemma.includes('improvviso'), `${c.id}: ${c.keys[i].lemma}`).toBeTruthy()
+        if (!e.conj) return
+        expect(e.explain, e.task).toContain(e.answers[0])
+        const forms = conjForms(e.conj)
+        expect(forms, e.task).toHaveLength(6)
+        if (e.conj.person === undefined) return
+        const stem = e.conj.tense === 'passato' ? e.answers[0].replace(/[oaie]$/, '') : e.answers[0]
+        expect(forms[e.conj.person], e.task).toContain(stem)
+      })
+    }
+  })
+
+  it('siger, hvis brugeren skrev formen for en anden person', () => {
+    const e = CHAPTERS.flatMap((c) => c.exercises).find((x) => x.answers[0] === 'ringrazio')!
+    expect(wrongPerson(e.conj!, 'ringrazi', 'ringrazio')).toBe('Du skrev «ringrazi». Det er formen for «du». Her er det «jeg» → ringrazio.')
+    expect(wrongPerson(e.conj!, 'rigrazi', 'ringrazio')).toMatch(/ligner ringrazi, som er formen for «du»/)
+    expect(wrongPerson(e.conj!, 'ringrasio', 'ringrazio')).toBeUndefined()
   })
 
   it('Palermo-kapitler har niveau, dato, note om fakta og kilder', () => {

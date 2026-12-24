@@ -94,6 +94,8 @@ function Main({ store, email }: { store: Store; email?: string }) {
   const [explain, setExplain] = useState<{ area: Area; tense?: Tense; prep?: string } | null>(null)
 
   function explainItem(item: Item) {
+    // Ved et bøjet verbum i en læseøvelse er det verbesiden med den rigtige tid, der hjælper.
+    if (item.kind === 'gap' && item.conj) return setExplain({ area: 'verbi', tense: item.conj.tense })
     setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
   }
 

@@ -53,6 +53,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
     examples: [['Il pane? Lo compro io.', 'Brødet? Det køber jeg.'], ['La carne? La mangio dopo.', 'Kødet? Det spiser jeg bagefter.'], ['I biglietti? Li compro io.', 'Billetterne? Dem køber jeg.'], ['Le scarpe? Le compro domani.', 'Skoene? Dem køber jeg i morgen.']],
     more: [
+      'Pronomenet ændrer ikke verbet. Verbet følger subjektet, som tit er underforstået: (io) ti ringrazio (jeg takker dig), men (tu) mi ringrazi (du takker mig).',
       'Er flertal blandet, bruges hankøn: Marco e Anna? Li conosco (dem kender jeg).',
       'Lo og la bliver normalt til l’ foran en vokal og foran ho, hai, ha: l’ho visto. Li og le forkortes aldrig.',
       'I passato prossimo får participiet samme endelse som pronomenet: l’ho comprata, li ho comprati, le ho comprate.',
