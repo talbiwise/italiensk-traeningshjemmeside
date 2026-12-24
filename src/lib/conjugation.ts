@@ -7,7 +7,7 @@ export const PERSONS_IT = ['io', 'tu', 'lui/lei', 'noi', 'voi', 'loro']
 export const conjForms = (c: Conjugation): string[] => c.forms.split(', ')
 
 /** Antal bogstaver, der skal ændres for at komme fra a til b. */
-function distance(a: string, b: string): number {
+export function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
     const next = [i]

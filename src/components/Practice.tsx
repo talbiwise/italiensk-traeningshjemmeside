@@ -2,6 +2,7 @@ import { endPhoto } from '../data/photos'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
+import { partlyRight, type Part } from '../lib/partial'
 import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
@@ -45,11 +46,14 @@ function fillGap(task: string, answer: string) {
 interface Given {
   text: string
   ok: boolean
+  /** Delvist rigtigt svar: det rigtige vises grønt, resten rødt. */
+  parts?: Part[]
 }
 
 /** Hullet: tomt, eller med brugerens svar efter tjek. */
 function Gap({ given }: { given?: Given }) {
   if (!given) return <span className="gap">_____</span>
+  if (given.parts) return <span className="gap filled">{given.parts.map((p, i) => <span key={i} className={p.ok ? 'part-ok' : 'part-bad'}>{p.text}</span>)}</span>
   return <span className={given.ok ? 'gap filled ok' : 'gap filled bad'}>{given.text}</span>
 }
 
@@ -164,6 +168,8 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
 
   const item = queue[pos]
   const pair = item && VERB_PAIR_BY_ID.get(item.id)
+  const partly = item && result ? partlyRight(item, input, result) : undefined
+  const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
   const done = pos >= queue.length
 
   const retries = useRef<Record<string, number>>({})
@@ -250,7 +256,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       </div>
       <p className="muted small practice-title">{title} · {pos + 1} af {queue.length}</p>
 
-      <Prompt item={item} given={result ? { text: input.trim(), ok: result.correct } : undefined} />
+      <Prompt item={item} given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined} />
 
       {!result && <form onSubmit={submit}>
         <input
@@ -276,10 +282,16 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       {result && (
         <div className={`feedback ${result.correct ? 'ok' : 'bad'}`}>
           {result.correct ? (
-            <p className="verdict">Rigtigt!</p>
+            <p className="verdict">✓ Rigtigt!</p>
           ) : (
             <>
-              <p className="verdict">{item.area === 'preposizioni' && (result.errorType ?? 'other') === 'other' ? 'Forkert præposition' : item.sub === 'tunge' && result.errorType === 'article' ? 'Næsten rigtigt' : ERROR_LABELS[result.errorType ?? 'other']}</p>
+              <p className={partly && !wrongPrep ? 'verdict partly' : 'verdict'}>{partly && !wrongPrep ? 'Næsten rigtigt' : wrongPrep ? 'Forkert præposition' : ERROR_LABELS[result.errorType ?? 'other']}</p>
+              {partly && (
+                <ul className="partly-list">
+                  <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> {partly.right}</span></li>
+                  <li className="part-bad"><span aria-hidden="true">✗</span> <span><strong>Ret:</strong> {partly.missing}</span></li>
+                </ul>
+              )}
               <p>Rigtigt svar: <strong>{item.display}</strong></p>
             </>
           )}
@@ -300,7 +312,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             return (
               <div className="prep-more">
                 {fb.contraction && <p>{fb.contraction}</p>}
-                {fb.yours && <p>{fb.yours}</p>}
+                {fb.yours && !(partly && item.area === 'preposizioni' && fb.yours.startsWith('Præpositionen')) && <p>{fb.yours}</p>}
                 {fb.use && (
                   <div className="prep-use">
                     <p><strong>Regel:</strong> {fb.use.rule}</p>
