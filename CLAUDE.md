@@ -146,7 +146,7 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
   (verber: ved den rigtige tid). Siden lægger sig oven på, så en igangværende runde ikke mistes.
 - Verbesiden: tiderne, 50 uregelmæssige verber og verber med essere. Verbelister står i tabeller med
   grundform, participium og dansk betydning (de 50 også med hjælpeverbum).
-- Pronominsiden (`src/data/pronounGuide.ts`): et afsnit per emne, akkusativ mod dativ og tabeller over verber med dativ (verbum, eksempel, dansk). Efter et svar åbner linket ved det rigtige afsnit.
+- Pronominsiden (`src/data/pronounGuide.ts`): et afsnit per emne, akkusativ mod dativ og tabeller over verber med dativ (verbum, eksempel, dansk). Tabeller og tekster nævner altid «den» og «det» sammen med «ham» og «hende». Efter et svar åbner linket ved det rigtige afsnit.
 - Præpositionssiden (`src/data/prepositionGuide.ts`): grundregler (genitiv = di, dativ = a, agens = da), sammentrækninger, ét afsnit per præposition
   (brug, eksempler, faste udtryk, tillægsord), par der ligner hinanden, og tunge og sammensatte præpositioner. Efter et svar åbner linket ved den rigtige præposition.
   Regler og eksempler skrives med egne ord.

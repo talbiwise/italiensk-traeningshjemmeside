@@ -8,7 +8,7 @@ import { ARTICULATED_TABLE } from '../data/prepositions'
 import {
   COMPOUND_RULES, EXTRA_DI, HEAVY_PREPS, LIGHT_HEAVY, PREP_CHOICE, PREP_INTRO, PREP_PAIRS, PREP_PHRASES, PREP_ROLES, PREP_SHORT, REPEAT_RULES, type Phrase,
 } from '../data/prepositionGuide'
-import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS } from '../data/pronounGuide'
+import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS, THING_TABLE } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
@@ -219,7 +219,7 @@ function FormTable({ head, rows }: { head: string[]; rows: string[][] }) {
         <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r[0]}>{r.map((c, i) => <td key={i} className={i === 0 ? 'muted' : ''}>{c}</td>)}</tr>
+            <tr key={r.join('|')}>{r.map((c, i) => <td key={i} className={i === 0 ? 'muted' : ''}>{c}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -255,8 +255,12 @@ function Pronominer({ focus }: { focus?: string }) {
       </div>
       <section className="card ref-section">
         <h2>Pronominer</h2>
-        <Lesson short="Pronominer er små ord som «ham», «den» og «min». De står i stedet for noget, man allerede har nævnt. Kun ved «ham», «hende» og «dem» er der forskel på akkusativ og dativ." />
+        <Lesson short="Pronominer er små ord som «ham», «det» og «min». De står i stedet for noget, man allerede har nævnt. Kun ved «ham», «hende», «den», «det» og «dem» er der forskel på akkusativ og dativ." />
         <FormTable {...PRONOUN_TABLE} />
+        <h3>Den, det og dem om ting</h3>
+        <p>Det italienske ords køn og tal afgør formen, ikke det danske ord. «Brødet» og «kødet» er begge «det», men il pane giver lo, og la carne giver la.</p>
+        <FormTable {...THING_TABLE} />
+        <p>«Dem» om både mænd og kvinder, eller om ting af begge køn, hedder li. <button className="link" onClick={() => jump('diretti')}>Se, hvordan du vælger</button></p>
         <More title="Hvad betyder fagordene?">
           <dl className="words">{PRONOUN_WORDS.map(([w, d]) => <Fragment key={w}><dt>{w}</dt><dd>{d}</dd></Fragment>)}</dl>
         </More>

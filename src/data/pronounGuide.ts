@@ -17,9 +17,9 @@ export interface GuideSection {
 
 /** Fagordene forklaret i almindeligt sprog: [ord, forklaring]. */
 export const PRONOUN_WORDS: Phrase[] = [
-  ['pronomen', 'Et lille ord, der står i stedet for noget andet: «ham» i stedet for «Marco».'],
+  ['pronomen', 'Et lille ord, der står i stedet for noget andet: «ham» i stedet for «Marco», «det» i stedet for «brødet».'],
   ['subjekt', 'Den, der gør noget: jeg ringer.'],
-  ['akkusativ', 'Den eller det, der er direkte påvirket: jeg ser ham.'],
+  ['akkusativ', 'Den eller det, der er direkte påvirket: jeg ser ham, jeg tager det.'],
   ['dativ', 'Den, der er indirekte påvirket, fx får noget: jeg giver ham en bog.'],
   ['bunden form', 'Kan ikke stå alene, men hænger på et verbum: ti vedo.'],
   ['ubunden form', 'Kan stå alene og har tryk: con te.'],
@@ -43,8 +43,8 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
   },
   {
     id: 'diretti',
-    title: 'Akkusativ: lo, la, li, le',
-    short: 'Brug akkusativ om den eller det, handlingen går direkte ud over. Jeg ser Marco → jeg ser ham → lo vedo.',
+    title: 'Akkusativ: ham, hende, den, det, dem',
+    short: 'Brug akkusativ om den eller det, handlingen går direkte ud over. Jeg ser Marco → jeg ser ham → lo vedo. Ting har de samme former: jeg køber brødet → jeg køber det → lo compro.',
     steps: [
       'Find verbet, og spørg «hvem?» eller «hvad?». Tag det! … hvad? Il pane.',
       'Se på artiklen foran det italienske ord. Il pane har il, så det er hankøn ental.',
@@ -53,6 +53,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
     examples: [['Il pane? Lo compro io.', 'Brødet? Det køber jeg.'], ['La carne? La mangio dopo.', 'Kødet? Det spiser jeg bagefter.'], ['I biglietti? Li compro io.', 'Billetterne? Dem køber jeg.'], ['Le scarpe? Le compro domani.', 'Skoene? Dem køber jeg i morgen.']],
     more: [
+      'Er flertal blandet, bruges hankøn: Marco e Anna? Li conosco (dem kender jeg).',
       'Lo og la bliver normalt til l’ foran en vokal og foran ho, hai, ha: l’ho visto. Li og le forkortes aldrig.',
       'I passato prossimo får participiet samme endelse som pronomenet: l’ho comprata, li ho comprati, le ho comprate.',
       'Er «det» ikke en bestemt ting, men noget, man har sagt, hedder det altid lo: non lo so (det ved jeg ikke).',
@@ -129,7 +130,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     ],
     examples: [['Mi dai il libro? Me lo dai?', 'Giver du mig bogen? Giver du mig den?'], ['Ti mando la foto. Te la mando.', 'Jeg sender dig billedet. Jeg sender dig det.'], ['Do le chiavi a Maria. Gliele do.', 'Jeg giver Maria nøglerne. Jeg giver hende dem.']],
     more: [
-      'Glielo kan betyde «den til ham», «til hende», «til dem» og «til Dem». Sammenhængen viser hvem.',
+      'Glielo kan betyde «den» eller «det» til ham, til hende, til dem og til Dem. Sammenhængen viser hvem.',
       'De to ord følges altid ad, også når de hænger bagpå: vuoi darmelo?, dammelo!',
       'Ne står altid sidst: gliene do due (jeg giver ham to).',
       'Der er normalt højst to bundne pronominer ved ét verbum.',
@@ -160,7 +161,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
     title: 'Refleksive: mi, ti, si',
     short: 'Bruges, når man gør noget ved sig selv: jeg vasker mig → mi lavo. Pronomenet passer altid til den, der gør noget.',
     steps: [
-      'Hvem gør noget? Jeg → mi, du → ti, han/hun → si, vi → ci, I → vi, de → si.',
+      'Hvem gør noget? Jeg → mi, du → ti, han/hun/den/det → si, vi → ci, I → vi, de → si.',
       'Sæt det foran verbet: si lava, ci laviamo.',
     ],
     examples: [['Mi alzo alle sette.', 'Jeg står op klokken syv.'], ['Come si chiama?', 'Hvad hedder hun?'], ['Ci vediamo domani.', 'Vi ses i morgen.'], ['Qui si parla danese.', 'Her taler man dansk.']],
@@ -250,16 +251,25 @@ export const PIACERE = {
   ],
 }
 
+/** Ental og flertal i akkusativ om ting. */
+export const THING_TABLE = {
+  head: ['', 'Ental: den, det', 'Flertal: dem'],
+  rows: [
+    ['hankøn', 'il libro → lo', 'i libri → li'],
+    ['hunkøn', 'la mela → la', 'le mele → le'],
+  ],
+}
+
 /** Fra det italienske ords artikel til pronomenet i akkusativ. */
 export const ARTICLE_TABLE = {
-  head: ['Artikel', 'Pronomen', 'Eksempel'],
+  head: ['Dansk', 'Artikel', 'Pronomen', 'Eksempel'],
   rows: [
-    ['il, lo', 'lo', 'il pane → prendilo!'],
-    ['la', 'la', 'la carne → prendila!'],
-    ['i, gli', 'li', 'i libri → prendili!'],
-    ['le', 'le', 'le arance → prendile!'],
-    ['l’ (hankøn)', 'lo', 'l’olio → prendilo!'],
-    ['l’ (hunkøn)', 'la', 'l’acqua → prendila!'],
+    ['den, det', 'il, lo', 'lo', 'il pane'],
+    ['den, det', 'la', 'la', 'la carne'],
+    ['den, det', 'l’ (hankøn)', 'lo', 'l’olio'],
+    ['den, det', 'l’ (hunkøn)', 'la', 'l’acqua'],
+    ['dem', 'i, gli', 'li', 'i libri'],
+    ['dem', 'le', 'le', 'le arance'],
   ],
 }
 
