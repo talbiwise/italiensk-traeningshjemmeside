@@ -6,6 +6,8 @@ import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
+import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugation'
+import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
@@ -112,6 +114,22 @@ export function Prompt({ item, given }: { item: Item; given?: Given }) {
         <Gap given={given} />
         {after}
       </div>
+    </div>
+  )
+}
+
+/** Verbets seks former med den aktuelle person fremhævet. */
+function ConjBox({ conj }: { conj: Conjugation }) {
+  return (
+    <div className="prep-more">
+      <p><strong>Bøjning, {conj.tense === 'passato' ? 'passato prossimo' : 'presente'}:</strong></p>
+      <table className="forms">
+        <tbody>
+          {conjForms(conj).map((form, i) => (
+            <tr key={PERSONS_DA[i]} className={i === conj.person ? 'current' : ''}><td className="muted">{PERSONS_IT[i]} ({PERSONS_DA[i]})</td><td lang="it">{form}</td></tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
@@ -270,6 +288,12 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             <p className="full" lang="it">{fillGap(item.task, acceptedAnswer(item, input))}</p>
           )}
           <p className="explain">{item.explain}</p>
+          {item.kind === 'gap' && item.conj && (
+            <>
+              {!result.correct && wrongPerson(item.conj, input, item.display) && <p>{wrongPerson(item.conj, input, item.display)}</p>}
+              <ConjBox conj={item.conj} />
+            </>
+          )}
           {pair && <PairBox pair={pair} />}
           {(item.area === 'preposizioni' || item.area === 'pronomi') && (() => {
             const fb = (item.area === 'pronomi' ? pronounFeedback : prepFeedback)(item, input, result.correct)

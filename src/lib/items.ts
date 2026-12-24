@@ -4,7 +4,7 @@ import { HEAVY_PREPOSITIONS } from '../data/heavyPrepositions'
 import { PREPOSITIONS, PREP_SUBS } from '../data/prepositions'
 import { SENTENCES } from '../data/sentences'
 import { buildReflexiveItems, REFLEXIVE_SUBS } from '../data/reflexives'
-import { CHAPTERS, chapterLevel } from '../data/stories'
+import { CHAPTERS, chapterLevel, type Conjugation } from '../data/stories'
 import { DIALOGUES } from '../data/dialogues'
 
 export type Area = 'verbi' | 'riflessivi' | 'pronomi' | 'preposizioni' | 'dialoghi' | 'letture'
@@ -66,6 +66,8 @@ export interface GapItem extends BaseItem {
   task: string
   /** Forklaring til en bestemt forkert præposition. */
   wrong?: Record<string, string>
+  /** Verbets bøjning (læseøvelser). */
+  conj?: Conjugation
 }
 
 export interface SentenceItem extends BaseItem {
@@ -198,7 +200,8 @@ export const ITEMS: Item[] = [
       kind: 'gap', id: `lw:${c.id}:${i}`, area: 'letture', sub: c.id,
       source: `«${c.story.title}», kapitel ${c.index + 1}`,
       da: e.da, task: e.task, answers: e.answers, display: e.answers[0],
-      explain: c.keys[i] ? `${c.keys[i].lemma} = ${c.keys[i].da}.` : '',
+      explain: [c.keys[i] && `${c.keys[i].lemma} = ${c.keys[i].da}.`, e.explain].filter(Boolean).join(' '),
+      conj: e.conj,
     })),
   ),
 ]

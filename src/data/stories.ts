@@ -20,6 +20,18 @@ export interface WordExercise {
   /** Italiensk sætning med ___ der, hvor ordet skal stå. */
   task: string
   answers: string[]
+  /** Hvorfor netop denne form. Skal med, når ordet er et verbum eller et tillægsord (testet). */
+  explain?: string
+  /** Verbets bøjning, vist under svaret. Skal med ved alle verber (testet). */
+  conj?: Conjugation
+}
+
+export interface Conjugation {
+  tense: 'presente' | 'passato'
+  /** 0 = jeg … 5 = de. Udelades, når svaret er en grundform. */
+  person?: number
+  /** Seks former adskilt af komma: jeg, du, han/hun, vi, I, de. */
+  forms: string
 }
 
 export interface Chapter {
@@ -117,10 +129,10 @@ export const STORIES: Story[] = [
         exercises: [
           { da: 'Har du allerede pakket kufferten?', task: 'Hai già fatto la ___?', answers: ['valigia'] },
           { da: 'Jeg kan ikke finde nøglerne til bilen.', task: 'Non trovo le ___ della macchina.', answers: ['chiavi'] },
-          { da: 'Efter arbejdet er vi altid trætte.', task: 'Dopo il lavoro siamo sempre ___.', answers: ['stanchi', 'stanche'] },
+          { da: 'Efter arbejdet er vi altid trætte.', task: 'Dopo il lavoro siamo sempre ___.', answers: ['stanchi', 'stanche'], explain: 'Tillægsordet følger dem, der er trætte. «Vi» er flertal: stanchi, eller stanche hvis alle er kvinder. H’et holder k-lyden foran i og e.' },
           { da: 'Vi bor i et stille kvarter.', task: 'Abitiamo in un ___ tranquillo.', answers: ['quartiere'] },
-          { da: 'Børnene går op ad trappen.', task: 'I bambini ___ le scale.', answers: ['salgono'] },
-          { da: 'Hun hilser altid på naboerne.', task: '___ sempre i vicini.', answers: ['saluta'] },
+          { da: 'Børnene går op ad trappen.', task: 'I bambini ___ le scale.', answers: ['salgono'], explain: 'Subjektet er børnene, altså «de» → salgono. Salire får et ekstra g i formerne for jeg og de: salgo, salgono.', conj: { tense: 'presente', person: 5, forms: 'salgo, sali, sale, saliamo, salite, salgono' } },
+          { da: 'Hun hilser altid på naboerne.', task: '___ sempre i vicini.', answers: ['saluta'], explain: 'Verbet følger lei (hun), som er underforstået → saluta. Naboerne bliver hilst på, så dem følger verbet ikke. Salutare har ingen præposition: saluto i vicini.', conj: { tense: 'presente', person: 2, forms: 'saluto, saluti, saluta, salutiamo, salutate, salutano' } },
         ],
       },
       {
@@ -173,8 +185,8 @@ export const STORIES: Story[] = [
           { da: 'Mødet begynder klokken ti.', task: 'La ___ comincia alle dieci.', answers: ['riunione'] },
           { da: 'Min chef er meget venlig.', task: 'Il mio ___ è molto gentile.', answers: ['capo'] },
           { da: 'Telefonen ligger på skrivebordet.', task: 'Il telefono è sulla ___.', answers: ['scrivania'] },
-          { da: 'Min søn er genert over for fremmede.', task: 'Mio figlio è ___ con gli sconosciuti.', answers: ['timido'] },
-          { da: 'Vi må skynde os, filmen begynder nu.', task: 'Dobbiamo ___, il film comincia adesso.', answers: ['sbrigarci'] },
+          { da: 'Min søn er genert over for fremmede.', task: 'Mio figlio è ___ con gli sconosciuti.', answers: ['timido'], explain: 'Ordet bøjes efter mio figlio, som er hankøn ental → timido. Om en datter: mia figlia è timida.' },
+          { da: 'Vi må skynde os, filmen begynder nu.', task: 'Dobbiamo ___, il film comincia adesso.', answers: ['sbrigarci'], explain: 'Efter dobbiamo (vi må) står verbet i grundform. Det refleksive pronomen passer til «vi» → ci, og det hæftes på: sbrigare + ci → sbrigarci.', conj: { tense: 'presente', forms: 'mi sbrigo, ti sbrighi, si sbriga, ci sbrighiamo, vi sbrigate, si sbrigano' } },
         ],
       },
       {
@@ -226,8 +238,8 @@ export const STORIES: Story[] = [
           { da: 'Hvornår har du fødselsdag?', task: 'Quando è il tuo ___?', answers: ['compleanno'] },
           { da: 'Min mor bager en æblekage.', task: 'Mia madre fa una ___ di mele.', answers: ['torta'] },
           { da: 'Jeg har købt en gave til Luca.', task: 'Ho comprato un ___ per Luca.', answers: ['regalo'] },
-          { da: 'Vi fejrer jul hos min bror.', task: '___ il Natale da mio fratello.', answers: ['festeggiamo'] },
-          { da: 'Jeg takker dig for hjælpen.', task: 'Ti ___ per l’aiuto.', answers: ['ringrazio'] },
+          { da: 'Vi fejrer jul hos min bror.', task: '___ il Natale da mio fratello.', answers: ['festeggiamo'], explain: 'Verbet følger noi (vi), som er underforstået → festeggiamo. Stammen ender på i (festeggi-), så der kommer ikke et i mere foran -iamo.', conj: { tense: 'presente', person: 3, forms: 'festeggio, festeggi, festeggia, festeggiamo, festeggiate, festeggiano' } },
+          { da: 'Jeg takker dig for hjælpen.', task: 'Ti ___ per l’aiuto.', answers: ['ringrazio'], explain: 'Verbet følger io, ikke ti. Subjektet er io (jeg), som er underforstået: (io) ti ringrazio. Ti er «dig» i akkusativ, altså den, der bliver takket. Ringrazi ville betyde, at «du» takker.', conj: { tense: 'presente', person: 0, forms: 'ringrazio, ringrazi, ringrazia, ringraziamo, ringraziate, ringraziano' } },
           { da: 'Der er ti lys på kagen.', task: 'Ci sono dieci ___ sulla torta.', answers: ['candele'] },
         ],
       },
@@ -293,8 +305,8 @@ export const STORIES: Story[] = [
         ],
         exercises: [
           { da: 'Han lagde pengene i en kuvert.', task: 'Ha messo i soldi in una ___.', answers: ['busta'] },
-          { da: 'I bjergene er der mange forladte landsbyer.', task: 'In montagna ci sono molti paesi ___.', answers: ['abbandonati'] },
-          { da: 'I går aftes ringede en fremmed mand på døren.', task: 'Ieri sera un uomo ___ ha suonato alla porta.', answers: ['sconosciuto'] },
+          { da: 'I bjergene er der mange forladte landsbyer.', task: 'In montagna ci sono molti paesi ___.', answers: ['abbandonati'], explain: 'Ordet bøjes efter paesi, som er hankøn flertal → abbandonati.' },
+          { da: 'I går aftes ringede en fremmed mand på døren.', task: 'Ieri sera un uomo ___ ha suonato alla porta.', answers: ['sconosciuto'], explain: 'Ordet bøjes efter un uomo, som er hankøn ental → sconosciuto.' },
           { da: 'Ejeren af restauranten hedder Gino.', task: 'Il ___ del ristorante si chiama Gino.', answers: ['proprietario'] },
           { da: 'Pludselig begyndte det at regne.', task: '___ ha cominciato a piovere.', answers: ["all'improvviso"] },
           { da: 'Husk at lukke lågen, når du går.', task: 'Ricordati di chiudere il ___ quando esci.', answers: ['cancello'] },
@@ -352,11 +364,11 @@ export const STORIES: Story[] = [
           { q: 'Hvor finder Giulia dagbogen?', a: 'På loftet, i en metalæske under et løst gulvbræt.' },
         ],
         exercises: [
-          { da: 'Jeg stoler ikke på ham.', task: 'Non mi ___ di lui.', answers: ['fido'] },
-          { da: 'Hvor har du gemt nøglerne?', task: 'Dove hai ___ le chiavi?', answers: ['nascosto'] },
+          { da: 'Jeg stoler ikke på ham.', task: 'Non mi ___ di lui.', answers: ['fido'], explain: 'Verbet følger io (jeg), som er underforstået → fido, og det refleksive pronomen er mi: (io) non mi fido. Den, man stoler på, står med di.', conj: { tense: 'presente', person: 0, forms: 'mi fido, ti fidi, si fida, ci fidiamo, vi fidate, si fidano' } },
+          { da: 'Hvor har du gemt nøglerne?', task: 'Dove hai ___ le chiavi?', answers: ['nascosto'], explain: 'Efter hai står participiet, og det er uregelmæssigt: nascondere → nascosto. Med avere bøjes det ikke efter le chiavi, når de står bagefter.', conj: { tense: 'passato', person: 1, forms: 'ho nascosto, hai nascosto, ha nascosto, abbiamo nascosto, avete nascosto, hanno nascosto' } },
           { da: 'Som barn skrev jeg dagbog hver aften.', task: 'Da piccola scrivevo il ___ ogni sera.', answers: ['diario'] },
           { da: 'De gamle møbler står på loftet.', task: 'I vecchi mobili sono in ___.', answers: ['soffitta'] },
-          { da: 'Hunden kom langsomt hen til os.', task: 'Il cane si è ___ a noi piano piano.', answers: ['avvicinato'] },
+          { da: 'Hunden kom langsomt hen til os.', task: 'Il cane si è ___ a noi piano piano.', answers: ['avvicinato'], explain: 'Refleksive verber tager essere, så participiet bøjes efter subjektet. Il cane er hankøn ental → avvicinato.', conj: { tense: 'passato', person: 2, forms: 'mi sono avvicinato/a, ti sei avvicinato/a, si è avvicinato/a, ci siamo avvicinati/e, vi siete avvicinati/e, si sono avvicinati/e' } },
           { da: 'Jeg er i tvivl: skal jeg tage toget eller bilen?', task: 'Ho un ___: prendo il treno o la macchina?', answers: ['dubbio'] },
         ],
       },
@@ -412,9 +424,9 @@ export const STORIES: Story[] = [
           { q: 'Hvor var maleriet?', a: 'I klokketårnet, bag den gamle klokke.' },
         ],
         exercises: [
-          { da: 'Tyven har tilstået alt.', task: 'Il ladro ha ___ tutto.', answers: ['confessato'] },
+          { da: 'Tyven har tilstået alt.', task: 'Il ladro ha ___ tutto.', answers: ['confessato'], explain: 'Efter ha står participiet: confessare → confessato. Med avere ændrer det sig ikke efter subjektet.', conj: { tense: 'passato', person: 2, forms: 'ho confessato, hai confessato, ha confessato, abbiamo confessato, avete confessato, hanno confessato' } },
           { da: 'Det er ikke din skyld.', task: 'Non è ___ tua.', answers: ['colpa'] },
-          { da: 'Kan du tilgive mig?', task: 'Mi puoi ___?', answers: ['perdonare'] },
+          { da: 'Kan du tilgive mig?', task: 'Mi puoi ___?', answers: ['perdonare'], explain: 'Efter puoi (kan du) står verbet i grundform: perdonare. Mi er «mig», den, der bliver tilgivet. Mi kan også hæftes på: puoi perdonarmi?', conj: { tense: 'presente', forms: 'perdono, perdoni, perdona, perdoniamo, perdonate, perdonano' } },
           { da: 'Politiet har ingen beviser.', task: 'La polizia non ha ___.', answers: ['prove'] },
           { da: 'Der hænger et gammelt maleri i stuen.', task: 'In salotto c’è un vecchio ___.', answers: ['quadro'] },
           { da: 'Sikke en lettelse! Eksamen gik godt.', task: 'Che ___! L’esame è andato bene.', answers: ['sollievo'] },

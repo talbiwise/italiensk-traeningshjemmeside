@@ -68,9 +68,9 @@ export const PALERMO: Story = {
         { da: 'Pesten er en meget alvorlig sygdom.', task: 'La ___ è una malattia molto grave.', answers: ['peste'] },
         { da: 'Der er en grotte tæt på stranden.', task: 'C’è una ___ vicino alla spiaggia.', answers: ['grotta'] },
         { da: 'Mælk er godt for knoglerne.', task: 'Il latte fa bene alle ___.', answers: ['ossa'] },
-        { da: 'Min bror er blevet rask efter en uge.', task: 'Mio fratello è ___ dopo una settimana.', answers: ['guarito'] },
+        { da: 'Min bror er blevet rask efter en uge.', task: 'Mio fratello è ___ dopo una settimana.', answers: ['guarito'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Mio fratello er hankøn ental → guarito.', conj: { tense: 'passato', person: 2, forms: 'sono guarito/a, sei guarito/a, è guarito/a, siamo guariti/e, siete guariti/e, sono guariti/e' } },
         { da: 'På lørdag er der fest hos Lucia.', task: 'Sabato c’è una ___ a casa di Lucia.', answers: ['festa'] },
-        { da: 'De har taget vin med til middagen.', task: 'Hanno ___ il vino per la cena.', answers: ['portato'] },
+        { da: 'De har taget vin med til middagen.', task: 'Hanno ___ il vino per la cena.', answers: ['portato'], explain: 'Efter hanno står participiet: portare → portato. Med avere ændrer det sig ikke efter subjektet, selv om «de» er flere.', conj: { tense: 'passato', person: 5, forms: 'ho portato, hai portato, ha portato, abbiamo portato, avete portato, hanno portato' } },
       ],
       facts:
         'Sandt: Rosalia levede som eneboer i grotten på Monte Pellegrino i 1100-tallet og døde der. Pesten kom til Palermo i maj 1624 med et skib fra Tunis. Knoglerne blev fundet på Monte Pellegrino den 15. juli 1624, og i juni 1625 blev de båret gennem byen i procession. Kirken i grotten findes, og Festino fejres stadig hvert år omkring den 14. juli. ' +
@@ -142,11 +142,11 @@ export const PALERMO: Story = {
       ],
       exercises: [
         { da: 'Om lørdagen går vi på markedet.', task: 'Il sabato andiamo al ___.', answers: ['mercato'] },
-        { da: 'Har du købt brødet? (passato prossimo)', task: 'Hai ___ il pane?', answers: ['comprato'] },
-        { da: 'Børnene råber i haven.', task: 'I bambini ___ in giardino.', answers: ['gridano'] },
-        { da: 'Min søster er blevet rask. (passato prossimo)', task: 'Mia sorella è ___.', answers: ['guarita'] },
+        { da: 'Har du købt brødet? (passato prossimo)', task: 'Hai ___ il pane?', answers: ['comprato'], explain: 'Efter hai står participiet: comprare → comprato. Med avere ændrer det sig ikke efter subjektet.', conj: { tense: 'passato', person: 1, forms: 'ho comprato, hai comprato, ha comprato, abbiamo comprato, avete comprato, hanno comprato' } },
+        { da: 'Børnene råber i haven.', task: 'I bambini ___ in giardino.', answers: ['gridano'], explain: 'Subjektet er børnene, altså «de» → gridano.', conj: { tense: 'presente', person: 5, forms: 'grido, gridi, grida, gridiamo, gridate, gridano' } },
+        { da: 'Min søster er blevet rask. (passato prossimo)', task: 'Mia sorella è ___.', answers: ['guarita'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Mia sorella er hunkøn ental → guarita.', conj: { tense: 'passato', person: 2, forms: 'sono guarito/a, sei guarito/a, è guarito/a, siamo guariti/e, siete guariti/e, sono guariti/e' } },
         { da: 'Festen begynder klokken otte.', task: 'La ___ comincia alle otto.', answers: ['festa'] },
-        { da: 'I morgen tager jeg kagen med.', task: 'Domani ___ la torta.', answers: ['porto'] },
+        { da: 'I morgen tager jeg kagen med.', task: 'Domani ___ la torta.', answers: ['porto'], explain: 'Verbet følger io (jeg), som er underforstået → porto. Italiensk kan bruge presente om i morgen, ligesom dansk: domani porto la torta.', conj: { tense: 'presente', person: 0, forms: 'porto, porti, porta, portiamo, portate, portano' } },
       ],
       facts:
         'Sandt: Ballarò er Palermos ældste og største marked og ligger i kvarteret Albergheria. Araberne erobrede Sicilien fra 827 (Palermo i 831) og regerede, til normannerne tog Palermo i 1072. Sælgernes råb hedder abbanniate (af det sicilianske abbanniari, at råbe ud). Pane e panelle (brød med friturestegte kikærtekager) er typisk gademad på markedet. ' +
@@ -214,9 +214,9 @@ export const PALERMO: Story = {
         { da: 'I aften går vi i teatret.', task: 'Stasera andiamo a ___.', answers: ['teatro'] },
         { da: 'Nonnen bor i et kloster.', task: 'La ___ vive in un convento.', answers: ['suora'] },
         { da: 'Barnet sidder på det første trin.', task: 'Il bambino è seduto sul primo ___.', answers: ['gradino'] },
-        { da: 'Min far er faldet på gaden. (passato prossimo)', task: 'Mio padre è ___ per strada.', answers: ['caduto'] },
-        { da: 'Har du åbnet vinduet? (passato prossimo)', task: 'Hai ___ la finestra?', answers: ['aperto'] },
-        { da: 'Hvem har råbt? (passato prossimo)', task: 'Chi ha ___?', answers: ['gridato'] },
+        { da: 'Min far er faldet på gaden. (passato prossimo)', task: 'Mio padre è ___ per strada.', answers: ['caduto'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Mio padre er hankøn ental → caduto.', conj: { tense: 'passato', person: 2, forms: 'sono caduto/a, sei caduto/a, è caduto/a, siamo caduti/e, siete caduti/e, sono caduti/e' } },
+        { da: 'Har du åbnet vinduet? (passato prossimo)', task: 'Hai ___ la finestra?', answers: ['aperto'], explain: 'Efter hai står participiet, og det er uregelmæssigt: aprire → aperto. Med avere bøjes det ikke efter la finestra, når den står bagefter.', conj: { tense: 'passato', person: 1, forms: 'ho aperto, hai aperto, ha aperto, abbiamo aperto, avete aperto, hanno aperto' } },
+        { da: 'Hvem har råbt? (passato prossimo)', task: 'Chi ha ___?', answers: ['gridato'], explain: 'Efter ha står participiet: gridare → gridato. Chi (hvem) tager 3. person ental: chi ha.', conj: { tense: 'passato', person: 2, forms: 'ho gridato, hai gridato, ha gridato, abbiamo gridato, avete gridato, hanno gridato' } },
       ],
       facts:
         'Sandt: Grundstenen til Teatro Massimo blev lagt i januar 1875, efter at kirker og klostre på stedet var revet ned. Teatret åbnede den 16. maj 1897 med Verdis «Falstaff». Det er Italiens største operahus, og ved trappen står to bronzeløver. Det lukkede i 1974 og åbnede igen den 12. maj 1997 med en koncert. ' +
