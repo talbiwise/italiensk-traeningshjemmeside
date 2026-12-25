@@ -1,0 +1,33 @@
+import type { Hint } from '../lib/hint'
+
+/** Hjælp til netop det spørgsmål, vist under opgaven, mens man svarer. */
+export function HintBox({ hint, onMore }: { hint: Hint; onMore?: () => void }) {
+  return (
+    <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
+      <p><strong>{hint.title}</strong></p>
+      {hint.short && <p>{hint.short}</p>}
+      {hint.steps && <ol className="plain">{hint.steps.map((s) => <li key={s}>{s}</li>)}</ol>}
+      {hint.choices && (
+        <dl>
+          {hint.choices.map((c) => (
+            <div key={c.word}>
+              <dt lang="it">{c.word}</dt>
+              <dd>{c.when}{c.example && <><span className="ex" lang="it">{c.example[0]}</span><span className="muted small">{c.example[1]}</span></>}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {hint.table && (
+        <div className="table-wrap">
+          <table className="forms">
+            <thead><tr>{hint.table.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+            <tbody>{hint.table.rows.map((r) => <tr key={r.join('|')}>{r.map((c, i) => <td key={i} className={i === 0 ? 'muted' : ''}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      {hint.notes?.map((n) => <p key={n} className="small">{n}</p>)}
+      {hint.letters && <details><summary>Vis de første bogstaver</summary><p lang="it">{hint.letters}</p></details>}
+      {onMore && <button type="button" className="link small" onClick={onMore}>Åbn hele hjælpesiden</button>}
+    </div>
+  )
+}

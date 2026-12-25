@@ -6,7 +6,7 @@ import { READING_RULES } from '../data/stories'
 import { RESCUE_PHRASES, TALK_RULES } from '../data/dialogues'
 import { ARTICULATED_TABLE } from '../data/prepositions'
 import {
-  COMPOUND_RULES, EXTRA_DI, HEAVY_PREPS, LIGHT_HEAVY, PREP_CHOICE, PREP_INTRO, PREP_PAIRS, PREP_PHRASES, PREP_ROLES, PREP_SHORT, REPEAT_RULES, type Phrase,
+  COMPOUND_RULES, DOUBLE_PREP, EXTRA_DI, HEAVY_PREPS, LIGHT_HEAVY, PREP_CHOICE, PREP_INTRO, PREP_PAIRS, PREP_PHRASES, PREP_ROLES, PREP_SHORT, REPEAT_RULES, type Phrase,
 } from '../data/prepositionGuide'
 import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS, THING_TABLE } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
@@ -451,6 +451,7 @@ function Praepositioner({ focus }: { focus?: string }) {
     <>
       <div className="jump">
         {PREP_EXAMPLES.map((e) => <button key={e.prep} className="link" onClick={() => jump(prepId(e.prep))}>{e.prep}</button>)}
+        <button className="link" onClick={() => jump('prep-doppie')}>To i træk</button>
         <button className="link" onClick={() => jump('prep-par')}>Ligner hinanden</button>
         <button className="link" onClick={() => jump('prep-tunge')}>Tunge præpositioner</button>
       </div>
@@ -489,6 +490,24 @@ function Praepositioner({ focus }: { focus?: string }) {
         </More>
       </section>
       {PREP_EXAMPLES.map((e) => <PrepSection key={e.prep} prep={e.prep} rows={e.rows} focus={!!focus && prepId(focus) === prepId(e.prep)} />)}
+      <section id="prep-doppie" className={`card ref-section ${focus === 'doppie' ? 'focus' : ''}`}>
+        <h2>To præpositioner i træk</h2>
+        <Lesson short={DOUBLE_PREP.short} steps={DOUBLE_PREP.steps} />
+        <div className="table-wrap">
+          <table className="ref-table phrase-table">
+            <thead><tr><th>Med di: me, te, lui …</th><th>Uden di: navn eller ting</th></tr></thead>
+            <tbody>
+              {EXTRA_DI.map(([a, b]) => (
+                <tr key={a[0]}>
+                  <td><span lang="it">{a[0]}</span><br /><span className="muted small">{a[1]}</span></td>
+                  <td><span lang="it">{b[0]}</span><br /><span className="muted small">{b[1]}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {DOUBLE_PREP.notes.map((n) => <p key={n}>{n}</p>)}
+      </section>
       <section id="prep-par" className="card ref-section">
         <h2>Ligner hinanden</h2>
         {PREP_PAIRS.map((p) => (
@@ -524,10 +543,8 @@ function Praepositioner({ focus }: { focus?: string }) {
             </div>
           </div>
         ))}
-        <More title="Mere om a, di og da efter tunge præpositioner">
-          <ul className="plain">{COMPOUND_RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-          {EXTRA_DI.map((pair) => <PhraseTable key={pair[0][0]} rows={pair} head="Eksempel" />)}
-        </More>
+        {COMPOUND_RULES.map((r) => <p key={r}>{r}</p>)}
+        <p><button className="link" onClick={() => jump('prep-doppie')}>Se «To præpositioner i træk»</button></p>
       </section>
     </>
   )

@@ -1,5 +1,5 @@
 import { pronounHelpSub } from './data/pronounUses'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { reloadIfNewer } from './lib/update'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
@@ -93,10 +93,25 @@ function Main({ store, email }: { store: Store; email?: string }) {
   // Forklaringen lægger sig oven på den aktuelle visning, så en igangværende runde ikke går tabt.
   const [explain, setExplain] = useState<{ area: Area; tense?: Tense; prep?: string } | null>(null)
 
-  function explainItem(item: Item) {
+  // Øvelsen på skærmen, så «Hjælp» i toppen også åbner det rigtige sted.
+  const current = useRef<{ item: Item; answered: boolean } | null>(null)
+  const onCurrent = useCallback((item: Item | undefined, answered: boolean) => { current.current = item ? { item, answered } : null }, [])
+
+  function explainItem(item: Item, at: 'answer' | 'area' | 'double' = 'answer') {
+    if (at === 'double') return setExplain({ area: 'preposizioni', prep: 'doppie' })
     // Ved et bøjet verbum i en læseøvelse er det verbesiden med den rigtige tid, der hjælper.
     if (item.kind === 'gap' && item.conj) return setExplain({ area: 'verbi', tense: item.conj.tense })
+    // Før svaret åbnes området øverst: afsnittet ville afsløre præpositionen eller kasus.
+    if (at === 'area' && item.area !== 'verbi') return setExplain({ area: item.area })
     setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
+  }
+
+  function openHelp() {
+    const c = current.current
+    if (view.name === 'practice' && c) return explainItem(c.item, c.answered ? 'answer' : 'area')
+    if (view.name === 'talk') return setExplain({ area: 'dialoghi' })
+    if (view.name === 'reading') return setExplain({ area: 'letture' })
+    setExplain({ area: 'verbi', tense: view.name === 'tense' ? view.tense : undefined })
   }
 
   useEffect(() => {
@@ -177,7 +192,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
       <header>
         <button className="logo link" onClick={() => setView({ name: 'home' })}><Tube tone="done" className="logo-tube" />Rigatonny</button>
         <nav>
-          <button className="link" onClick={() => setExplain({ area: 'verbi', tense: view.name === 'tense' ? view.tense : undefined })}>Hjælp</button>
+          <button className="link" onClick={openHelp}>Hjælp</button>
           <button className="link" onClick={() => setView({ name: 'stats' })}>Svære øvelser</button>
         </nav>
       </header>
@@ -253,6 +268,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
           record={!view.warmup}
           onDone={view.warmup ? () => markIntroduced(view.warmup!) : undefined}
           onExplain={explainItem}
+          onCurrent={onCurrent}
           endNote={view.mixed ? MIXED_NOTE : view.warmup ? 'Tiden er nu med i de blandede sætningsøvelser.' : undefined}
         />
       )}

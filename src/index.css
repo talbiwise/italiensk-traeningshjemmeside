@@ -301,3 +301,19 @@ footer .link { flex-shrink: 0; }
 .words { margin: 0.6rem 0 0; }
 .words dt { font-weight: 600; margin-top: 0.6rem; }
 .words dd { margin: 0; }
+
+/* Hjælp til spørgsmålet, før man svarer */
+.hint-toggle { display: block; margin: -10px 0 6px; }
+.hint { color: var(--text); background: var(--card); border-radius: 22px; padding: 16px 18px; margin: 0 0 14px; }
+.hint p { margin: 0 0 10px; }
+.hint ol.plain { margin: 0 0 10px; padding-left: 1.2rem; }
+.hint ol.plain li { margin: 0 0 6px; }
+.hint dl { margin: 0 0 10px; }
+.hint dl > div { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.hint dt { flex: 0 0 3.4rem; font-weight: 700; color: var(--accent); }
+.hint dd { margin: 0; }
+.hint dd .ex { font-style: italic; }
+.hint dd .ex, .hint dd .muted { display: block; margin-top: 2px; }
+.hint .forms th, .hint .forms td { padding-left: 0; padding-right: 6px; }
+.hint .forms { width: 100%; font-size: .92rem; }
+.hint summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
