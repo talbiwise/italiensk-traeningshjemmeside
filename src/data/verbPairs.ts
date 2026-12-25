@@ -1,9 +1,11 @@
-// To verber med (næsten) samme betydning, der styrer forskelligt. Vises under svaret, så forskellen er til at se.
+// To verber med (næsten) samme betydning, der styrer forskelligt, og da over for tra om tid.
+// Vises under svaret, også når det er rigtigt, så forskellen er til at se.
 // `ids` er øvelsernes fulde id'er. Testet: øvelserne findes, og en øvelse har højst ét par.
 
 export interface VerbPairSide {
+  /** Verbet eller præpositionen. */
   verb: string
-  /** Hvad verbet kræver, fx «a + person: dativ». */
+  /** Hvad verbet kræver, fx «a + person: dativ», eller hvornår præpositionen bruges. */
   takes: string
   /** Italiensk og dansk: først med navneord, derefter eventuelt med pronomen. */
   examples: [string, string][]
@@ -12,7 +14,7 @@ export interface VerbPairSide {
 export interface VerbPair {
   title: string
   intro: string
-  sides: [VerbPairSide, VerbPairSide]
+  sides: [VerbPairSide, VerbPairSide, VerbPairSide?]
   tip?: string
   ids: string
 }
@@ -54,6 +56,27 @@ export const VERB_PAIRS: VerbPair[] = [
       { verb: 'provare', takes: 'a + grundform', examples: [['Provo a dormire.', 'Jeg prøver at sove.']] },
     ],
     ids: 'pp:di15',
+  },
+  {
+    title: 'Da eller tra om tid?',
+    intro: 'Spørg dig selv: Er det hele perioden, eller er det ét tidspunkt et sted i den?',
+    sides: [
+      { verb: 'da … a', takes: 'hele perioden, fra start til slut', examples: [['Il mercato è aperto dalle sette alle due.', 'Markedet har åbent fra syv til to (hele tiden).']] },
+      { verb: 'tra … e', takes: 'ét tidspunkt et sted imellem', examples: [['Passo al mercato tra le sette e le due.', 'Jeg kigger forbi markedet engang mellem syv og to.']] },
+    ],
+    tip: 'Kig på ordet, der binder de to tider sammen: a, al eller alle («til») hører til da, og e («og») hører til tra. Nævnes kun starten, bruges da: aperto dalle sette. Fra betyder det samme som tra.',
+    ids: 'pp:da22 pp:da39 pp:da43 pp:da44 pp:da45 pp:da46 pp:da47 pp:da48 pp:da49 pp:da50 pp:t4 pp:t21 pp:t22',
+  },
+  {
+    title: 'Da, tra eller per om tid?',
+    intro: 'Spørg dig selv: Er det i gang endnu, sker det først senere, eller er det hele varigheden?',
+    sides: [
+      { verb: 'da', takes: 'det begyndte før og er i gang endnu («i» eller «siden»)', examples: [['Lavoro qui da un mese.', 'Jeg har arbejdet her i en måned (og gør det stadig).']] },
+      { verb: 'tra', takes: 'det sker først senere («om»)', examples: [['Comincio a lavorare tra un mese.', 'Jeg begynder at arbejde om en måned.']] },
+      { verb: 'per', takes: 'hvor længe det varede eller skal vare («i»)', examples: [['Ho lavorato lì per un mese.', 'Jeg arbejdede der i en måned (det er slut).']] },
+    ],
+    tip: 'Da ser tilbage til begyndelsen, og tra ser frem fra nu. Fra betyder det samme som tra.',
+    ids: 'pp:da3 pp:da12 pp:da13 pp:da26 pp:da27 pp:da28 pp:t1 pp:t2 pp:t8 pp:t12 pp:t14 pp:t16 pp:p3 pp:p10 pp:p21 pp:p31 dl:farmacia:1',
   },
 ]
 

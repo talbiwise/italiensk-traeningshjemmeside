@@ -126,6 +126,18 @@ describe('verbumpar', () => {
     for (const id of ids) expect(items.has(id), id).toBe(true)
     expect(new Set(ids).size).toBe(ids.length)
   })
+  it('alle øvelser med da, tra eller per om tid forklarer forskellen', () => {
+    const shown = new Map(VERB_PAIRS.flatMap((p) => p.ids.split(' ').map((id) => [id, p.title] as const)))
+    const N = '(?:un[ao]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|quanto|\\d+)'
+    const time = new RegExp(`___ ?(?:${N}[ ’]?(?:minut|or[ae]|giorn|settiman|mes|ann|tempo)|mezz’ora|poco|domani|mezzogiorno|lunedì a |marzo|(?:una|sette|otto|cinque|dieci) (?:alle|e le)|sette\\.|\\d+)`)
+    let n = 0
+    for (const i of ITEMS) {
+      if (i.kind !== 'gap' || !/^(?:da|dal|dalle|dall'|tra|fra|per)(?: |$)/.test(i.display) || !time.test(i.task)) continue
+      n++
+      expect(shown.get(i.id), `${i.id} ${i.task}`).toMatch(/om tid\?$/)
+    }
+    expect(n).toBe([...shown.values()].filter((x) => x.endsWith('om tid?')).length)
+  })
   it('alle øvelser med telefonare, og med chiamare om at ringe til nogen, viser forskellen', () => {
     const shown = new Set(VERB_PAIRS[0].ids.split(' '))
     for (const i of ITEMS) {
