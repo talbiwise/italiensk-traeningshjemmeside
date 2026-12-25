@@ -138,7 +138,8 @@ og skriv princippet her, hvis det er nyt.
 12. **Er noget af svaret rigtigt, skal det ses med det samme.** `src/lib/partial.ts` deler svaret op: grønt på det rigtige, rødt på resten,
    og øverst i svaret «✓ Rigtigt: præpositionen di» og «✗ Ret: artiklen la mangler». Det gælder alle områder. Øvelsen tæller stadig som forkert, så den kommer igen.
 13. **«Mellem» om tid kan være to ting.** Hele perioden fra start til slut er da … a (dalle otto alle dodici), et tidspunkt et sted imellem er tra … e
-   (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes.
+   (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes. Alle svar om perioder og tidsrum forklarer da over for tra, også når svaret er
+   rigtigt: boksene «Da eller tra om tid?» og «Da, tra eller per om tid?» i `src/data/verbPairs.ts`. Nye øvelser om tid skal have deres id dér (testet).
 
 ## Hjælpesider (altid tilgængelige)
 

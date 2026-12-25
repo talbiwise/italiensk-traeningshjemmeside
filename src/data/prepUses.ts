@@ -154,7 +154,7 @@ export const PREP_USES: PrepUse[] = [
   },
   {
     rule: 'En periode fra start til slut: da … a. Det gælder også, når dansk siger «mellem» om hele tidsrummet.', ids: 'da22 da43 da44 da45 da46 da47 da48 da49 da50',
-    examples: [['La banca è aperta dalle nove all’una.', 'Banken har åbent fra ni til et.'], ['Dormo da mezzanotte alle sette.', 'Jeg sover fra midnat til klokken syv.'], ['Arrivo tra le nove e l’una.', 'Jeg kommer på et tidspunkt mellem ni og et (tra … e).']],
+    examples: [['La banca è aperta dalle nove all’una.', 'Banken har åbent fra ni til et.'], ['Dormo da mezzanotte alle sette.', 'Jeg sover fra midnat til klokken syv.']],
   },
   {
     rule: '«Fra» et tidspunkt eller sted hedder da, og «til» hedder a.', ids: 'da30 da39',
@@ -240,8 +240,8 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Il cane è tra le due sedie.', 'Hunden er mellem de to stole.'], ['La banca è tra il bar e la chiesa.', 'Banken ligger mellem baren og kirken.']],
   },
   {
-    rule: 'Et tidspunkt et sted imellem: tra … e. Hele perioden fra start til slut hedder da … a.', ids: 't4 t21 t22',
-    examples: [['Ti chiamo tra le due e le tre.', 'Jeg ringer til dig engang mellem to og tre.'], ['Lavoro dalle due alle tre.', 'Jeg arbejder fra to til tre (da … a).']],
+    rule: 'Et tidspunkt et sted imellem: tra … e.', ids: 't4 t21 t22',
+    examples: [['Ti chiamo tra le due e le tre.', 'Jeg ringer til dig engang mellem to og tre.'], ['Il treno arriva tra mezzogiorno e l’una.', 'Toget ankommer engang mellem tolv og et.']],
   },
   { rule: 'Blandt flere personer eller ting: tra eller fra.', ids: 't5 t6 t9 t15 t20', examples: [['Tra i miei amici c’è un medico.', 'Blandt mine venner er der en læge.'], ['Scelgo tra molti colori.', 'Jeg vælger mellem mange farver.']] },
   { rule: 'Indbyrdes hedder tra noi, tra voi, tra loro. Man kan sætte et ekstra di ind: tra di noi.', ids: 't7 t11', examples: [['Si aiutano tra loro.', 'De hjælper hinanden.'], ['Parlano danese tra di loro.', 'De taler dansk med hinanden.']] },

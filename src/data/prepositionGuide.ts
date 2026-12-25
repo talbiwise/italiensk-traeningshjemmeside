@@ -133,6 +133,10 @@ export const PREP_PAIRS: { note: string; rows: Phrase[] }[] = [
     note: 'Da … a er hele perioden fra start til slut. Tra … e er et tidspunkt et sted imellem.',
     rows: [['Lavoro dalle otto alle dodici.', 'Jeg arbejder fra otte til tolv.'], ['Arrivo tra le otto e le dodici.', 'Jeg kommer engang mellem otte og tolv.']],
   },
+  {
+    note: 'Da: det er i gang endnu. Tra: det sker først senere. Per: hele varigheden.',
+    rows: [['Studio da un’ora.', 'Jeg har læst i en time (og læser stadig).'], ['Studio tra un’ora.', 'Jeg læser om en time.'], ['Ho studiato per un’ora.', 'Jeg læste i en time (det er slut).']],
+  },
   { note: 'Partire tager altid per om målet.', rows: [['Vado a Roma.', 'Jeg tager til Rom.'], ['Parto per Roma.', 'Jeg rejser til Rom.']] },
 ]
 

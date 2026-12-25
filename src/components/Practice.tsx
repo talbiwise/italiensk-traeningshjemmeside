@@ -143,7 +143,7 @@ function PairBox({ pair }: { pair: VerbPair }) {
   return (
     <div className="prep-more prep-use">
       <p><strong>{pair.title}</strong> {pair.intro}</p>
-      {pair.sides.map((s) => (
+      {pair.sides.map((s) => s && (
         <div key={s.verb}>
           <p><strong lang="it">{s.verb}</strong>: {s.takes}</p>
           <ul>
