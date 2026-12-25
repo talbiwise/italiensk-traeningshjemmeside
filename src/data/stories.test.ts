@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHAPTERS, STORIES } from './stories'
+import { CHAPTERS, chaptersAt, STORIES } from './stories'
 import { conjForms, wrongPerson } from '../lib/conjugation'
 import { STORY_PHOTOS, storyPhotoSrc } from './storyPhotos'
 
@@ -79,6 +79,16 @@ describe('noveller', () => {
       expect(c.date, c.id).toBe(c.id.slice('palermo-'.length, 'palermo-ÅÅÅÅ-MM-DD'.length))
       expect(c.facts, c.id).toBeTruthy()
       expect(c.sources?.length, c.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('A2/B1-valget gælder også de enkelte Palermo-kapitler', () => {
+    for (const s of STORIES) {
+      const a2 = chaptersAt(s, 'A2')
+      const b1 = chaptersAt(s, 'B1')
+      expect(a2.length + b1.length, s.id).toBe(s.chapters.length)
+      expect(a2.every((c) => (c.level ?? s.level) === 'A2'), s.id).toBe(true)
+      expect(b1.every((c) => (c.level ?? s.level) === 'B1'), s.id).toBe(true)
     }
   })
 

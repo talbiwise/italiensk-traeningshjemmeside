@@ -226,7 +226,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - **Emner:** en blanding af byens historie, seværdigheder og dagligdag (brugerens ønske 24/12-2026).
 - **Springes over,** hvis det nyeste Palermo-kapitel ikke er læst endnu (ingen `read:`-række), så kapitlerne ikke hober sig op.
 - **Niveau:** start på A2. Gå mod B1, når svarene viser det (fx mindst ca. 80 % rigtige de seneste dage og de forrige
-  Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`).
+  Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`), og A2/B1-valget viser kun kapitler på det niveau (`chaptersAt`).
 - **Grammatik:** kun tider, der er introduceret (`intro:<tid>`-rækker); presente er altid tilladt.
   Ord og strukturer, brugeren svarede forkert på dagen før, flettes ind i teksten.
 - **Sandt indhold:** virkelige begivenheder, personer og steder i Palermo, tjekket med websøgning. Personerne, der
@@ -260,6 +260,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
   så browseren ikke viser det gamle. En iPhone beholder det gamle ikon, til siden lægges på hjemmeskærmen igen.
 - Udkastet i Claude Design blev godkendt af brugeren, før det blev bygget.
 
+- Alle felter skal have skrift på mindst 16 px, ellers zoomer iPhone ind ved tryk og bliver der, så siden bliver skåret af i venstre side.
 - iPhones bjælke over tastaturet dækker de nederste ca. 60 px. «Tjek» og «Svar» skal være fri af den: hold øvelsen tæt, og `src/lib/keyboard.ts` ruller resten, når sætningen er lang.
 
 ## Automatisk opdatering
