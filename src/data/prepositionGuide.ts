@@ -105,14 +105,30 @@ export const HEAVY_PREPS: { title: string; rows: [prep: string, da: string, it: 
 
 export const COMPOUND_RULES = [
   'Nogle tunge præpositioner får en let præposition med: davanti a, intorno a, prima di, lontano da. Den lette del smelter sammen med artiklen: davanti al teatro, lontano dal mare.',
-  'Andre får kun et ekstra di foran et personligt pronomen (me, te, lui, noi …). Det gælder contro, dentro, dietro, dopo, presso, senza, sopra, sotto og su. Tra og fra kan også få det: tra di noi.',
 ]
+
+/** «Su di te»: hvorfor der nogle gange står to præpositioner. */
+export const DOUBLE_PREP = {
+  short: 'Nogle præpositioner får et ekstra di, når der kommer me, te, lui, lei, noi, voi eller loro bagefter: conto su di te. Di betyder ikke noget her. Det er den første præposition, der har betydningen.',
+  steps: [
+    'Find den præposition, der har betydningen: «uden» → senza.',
+    'Er det næste ord me, te, lui, lei, noi, voi eller loro? Så sæt di ind: senza di te.',
+    'Er det et navn eller en ting? Så skal der ikke noget di ind: senza Marco.',
+  ],
+  notes: [
+    'Det gælder su, senza, sopra, sotto, dietro, dentro, contro, dopo og presso.',
+    'Efter tra og fra vælger du selv: tra noi og tra di noi er begge rigtige.',
+    'Efter a, da, in, per og con kommer der ikke noget ekstra di: con te, per me, da lui.',
+  ],
+}
 
 /** Med pronomen (di) over for uden: [med di, dansk, uden di, dansk] */
 export const EXTRA_DI: [Phrase, Phrase][] = [
   [['Conto su di te.', 'Jeg regner med dig.'], ['Conto su Marco.', 'Jeg regner med Marco.']],
   [['Non parto senza di te.', 'Jeg rejser ikke uden dig.'], ['Non parto senza passaporto.', 'Jeg rejser ikke uden pas.']],
   [['Abitano sopra di noi.', 'De bor oven over os.'], ['Abitano sopra il bar.', 'De bor oven over baren.']],
+  [['Il cane è dietro di lui.', 'Hunden er bag ham.'], ['Il cane è dietro la porta.', 'Hunden er bag døren.']],
+  [['Arrivo dopo di voi.', 'Jeg kommer efter jer.'], ['Arrivo dopo cena.', 'Jeg kommer efter aftensmaden.']],
 ]
 
 export const REPEAT_RULES = [

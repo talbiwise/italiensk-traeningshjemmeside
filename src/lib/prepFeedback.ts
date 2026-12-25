@@ -66,6 +66,12 @@ function uses(base: string): string | undefined {
   return r?.slice(base.length + 1).trim()
 }
 
+/** Står der to præpositioner i træk foran et pronomen i svaret, fx «su di te»? */
+export function hasDoublePrep(item: Item): boolean {
+  if (!('task' in item)) return false
+  return /(?<!\p{L})(?:su|senza|sopra|sotto|dietro|dentro|contro|dopo|presso|tra|fra) di (?:me|te|lui|lei|noi|voi|loro|sé)(?!\p{L})/iu.test(item.task.replace('___', item.display))
+}
+
 export interface PrepFeedback {
   contraction?: string
   yours?: string

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
-import { acceptedAnswer, prepFeedback } from '../lib/prepFeedback'
+import { acceptedAnswer, hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
@@ -13,6 +13,8 @@ import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
 import { StepTubes } from './Tubes'
+import { HintBox } from './HintBox'
+import { hintFor } from '../lib/hint'
 
 const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"]
 
@@ -29,8 +31,13 @@ interface Props {
   onDone?: () => void
   /** Ekstra tekst på slutskærmen. */
   endNote?: string
-  /** Åbner forklaringen for den aktuelle øvelse uden at afbryde runden. */
-  onExplain?: (item: Item) => void
+  /**
+   * Åbner hjælpesiden for den aktuelle øvelse uden at afbryde runden. `at` er afsnittet:
+   * «answer» = ved svaret, «area» = øverst i området, så svaret ikke afsløres, «double» = to præpositioner i træk.
+   */
+  onExplain?: (item: Item, at: 'answer' | 'area' | 'double') => void
+  /** Fortæller, hvilken øvelse der vises, og om den er besvaret (til «Hjælp» i toppen). */
+  onCurrent?: (item: Item | undefined, answered: boolean) => void
 }
 
 const MAX_RETRIES = 2
@@ -156,13 +163,14 @@ function PairBox({ pair }: { pair: VerbPair }) {
   )
 }
 
-export function Practice({ title, initial, progress, store, onProgress, onExit, record = true, onDone, endNote, onExplain }: Props) {
+export function Practice({ title, initial, progress, store, onProgress, onExit, record = true, onDone, endNote, onExplain, onCurrent }: Props) {
   const [queue, setQueue] = useState<Item[]>(initial)
   const [pos, setPos] = useState(0)
   const [input, setInput] = useState('')
   const [result, setResult] = useState<CheckResult | null>(null)
   const [score, setScore] = useState({ answered: 0, correct: 0 })
   const [saveError, setSaveError] = useState<string | null>(null)
+  const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
 
@@ -171,6 +179,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const partly = item && result ? partlyRight(item, input, result) : undefined
   const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
   const done = pos >= queue.length
+  const answered = result !== null
+  useEffect(() => {
+    onCurrent?.(item, answered)
+    return () => onCurrent?.(undefined, false)
+  }, [item, answered, onCurrent])
 
   const retries = useRef<Record<string, number>>({})
   const doneCalled = useRef(false)
@@ -212,6 +225,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   function next() {
     setResult(null)
     setInput('')
+    setHint(false)
     setPos((p) => p + 1)
   }
 
@@ -252,13 +266,15 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       <div className="practice-head">
         <button className="link" onClick={onExit}>← Stop</button>
         <StepTubes pos={pos} total={queue.length} />
-        {onExplain && <button className="link" onClick={() => onExplain(item)}>Hjælp</button>}
+        {onExplain && <button className="link" onClick={() => (result ? onExplain(item, 'answer') : setHint(true))}>Hjælp</button>}
       </div>
       <p className="muted small practice-title">{title} · {pos + 1} af {queue.length}</p>
 
       <Prompt item={item} given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined} />
 
       {!result && <form onSubmit={submit}>
+        <button type="button" className="link hint-toggle" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælpen' : 'Hjælp til spørgsmålet'}</button>
+        {hint && <HintBox hint={hintFor(item)} onMore={onExplain && (() => onExplain(item, 'area'))} />}
         <input
           ref={inputRef}
           className="answer"
@@ -330,8 +346,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               </div>
             )
           })()}
+          {onExplain && hasDoublePrep(item) && (
+            <p><button className="link" onClick={() => onExplain(item, 'double')}>Se «To præpositioner i træk» på hjælpesiden</button></p>
+          )}
           {onExplain && (!result.correct || item.area === 'preposizioni' || item.area === 'pronomi') && (
-            <p><button className="link" onClick={() => onExplain(item)}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[pronounHelpSub(item)].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
+            <p><button className="link" onClick={() => onExplain(item, 'answer')}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[pronounHelpSub(item)].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
           )}
         </div>
       )}

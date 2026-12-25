@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { DIALOGUE_BY_ID, type Turn } from '../data/dialogues'
 import { StepTubes } from './Tubes'
+import { firstLetters } from '../lib/hint'
 import { checkReply, type ReplyResult } from '../lib/reply'
 
 const VERDICT: Record<ReplyResult, string> = {
@@ -51,6 +52,7 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
   const d = DIALOGUE_BY_ID.get(dialogueId)!
   const [replies, setReplies] = useState<string[]>([])
   const [input, setInput] = useState('')
+  const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
 
@@ -67,6 +69,7 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
     if (!input.trim()) return
     setReplies((r) => [...r, input.trim()])
     setInput('')
+    setHint(false)
   }
 
   return (
@@ -91,6 +94,14 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
       {turn ? (
         <form onSubmit={submit}>
           <p className="cue"><strong>Din tur:</strong> {turn.cue}</p>
+          <button type="button" className="link hint-toggle" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælpen' : 'Hjælp til spørgsmålet'}</button>
+          {hint && (
+            <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
+              <p><strong>Det kan du sige på dansk:</strong> {turn.replyDa}</p>
+              <p className="small">Oversæt det stykke for stykke. Du må gerne sige det kortere eller med andre ord.</p>
+              <details><summary>Vis de første bogstaver</summary><p lang="it">{firstLetters(turn.reply)}</p></details>
+            </div>
+          )}
           <input
             ref={inputRef}
             className="answer reply"

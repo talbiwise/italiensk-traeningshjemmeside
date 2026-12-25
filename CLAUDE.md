@@ -124,7 +124,7 @@ og skriv princippet her, hvis det er nyt.
    («noget, der skal gøres» om da passede også på traslocare).
    Den må heller ikke lave en regel, der er for snæver: su = «om» står ikke kun efter navneord (leggo qualcosa su Palermo). Brug feltet `wrong` til en særlig note, og vis gerne, hvad svaret ville betyde.
 5. **Afslør ikke svaret:** ingen artikel synlig efter hullet, og nævn den kun i svaret.
-6. **Sig, når der er to præpositioner:** conto su di te, men conto su Marco.
+6. **Sig, når der er to præpositioner:** conto su di te, men conto su Marco. Svaret linker til afsnittet «To præpositioner i træk» (`hasDoublePrep`).
 7. **Pronominer:** forklar med akkusativ og dativ.
 8. **Ordvalg:** ét fagord for samme ting i hele appen (testet): «præposition», ikke «forholdsord»; «verbum», ikke «udsagnsord»;
    «grundform», ikke «infinitiv»; «presente» om den italienske tid, ikke «nutid»; navneord, tillægsord, pronomen og bydeform. Brug genitiv (di), dativ (a) og agens (da), når de afgør præpositionen.
@@ -140,6 +140,10 @@ og skriv princippet her, hvis det er nyt.
 13. **«Mellem» om tid kan være to ting.** Hele perioden fra start til slut er da … a (dalle otto alle dodici), et tidspunkt et sted imellem er tra … e
    (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes. Alle svar om perioder og tidsrum forklarer da over for tra, også når svaret er
    rigtigt: boksene «Da eller tra om tid?» og «Da, tra eller per om tid?» i `src/data/verbPairs.ts`. Nye øvelser om tid skal have deres id dér (testet).
+14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Hjælp til spørgsmålet» folder den relevante regel eller sammenligning ud under
+   opgaven (`src/lib/hint.ts`, `HintBox.tsx`), og det skrevne bliver stående. Hjælpen må ikke afsløre svaret: præpositioner vises som et tema med flere
+   muligheder (`src/data/prepThemes.ts`), pronominer med trin og tabel, verber med et andet verbum som mønster, ord og samtaler med de første bogstaver, når man
+   beder om dem. Før svaret åbner hjælpesiden øverst i området, efter svaret ved det rigtige afsnit. En ny brug i `prepUses.ts` skal have et tema (testet).
 
 ## Hjælpesider (altid tilgængelige)
 
