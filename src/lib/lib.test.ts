@@ -152,6 +152,16 @@ describe('præpositioner', () => {
       expect(i.answers.length, i.id).toBeGreaterThan(1)
     }
   })
+  it('skelner mellem da … a (hele perioden) og tra … e (et tidspunkt imellem)', () => {
+    const yours = (id: string, input: string) => prepFeedback(get(`pp:${id}`), input, false).yours
+    expect(yours('da43', 'fra le')).toMatch(/Dansk «fra» hedder da/)
+    expect(yours('da43', 'tra le')).toMatch(/følges af e: tra le otto e le dodici/)
+    expect(yours('da45', 'tra')).toMatch(/tra marzo e maggio/)
+    expect(yours('t4', 'dalle')).toMatch(/starten på en hel periode/)
+    // Den, der står efter hullet, skal passe: a/al/alle efter da, og e efter tra.
+    for (const id of ['da43', 'da44', 'da45', 'da46', 'da48', 'da49', 'da50']) expect((get(`pp:${id}`) as { task: string }).task, id).toMatch(/ (?:a|al|alle) /)
+    for (const id of ['t4', 't21', 't22']) expect((get(`pp:${id}`) as { task: string }).task, id).toMatch(/ e le /)
+  })
   it('tunge præpositioner: godtager varianter og forklarer det, der mangler', () => {
     const h = (id: string, input: string) => prepFeedback(get(`pp:${id}`), input, checkAnswer(get(`pp:${id}`), input).correct)
     for (const a of ['sotto il', 'sotto al']) expect(checkAnswer(get('pp:h3'), a).correct, a).toBe(true)

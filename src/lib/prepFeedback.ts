@@ -139,7 +139,8 @@ function lightFeedback(item: Item, input: string, correct: boolean): PrepFeedbac
     if (gb && gb !== base) {
       const word = g.split(' ')[0]
       const note = joined ? ` (skrives sammen: ${joined})` : gs ? ` (${gs})` : ''
-      const special = 'wrong' in item ? item.wrong?.[gb] : undefined
+      // fra har sin egen note, når den findes: den ligner dansk «fra», men betyder tra.
+      const special = 'wrong' in item ? (item.wrong?.[word] ?? item.wrong?.[gb]) : undefined
       const infinitive = beforeInfinitive(item) ? BEFORE_INFINITIVE[gb] : undefined
       // Præpositionen godtages også her, men i en anden form (con → con il).
       const other = item.answers.find((a) => prepBase(normalize(a)) === gb)
