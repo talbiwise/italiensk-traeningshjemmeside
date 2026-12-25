@@ -1,0 +1,155 @@
+// Palermo-historier på B1, skrevet efter brugerens ønske 26/12-2026. De ligger for sig selv, så den daglige serie i
+// `palermo.ts` ikke påvirkes: dens «nyeste kapitel» og nøgleordene fra gang til gang er uændrede.
+// Kun presente og passato prossimo, da brugeren kun har øvet de tider. Id'er (`b1-palermo-<nr>`) må aldrig ændres.
+import type { Story } from './stories'
+
+export const PALERMO_B1: Story = {
+  id: 'palermo-b1',
+  level: 'B1',
+  title: 'Storie di Palermo',
+  intro: 'Sofie og Pietro igen, nu med længere sætninger. Virkelige steder og virkelig historie, i presente og passato prossimo.',
+  chapters: [
+    {
+      id: 'b1-palermo-1',
+      title: 'Il sogno del re',
+      photos: [{ key: 'monreale-udsigt', after: 2 }, { key: 'monreale-apsis', after: 7 }, { key: 'monreale-kloster', after: 8 }],
+      paragraphs: [
+        'Sabato mattina Sofie aspetta l’autobus per Monreale insieme a Marta, la collega che le ha parlato per la prima volta della grotta di santa Rosalia. È venuto anche Pietro, che conosce Monreale da sempre. «Durante il viaggio vi racconto una storia», promette. Ma appena l’autobus parte, si addormenta.',
+        'Quando arrivano, Marta lo sveglia piano. «Non mi sono addormentato», dice lui. «Ho solo chiuso gli occhi per pensare meglio.» Dalla terrazza vicino al Duomo guardano la valle: sotto di loro ci sono case, giardini e qualche albero di limoni, e in fondo, davanti al mare, c’è Palermo.',
+        '«Allora, questa storia?» chiede Sofie. Pietro si siede su un muretto e comincia. «Secondo la leggenda, un giorno il giovane re Guglielmo II è venuto qui a caccia. Dopo molte ore si è fermato sotto un albero di carrubo, perché il caldo lo ha stancato, e si è addormentato. Nel sogno ha visto la Madonna, che gli ha detto: “Sotto questo albero tuo padre ha nascosto un tesoro. Scava, prendi l’oro e costruisci una chiesa per me.”»',
+        '«E lui ci ha creduto?» «Certo! Ha chiamato i suoi uomini e ha gridato: “Scavate!” Hanno tolto l’albero, hanno scavato per ore e alla fine hanno trovato le monete d’oro. Con quell’oro il re ha costruito il Duomo che vedete.»',
+        'Marta scuote la testa. «È una bella storia, ma chi nasconde un tesoro sotto un albero e poi non lo dice a suo figlio? Gli storici raccontano un’altra cosa. In quegli anni l’arcivescovo di Palermo è diventato molto potente, forse troppo. Così il re ha creato a Monreale un altro centro religioso, ricco e vicino alla città, per mostrare a tutti chi comanda davvero.»',
+        '«Allora tu non credi ai sogni?» chiede Pietro, un po’ offeso. «Ai sogni sì», risponde Marta. «All’oro sotto gli alberi, un po’ meno.»',
+        'Poi entrano nel Duomo, e per un momento nessuno parla. I mosaici coprono le pareti dal soffitto fin quasi a terra, e l’oro brilla anche negli angoli più scuri. In alto, sopra l’altare, un Cristo enorme guarda tutti quelli che entrano. «Sono più di seimila metri quadrati», dice Pietro a bassa voce. «Non importa se il sogno è vero o no. Guardate che cosa è nato da quel sogno!»',
+        'Dopo il Duomo visitano il chiostro, dove i monaci hanno camminato e pregato per secoli. Intorno al giardino ci sono più di duecento colonne, e sui capitelli gli artisti hanno scolpito animali, piante, soldati e scene della Bibbia. Sofie, che vuole vederli tutti, fa una foto dopo l’altra. Quando finalmente si gira, Pietro non c’è più. «Dove si è nascosto?» chiede Marta.',
+        'Lo trovano fuori, su una panchina, all’ombra di un grande albero. Si è addormentato di nuovo, con il cappello sugli occhi. Sofie gli tocca una spalla, e lui si sveglia subito. «Ho fatto un sogno!» dice. «Una voce mi ha detto: “Pietro, qui vicino c’è un tesoro!”» «E dobbiamo scavare?» chiede Sofie ridendo.',
+        '«No, no», risponde lui serio. «La voce ha detto: “Dall’altra parte della piazza c’è un forno, e il pane è ancora caldo.”» Marta guarda l’orologio: è l’una e mezza. «Questo», dice, «è il primo sogno a cui credo davvero.» Dieci minuti dopo mangiano il pane di Monreale con olio e origano, e nessuno pensa più all’oro del re.',
+      ],
+      translations: [
+        'Lørdag morgen venter Sofie på bussen til Monreale sammen med Marta, kollegaen, der første gang fortalte hende om Santa Rosalias grotte. Pietro er også med, og han har altid kendt Monreale. «Undervejs fortæller jeg jer en historie», lover han. Men så snart bussen kører, falder han i søvn.',
+        'Da de kommer frem, vækker Marta ham forsigtigt. «Jeg faldt ikke i søvn», siger han. «Jeg lukkede bare øjnene for at tænke bedre.» Fra terrassen ved domkirken ser de ud over dalen: under dem ligger huse, haver og nogle citrontræer, og længst væk, ud mod havet, ligger Palermo.',
+        '«Nå, hvad med den historie?» spørger Sofie. Pietro sætter sig på en lille mur og begynder. «Ifølge legenden kom den unge kong Vilhelm 2. en dag herop på jagt. Efter mange timer standsede han under et johannesbrødtræ, fordi varmen havde gjort ham træt, og han faldt i søvn. I drømmen så han Madonna, som sagde til ham: “Under dette træ har din far gemt en skat. Grav, tag guldet, og byg en kirke til mig.”»',
+        '«Og troede han på det?» «Selvfølgelig! Han kaldte på sine mænd og råbte: “Grav!” De fjernede træet, gravede i timevis og fandt til sidst guldmønterne. Med det guld byggede kongen den domkirke, I ser.»',
+        'Marta ryster på hovedet. «Det er en smuk historie, men hvem gemmer en skat under et træ og siger det så ikke til sin søn? Historikerne fortæller noget andet. I de år blev ærkebiskoppen af Palermo meget magtfuld, måske for magtfuld. Så skabte kongen et andet religiøst centrum i Monreale, rigt og tæt på byen, for at vise alle, hvem der virkelig bestemte.»',
+        '«Så du tror ikke på drømme?» spørger Pietro lidt fornærmet. «Jo, på drømme», svarer Marta. «På guld under træerne, lidt mindre.»',
+        'Så går de ind i domkirken, og et øjeblik er der ingen, der siger noget. Mosaikkerne dækker væggene fra loftet og næsten ned til gulvet, og guldet skinner selv i de mørkeste hjørner. Højt oppe, over alteret, ser en kæmpestor Kristus på alle dem, der kommer ind. «Det er over seks tusind kvadratmeter», siger Pietro lavmælt. «Det er lige meget, om drømmen er sand eller ej. Se, hvad der kom ud af den drøm!»',
+        'Efter domkirken besøger de klostergården, hvor munkene gik og bad i århundreder. Rundt om haven står der over to hundrede søjler, og på kapitælerne har kunstnerne hugget dyr, planter, soldater og scener fra Bibelen. Sofie, som vil se dem alle sammen, tager det ene billede efter det andet. Da hun endelig vender sig om, er Pietro væk. «Hvor har han gemt sig?» spørger Marta.',
+        'De finder ham udenfor på en bænk i skyggen af et stort træ. Han er faldet i søvn igen med hatten over øjnene. Sofie rører ved hans skulder, og han vågner med det samme. «Jeg havde en drøm!» siger han. «En stemme sagde til mig: “Pietro, her i nærheden er der en skat!”» «Og skal vi så grave?» spørger Sofie og ler.',
+        '«Nej, nej», svarer han alvorligt. «Stemmen sagde: “På den anden side af pladsen ligger der en bager, og brødet er stadig varmt.”» Marta ser på uret: den er halv to. «Det dér», siger hun, «er den første drøm, jeg virkelig tror på.» Ti minutter senere spiser de brød fra Monreale med olie og oregano, og ingen tænker mere på kongens guld.',
+      ],
+      keys: [
+        { lemma: 'il sogno', da: 'drømmen', forms: ['sogno', 'sogni'] },
+        { lemma: 'l’albero', da: 'træet', forms: ['albero', 'alberi'] },
+        { lemma: 'l’oro', da: 'guldet', forms: ['oro'] },
+        { lemma: 'scavare', da: 'at grave', forms: ['scavare', 'scava', 'scavate', 'scavano', 'scavato'] },
+        { lemma: 'addormentarsi', da: 'at falde i søvn', forms: ['addormentarsi', 'addormenta', 'addormentano', 'addormentato', 'addormentata', 'addormentati'] },
+        { lemma: 'nascondere', da: 'at gemme / skjule (nascondersi: gemme sig)', forms: ['nascondere', 'nascondersi', 'nasconde', 'nascondono', 'nascosto', 'nascosta', 'nascosti'] },
+      ],
+      glosses: {
+        'aspetta': 'venter på', 'insieme a': 'sammen med', 'le ha parlato': 'talte med hende', 'per la prima volta': 'for første gang', 'grotta': 'grotte', 'conosce': 'kender', 'da sempre': 'altid (fra gammel tid)',
+        'durante': 'under / i løbet af', 'viaggio': 'rejse / tur', 'vi racconto': 'fortæller jeg jer', 'promette': 'lover', 'appena': 'så snart', 'parte': 'kører', 'sveglia': 'vækker', 'si sveglia': 'vågner', 'piano': 'forsigtigt / stille',
+        'ho chiuso': 'lukkede', 'pensare': 'tænke', 'meglio': 'bedre', 'duomo': 'domkirke', 'valle': 'dal', 'sotto': 'under', 'qualche': 'nogle (altid med ental)', 'limoni': 'citroner', 'in fondo': 'længst væk',
+        'muretto': 'lille mur', 'secondo': 'ifølge', 'leggenda': 'legende', 'giovane': 'unge', 're': 'konge', 'caccia': 'jagt', 'si è fermato': 'standsede', 'carrubo': 'johannesbrødtræ', 'caldo': 'varme / varmt', 'lo ha stancato': 'gjorde ham træt',
+        'madonna': 'Madonna, Jomfru Maria', 'tuo padre': 'din far', 'tesoro': 'skat', 'costruisci': 'byg', 'ha costruito': 'byggede', 'ci ha creduto': 'troede han på det', 'ha gridato': 'råbte', 'hanno tolto': 'fjernede', 'per ore': 'i timevis',
+        'alla fine': 'til sidst', 'monete': 'mønter', 'scuote la testa': 'ryster på hovedet', 'storici': 'historikere', 'arcivescovo': 'ærkebiskop', 'è diventato': 'blev', 'potente': 'magtfuld', 'forse': 'måske', 'troppo': 'for meget', 'ha creato': 'skabte',
+        'mostrare': 'vise', 'chi comanda': 'hvem der bestemmer', 'davvero': 'virkelig', 'credi': 'tror du', 'credo': 'jeg tror', 'offeso': 'fornærmet', 'un po’ meno': 'lidt mindre', 'nessuno': 'ingen',
+        'coprono': 'dækker', 'pareti': 'vægge', 'soffitto': 'loft', 'fin quasi a terra': 'næsten ned til gulvet', 'brilla': 'skinner', 'angoli': 'hjørner', 'più scuri': 'mørkeste', 'in alto': 'højt oppe', 'sopra': 'over', 'altare': 'alter', 'enorme': 'kæmpestor',
+        'tutti quelli che': 'alle dem, der', 'metri quadrati': 'kvadratmeter', 'a bassa voce': 'lavmælt', 'non importa': 'det er lige meget', 'è nato da': 'kom ud af', 'chiostro': 'klostergård', 'monaci': 'munke', 'hanno pregato': 'bad', 'pregato': 'bedt',
+        'secoli': 'århundreder', 'intorno al': 'rundt om', 'colonne': 'søjler', 'capitelli': 'kapitæler (søjlernes øverste del)', 'hanno scolpito': 'har hugget', 'soldati': 'soldater', 'scene': 'scener', 'finalmente': 'endelig', 'si gira': 'vender sig om', 'non c’è più': 'er der ikke længere',
+        'fuori': 'udenfor', 'panchina': 'bænk', 'ombra': 'skygge', 'di nuovo': 'igen', 'cappello': 'hat', 'spalla': 'skulder', 'subito': 'med det samme', 'ho fatto un sogno': 'jeg havde en drøm', 'voce': 'stemme', 'dobbiamo': 'skal vi', 'ridendo': 'leende', 'serio': 'alvorligt',
+        'dall’altra parte': 'på den anden side', 'forno': 'bager (egentlig: ovn)', 'orologio': 'ur', 'l’una e mezza': 'halv to', 'a cui': 'som … på', 'origano': 'oregano', 'pensa': 'tænker',
+      },
+      questions: [
+        { q: 'Hvad siger Madonna til kongen i drømmen?', a: 'At hans far har gemt en skat under træet, og at han skal grave guldet op og bygge en kirke til hende.' },
+        { q: 'Hvilken anden forklaring giver Marta på, at kongen byggede domkirken?', a: 'Ærkebiskoppen af Palermo var blevet meget magtfuld, og kongen skabte et nyt religiøst centrum for at vise, hvem der bestemte.' },
+        { q: 'Hvilken skat fortæller stemmen Pietro om?', a: 'En bager på den anden side af pladsen, hvor brødet stadig er varmt.' },
+      ],
+      exercises: [
+        { da: 'I nat havde jeg en mærkelig drøm.', task: 'Stanotte ho fatto un ___ strano.', answers: ['sogno'] },
+        { da: 'Bag huset står der et meget gammelt træ.', task: 'Dietro la casa c’è un ___ molto vecchio.', answers: ['albero'] },
+        { da: 'Hun har fået en ring af guld af sin bedstemor.', task: 'Ha ricevuto da sua nonna un anello d’___.', answers: ['oro'] },
+        { da: 'Mændene har gravet hele dagen. (passato prossimo)', task: 'Gli uomini hanno ___ tutto il giorno.', answers: ['scavato'], explain: 'Efter hanno står participiet: scavare → scavato. Med avere ændrer det sig ikke efter subjektet, selv om mændene er flere.', conj: { tense: 'passato', person: 5, forms: 'ho scavato, hai scavato, ha scavato, abbiamo scavato, avete scavato, hanno scavato' } },
+        { da: 'Marco faldt i søvn foran fjernsynet. (passato prossimo)', task: 'Marco si è ___ davanti alla televisione.', answers: ['addormentato'], explain: 'Refleksive verber tager essere, så participiet bøjes efter subjektet. Marco er hankøn ental → addormentato.', conj: { tense: 'passato', person: 2, forms: 'mi sono addormentato/a, ti sei addormentato/a, si è addormentato/a, ci siamo addormentati/e, vi siete addormentati/e, si sono addormentati/e' } },
+        { da: 'Hvor har du gemt nøglerne? (passato prossimo)', task: 'Dove hai ___ le chiavi?', answers: ['nascosto'], explain: 'Nascondere har et uregelmæssigt participium: nascosto. Med avere ændrer det sig ikke, når le chiavi står efter verbet.', conj: { tense: 'passato', person: 1, forms: 'ho nascosto, hai nascosto, ha nascosto, abbiamo nascosto, avete nascosto, hanno nascosto' } },
+      ],
+      facts:
+        'Sandt: Domkirken i Monreale blev bygget for den normanniske kong Vilhelm 2. (Guglielmo II), og arbejdet begyndte i 1170’erne. Mosaikkerne dækker mere end 6.000 m², og Kristus over alteret er deres midtpunkt. Klostergården hørte til benediktinermunkene og har over 200 søjler med udhuggede kapitæler. Brødet fra Monreale er kendt i hele området. ' +
+        'Legende: Drømmen, johannesbrødtræet og guldet er en gammel fortælling, som findes i flere udgaver. ' +
+        'Historikernes forklaring: Kongen ville have en modvægt til ærkebiskoppen af Palermo, Gualtiero Offamilio, som var blevet meget magtfuld. ' +
+        'Digtet: Sofie, Pietro, Marta, bageren og deres samtaler.',
+      sources: [
+        { title: 'Italia.it: Duomo di Monreale', url: 'https://www.italia.it/it/sicilia/palermo/duomo-di-monreale' },
+        { title: 'Avvenire: L’oro di Monreale che brilla con il volto del Cristo benedicente', url: 'https://www.avvenire.it/attualita/loro-di-monreale-che-brilla-con-il-volto-del-cristo-benedicente_78022' },
+        { title: 'TheWom Travel: Duomo di Monreale', url: 'https://travel.thewom.it/italia/sicilia/palermo/duomo-monreale.html' },
+        { title: 'Museionline: Chiostro di S. Maria la Nuova in Monreale', url: 'https://www.museionline.info/sicilia-musei-monumenti/chiostro-di-s-maria-la-nuova-in-monreale' },
+      ],
+    },
+    {
+      id: 'b1-palermo-2',
+      title: 'L’albero che cammina',
+      photos: [{ key: 'villa-giulia', after: 3 }, { key: 'orto-botanico-kaktus', after: 4 }, { key: 'orto-botanico', after: 5 }],
+      paragraphs: [
+        'Domenica Sofie telefona a Pietro e a Marta. «Oggi vi porto io in un posto», dice. «Ho letto di un albero che cammina.» Pietro ride così forte che Sofie allontana il telefono dall’orecchio. «Gli alberi non camminano», risponde. «Camminano solo nei sogni!» «Allora vieni e guarda», dice lei.',
+        'Si incontrano davanti all’Orto Botanico, che si trova vicino al mare, accanto al parco di Villa Giulia. Marta, che ha studiato botanica prima di cambiare lavoro, conosce il giardino molto bene. «È aperto dal 1795», spiega mentre entrano. «È il giardino dell’università, e gli studenti vengono qui ancora oggi per imparare i nomi delle piante.»',
+        '«E lo sapete che qui accanto è venuto anche Goethe?» continua Marta. «Nell’aprile del 1787 il poeta tedesco è arrivato a Palermo e ha passeggiato a Villa Giulia. Gli è piaciuta moltissimo. Tra quei fiori ha cercato una cosa impossibile: la prima pianta, quella da cui sono nate tutte le altre.» «E l’ha trovata?» chiede Sofie. «No. Ma quel sogno non lo ha più lasciato, e tre anni dopo ha pubblicato un libro sulle piante.»',
+        'Camminano lentamente tra le palme e i cactus. Pietro legge ad alta voce i nomi latini e li sbaglia tutti. Poi, in fondo a un viale, si fermano tutti e tre.',
+        'Davanti a loro c’è un albero così grande che sembra un piccolo bosco. Dai rami scendono radici lunghe e sottili, che restano sospese nell’aria. Altre radici, invece, hanno già toccato la terra e sono diventate grosse come tronchi. «Ecco l’albero che cammina», dice Sofie.',
+        '«È un ficus», spiega Marta. «È arrivato dall’Australia nel 1845. Quando un ramo cresce molto, diventa pesante e ha bisogno di aiuto. Allora manda giù una radice. La radice cresce piano, entra nella terra e dopo molti anni porta il peso del ramo, come una colonna. Così l’albero cresce sempre più lontano dal suo centro. Ogni radice è un passo.» «Un passo ogni trent’anni», dice Pietro. «Anch’io cammino così, la mattina.»',
+        'In quel momento una bambina passa di corsa e si nasconde dietro una radice. Suo padre la cerca, ma guarda dalla parte sbagliata. «Che posto perfetto per nascondersi!» dice Sofie. Pietro sorride. «Da bambino mi sono nascosto proprio qui», racconta. «I miei fratelli mi hanno cercato per due ore. Poi hanno avuto fame e sono tornati a casa senza di me.» «E tu?» chiede Sofie. «Io sono rimasto tra le radici fino alla sera. Ho vinto il gioco, ma ho perso la cena. E ancora oggi vedo queste radici nei miei sogni.»',
+        'Marta racconta che nel 2022 il ficus ha vinto un concorso: più di quarantamila persone hanno votato, e lui è diventato l’albero italiano dell’anno. «E non è solo», aggiunge. «Molti dei grandi ficus che vedete nelle piazze di Palermo sono nati dai suoi rami.» «Allora è un nonno anche lui!» dice Pietro. Mette una mano sul tronco e lo saluta con rispetto: «Buongiorno, collega.»',
+        'Prima di uscire, Sofie fa una foto a Pietro sotto i rami e la manda a sua madre in Danimarca. Scrive: «Ecco il nonno più vecchio di Palermo.» Dopo un minuto arriva la risposta. Sofie legge il messaggio e comincia a ridere. «Che cosa ha scritto?» chiede Pietro. «Ha scritto: “Che bell’uomo! E l’albero dietro di lui, quanti anni ha?”»',
+      ],
+      translations: [
+        'Søndag ringer Sofie til Pietro og Marta. «I dag er det mig, der tager jer med et sted hen», siger hun. «Jeg har læst om et træ, der går.» Pietro ler så højt, at Sofie holder telefonen væk fra øret. «Træer går ikke», svarer han. «De går kun i drømme!» «Så kom og se», siger hun.',
+        'De mødes foran Orto Botanico, den botaniske have, som ligger tæt på havet ved siden af parken Villa Giulia. Marta, som læste botanik, før hun skiftede arbejde, kender haven rigtig godt. «Den har været åben siden 1795», forklarer hun, mens de går ind. «Det er universitetets have, og de studerende kommer her stadig for at lære planternes navne.»',
+        '«Og ved I, at Goethe også har været her ved siden af?» fortsætter Marta. «I april 1787 kom den tyske digter til Palermo og gik ture i Villa Giulia. Han var meget begejstret for den. Mellem de blomster ledte han efter noget umuligt: den første plante, den, som alle de andre stammer fra.» «Og fandt han den?» spørger Sofie. «Nej. Men den drøm slap ham aldrig, og tre år senere udgav han en bog om planter.»',
+        'De går langsomt mellem palmerne og kaktusserne. Pietro læser de latinske navne højt og siger dem alle sammen forkert. Så standser de alle tre for enden af en allé.',
+        'Foran dem står et træ, der er så stort, at det ligner en lille skov. Fra grenene hænger der lange, tynde rødder ned, som svæver i luften. Andre rødder har derimod allerede nået jorden og er blevet tykke som træstammer. «Her er træet, der går», siger Sofie.',
+        '«Det er et figentræ, en ficus», forklarer Marta. «Det kom fra Australien i 1845. Når en gren vokser meget, bliver den tung og har brug for hjælp. Så sender den en rod nedad. Roden vokser langsomt, går ned i jorden og bærer efter mange år grenens vægt, som en søjle. På den måde vokser træet længere og længere væk fra sin midte. Hver rod er et skridt.» «Et skridt hvert tredivte år», siger Pietro. «Sådan går jeg også om morgenen.»',
+        'I det øjeblik kommer en lille pige løbende og gemmer sig bag en rod. Hendes far leder efter hende, men kigger den forkerte vej. «Sikke et perfekt sted at gemme sig!» siger Sofie. Pietro smiler. «Som barn gemte jeg mig lige her», fortæller han. «Mine brødre ledte efter mig i to timer. Så blev de sultne og gik hjem uden mig.» «Og du?» spørger Sofie. «Jeg blev mellem rødderne til om aftenen. Jeg vandt legen, men jeg gik glip af aftensmaden. Og den dag i dag ser jeg de her rødder i mine drømme.»',
+        'Marta fortæller, at figentræet vandt en konkurrence i 2022: over fyrre tusind mennesker stemte, og det blev årets træ i Italien. «Og det er ikke alene», tilføjer hun. «Mange af de store figentræer, I ser på Palermos pladser, stammer fra dets grene.» «Så er det også en bedstefar!» siger Pietro. Han lægger en hånd på stammen og hilser respektfuldt: «Goddag, kollega.»',
+        'Før de går, tager Sofie et billede af Pietro under grenene og sender det til sin mor i Danmark. Hun skriver: «Her er Palermos ældste bedstefar.» Efter et minut kommer svaret. Sofie læser beskeden og begynder at le. «Hvad skrev hun?» spørger Pietro. «Hun skrev: “Sikke en flot mand! Og træet bag ham, hvor gammelt er det?”»',
+      ],
+      keys: [
+        { lemma: 'l’albero', da: 'træet', forms: ['albero', 'alberi'] },
+        { lemma: 'la radice', da: 'roden', forms: ['radice', 'radici'] },
+        { lemma: 'il ramo', da: 'grenen', forms: ['ramo', 'rami'] },
+        { lemma: 'crescere', da: 'at vokse', forms: ['crescere', 'cresce', 'crescono', 'cresciuto', 'cresciuta'] },
+        { lemma: 'nascondere', da: 'at gemme / skjule (nascondersi: gemme sig)', forms: ['nascondere', 'nascondersi', 'nasconde', 'nascondono', 'nascosto', 'nascosta', 'nascosti'] },
+        { lemma: 'il sogno', da: 'drømmen', forms: ['sogno', 'sogni'] },
+      ],
+      glosses: {
+        'telefona a': 'ringer til', 'vi porto': 'tager jeg jer med', 'posto': 'sted', 'ho letto di': 'jeg har læst om', 'cammina': 'går', 'camminano': 'går', 'cammino': 'jeg går', 'ride': 'ler', 'così forte che': 'så højt, at', 'allontana': 'holder væk', 'orecchio': 'øre',
+        'si incontrano': 'mødes', 'si trova': 'ligger', 'accanto': 'ved siden af', 'prima di': 'før', 'cambiare': 'skifte', 'lavoro': 'arbejde', 'conosce': 'kender', 'spiega': 'forklarer', 'mentre': 'mens', 'imparare': 'lære',
+        'lo sapete': 'ved I', 'poeta': 'digter', 'tedesco': 'tysk', 'ha passeggiato': 'gik ture', 'gli è piaciuta': 'han kunne lide den', 'moltissimo': 'rigtig meget', 'fiori': 'blomster', 'ha cercato': 'ledte efter', 'impossibile': 'umulig', 'quella da cui': 'den, som … fra',
+        'sono nate': 'stammer (blev født)', 'sono nati': 'stammer (blev født)', 'non lo ha più lasciato': 'slap ham aldrig igen', 'ha pubblicato': 'udgav', 'lentamente': 'langsomt', 'ad alta voce': 'højt', 'latini': 'latinske', 'li sbaglia': 'siger dem forkert', 'in fondo a': 'for enden af', 'viale': 'allé',
+        'si fermano': 'standser', 'tutti e tre': 'alle tre', 'sembra': 'ligner', 'bosco': 'skov', 'scendono': 'hænger ned / går ned', 'sottili': 'tynde', 'restano': 'bliver', 'sospese': 'svævende', 'aria': 'luft', 'invece': 'derimod', 'hanno toccato': 'har rørt', 'toccato': 'rørt', 'terra': 'jord',
+        'sono diventate': 'er blevet', 'grosse': 'tykke', 'tronchi': 'stammer', 'tronco': 'stamme', 'diventa': 'bliver', 'pesante': 'tung', 'ha bisogno di': 'har brug for', 'aiuto': 'hjælp', 'manda giù': 'sender ned', 'manda': 'sender', 'piano': 'langsomt', 'peso': 'vægt', 'colonna': 'søjle',
+        'sempre più lontano': 'længere og længere væk', 'passo': 'skridt', 'di corsa': 'løbende', 'dietro': 'bag', 'la cerca': 'leder efter hende', 'dalla parte sbagliata': 'den forkerte vej', 'sorride': 'smiler', 'da bambino': 'som barn', 'proprio qui': 'lige her', 'fratelli': 'brødre / søskende',
+        'senza di me': 'uden mig', 'sono rimasto': 'blev', 'ho vinto': 'vandt', 'gioco': 'leg', 'ho perso': 'mistede / gik glip af', 'cena': 'aftensmad', 'ha vinto': 'vandt', 'concorso': 'konkurrence', 'quarantamila': 'fyrre tusind', 'hanno votato': 'stemte', 'aggiunge': 'tilføjer',
+        'nonno': 'bedstefar', 'saluta': 'hilser på', 'rispetto': 'respekt', 'uscire': 'gå ud', 'sotto': 'under', 'più vecchio': 'ældste', 'risposta': 'svar', 'messaggio': 'besked', 'comincia a': 'begynder at', 'ha scritto': 'skrev', 'che bell’uomo': 'sikke en flot mand',
+      },
+      questions: [
+        { q: 'Hvad ledte Goethe efter mellem planterne i Villa Giulia?', a: 'Den første plante, som alle andre planter stammer fra.' },
+        { q: 'Hvorfor kan man sige, at figentræet går?', a: 'Grenene sender rødder ned i jorden, som bliver til nye søjler, så træet vokser længere og længere væk fra sin midte.' },
+        { q: 'Hvorfor ler Sofie af sin mors besked?', a: 'Moderen tror, at Pietro er bedstefaren på billedet, og spørger så, hvor gammelt træet er. Sofie mente træet.' },
+      ],
+      exercises: [
+        { da: 'Børnene leger under træerne i parken.', task: 'I bambini giocano sotto gli ___ del parco.', answers: ['alberi'] },
+        { da: 'Planten har en meget lang rod.', task: 'La pianta ha una ___ molto lunga.', answers: ['radice'] },
+        { da: 'Fuglen sidder på en gren.', task: 'L’uccello è su un ___.', answers: ['ramo'] },
+        { da: 'Tomaterne vokser godt i solen.', task: 'I pomodori ___ bene al sole.', answers: ['crescono'], explain: 'Subjektet er tomaterne, altså «de» → crescono.', conj: { tense: 'presente', person: 5, forms: 'cresco, cresci, cresce, cresciamo, crescete, crescono' } },
+        { da: 'Katten gemmer sig altid under sengen.', task: 'Il gatto si ___ sempre sotto il letto.', answers: ['nasconde'], explain: 'Subjektet er katten, altså «den» → nasconde. Si betyder «sig» og hører med, fordi katten gemmer sig selv.', conj: { tense: 'presente', person: 2, forms: 'mi nascondo, ti nascondi, si nasconde, ci nascondiamo, vi nascondete, si nascondono' } },
+        { da: 'At bo ved havet er min drøm.', task: 'Abitare al mare è il mio ___.', answers: ['sogno'] },
+      ],
+      facts:
+        'Sandt: Orto Botanico åbnede i 1795 og hører til universitetet. Goethe var i Palermo i april 1787, gik i Villa Giulia lige ved siden af og skrev i sin rejsedagbog om at finde «urplanten»; hans bog om planternes forvandling kom i 1790. Det store figentræ (Ficus macrophylla) kom i 1845, stammer fra Australien, og store figentræer i Palermos parker og andre steder i Syditalien nedstammer fra det. Det vandt titlen som årets italienske træ i 2022 med næsten 42.000 stemmer. ' +
+        'Digtet: Sofie, Pietro, Marta, pigen, der gemmer sig, og samtalerne. «Et skridt hvert tredivte år» er Pietros spøg, ikke et målt tal.',
+      sources: [
+        { title: 'Università di Palermo: Il grande Ficus vince il concorso Albero italiano 2022', url: 'https://www.unipa.it/Il-grande-Ficus-dellOrto-botanico-UniPa-vince-il-concorso-Albero-italiano-2022/' },
+        { title: 'Balarm: È un simbolo di Palermo, come sta l’albero più grande d’Europa', url: 'https://www.balarm.it/news/e-un-simbolo-di-palermo-da-secoli-come-sta-l-albero-piu-grande-d-europa-152300' },
+        { title: 'Balarm: Palermo 13 aprile 1787, Goethe descriveva una città straordinaria', url: 'https://www.balarm.it/news/magazine/palermo-13-aprile-1787-goethe-piu-di-200-anni-fa-descriveva-una-citta-straordinaria-18345' },
+      ],
+    },
+  ],
+}

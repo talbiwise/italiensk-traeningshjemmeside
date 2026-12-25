@@ -21,6 +21,8 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
   'ballaro-gade': { caption: 'En gade ved markedet Ballarò', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14537317010' },
   'cappella-palatina': { caption: 'Mosaik med Noa i Cappella Palatina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411803521' },
   'monreale-domkirke': { caption: 'Domkirken i Monreale udefra', by: 'Carnaval.com Studios', url: 'https://www.flickr.com/photos/aforum/17319281226' },
+  'monreale-apsis': { caption: 'Mosaikkerne over alteret i domkirken i Monreale', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412984140' },
+  'monreale-kloster': { caption: 'Klostergården ved domkirken i Monreale', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/6890517222' },
   'monreale-udsigt': { caption: 'Udsigten fra Monreale ned mod Palermo og havet', by: 'Leandro Neumann Ciuffo', url: 'https://www.flickr.com/photos/leandrociuffo/1039399381' },
   'teatro-massimo': { caption: 'Teatro Massimo', by: 'vic15', url: 'https://www.flickr.com/photos/vic15/5115622' },
   'teatro-massimo-aften': { caption: 'Teatro Massimo om aftenen', by: 'gnuckx', url: 'https://www.flickr.com/photos/gnuckx/5063991426' },

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS, chaptersAt, STORIES } from './stories'
+import { PALERMO_B1 } from './palermoB1'
 import { conjForms, wrongPerson } from '../lib/conjugation'
 import { STORY_PHOTOS, storyPhotoSrc } from './storyPhotos'
 
@@ -79,6 +80,14 @@ describe('noveller', () => {
       expect(c.date, c.id).toBe(c.id.slice('palermo-'.length, 'palermo-ÅÅÅÅ-MM-DD'.length))
       expect(c.facts, c.id).toBeTruthy()
       expect(c.sources?.length, c.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('Palermo-historierne på B1 har også note om fakta og kilder, og forstyrrer ikke den daglige serie', () => {
+    for (const c of PALERMO_B1.chapters) {
+      expect(c.facts, c.id).toBeTruthy()
+      expect(c.sources?.length, c.id).toBeGreaterThan(0)
+      expect(c.id.startsWith('palermo-'), c.id).toBe(false)
     }
   })
 

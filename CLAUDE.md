@@ -221,6 +221,8 @@ Forskning om historier og ordindlæring (læst december 2026):
 Brugeren skal snart bo 4 uger i Palermo. En planlagt opgave skriver hver morgen kl. 6:45 (dansk tid) et nyt kapitel
 til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`, flere samme dag med `-2`, `-3` …; nyeste sidst).
 
+- **Historier på B1, skrevet på bestilling,** ligger i `src/data/palermoB1.ts` (id `b1-palermo-<nr>`), så den daglige serie er uberørt: de tæller ikke som «nyeste kapitel»,
+  og nøgleordene følger ikke derfra. Men emner og fotos dér må heller ikke gentages: Monreale og figentræet i Orto Botanico er brugt.
 - **Kun brugerens egne svar:** Supabase læses kun (ingen skrivning), og altid med `where user_id = '<brugerens id>'`.
   Id'et står i opgavens prompt, ikke her. Andre brugeres data må aldrig bruges.
 - **Emner:** en blanding af byens historie, seværdigheder og dagligdag (brugerens ønske 24/12-2026).
