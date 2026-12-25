@@ -40,7 +40,7 @@ const MEANING: Record<string, string> = {
   a: 'bruges mest om byer, klokkeslæt og den, man giver eller siger noget til',
   in: 'bruges mest om lande og landsdele, transportmidler uden artikel (in macchina) og at være inde i noget',
   di: 'bruges mest om ejerskab, materiale og mængde',
-  da: 'betyder mest «fra», «hos» en person eller «siden» om noget, der stadig foregår (studio da due anni)',
+  da: 'betyder mest «fra», «hos» en person, «siden» om noget, der stadig foregår (studio da due anni), eller starten på en periode (dalle otto alle dodici)',
   su: 'betyder mest «på» (oven på), «om» et emne eller det sted, man læser noget (sul giornale, su internet)',
   per: 'betyder mest «til» (beregnet for), «gennem», «for at», «på grund af» eller hvor længe noget varede (per due anni)',
   con: 'betyder «med»',

@@ -129,6 +129,10 @@ export const PREP_PAIRS: { note: string; rows: Phrase[] }[] = [
     rows: [['Lucia è di Palermo.', 'Lucia er fra Palermo (hun stammer derfra).'], ['Lucia viene da Palermo.', 'Lucia kommer fra Palermo (der var hun sidst).']],
   },
   { note: 'Steder tager a eller in, og personer tager da.', rows: [['Vado in farmacia.', 'Jeg går på apoteket.'], ['Vado dal farmacista.', 'Jeg går hen til apotekeren.']] },
+  {
+    note: 'Da … a er hele perioden fra start til slut. Tra … e er et tidspunkt et sted imellem.',
+    rows: [['Lavoro dalle otto alle dodici.', 'Jeg arbejder fra otte til tolv.'], ['Arrivo tra le otto e le dodici.', 'Jeg kommer engang mellem otte og tolv.']],
+  },
   { note: 'Partire tager altid per om målet.', rows: [['Vado a Roma.', 'Jeg tager til Rom.'], ['Parto per Roma.', 'Jeg rejser til Rom.']] },
 ]
 

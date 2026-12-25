@@ -29,7 +29,7 @@ React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
   passato prossimo, andre tider, med modalverbum (begge pladser godtages) og «hinanden». Svar for presente,
   passato og modalverbum regnes ud fra verbets data; i passato godtages begge køn, når sætningen ikke viser det.
 - `src/data/pronouns.ts`, `src/data/prepositions.ts`: hul-øvelser (`___`) med dansk oversættelse og en kort regel.
-  Præpositioner: mindst 15 øvelser per præposition (284 lette og 31 tunge, også con og tra/fra; tra og fra godtages begge). Ved hvert svar vises hele sætningen, reglen,
+  Præpositioner: mindst 15 øvelser per præposition (294 lette og 31 tunge, også con og tra/fra; tra og fra godtages begge). Ved hvert svar vises hele sætningen, reglen,
   sammentrækningen (fx dal = da + il), hvad brugerens forkerte præposition ellers bruges til, og «Alt om …»
   (`src/lib/prepFeedback.ts`, bygger på `PREP_RULES`). Under svaret står også reglen bag netop den øvelse med 2–3 andre eksempler
   (`src/data/prepUses.ts`); en ny præpositionsøvelse skal have sit id med dér (testet).
@@ -137,6 +137,8 @@ og skriv princippet her, hvis det er nyt.
    som er den, der bliver takket. Skriv det udeladte subjekt i parentes: (io) ti ringrazio. Gælder også læseøvelserne: `explain` og `conj` på øvelsen (tid, person 0–5 og seks former). Testet, så nye kapitler skal have det med.
 12. **Er noget af svaret rigtigt, skal det ses med det samme.** `src/lib/partial.ts` deler svaret op: grønt på det rigtige, rødt på resten,
    og øverst i svaret «✓ Rigtigt: præpositionen di» og «✗ Ret: artiklen la mangler». Det gælder alle områder. Øvelsen tæller stadig som forkert, så den kommer igen.
+13. **«Mellem» om tid kan være to ting.** Hele perioden fra start til slut er da … a (dalle otto alle dodici), et tidspunkt et sted imellem er tra … e
+   (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes.
 
 ## Hjælpesider (altid tilgængelige)
 
