@@ -199,6 +199,8 @@ button.wide { width: 100%; font-size: 1.06rem; }
 .hero h1 { font-size: clamp(2.3rem, 11.5vw, 3.4rem); margin: 0; }
 .hero p { margin: 0; font-size: 1.06rem; }
 .trip { background: none; border: 0; padding: 0; min-height: 32px; color: var(--learning); font-weight: 600; text-align: left; }
+/* iPhone zoomer ind og bliver der, når et felt har skrift under 16 px. Så blev forsiden skubbet mod venstre efter login. */
+.auth input, .trip-form input, .search { font-size: max(16px, 1rem); }
 .trip-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .trip-form label { width: 100%; color: var(--learning); font-weight: 600; }
 .trip-form input { min-height: 44px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 12px; }

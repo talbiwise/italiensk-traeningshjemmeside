@@ -440,6 +440,9 @@ export const CHAPTERS: (Chapter & { story: Story; index: number })[] = STORIES.f
   s.chapters.map((c, index) => ({ ...c, story: s, index })),
 )
 
+/** Seriens kapitler på det valgte niveau. I Palermo-serien står niveauet på det enkelte kapitel. */
+export const chaptersAt = (story: Story, level: Level) => story.chapters.filter((c) => (c.level ?? story.level) === level)
+
 export const chapterLevel = (c: Chapter & { story: Story }) => c.level ?? c.story.level
 
 export const CHAPTER_BY_ID = new Map(CHAPTERS.map((c) => [c.id, c]))

@@ -8,7 +8,7 @@ import { AREA_PHOTO, PHOTO, PHOTO_CREDITS, TALK_PHOTO } from '../data/photos'
 import { daysLeft, greeting, tripRow, tripText, TRIP_KEY } from '../lib/trip'
 import { MIXED_NOTE } from './Practice'
 import { DIALOGUES } from '../data/dialogues'
-import { LEVELS, STORIES, type Level } from '../data/stories'
+import { chaptersAt, LEVELS, STORIES, type Level } from '../data/stories'
 
 export interface Selection {
   area?: Area
@@ -150,19 +150,21 @@ function ReadingBody({ progress, now, readChapters, onRead, onStart, onHelp }: {
       </div>
       <p className="muted small">{LEVELS.find((l) => l.id === level)?.note}</p>
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
-      {STORIES.filter((st) => (st.adaptive ? st.chapters.length > 0 : st.level === level)).map((st) => (
+      {STORIES.filter((st) => st.adaptive || st.level === level).map((st) => (
         <div key={st.id}>
           <h3 lang="it">{st.title}</h3>
           <p className="muted small">{st.intro}</p>
+          {chaptersAt(st, level).length === 0 && (
+            <p className="muted small">Der er ingen kapitler på {level} endnu. De kommer, når dine svar viser, at du er klar til det.</p>
+          )}
           <div className="chapter-list">
-            {st.chapters.map((c, i) => {
+            {chaptersAt(st, level).map((c) => {
               const isRead = readChapters.includes(c.id)
               const cs = stats(ITEMS.filter((it) => it.area === 'letture' && it.sub === c.id), progress, now)
               return (
                 <button key={c.id} className="sub" onClick={() => onRead(c.id)}>
                   <span className="sub-label">
-                    <span lang="it">{i + 1}. {c.title}</span>
-                    {st.adaptive && c.level && <span className="muted small"> {c.level}</span>}
+                    <span lang="it">{st.chapters.indexOf(c) + 1}. {c.title}</span>
                     {isRead && cs.due > 0 && <span className="due">{cs.due}</span>}
                   </span>
                   {isRead ? <StatusTubes s={cs} n={6} /> : <span className="muted small">Ikke læst</span>}
