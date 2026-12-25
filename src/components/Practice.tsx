@@ -1,5 +1,5 @@
 import { endPhoto } from '../data/photos'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
@@ -15,6 +15,7 @@ import type { Store } from '../lib/store'
 import { StepTubes } from './Tubes'
 import { HintBox } from './HintBox'
 import { hintFor } from '../lib/hint'
+import { useAboveKeyboard } from '../lib/keyboard'
 
 const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"]
 
@@ -70,22 +71,25 @@ const AREA_LABEL = new Map(AREAS.map((a) => [a.id, a.label]))
  * Området øvelsen hører til, og fx tiden eller samtalen. Vises på alle øvelser, så man kan se det i den blandede
  * repetition. Delen (`sub`) vises ikke for præpositioner og pronominer, for den kan afsløre svaret.
  */
-function AreaTag({ item }: { item: Item }) {
+function AreaTag({ item, action }: { item: Item; action?: ReactNode }) {
   const detail = item.kind === 'gap' ? item.badge : item.tenseLabel
   return (
-    <p className="area-tag">
-      <span className="badge">{AREA_LABEL.get(item.area)}</span>
-      {detail && <span className="muted">{detail}</span>}
-    </p>
+    <div className="area-tag">
+      <p>
+        <span className="badge">{AREA_LABEL.get(item.area)}</span>
+        {detail && <span className="muted">{detail}</span>}
+      </p>
+      {action}
+    </div>
   )
 }
 
-export function Prompt({ item, given }: { item: Item; given?: Given }) {
+export function Prompt({ item, given, action }: { item: Item; given?: Given; action?: ReactNode }) {
   if (item.kind === 'verb') {
     const reflexive = item.verb.endsWith('si')
     return (
       <div className="prompt">
-        <AreaTag item={item} />
+        <AreaTag item={item} action={action} />
         <div className="verb">
           {item.verb} <span className="muted">({item.verbDa})</span>
         </div>
@@ -101,7 +105,7 @@ export function Prompt({ item, given }: { item: Item; given?: Given }) {
     const [b, a] = item.task.split('___')
     return (
       <div className="prompt">
-        <AreaTag item={item} />
+        <AreaTag item={item} action={action} />
         <div className="small muted">
           {item.verb} ({item.verbDa})
         </div>
@@ -117,7 +121,7 @@ export function Prompt({ item, given }: { item: Item; given?: Given }) {
   const [before, after] = item.task.split('___')
   return (
     <div className="prompt">
-      <AreaTag item={item} />
+      <AreaTag item={item} action={action} />
       {item.source && <div className="source">{item.source}</div>}
       <div className="da">{item.da}</div>
       <div className="task">
@@ -173,6 +177,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
+  const checkRef = useRef<HTMLButtonElement>(null)
 
   const item = queue[pos]
   const pair = item && VERB_PAIR_BY_ID.get(item.id)
@@ -180,6 +185,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
   const done = pos >= queue.length
   const answered = result !== null
+  useAboveKeyboard(checkRef, pos, !answered && !hint)
   useEffect(() => {
     onCurrent?.(item, answered)
     return () => onCurrent?.(undefined, false)
@@ -266,14 +272,17 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       <div className="practice-head">
         <button className="link" onClick={onExit}>← Stop</button>
         <StepTubes pos={pos} total={queue.length} />
-        {onExplain && <button className="link" onClick={() => (result ? onExplain(item, 'answer') : setHint(true))}>Hjælp</button>}
+        <span className="muted small">{pos + 1} af {queue.length}</span>
       </div>
-      <p className="muted small practice-title">{title} · {pos + 1} af {queue.length}</p>
+      {!record && <p className="muted small practice-title">{title}</p>}
 
-      <Prompt item={item} given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined} />
+      <Prompt
+        item={item}
+        given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined}
+        action={!result && <button type="button" className="link" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælp' : 'Vis hjælp'}</button>}
+      />
 
       {!result && <form onSubmit={submit}>
-        <button type="button" className="link hint-toggle" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælpen' : 'Hjælp til spørgsmålet'}</button>
         {hint && <HintBox hint={hintFor(item)} onMore={onExplain && (() => onExplain(item, 'area'))} />}
         <input
           ref={inputRef}
@@ -292,7 +301,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             <button type="button" key={c} onClick={() => addChar(c)}>{c}</button>
           ))}
         </div>
-        <button className="primary wide" type="submit">Tjek</button>
+        <button ref={checkRef} className="primary wide" type="submit">Tjek</button>
       </form>}
 
       {result && (
