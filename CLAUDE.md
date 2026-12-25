@@ -256,6 +256,8 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - Forsiden åbner med et foto fra Palermo og et bølgende italiensk flag (`Flag.tsx`). Områderne har hver sit lille foto. Øvelser og læsning har kun en tynd stribe i flagets farver, så der er ro.
 - Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, `samtale-<id>.webp`; en ny samtale skal have et, testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
 - Billeder ligger i `src/assets/photos/`, og `src/data/photos.ts` har kilder. Kun billeder med en licens, der tillader brug i et offentligt repo. Hvor stedet betyder noget, bruges rigtige fotos (Quattro Canti, katedralen, Mondello, Ballarò og en gade); fotograf og ændringer nævnes i `PHOTO_CREDITS` og under «Om billederne». Recraft må gerne forbedre lys og farver ud fra et rigtigt foto, men stedet skal kunne kendes, og ændringen skal nævnes. Resten er lavet med Recraft på brugerens betalte plan; billeder fra gratisplanen må ikke bruges her. AI-billeder må ikke kaldes fotos af bestemte steder.
+- Ikonet (`public/ikon-flag-*.png`) er et fotorealistisk pastarør på det italienske flag, lavet med Recraft og valgt af brugeren. Skiftes det, så giv filerne nye navne,
+  så browseren ikke viser det gamle. En iPhone beholder det gamle ikon, til siden lægges på hjemmeskærmen igen.
 - Udkastet i Claude Design blev godkendt af brugeren, før det blev bygget.
 
 - iPhones bjælke over tastaturet dækker de nederste ca. 60 px. «Tjek» og «Svar» skal være fri af den: hold øvelsen tæt, og `src/lib/keyboard.ts` ruller resten, når sætningen er lang.
