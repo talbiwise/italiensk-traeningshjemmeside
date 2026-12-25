@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { DIALOGUE_BY_ID, type Turn } from '../data/dialogues'
+import { useAboveKeyboard } from '../lib/keyboard'
 import { StepTubes } from './Tubes'
 import { firstLetters } from '../lib/hint'
 import { checkReply, type ReplyResult } from '../lib/reply'
@@ -54,9 +55,11 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
   const [input, setInput] = useState('')
   const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const sendRef = useRef<HTMLButtonElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
 
   const turn = d.turns[replies.length]
+  useAboveKeyboard(sendRef, replies.length, !!turn && !hint)
 
   useEffect(() => {
     if (replies.length === 0) return
@@ -94,7 +97,7 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
       {turn ? (
         <form onSubmit={submit}>
           <p className="cue"><strong>Din tur:</strong> {turn.cue}</p>
-          <button type="button" className="link hint-toggle" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælpen' : 'Hjælp til spørgsmålet'}</button>
+          <button type="button" className="link hint-toggle" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælp' : 'Vis hjælp'}</button>
           {hint && (
             <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
               <p><strong>Det kan du sige på dansk:</strong> {turn.replyDa}</p>
@@ -115,7 +118,7 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
             placeholder="Sig det højt, og skriv det"
             aria-label="Dit svar på italiensk"
           />
-          <button className="primary wide" type="submit" disabled={!input.trim()}>Svar</button>
+          <button ref={sendRef} className="primary wide" type="submit" disabled={!input.trim()}>Svar</button>
         </form>
       ) : (
         <>

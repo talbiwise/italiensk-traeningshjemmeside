@@ -140,7 +140,7 @@ og skriv princippet her, hvis det er nyt.
 13. **«Mellem» om tid kan være to ting.** Hele perioden fra start til slut er da … a (dalle otto alle dodici), et tidspunkt et sted imellem er tra … e
    (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes. Alle svar om perioder og tidsrum forklarer da over for tra, også når svaret er
    rigtigt: boksene «Da eller tra om tid?» og «Da, tra eller per om tid?» i `src/data/verbPairs.ts`. Nye øvelser om tid skal have deres id dér (testet).
-14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Hjælp til spørgsmålet» folder den relevante regel eller sammenligning ud under
+14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Vis hjælp» ved siden af området folder den relevante regel eller sammenligning ud under
    opgaven (`src/lib/hint.ts`, `HintBox.tsx`), og det skrevne bliver stående. Hjælpen må ikke afsløre svaret: præpositioner vises som et tema med flere
    muligheder (`src/data/prepThemes.ts`), pronominer med trin og tabel, verber med et andet verbum som mønster, ord og samtaler med de første bogstaver, når man
    beder om dem. Før svaret åbner hjælpesiden øverst i området, efter svaret ved det rigtige afsnit. En ny brug i `prepUses.ts` skal have et tema (testet).
@@ -257,6 +257,8 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, `samtale-<id>.webp`; en ny samtale skal have et, testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
 - Billeder ligger i `src/assets/photos/`, og `src/data/photos.ts` har kilder. Kun billeder med en licens, der tillader brug i et offentligt repo. Hvor stedet betyder noget, bruges rigtige fotos (Quattro Canti, katedralen, Mondello, Ballarò og en gade); fotograf og ændringer nævnes i `PHOTO_CREDITS` og under «Om billederne». Recraft må gerne forbedre lys og farver ud fra et rigtigt foto, men stedet skal kunne kendes, og ændringen skal nævnes. Resten er lavet med Recraft på brugerens betalte plan; billeder fra gratisplanen må ikke bruges her. AI-billeder må ikke kaldes fotos af bestemte steder.
 - Udkastet i Claude Design blev godkendt af brugeren, før det blev bygget.
+
+- iPhones bjælke over tastaturet dækker de nederste ca. 60 px. «Tjek» og «Svar» skal være fri af den: hold øvelsen tæt, og `src/lib/keyboard.ts` ruller resten, når sætningen er lang.
 
 ## Automatisk opdatering
 
