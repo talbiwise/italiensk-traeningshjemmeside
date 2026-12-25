@@ -40,7 +40,7 @@ const MEANING: Record<string, string> = {
   a: 'bruges mest om byer, klokkeslæt og den, man giver eller siger noget til',
   in: 'bruges mest om lande og landsdele, transportmidler uden artikel (in macchina) og at være inde i noget',
   di: 'bruges mest om ejerskab, materiale og mængde',
-  da: 'betyder mest «fra», «hos» en person eller «siden» om noget, der stadig foregår (studio da due anni)',
+  da: 'betyder mest «fra», «hos» en person, «siden» om noget, der stadig foregår (studio da due anni), eller starten på en periode (dalle otto alle dodici)',
   su: 'betyder mest «på» (oven på), «om» et emne eller det sted, man læser noget (sul giornale, su internet)',
   per: 'betyder mest «til» (beregnet for), «gennem», «for at», «på grund af» eller hvor længe noget varede (per due anni)',
   con: 'betyder «med»',
@@ -139,7 +139,8 @@ function lightFeedback(item: Item, input: string, correct: boolean): PrepFeedbac
     if (gb && gb !== base) {
       const word = g.split(' ')[0]
       const note = joined ? ` (skrives sammen: ${joined})` : gs ? ` (${gs})` : ''
-      const special = 'wrong' in item ? item.wrong?.[gb] : undefined
+      // fra har sin egen note, når den findes: den ligner dansk «fra», men betyder tra.
+      const special = 'wrong' in item ? (item.wrong?.[word] ?? item.wrong?.[gb]) : undefined
       const infinitive = beforeInfinitive(item) ? BEFORE_INFINITIVE[gb] : undefined
       // Præpositionen godtages også her, men i en anden form (con → con il).
       const other = item.answers.find((a) => prepBase(normalize(a)) === gb)

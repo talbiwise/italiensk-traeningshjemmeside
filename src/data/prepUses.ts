@@ -153,7 +153,11 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Lavoro qui da un mese.', 'Jeg har arbejdet her i en måned.'], ['Piove da ieri.', 'Det har regnet siden i går.'], ['Ti aspetto dalle tre.', 'Jeg har ventet på dig siden klokken tre.']],
   },
   {
-    rule: '«Fra» et tidspunkt eller sted hedder da, og «til» hedder a.', ids: 'da22 da30 da39',
+    rule: 'En periode fra start til slut: da … a. Det gælder også, når dansk siger «mellem» om hele tidsrummet.', ids: 'da22 da43 da44 da45 da46 da47 da48 da49 da50',
+    examples: [['La banca è aperta dalle nove all’una.', 'Banken har åbent fra ni til et.'], ['Dormo da mezzanotte alle sette.', 'Jeg sover fra midnat til klokken syv.'], ['Arrivo tra le nove e l’una.', 'Jeg kommer på et tidspunkt mellem ni og et (tra … e).']],
+  },
+  {
+    rule: '«Fra» et tidspunkt eller sted hedder da, og «til» hedder a.', ids: 'da30 da39',
     examples: [['Siamo aperti dalle nove alle sei.', 'Vi har åbent fra ni til seks.'], ['da Roma a Napoli', 'fra Rom til Napoli'], ['Da oggi non fumo più.', 'Fra i dag ryger jeg ikke mere.']],
   },
   {
@@ -232,8 +236,12 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Arrivo tra cinque minuti.', 'Jeg kommer om fem minutter.'], ['Ci vediamo fra due settimane.', 'Vi ses om to uger.'], ['Tra un anno finisco gli studi.', 'Om et år er jeg færdig med studierne.']],
   },
   {
-    rule: 'Mellem to steder, ting eller tidspunkter: tra eller fra.', ids: 't3 t4 t10 t13 t17 t18 t19',
-    examples: [['Il cane è tra le due sedie.', 'Hunden er mellem de to stole.'], ['Pranziamo tra mezzogiorno e l’una.', 'Vi spiser frokost mellem tolv og et.'], ['La banca è tra il bar e la chiesa.', 'Banken ligger mellem baren og kirken.']],
+    rule: 'Mellem to steder eller ting: tra eller fra … e.', ids: 't3 t10 t13 t17 t18 t19',
+    examples: [['Il cane è tra le due sedie.', 'Hunden er mellem de to stole.'], ['La banca è tra il bar e la chiesa.', 'Banken ligger mellem baren og kirken.']],
+  },
+  {
+    rule: 'Et tidspunkt et sted imellem: tra … e. Hele perioden fra start til slut hedder da … a.', ids: 't4 t21 t22',
+    examples: [['Ti chiamo tra le due e le tre.', 'Jeg ringer til dig engang mellem to og tre.'], ['Lavoro dalle due alle tre.', 'Jeg arbejder fra to til tre (da … a).']],
   },
   { rule: 'Blandt flere personer eller ting: tra eller fra.', ids: 't5 t6 t9 t15 t20', examples: [['Tra i miei amici c’è un medico.', 'Blandt mine venner er der en læge.'], ['Scelgo tra molti colori.', 'Jeg vælger mellem mange farver.']] },
   { rule: 'Indbyrdes hedder tra noi, tra voi, tra loro. Man kan sætte et ekstra di ind: tra di noi.', ids: 't7 t11', examples: [['Si aiutano tra loro.', 'De hjælper hinanden.'], ['Parlano danese tra di loro.', 'De taler dansk med hinanden.']] },

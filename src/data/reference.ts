@@ -173,11 +173,11 @@ export const PREP_RULES = [
   'a: byer og små øer (a Roma, a Ustica), klokkeslæt (alle otto), dativ, altså modtageren (do il libro a Marco, chiedo al professore), steder man går hen til (al bar, al mare), faste udtryk (a casa, a scuola, a teatro, a letto, a piedi), etager (al terzo piano), hvor ofte (due volte al giorno), afstand (a due chilometri), alder (a vent’anni), smag og tilberedning af mad (gelato al limone, pasta alla norma), visse tillægsord (abituato a, disposto a), verbum + a + grundform (imparo a nuotare, comincio a capire, vado a dormire).',
   'in: lande, landsdele og store øer (in Italia, in Toscana, in Sicilia; men partire tager per: parto per la Sicilia), transportmidler (in treno, in macchina), steder uden artikel (in cucina, in ufficio, in banca, in centro, in città, in montagna), sprog (in italiano), årstider og måneder (in estate, in maggio), årstal (nel 2020), inde i en bestemt ting (nella borsa), faste udtryk (in ritardo).',
   'di: genitiv, altså ejer og tilhør (il libro di Marco, le strade di Roma), materiale (di legno), indhold og mængde (una tazza di caffè), oprindelse (sono di Roma, il pane di Monreale), navnet på et sted (la città di Palermo), emne og mening (parlare di, cosa pensi di), sammenligning og mål (più alto di me, più di due metri), mange tillægsord (contento di, stanco di, sicuro di), tid på dagen (di sera), verbum/udtryk + di (finisco di lavorare, cerco di, ho paura di), «noget» (del pane).',
-  'da: fra et sted eller en person (vengo da Roma, dalla Danimarca, dal medico), hen til eller hos en person (vado dal medico, sono da Marco), siden/i om noget der stadig foregår (studio da due anni), formål (occhiali da sole, tazza da caffè), en ting der skal gøres noget ved (qualcosa da bere, una casa da affittare), som (da bambino), agens, altså «af» i passiv (scritto da Dante), fra … til (da lunedì a venerdì).',
+  'da: fra et sted eller en person (vengo da Roma, dalla Danimarca, dal medico), hen til eller hos en person (vado dal medico, sono da Marco), siden/i om noget der stadig foregår (studio da due anni), formål (occhiali da sole, tazza da caffè), en ting der skal gøres noget ved (qualcosa da bere, una casa da affittare), som (da bambino), agens, altså «af» i passiv (scritto da Dante), en periode fra … til (da lunedì a venerdì, dalle otto alle dodici).',
   'su: på/oven på (sul tavolo, sul divano), om et emne, også når man læser eller skriver om det (un libro sulla storia, leggo qualcosa su Palermo; men parlare tager di), aviser og internet (sul giornale, su internet), ud til eller ud mod (sul mare, la finestra dà sulla strada), omkring et tal (sui trent’anni, sui cento euro), med ekstra di foran me, te, lui osv. (conto su di te, men conto su Marco).',
   'per: til en modtager (per te, libri per bambini), retning, også til lande og landsdele efter partire (parto per Roma, parto per la Sicilia, il treno per Napoli), afsluttet varighed (per tre ore), gennem (passo per Firenze, entro per la finestra), for at (per imparare), årsag (per il traffico), frist (per lunedì), faste udtryk (per la prima volta, per telefono).',
   'con: sammen med (vado con Marco, abito con lui), redskab (scrivo con la penna), tilbehør og kendetegn (tè con limone, una ragazza con i capelli biondi, camera con vista), måde (con piacere, con un sorriso), verber med con (parlare con, essere arrabbiato con, essere gentile con, d’accordo con), et bestemt transportmiddel (con il treno delle otto; ellers in treno). Trækkes ikke sammen (con il, con la).',
-  'tra: tid fra nu, dansk «om» (tra dieci minuti, tra una settimana), mellem to ting eller tidspunkter (tra la banca e il bar, tra le cinque e le sei), blandt (tra amici, tra i turisti), indbyrdes (tra noi, tra di noi). Tra og fra betyder det samme; vælg det, der lyder bedst (fra tre giorni, tra fratelli). Trækkes aldrig sammen.',
+  'tra: tid fra nu, dansk «om» (tra dieci minuti, tra una settimana), mellem to ting (tra la banca e il bar), på et tidspunkt mellem to klokkeslæt (tra le cinque e le sei; hele perioden er dalle cinque alle sei), blandt (tra amici, tra i turisti), indbyrdes (tra noi, tra di noi). Tra og fra betyder det samme; vælg det, der lyder bedst (fra tre giorni, tra fratelli). Trækkes aldrig sammen.',
   'Præposition + bestemt artikel trækkes sammen. con og per gør det normalt ikke.',
 ]
 
@@ -329,6 +329,7 @@ export const PREP_EXAMPLES: PrepExamples[] = [
       ['fra en person', 'Torno adesso dal dentista.', 'Jeg kommer lige fra tandlægen.'],
       ['hos en person', 'Stasera ceno da Marco.', 'I aften spiser jeg hos Marco.'],
       ['siden/i (med presente)', 'Studio italiano da due anni.', 'Jeg har læst italiensk i to år.'],
+      ['periode fra … til', 'Lavoro dalle otto alle dodici.', 'Jeg arbejder fra otte til tolv.'],
       ['formål', 'Una tazza da tè.', 'En tekop (una tazza di tè = en kop te).'],
       ['noget at gøre', 'Ho molto da fare.', 'Jeg har meget at lave.'],
       ['agens («af» i passiv)', 'Il libro è stato scritto da Calvino.', 'Bogen er skrevet af Calvino.'],
@@ -378,7 +379,7 @@ export const PREP_EXAMPLES: PrepExamples[] = [
     rows: [
       ['om (tid fra nu)', 'Il treno parte tra dieci minuti.', 'Toget kører om ti minutter.'],
       ['mellem', 'La farmacia è tra la banca e il bar.', 'Apoteket ligger mellem banken og baren.'],
-      ['mellem tidspunkter', 'Ci vediamo tra le cinque e le sei.', 'Vi ses mellem fem og seks.'],
+      ['på et tidspunkt mellem', 'Ci vediamo tra le cinque e le sei.', 'Vi ses engang mellem fem og seks.'],
       ['blandt', 'Siamo tra amici.', 'Vi er blandt venner.'],
       ['indbyrdes', 'Resta tra noi.', 'Det bliver mellem os.'],
       ['lyden afgør', 'Parto fra tre giorni.', 'Jeg rejser om tre dage.'],
