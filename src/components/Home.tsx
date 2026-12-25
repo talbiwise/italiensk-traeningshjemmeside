@@ -150,13 +150,10 @@ function ReadingBody({ progress, now, readChapters, onRead, onStart, onHelp }: {
       </div>
       <p className="muted small">{LEVELS.find((l) => l.id === level)?.note}</p>
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
-      {STORIES.filter((st) => st.adaptive || st.level === level).map((st) => (
+      {STORIES.filter((st) => chaptersAt(st, level).length > 0).map((st) => (
         <div key={st.id}>
           <h3 lang="it">{st.title}</h3>
           <p className="muted small">{st.intro}</p>
-          {chaptersAt(st, level).length === 0 && (
-            <p className="muted small">Der er ingen kapitler på {level} endnu. De kommer, når dine svar viser, at du er klar til det.</p>
-          )}
           <div className="chapter-list">
             {chaptersAt(st, level).map((c) => {
               const isRead = readChapters.includes(c.id)

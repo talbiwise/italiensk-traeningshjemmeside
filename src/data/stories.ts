@@ -4,6 +4,7 @@
 // (øvelser: `lw:<kapitel-id>:<nr>`, læst: `read:<kapitel-id>`). Nye øvelser tilføjes sidst.
 
 import { PALERMO } from './palermo'
+import { PALERMO_B1 } from './palermoB1'
 
 export type Level = 'A2' | 'B1'
 
@@ -74,6 +75,7 @@ export const LEVELS: { id: Level; label: string; note: string }[] = [
 
 export const STORIES: Story[] = [
   PALERMO,
+  PALERMO_B1,
   {
     id: 'a2-bologna',
     level: 'A2',
