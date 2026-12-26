@@ -1,4 +1,4 @@
-// To verber med (næsten) samme betydning, der styrer forskelligt, og da over for tra om tid.
+// To verber med (næsten) samme betydning, der styrer forskelligt, og da over for tra om tid og steder.
 // Vises under svaret, også når det er rigtigt, så forskellen er til at se.
 // `ids` er øvelsernes fulde id'er. Testet: øvelserne findes, og en øvelse har højst ét par.
 
@@ -16,6 +16,8 @@ export interface VerbPair {
   intro: string
   sides: [VerbPairSide, VerbPairSide, VerbPairSide?]
   tip?: string
+  /** Vis kun boksen, når brugeren tog fejl af præpositionen. Mangler der bare en artikel, er den ikke relevant. */
+  onlyWrong?: boolean
   ids: string
 }
 
@@ -66,6 +68,17 @@ export const VERB_PAIRS: VerbPair[] = [
     ],
     tip: 'Kig på ordet, der binder de to tider sammen: a, al eller alle («til») hører til da, og e («og») hører til tra. Nævnes kun starten, bruges da: aperto dalle sette. Fra betyder det samme som tra.',
     ids: 'pp:da22 pp:da39 pp:da43 pp:da44 pp:da45 pp:da46 pp:da47 pp:da48 pp:da49 pp:da50 pp:t4 pp:t21 pp:t22',
+  },
+  {
+    title: 'Da eller tra om steder?',
+    intro: 'Spørg dig selv: Er det stedet, man kommer fra, eller ligger noget imellem to steder?',
+    sides: [
+      { verb: 'da … a', takes: 'fra ét sted til et andet', examples: [['Cammino dal porto al mercato.', 'Jeg går fra havnen til markedet.']] },
+      { verb: 'tra … e', takes: 'imellem to steder eller ting', examples: [['Abito tra il porto e il mercato.', 'Jeg bor mellem havnen og markedet.']] },
+    ],
+    tip: 'A («til») hører til da, og e («og») hører til tra. Pas på: italiensk fra betyder «mellem» ligesom tra.',
+    onlyWrong: true,
+    ids: 'pp:da9 pp:da19 pp:da30 pp:t3 pp:t10 pp:t13 pp:t19',
   },
   {
     title: 'Da, tra eller per om tid?',

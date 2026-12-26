@@ -142,6 +142,8 @@ og skriv princippet her, hvis det er nyt.
 13. **«Mellem» om tid kan være to ting.** Hele perioden fra start til slut er da … a (dalle otto alle dodici), et tidspunkt et sted imellem er tra … e
    (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes. Alle svar om perioder og tidsrum forklarer da over for tra, også når svaret er
    rigtigt: boksene «Da eller tra om tid?» og «Da, tra eller per om tid?» i `src/data/verbPairs.ts`. Nye øvelser om tid skal have deres id dér (testet).
+   Det samme gælder steder: da … a er fra ét sted til et andet, tra … e er imellem to («Da eller tra om steder?»). Italiensk fra betyder tra, ikke dansk «fra».
+   Skal der artikel efter tra, siger forklaringen, hvordan man ser det (tra la banca e **il** bar; bestemte personer og ting); er der ingen, siger den hvorfor.
 14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Vis hjælp» ved siden af området folder den relevante regel eller sammenligning ud under
    opgaven (`src/lib/hint.ts`, `HintBox.tsx`), og det skrevne bliver stående. Hjælpen må ikke afsløre svaret: præpositioner vises som et tema med flere
    muligheder (`src/data/prepThemes.ts`), pronominer med trin og tabel, verber med et andet verbum som mønster, ord og samtaler med de første bogstaver, når man

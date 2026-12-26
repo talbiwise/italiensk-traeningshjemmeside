@@ -159,10 +159,12 @@ function lightFeedback(item: Item, input: string, correct: boolean): PrepFeedbac
       const note = joined ? ` (skrives sammen: ${joined})` : gs ? ` (${gs})` : ''
       // fra har sin egen note, når den findes: den ligner dansk «fra», men betyder tra.
       const special = 'wrong' in item ? (item.wrong?.[word] ?? item.wrong?.[gb]) : undefined
+      // Det er let at tage tra eller fra, når den danske sætning siger «fra».
+      const danishFra = 'da' in item && base === 'da' && (gb === 'tra' || gb === 'fra') && /(?<!\p{L})fra(?!\p{L})/iu.test(item.da)
       const infinitive = beforeInfinitive(item) ? BEFORE_INFINITIVE[gb] : undefined
       // Præpositionen godtages også her, men i en anden form (con → con il).
       const other = item.answers.find((a) => prepBase(normalize(a)) === gb)
-      fb.yours = other ? `Du skrev «${g}»${note}. Det kan også bruges her, men så hedder det «${other}».` : special ? `Du skrev «${g}»${note}. ${special}` : infinitive ? `Du skrev «${g}»${note}. ${infinitive} Det passer ikke her.` : `Du skrev «${g}»${note}. ${g === word && !gs ? 'Det' : `«${gs ? gb : word}»`} ${MEANING[gs ? gb : word]}. Det passer ikke her.`
+      fb.yours = other ? `Du skrev «${g}»${note}. Det kan også bruges her, men så hedder det «${other}».` : special ? `Du skrev «${g}»${note}. ${special}` : infinitive ? `Du skrev «${g}»${note}. ${infinitive} Det passer ikke her.` : `Du skrev «${g}»${note}. ${g === word && !gs ? 'Det' : `«${gs ? gb : word}»`} ${MEANING[gs ? gb : word]}. Det passer ikke her.${danishFra ? ' Dansk «fra» hedder da.' : ''}`
     } else if (joined) {
       fb.yours = `Du skrev «${g}», men det skrives sammen: ${joined}.`
     } else if (gb && g === g.split(' ')[0] && !gs && normalize(answer) !== gb && (split || answer.includes(' '))) {
