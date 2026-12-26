@@ -67,7 +67,7 @@ export const PALERMO: Story = {
       exercises: [
         { da: 'Pesten er en meget alvorlig sygdom.', task: 'La ___ è una malattia molto grave.', answers: ['peste'] },
         { da: 'Der er en grotte tæt på stranden.', task: 'C’è una ___ vicino alla spiaggia.', answers: ['grotta'] },
-        { da: 'Mælk er godt for knoglerne.', task: 'Il latte fa bene alle ___.', answers: ['ossa'] },
+        { da: 'Mælk er godt for knoglerne.', task: 'Il latte fa bene alle ___.', answers: ['ossa'], explain: 'Alle er a + le, altså hunkøn flertal. Ordet er hankøn i ental (l’osso), men hunkøn i flertal → le ossa.' },
         { da: 'Min bror er blevet rask efter en uge.', task: 'Mio fratello è ___ dopo una settimana.', answers: ['guarito'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Mio fratello er hankøn ental → guarito.', conj: { tense: 'passato', person: 2, forms: 'sono guarito/a, sei guarito/a, è guarito/a, siamo guariti/e, siete guariti/e, sono guariti/e' } },
         { da: 'På lørdag er der fest hos Lucia.', task: 'Sabato c’è una ___ a casa di Lucia.', answers: ['festa'] },
         { da: 'De har taget vin med til middagen.', task: 'Hanno ___ il vino per la cena.', answers: ['portato'], explain: 'Efter hanno står participiet: portare → portato. Med avere ændrer det sig ikke efter subjektet, selv om «de» er flere.', conj: { tense: 'passato', person: 5, forms: 'ho portato, hai portato, ha portato, abbiamo portato, avete portato, hanno portato' } },
@@ -212,7 +212,7 @@ export const PALERMO: Story = {
       ],
       exercises: [
         { da: 'I aften går vi i teatret.', task: 'Stasera andiamo a ___.', answers: ['teatro'] },
-        { da: 'Nonnen bor i et kloster.', task: 'La ___ vive in un convento.', answers: ['suora'] },
+        { da: 'Nonnen bor i et kloster.', task: 'La ___ vive in un convento.', answers: ['suora', 'monaca'] },
         { da: 'Barnet sidder på det første trin.', task: 'Il bambino è seduto sul primo ___.', answers: ['gradino'] },
         { da: 'Min far er faldet på gaden. (passato prossimo)', task: 'Mio padre è ___ per strada.', answers: ['caduto'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Mio padre er hankøn ental → caduto.', conj: { tense: 'passato', person: 2, forms: 'sono caduto/a, sei caduto/a, è caduto/a, siamo caduti/e, siete caduti/e, sono caduti/e' } },
         { da: 'Har du åbnet vinduet? (passato prossimo)', task: 'Hai ___ la finestra?', answers: ['aperto'], explain: 'Efter hai står participiet, og det er uregelmæssigt: aprire → aperto. Med avere bøjes det ikke efter la finestra, når den står bagefter.', conj: { tense: 'passato', person: 1, forms: 'ho aperto, hai aperto, ha aperto, abbiamo aperto, avete aperto, hanno aperto' } },
@@ -291,7 +291,7 @@ export const PALERMO: Story = {
         { da: 'Efter aftensmaden spiser vi en dessert.', task: 'Dopo cena mangiamo un ___.', answers: ['dolce', 'dessert'] },
         { da: 'Mangoen er en tropisk frugt.', task: 'Il mango è un ___ tropicale.', answers: ['frutto'] },
         { da: 'Der står et træ foran huset.', task: 'C’è un ___ davanti alla casa.', answers: ['albero'] },
-        { da: 'Nonnerne synger i kirken.', task: 'Le ___ cantano in chiesa.', answers: ['suore', 'monache'] },
+        { da: 'Nonnerne synger i kirken.', task: 'Le ___ cantano in chiesa.', answers: ['suore', 'monache'], explain: 'Le og cantano viser flertal: la suora → le suore.' },
         { da: 'Om efteråret falder bladene.', task: 'In autunno le foglie ___.', answers: ['cadono'], explain: 'Subjektet er bladene, altså «de» → cadono.', conj: { tense: 'presente', person: 5, forms: 'cado, cadi, cade, cadiamo, cadete, cadono' } },
         { da: 'Butikken åbner klokken ni.', task: 'Il negozio ___ alle nove.', answers: ['apre'], explain: 'Subjektet er butikken, altså ental → apre.', conj: { tense: 'presente', person: 2, forms: 'apro, apri, apre, apriamo, aprite, aprono' } },
       ],
@@ -362,7 +362,7 @@ export const PALERMO: Story = {
         { q: 'Hvem er tyven hjemme hos Pietro?', a: 'Luca. Han har spist de søde sager og har sukker på næsen.' },
       ],
       exercises: [
-        { da: 'Maleriet hænger på væggen.', task: 'Il ___ è appeso al muro.', answers: ['quadro'] },
+        { da: 'Maleriet hænger på væggen.', task: 'Il ___ è appeso al muro.', answers: ['quadro', 'dipinto'] },
         { da: 'Politiet har fundet tyven.', task: 'La polizia ha trovato il ___.', answers: ['ladro'] },
         { da: 'De har stjålet min cykel. (passato prossimo)', task: 'Hanno ___ la mia bicicletta.', answers: ['rubato'], explain: 'Efter hanno står participiet: rubare → rubato. Med avere bøjes det ikke efter la mia bicicletta, når den står bagefter.', conj: { tense: 'passato', person: 5, forms: 'ho rubato, hai rubato, ha rubato, abbiamo rubato, avete rubato, hanno rubato' } },
         { da: 'Kirken er åben om søndagen.', task: 'La ___ è aperta la domenica.', answers: ['chiesa'] },
@@ -501,10 +501,10 @@ export const PALERMO: Story = {
         { q: 'Hvorfor beholder Sofie bogen?', a: 'Hun glemte den i tasken. Nu må hendes mor komme til Palermo for at læse den.' },
       ],
       exercises: [
-        { da: 'Pakken er til dig.', task: 'Il ___ è per te.', answers: ['pacco'] },
-        { da: 'Der er altid kø i supermarkedet.', task: 'Al supermercato c’è sempre la ___.', answers: ['fila'] },
+        { da: 'Pakken er til dig.', task: 'Il ___ è per te.', answers: ['pacco', 'pacchetto'] },
+        { da: 'Der er altid kø i supermarkedet.', task: 'Al supermercato c’è sempre la ___.', answers: ['fila', 'coda'] },
         { da: 'Hvad er dit telefonnummer?', task: 'Qual è il tuo ___ di telefono?', answers: ['numero'] },
-        { da: 'Jeg sender brevet i dag.', task: 'Oggi ___ la lettera.', answers: ['spedisco'], explain: 'Verbet følger io (jeg), som er underforstået → spedisco. Spedire får -isc- i alle former undtagen vi og I.', conj: { tense: 'presente', person: 0, forms: 'spedisco, spedisci, spedisce, spediamo, spedite, spediscono' } },
+        { da: 'Jeg sender brevet i dag.', task: 'Oggi ___ la lettera.', answers: ['spedisco', 'mando', 'invio'], explain: 'Verbet følger io (jeg), som er underforstået → spedisco. Spedire får -isc- i alle former undtagen vi og I.', conj: { tense: 'presente', person: 0, forms: 'spedisco, spedisci, spedisce, spediamo, spedite, spediscono' } },
         { da: 'Vi venter på bussen.', task: '___ l’autobus.', answers: ['aspettiamo'], explain: 'Verbet følger noi (vi), som er underforstået → aspettiamo. Aspettare tager akkusativ, så der er ingen præposition, selv om dansk siger «vente på».', conj: { tense: 'presente', person: 3, forms: 'aspetto, aspetti, aspetta, aspettiamo, aspettate, aspettano' } },
         { da: 'Vi skynder os, for det er sent.', task: 'Ci ___ perché è tardi.', answers: ['sbrighiamo'], explain: 'Verbet følger noi (vi), som er underforstået → (noi) ci sbrighiamo. Der kommer et h ind foran i, så g-lyden bliver ved med at være hård.', conj: { tense: 'presente', person: 3, forms: 'mi sbrigo, ti sbrighi, si sbriga, ci sbrighiamo, vi sbrigate, si sbrigano' } },
       ],
@@ -649,7 +649,7 @@ export const PALERMO: Story = {
         { da: 'Ridderen har en hvid hest.', task: 'Il ___ ha un cavallo bianco.', answers: ['cavaliere'] },
         { da: 'Forestillingen slutter klokken elleve.', task: 'Lo ___ finisce alle undici.', answers: ['spettacolo'] },
         { da: 'Hvorfor græder du?', task: 'Perché ___?', answers: ['piangi'], explain: 'Verbet følger tu (du), som er underforstået → piangi.', conj: { tense: 'presente', person: 1, forms: 'piango, piangi, piange, piangiamo, piangete, piangono' } },
-        { da: 'Anna er kommet hjem. (passato prossimo)', task: 'Anna è ___ a casa.', answers: ['tornata'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Anna er hunkøn ental → tornata.', conj: { tense: 'passato', person: 2, forms: 'sono tornato/a, sei tornato/a, è tornato/a, siamo tornati/e, siete tornati/e, sono tornati/e' } },
+        { da: 'Anna er kommet hjem. (passato prossimo)', task: 'Anna è ___ a casa.', answers: ['tornata', 'ritornata', 'rientrata'], explain: 'Verbet tager essere, så participiet bøjes efter subjektet. Anna er hunkøn ental → tornata.', conj: { tense: 'passato', person: 2, forms: 'sono tornato/a, sei tornato/a, è tornato/a, siamo tornati/e, siete tornati/e, sono tornati/e' } },
       ],
       facts:
         'Sandt: L’opera dei pupi opstod på Sicilien i begyndelsen af 1800-tallet. Marionetterne fra Palermo er cirka 80 cm høje, og historierne handler om Karl den Stores riddere. I 1950’erne og 1960’erne lukkede de fleste teatre. UNESCO udnævnte traditionen i 2001 og optog den på sin liste i 2008. Duellen mellem Orlando og Rinaldo om Angelica, som en troldmand stopper, spilles stadig. Usikkert: Kilderne nævner de nye tider efter krigen som årsag til lukningerne; at fjernsynet var en del af det, er den almindelige forklaring. Digtet: Sofie, Pietro, Luca, dette teater, il puparo og samtalerne.',

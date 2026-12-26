@@ -135,7 +135,7 @@ export const PALERMO_B1: Story = {
         { q: 'Hvorfor ler Sofie af sin mors besked?', a: 'Moderen tror, at Pietro er bedstefaren på billedet, og spørger så, hvor gammelt træet er. Sofie mente træet.' },
       ],
       exercises: [
-        { da: 'Børnene leger under træerne i parken.', task: 'I bambini giocano sotto gli ___ del parco.', answers: ['alberi'] },
+        { da: 'Børnene leger under træerne i parken.', task: 'I bambini giocano sotto gli ___ del parco.', answers: ['alberi'], explain: 'Gli viser flertal: l’albero → gli alberi.' },
         { da: 'Planten har en meget lang rod.', task: 'La pianta ha una ___ molto lunga.', answers: ['radice'] },
         { da: 'Fuglen sidder på en gren.', task: 'L’uccello è su un ___.', answers: ['ramo'] },
         { da: 'Tomaterne vokser godt i solen.', task: 'I pomodori ___ bene al sole.', answers: ['crescono'], explain: 'Subjektet er tomaterne, altså «de» → crescono.', conj: { tense: 'presente', person: 5, forms: 'cresco, cresci, cresce, cresciamo, crescete, crescono' } },

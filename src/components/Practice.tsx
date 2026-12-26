@@ -10,6 +10,8 @@ import { pronounHelpSub } from '../data/pronounUses'
 import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugation'
 import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
+import type { WordPair } from '../data/wordPairs'
+import { mixedUp, wordPairFor } from '../lib/wordNote'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
 import { StepTubes } from './Tubes'
@@ -150,6 +152,24 @@ function ConjBox({ conj }: { conj: Conjugation }) {
 }
 
 /** To verber med samme betydning, der styrer forskelligt, stillet op under hinanden. */
+function WordPairBox({ pair }: { pair: WordPair }) {
+  return (
+    <div className="prep-more prep-use">
+      <p><strong>{pair.title}</strong></p>
+      <ul>
+        {pair.words.map((w) => (
+          <li key={w.word}>
+            <span><strong lang="it">{w.word}</strong>: {w.da}.</span>
+            <span lang="it">{w.example[0]}</span>
+            <span className="muted">{w.example[1]}</span>
+          </li>
+        ))}
+      </ul>
+      {pair.tip && <p>{pair.tip}</p>}
+    </div>
+  )
+}
+
 function PairBox({ pair }: { pair: VerbPair }) {
   return (
     <div className="prep-more prep-use">
@@ -181,6 +201,8 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
 
   const item = queue[pos]
   const pair = item && VERB_PAIR_BY_ID.get(item.id)
+  const wordPair = item && wordPairFor(item)
+  const mixed = item && result && !result.correct ? mixedUp(item, input) : undefined
   const partly = item && result ? partlyRight(item, input, result) : undefined
   const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
   const done = pos >= queue.length
@@ -314,10 +336,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               {partly && (
                 <ul className="partly-list">
                   <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> {partly.right}</span></li>
-                  <li className="part-bad"><span aria-hidden="true">✗</span> <span><strong>Ret:</strong> {partly.missing}</span></li>
+                  <li className="part-bad"><span aria-hidden="true">✗</span> <span><strong>Ret:</strong> {mixed ? 'det er et andet ord' : partly.missing}</span></li>
                 </ul>
               )}
               <p>Rigtigt svar: <strong>{item.display}</strong></p>
+              {mixed && <p>Du skrev <strong lang="it">{mixed.typed}</strong>. Det ord findes, men det betyder noget andet: {mixed.word.da}.</p>}
             </>
           )}
           {item.kind === 'sentence' && <p className="full">{item.full}</p>}
@@ -332,6 +355,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             </>
           )}
           {pair && <PairBox pair={pair} />}
+          {wordPair && <WordPairBox pair={wordPair} />}
           {(item.area === 'preposizioni' || item.area === 'pronomi') && (() => {
             const fb = (item.area === 'pronomi' ? pronounFeedback : prepFeedback)(item, input, result.correct)
             return (

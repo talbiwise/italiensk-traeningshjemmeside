@@ -117,7 +117,8 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
   const [translateFrom, setTranslateFrom] = useState<number | null>(null)
 
   // Begynd øverst ved titlen og det første billede, også når forsiden var rullet ned.
-  useEffect(() => window.scrollTo(0, 0), [chapterId])
+  // Klammerne er nødvendige: nye browsere lader scrollTo returnere et løfte, og React ville kalde det som oprydning og vise en tom side.
+  useEffect(() => { window.scrollTo(0, 0) }, [chapterId])
 
   const glossMap = useMemo(() => {
     const m = new Map<string, Gloss>()
