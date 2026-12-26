@@ -12,6 +12,8 @@ export interface HeroPhoto {
   /** Italiensk side om motivet, som åbnes ved et tryk. */
   page: string
   license?: 'CC BY-SA 4.0'
+  /** Andre ændringer end beskæring. */
+  changed?: string
 }
 
 export const HERO_PHOTOS: HeroPhoto[] = [
@@ -24,10 +26,10 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'martorana-inde', caption: 'Inde i la Martorana', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412185742', page: 'https://it.wikipedia.org/wiki/Chiesa_della_Martorana' },
   { key: 'martorana-mosaik', caption: 'Guldmosaik i la Martorana', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411398775', page: 'https://it.wikipedia.org/wiki/Chiesa_della_Martorana' },
   { key: 'san-cataldo', caption: 'San Cataldo med de tre røde kupler', by: 'Traveltipy', url: 'https://www.flickr.com/photos/53113704@N03/16982551088', page: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Cataldo_(Palermo)' },
-  { key: 'san-cataldo-inde', caption: 'Inde i San Cataldo', by: 'Francesco', url: 'https://www.flickr.com/photos/spaceodissey/485021646', page: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Cataldo_(Palermo)' },
+  { key: 'san-cataldo-inde', caption: 'Inde i San Cataldo', by: 'Francesco', url: 'https://www.flickr.com/photos/spaceodissey/485021646', page: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Cataldo_(Palermo)', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'santa-caterina', caption: 'Kirken Santa Caterina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411503395', page: 'https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Palermo)' },
   { key: 'santa-caterina-kuppel', caption: 'Kuplen i Santa Caterina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411477707', page: 'https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Palermo)' },
-  { key: 'santa-caterina-jonas', caption: 'Jonas’ skib, relief i Santa Caterina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411495029', page: 'https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Palermo)' },
+  { key: 'santa-caterina-jonas', caption: 'Jonas’ skib, relief i Santa Caterina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411495029', page: 'https://it.wikipedia.org/wiki/Chiesa_di_Santa_Caterina_(Palermo)', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'san-giuseppe', caption: 'Loftet i San Giuseppe dei Teatini', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412160902', page: 'https://it.wikipedia.org/wiki/Chiesa_di_San_Giuseppe_dei_Teatini' },
   { key: 'katedral', caption: 'Katedralen i Palermo', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411517981', page: 'https://it.wikipedia.org/wiki/Cattedrale_di_Palermo' },
   { key: 'katedral-nat', caption: 'Katedralen om aftenen', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412980889', page: 'https://it.wikipedia.org/wiki/Cattedrale_di_Palermo' },
@@ -40,8 +42,8 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'cappella-palatina', caption: 'Mosaikker i Cappella Palatina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3411803521', page: 'https://it.wikipedia.org/wiki/Cappella_Palatina_(Palermo)' },
   { key: 'cappella-palatina-inde', caption: 'Inde i Cappella Palatina', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412583336', page: 'https://it.wikipedia.org/wiki/Cappella_Palatina_(Palermo)' },
   { key: 'palazzo-normanni', caption: 'Palazzo dei Normanni', by: 'saragoldsmith', url: 'https://www.flickr.com/photos/saragoldsmith/3377629684', page: 'https://it.wikipedia.org/wiki/Palazzo_dei_Normanni' },
-  { key: 'palazzo-normanni-gaard', caption: 'Gården i Palazzo dei Normanni', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/7027406979', page: 'https://it.wikipedia.org/wiki/Palazzo_dei_Normanni' },
-  { key: 'porta-nuova', caption: 'Porta Nuova', by: 'gnuckx', url: 'https://www.flickr.com/photos/gnuckx/3492743192', page: 'https://it.wikipedia.org/wiki/Porta_Nuova_(Palermo)' },
+  { key: 'palazzo-normanni-gaard', caption: 'Gården i Palazzo dei Normanni', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/7027406979', page: 'https://it.wikipedia.org/wiki/Palazzo_dei_Normanni', changed: 'gjort skarpere med Recraft-AI' },
+  { key: 'porta-nuova', caption: 'Porta Nuova', by: 'gnuckx', url: 'https://www.flickr.com/photos/gnuckx/3492743192', page: 'https://it.wikipedia.org/wiki/Porta_Nuova_(Palermo)', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'porta-felice', caption: 'Porta Felice ved havet', by: 'Veselina Dzhingarova', url: 'https://www.flickr.com/photos/99852712@N04/9458361904', page: 'https://it.wikipedia.org/wiki/Porta_Felice' },
   { key: 'zisa', caption: 'Slottet la Zisa', by: 'freshcreator', url: 'https://www.flickr.com/photos/freshcreator/5417698629', page: 'https://it.wikipedia.org/wiki/La_Zisa' },
   { key: 'zisa-inde', caption: 'Fresko og mosaik i la Zisa', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412772218/', page: 'https://it.wikipedia.org/wiki/La_Zisa' },
@@ -51,7 +53,7 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'monreale', caption: 'Domkirken i Monreale', by: 'Leandro Neumann Ciuffo', url: 'https://www.flickr.com/photos/leandrociuffo/2785917877', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
   { key: 'monreale-inde', caption: 'Inde i domkirken i Monreale', by: 'Neil Weightman', url: 'https://www.flickr.com/photos/neil_weightman/270165307', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
   { key: 'monreale-mosaik', caption: 'Mosaik i domkirken i Monreale', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412984140', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
-  { key: 'monreale-doer', caption: 'Bronzedøren på domkirken i Monreale', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/6893540400', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
+  { key: 'monreale-doer', caption: 'Bronzedøren på domkirken i Monreale', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/6893540400', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'monreale-apsis', caption: 'Apsis på domkirken i Monreale', by: 'Carnaval.com Studios', url: 'https://www.flickr.com/photos/aforum/17319281226', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
   { key: 'monreale-kloster', caption: 'Klostergården i Monreale', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/6890517222', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
   { key: 'monreale-kapitael', caption: 'Kapitæl i klostergården i Monreale', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3413153760', page: 'https://it.wikipedia.org/wiki/Duomo_di_Monreale' },
@@ -74,7 +76,7 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'steri', caption: 'Vindue i Palazzo Steri', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/7042591269', page: 'https://it.wikipedia.org/wiki/Palazzo_Chiaramonte-Steri' },
   { key: 'spasimo', caption: 'Kirken uden tag, lo Spasimo', by: 'lapulv', url: 'https://www.flickr.com/photos/14883948@N08/2337396812', page: 'https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_dello_Spasimo_(Palermo)' },
   { key: 'casa-mutilato', caption: 'Casa del Mutilato fra 1930’erne', by: 'seier+seier', url: 'https://www.flickr.com/photos/seier/3636839206', page: 'https://it.wikipedia.org/wiki/Casa_del_Mutilato_(Palermo)' },
-  { key: 'villa-igiea', caption: 'Jugendstil fra 1899 i Villa Igiea', by: 'lartnouveauenfrance', url: 'https://www.flickr.com/photos/59810064@N07/5645476553', page: 'https://it.wikipedia.org/wiki/Villa_Igiea' },
+  { key: 'villa-igiea', caption: 'Jugendstil fra 1899 i Villa Igiea', by: 'lartnouveauenfrance', url: 'https://www.flickr.com/photos/59810064@N07/5645476553', page: 'https://it.wikipedia.org/wiki/Villa_Igiea', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'capo-gallo', caption: 'Capo Gallo', by: 'realloc', url: 'https://www.flickr.com/photos/dploetner/3297382725', page: 'https://it.wikipedia.org/wiki/Capo_Gallo' },
   { key: 'solunto', caption: 'Ruinbyen Solunto over havet', by: 'Allie_Caulfield', url: 'https://www.flickr.com/photos/wm_archiv/3412726775', page: 'https://it.wikipedia.org/wiki/Solunto' },
   { key: 'villa-palagonia', caption: 'Trappen i Villa Palagonia i Bagheria', by: 'Antonella Profeta', url: 'https://www.flickr.com/photos/antonellaprof/6635282423', page: 'https://it.wikipedia.org/wiki/Villa_Palagonia' },
@@ -105,10 +107,10 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'baida', caption: 'Klosteret i Baida', by: 'Veselina Dzhingarova', url: 'https://www.flickr.com/photos/99852712@N04/9451133846', page: 'https://it.wikipedia.org/wiki/Baida' },
   { key: 'punisk-gravplads', caption: 'Den puniske gravplads', by: 'Jean-Pierre Dalbéra', url: 'https://www.flickr.com/photos/dalbera/7030584313', page: 'https://it.wikipedia.org/wiki/Necropoli_punica_di_Palermo' },
   { key: 'piazza-bologni', caption: 'Piazza Bologni', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14534069969', page: 'https://it.wikipedia.org/wiki/Piazza_Bologni' },
-  { key: 'cefalu', caption: 'Cefalù', by: 'Miguel Virkkunen Carvalho', url: 'https://www.flickr.com/photos/miguelvirkkunen/5462251051', page: 'https://it.wikipedia.org/wiki/Cefal%C3%B9' },
+  { key: 'cefalu', caption: 'Cefalù', by: 'Miguel Virkkunen Carvalho', url: 'https://www.flickr.com/photos/miguelvirkkunen/5462251051', page: 'https://it.wikipedia.org/wiki/Cefal%C3%B9', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'cefalu-mosaik', caption: 'Kristus i domkirken i Cefalù', by: 'Veselina Dzhingarova', url: 'https://www.flickr.com/photos/99852712@N04/9452252978', page: 'https://it.wikipedia.org/wiki/Duomo_di_Cefal%C3%B9' },
-  { key: 'cefalu-vaskested', caption: 'Det gamle vaskested i Cefalù', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14760826523', page: 'https://it.wikipedia.org/wiki/Cefal%C3%B9' },
-  { key: 'piazza-marina', caption: 'Vasketøj ved Piazza Marina', by: 'magalibobois', url: 'https://www.flickr.com/photos/22857976@N02/5675109959', page: 'https://it.wikipedia.org/wiki/Piazza_Marina' },
+  { key: 'cefalu-vaskested', caption: 'Det gamle vaskested i Cefalù', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14760826523', page: 'https://it.wikipedia.org/wiki/Cefal%C3%B9', changed: 'gjort skarpere med Recraft-AI' },
+  { key: 'piazza-marina', caption: 'Vasketøj ved Piazza Marina', by: 'magalibobois', url: 'https://www.flickr.com/photos/22857976@N02/5675109959', page: 'https://it.wikipedia.org/wiki/Piazza_Marina', changed: 'gjort skarpere med Recraft-AI' },
   { key: 'monte-pellegrino-2', caption: 'Udsigt mod Monte Pellegrino', by: 'Veselina Dzhingarova', url: 'https://www.flickr.com/photos/99852712@N04/9448373309', page: 'https://it.wikipedia.org/wiki/Monte_Pellegrino' },
   { key: 'fiskerbaad', caption: 'Fiskerbåd foran Monte Pellegrino', by: 'Maria Izzo', url: 'https://www.flickr.com/photos/mariaizzo/7112743743', page: 'https://it.wikipedia.org/wiki/Monte_Pellegrino' },
   { key: 'tage', caption: 'Byens tage og bjergene', by: 'gnuckx', url: 'https://www.flickr.com/photos/gnuckx/3628456166/', page: 'https://it.wikipedia.org/wiki/Palermo' },
