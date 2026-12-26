@@ -6,6 +6,8 @@ export interface Attempt {
   correct: boolean
   answer: string
   errorType?: string
+  /** Hvornår der blev svaret, så loggen passer, også når svaret først sendes senere. */
+  at?: number
 }
 
 export interface Store {
@@ -39,9 +41,12 @@ interface ProgressRow {
   correct: number
   wrong: number
   last_error: string | null
+  updated_at: string
 }
 
 export class SupabaseStore implements Store {
+  /** Hvornår hver række sidst blev ændret i databasen, fra seneste load. */
+  updated = new Map<string, number>()
   private client: SupabaseClient
   private userId: string
   constructor(client: SupabaseClient, userId: string) {
@@ -55,10 +60,11 @@ export class SupabaseStore implements Store {
     for (let from = 0; ; from += page) {
       const { data, error } = await this.client
         .from('progress')
-        .select('item_id, box, due, correct, wrong, last_error')
+        .select('item_id, box, due, correct, wrong, last_error, updated_at')
         .range(from, from + page - 1)
       if (error) throw error
       for (const r of data as ProgressRow[]) {
+        this.updated.set(r.item_id, Date.parse(r.updated_at))
         map[r.item_id] = {
           itemId: r.item_id, box: r.box, due: Date.parse(r.due),
           correct: r.correct, wrong: r.wrong, lastError: r.last_error ?? undefined,
@@ -69,12 +75,12 @@ export class SupabaseStore implements Store {
     return map
   }
 
-  async save(p: Progress) {
+  async save(p: Progress, at = Date.now()) {
     const { error } = await this.client.from('progress').upsert(
       {
         user_id: this.userId, item_id: p.itemId, box: p.box,
         due: new Date(p.due).toISOString(), correct: p.correct, wrong: p.wrong,
-        last_error: p.lastError ?? null, updated_at: new Date().toISOString(),
+        last_error: p.lastError ?? null, updated_at: new Date(at).toISOString(),
       },
       { onConflict: 'user_id,item_id' },
     )
@@ -84,7 +90,7 @@ export class SupabaseStore implements Store {
   async log(a: Attempt) {
     const { error } = await this.client.from('attempts').insert({
       user_id: this.userId, item_id: a.itemId, correct: a.correct,
-      answer: a.answer, error_type: a.errorType ?? null,
+      answer: a.answer, error_type: a.errorType ?? null, created_at: new Date(a.at ?? Date.now()).toISOString(),
     })
     if (error) throw error
   }

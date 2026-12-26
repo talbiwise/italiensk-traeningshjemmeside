@@ -54,7 +54,8 @@ React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
   Forfald regnes i hele dage (`isDue`), så antallet ligger fast fra morgenen.
 - `src/lib/goal.ts`: dagligt mål for repetition (`DAILY_GOAL` = 40). Antal gentaget i dag gemmes som `goal:repetition`.
   Når målet er nået, siger forsiden det, og resten venter til de næste dage; man kan altid tage en runde mere.
-- `src/lib/store.ts`: lagring i Supabase eller lokalt.
+- `src/lib/store.ts`: lagring i Supabase eller lokalt. `src/lib/outbox.ts` lægger hvert svar i en kø på enheden først og sender det bagefter;
+  uden forbindelse bliver det liggende og sendes igen af sig selv, også efter at appen har været lukket. Svar må aldrig gå tabt på en dårlig forbindelse.
 - `src/components/`: `Auth`, `Home` (områder og status), `Practice` (øvelse og feedback), `StatsView` (svære øvelser).
 
 Kommandoer: `npm test`, `npm run build`, `npm run lint`, `npm run dev`.
