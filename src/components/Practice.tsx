@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
-import { acceptedAnswer, hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
+import { hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
@@ -17,7 +17,7 @@ import type { Store } from '../lib/store'
 import { StepTubes } from './Tubes'
 import { HintBox } from './HintBox'
 import { hintFor } from '../lib/hint'
-import { useAboveKeyboard } from '../lib/keyboard'
+import { useAboveAddressBar, useAboveKeyboard } from '../lib/keyboard'
 
 const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"]
 
@@ -47,10 +47,11 @@ const MAX_RETRIES = 2
 
 export const MIXED_NOTE = 'Blandet øvelse føles sværere end én tid ad gangen – men du husker mere bagefter.'
 
-/** Sætter svaret ind i hullet, med stort bogstav når hullet begynder en sætning. */
-function fillGap(task: string, answer: string) {
-  const start = /(^|[.!?]\s+)$/.test(task.split('___')[0])
-  return task.replace('___', start ? answer[0].toUpperCase() + answer.slice(1) : answer)
+/** Hele sætningen med svaret fremhævet, med stort bogstav når hullet begynder en sætning. */
+function Solved({ task, answer }: { task: string; answer: string }) {
+  const [before, after] = task.split('___')
+  const start = /(^|[.!?]\s+)$/.test(before)
+  return <span lang="it">{before}<strong className="right-word">{start ? answer[0].toUpperCase() + answer.slice(1) : answer}</strong>{after}</span>
 }
 
 interface Given {
@@ -198,6 +199,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const checkRef = useRef<HTMLButtonElement>(null)
+  const screenRef = useRef<HTMLDivElement>(null)
 
   const item = queue[pos]
   const pair = item && VERB_PAIR_BY_ID.get(item.id)
@@ -208,6 +210,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const done = pos >= queue.length
   const answered = result !== null
   useAboveKeyboard(checkRef, pos, !answered && !hint)
+  useAboveAddressBar(nextRef, screenRef, pos, answered)
   useEffect(() => {
     onCurrent?.(item, answered)
     return () => onCurrent?.(undefined, false)
@@ -223,7 +226,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   }, [done, onDone])
 
   useEffect(() => {
-    if (result) nextRef.current?.focus()
+    if (result) nextRef.current?.focus({ preventScroll: true })
     else inputRef.current?.focus()
   }, [result, pos])
 
@@ -290,7 +293,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   }
 
   return (
-    <div className="screen practice">
+    <div className="screen practice" ref={screenRef}>
       <div className="practice-head">
         <button className="link" onClick={onExit}>← Stop</button>
         <StepTubes pos={pos} total={queue.length} />
@@ -339,13 +342,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
                   <li className="part-bad"><span aria-hidden="true">✗</span> <span><strong>Ret:</strong> {mixed ? 'det er et andet ord' : partly.missing}</span></li>
                 </ul>
               )}
-              <p>Rigtigt svar: <strong>{item.display}</strong></p>
+              <p>Rigtigt svar: {item.kind !== 'verb' && item.task.includes('___')
+                ? <Solved task={item.task} answer={item.display} />
+                : <strong>{item.display}</strong>}</p>
               {mixed && <p>Du skrev <strong lang="it">{mixed.typed}</strong>. Det ord findes, men det betyder noget andet: {mixed.word.da}.</p>}
             </>
-          )}
-          {item.kind === 'sentence' && <p className="full">{item.full}</p>}
-          {item.kind === 'gap' && item.task.includes('___') && (
-            <p className="full" lang="it">{fillGap(item.task, acceptedAnswer(item, input))}</p>
           )}
           <p className="explain">{item.explain}</p>
           {item.kind === 'gap' && item.conj && (

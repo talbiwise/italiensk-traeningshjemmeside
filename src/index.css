@@ -346,3 +346,15 @@ footer .link { flex-shrink: 0; }
 @media (min-width: 680px) { .gallery-view { border-radius: 0 0 26px 26px; } }
 @media (prefers-reduced-motion: reduce) { .gallery-track { transition: none; } }
 .on-cover header, .on-cover .demo { z-index: 2; }
+
+/* Svaret skal være kort nok til, at «Næste» er fri af Safaris adresselinje. */
+.practice { padding-bottom: 64px; }
+.practice .feedback { padding: 14px 18px; margin-bottom: 12px; line-height: 1.4; }
+.practice .feedback p { margin-bottom: 7px; }
+.practice .partly-list { margin-bottom: 7px; gap: 2px; }
+.practice .prep-more p { margin: 2px 0; }
+.practice .prep-use { margin-top: 5px; }
+.practice .prep-use ul { margin: 3px 0 4px; }
+/* Korte eksempler står på én linje med det danske ved siden af. */
+.practice .prep-use li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; margin: 3px 0; }
+.right-word { color: var(--ok); }
