@@ -255,7 +255,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Aspetto davanti alla banca.', 'Jeg venter foran banken.'], ['Abito lontano dal mare.', 'Jeg bor langt fra havet.'], ['Ti chiamo prima della riunione.', 'Jeg ringer til dig før mødet.']],
   },
   {
-    rule: 'Foran me, te, lui, noi osv. får senza, sopra, sotto, dietro, dentro, contro, dopo, presso og su et ekstra di.', ids: 'h2 h5 h7 h14 h25',
+    rule: 'Foran me, te, lui, noi osv. får senza, sopra, sotto, dietro, dentro, contro, dopo, presso og su normalt et ekstra di.', ids: 'h2 h5 h7 h14 h25',
     examples: [['Non esco senza di lui.', 'Jeg går ikke ud uden ham.'], ['Abitano sotto di noi.', 'De bor under os.'], ['Non ho niente contro di te.', 'Jeg har ikke noget imod dig.']],
   },
   {
