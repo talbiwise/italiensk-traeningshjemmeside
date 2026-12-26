@@ -36,3 +36,32 @@ export function useAboveKeyboard(button: RefObject<HTMLElement | null>, key: unk
     }
   }, [button, key, active])
 }
+
+/** Safaris adresselinje svæver over de nederste ca. 75 px af siden. Resten er luft, så man ikke rammer den. */
+const ADDRESS_BAR = 96
+
+/** Hvor siden skal stå efter et svar: rullet lige nok til, at «Næste» er fri, men aldrig forbi opgaven øverst. Tal i sidens egne mål. */
+export function answerScroll(buttonBottom: number, taskTop: number, windowHeight: number): number {
+  return Math.max(0, Math.ceil(Math.min(buttonBottom + ADDRESS_BAR - windowHeight, taskTop)))
+}
+
+/** Holder «Næste» fri af adresselinjen, når svaret vises. */
+export function useAboveAddressBar(button: RefObject<HTMLElement | null>, screen: RefObject<HTMLElement | null>, key: unknown, active: boolean) {
+  useEffect(() => {
+    if (!active) return
+    const place = () => {
+      const task = screen.current?.querySelector('.prompt')
+      if (!button.current || !task) return
+      window.scrollTo(0, answerScroll(button.current.getBoundingClientRect().bottom + window.scrollY, task.getBoundingClientRect().top + window.scrollY - 8, window.innerHeight))
+    }
+    place()
+    // Tastaturet er ved at lukke, og iPhone flytter siden imens. Ret til, når det er færdigt, men ikke hvis brugeren selv er begyndt at rulle.
+    const timer = window.setTimeout(place, 350)
+    const stop = () => window.clearTimeout(timer)
+    window.addEventListener('touchmove', stop, { passive: true, once: true })
+    return () => {
+      stop()
+      window.removeEventListener('touchmove', stop)
+    }
+  }, [button, screen, key, active])
+}

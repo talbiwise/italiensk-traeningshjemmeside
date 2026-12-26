@@ -277,6 +277,8 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 
 - Alle felter skal have skrift på mindst 16 px, ellers zoomer iPhone ind ved tryk og bliver der, så siden bliver skåret af i venstre side.
 - iPhones bjælke over tastaturet dækker de nederste ca. 60 px. «Tjek» og «Svar» skal være fri af den: hold øvelsen tæt, og `src/lib/keyboard.ts` ruller resten, når sætningen er lang.
+- Safaris adresselinje svæver over de nederste ca. 75 px. «Næste» skal være fri af den: hold svaret kort (sætningen med svaret vises kun én gang, korte eksempler
+  står på én linje med det danske), og `useAboveAddressBar` ruller resten, men aldrig forbi opgaven. Er svaret længere end skærmen, er der luft nok under knappen.
 
 ## Automatisk opdatering
 
