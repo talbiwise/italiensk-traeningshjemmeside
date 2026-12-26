@@ -16,7 +16,7 @@ export const PALERMO: Story = {
       date: '2026-12-21',
       level: 'A2',
       title: 'La santa sul monte',
-      photos: [{ key: 'monte-pellegrino', after: 0 }, { key: 'pestskib', after: 4 }, { key: 'arancine', after: 9 }],
+      photos: [{ key: 'monte-pellegrino', after: 0 }, { key: 'pestskib', after: 4 }, { key: 'santa-rosalia', after: 8 }, { key: 'arancine', after: 9 }],
       paragraphs: [
         'Sofie è danese e abita a Palermo da una settimana. È venuta in Sicilia con una valigia grande e poche parole d’italiano. Oggi è domenica. Prende le chiavi, chiude la porta ed esce. Per strada saluta Pietro, il vicino. Pietro abita nel quartiere da sessant’anni.',
         '«Dove vai?» chiede Pietro. «Vado sul Monte Pellegrino», risponde Sofie. «Una collega mi ha detto che lì c’è una grotta famosa.» «È la grotta di santa Rosalia!» dice Pietro. «Vengo con te.»',
@@ -311,7 +311,7 @@ export const PALERMO: Story = {
       date: '2026-12-24',
       level: 'A2',
       title: 'Il quadro rubato',
-      photos: [{ key: 'san-domenico', after: 3 }, { key: 'san-lorenzo', after: 6 }],
+      photos: [{ key: 'san-domenico', after: 3 }, { key: 'san-lorenzo', after: 6 }, { key: 'caravaggio-foedsel', after: 7 }],
       paragraphs: [
         'Dopo Natale Sofie va da Pietro con un piccolo albero di carta. «Ti ringrazio per la festa», dice. «Questo è per te e per i tuoi nipoti.» «Sono io che ringrazio te!» risponde Pietro. «Entra, abbiamo ancora molti dolci.»',
         '«Oggi vi racconto una storia di ladri», dice Pietro. Luca, il nipote più piccolo, salta in piedi. «Ladri veri?» «Sì, ladri veri. Hanno rubato un quadro famoso, qui a Palermo.» Prendono i cappotti ed escono.',
@@ -521,7 +521,7 @@ export const PALERMO: Story = {
       date: '2026-12-24',
       level: 'A2',
       title: 'I diavoli della Zisa',
-      photos: [{ key: 'katedral', after: 2 }, { key: 'zisa', after: 3 }],
+      photos: [{ key: 'katedral', after: 2 }, { key: 'zisa', after: 3 }, { key: 'zisa-djaevle', after: 5 }],
       paragraphs: [
         '«Sofie, ti sbrighi?» grida Luca davanti alla porta. «Andiamo al castello dei diavoli!» «Mi sbrigo, mi sbrigo!» risponde Sofie. Prende una bottiglia d’acqua ed esce. Pietro li aspetta in strada.',
         'Passano davanti alla Cattedrale e camminano ancora per venti minuti. Poi vedono un grande palazzo antico. «È la Zisa», dice Pietro. «Il nome viene dalla parola araba al-Aziz, cioè “splendido”.»',
