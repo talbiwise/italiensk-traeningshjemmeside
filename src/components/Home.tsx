@@ -318,6 +318,7 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
               <li key={p.key}>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.caption}</a>, foto: {p.by}
                 {p.license && <> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">{p.license}</a>)</>}
+                {p.changed && ` (${p.changed})`}
               </li>
             ))}
           </ul>
