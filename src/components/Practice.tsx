@@ -194,7 +194,6 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const [input, setInput] = useState('')
   const [result, setResult] = useState<CheckResult | null>(null)
   const [score, setScore] = useState({ answered: 0, correct: 0 })
-  const [saveError, setSaveError] = useState<string | null>(null)
   const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -239,7 +238,8 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
     if (record) {
       const p = review(progress[item.id], item.id, r.correct, Date.now(), r.errorType)
       onProgress(p)
-      store.save(p).catch((err) => setSaveError(String(err.message ?? err)))
+      // Går det galt, ligger svaret i køen (outbox.ts) og sendes igen.
+      store.save(p).catch(() => {})
       store.log({ itemId: item.id, correct: r.correct, answer: input, errorType: r.errorType }).catch(() => {})
     }
     if (!r.correct && (retries.current[item.id] ?? 0) < MAX_RETRIES) {
@@ -389,7 +389,6 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
         </div>
       )}
       {result && <button ref={nextRef} className="primary wide" onClick={next}>Næste</button>}
-      {saveError && <p className="msg">Kunne ikke gemme: {saveError}</p>}
     </div>
   )
 }

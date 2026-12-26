@@ -4,6 +4,7 @@ import { reloadIfNewer } from './lib/update'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import { LocalStore, SupabaseStore, type Store } from './lib/store'
+import { Outbox } from './lib/outbox'
 import { FORM_ITEMS, ITEMS, TENSES, type Area, type Item, type Tense } from './lib/items'
 import { buildSession, MAX_BOX, type Progress, type ProgressMap } from './lib/srs'
 import { COMMON_VERBS } from './data/tenses'
@@ -57,7 +58,7 @@ export default function App() {
   const userId = session?.user.id
   const store: Store | null = useMemo(() => {
     if (!supabase) return new LocalStore()
-    return userId ? new SupabaseStore(supabase, userId) : null
+    return userId ? new Outbox(new SupabaseStore(supabase, userId), `italiano-koe:${userId}`) : null
   }, [userId])
 
   if (!authReady) return <div className="app"><p className="muted">Indlæser …</p></div>
@@ -67,8 +68,12 @@ export default function App() {
 
 function Main({ store, email }: { store: Store; email?: string }) {
   const [progress, setProgress] = useState<ProgressMap | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(false)
   const [view, setView] = useState<View>({ name: 'home' })
+
+  // Svar, der ikke kunne sendes, venter i telefonen og sendes, når der er forbindelse igen.
+  const [waiting, setWaiting] = useState(0)
+  useEffect(() => (store instanceof Outbox ? store.start(setWaiting) : undefined), [store])
 
   // Ny version? Hentes ved sideskift, og når appen åbnes igen. Aldrig midt i en øvelse,
   // så sessionen ikke afbrydes; så ventes der til næste sideskift (svarene er gemt løbende).
@@ -115,7 +120,24 @@ function Main({ store, email }: { store: Store; email?: string }) {
   }
 
   useEffect(() => {
-    store.load().then(setProgress).catch((e) => setError(String(e.message ?? e)))
+    let timer: number | undefined
+    let stopped = false
+    const load = () => {
+      store.load().then((p) => {
+        if (stopped) return
+        setProgress(p)
+        setError(false)
+      }).catch(() => {
+        if (stopped) return
+        setError(true)
+        timer = window.setTimeout(load, 5000)
+      })
+    }
+    load()
+    return () => {
+      stopped = true
+      window.clearTimeout(timer)
+    }
   }, [store])
 
   const introduced = progress ? TENSES.filter((t) => progress[introKey(t)]) : []
@@ -160,7 +182,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
 
   function saveRow(p: Progress) {
     updateProgress(p)
-    store.save(p).catch((e) => setError(String(e.message ?? e)))
+    store.save(p).catch(() => {})
   }
 
   function markIntroduced(t: Tense) {
@@ -198,7 +220,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
       </header>
       {!home && <FlagLine />}
       {!supabase && <p className="muted small demo">Demo: din status gemmes kun i denne browser.</p>}
-      {error && <p className="msg">Kunne ikke hente din status: {error}</p>}
+      {error && <p className="muted">Ingen forbindelse lige nu. Prøver igen om lidt …</p>}
       {!progress && !error && <p className="muted">Indlæser din status …</p>}
       {progress && view.name === 'home' && (
         <Home
@@ -277,6 +299,7 @@ function Main({ store, email }: { store: Store; email?: string }) {
           {email} <button className="link" onClick={() => supabase!.auth.signOut()}>Log ud</button>
         </footer>
       )}
+      {waiting > 0 && <p className="muted small" role="status">Ingen forbindelse lige nu. Dine svar er gemt på denne enhed og sendes automatisk.</p>}
       {explain && <Reference area={explain.area} tense={explain.tense} prep={explain.prep} onClose={() => setExplain(null)} />}
     </div>
   )
