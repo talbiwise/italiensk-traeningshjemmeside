@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
-import { hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
+import { alsoRight, hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
@@ -205,6 +205,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const wordPair = item && wordPairFor(item)
   const mixed = item && result && !result.correct ? mixedUp(item, input) : undefined
   const partly = item && result ? partlyRight(item, input, result) : undefined
+  const other = item && result?.correct ? alsoRight(item, input) : undefined
   const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
   const done = pos >= queue.length
   const answered = result !== null
@@ -332,7 +333,10 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       {result && (
         <div className={`feedback ${result.correct ? 'ok' : 'bad'}`}>
           {result.correct ? (
-            <p className="verdict">✓ Rigtigt!</p>
+            <>
+              <p className="verdict">✓ Rigtigt!</p>
+              {other && item.kind === 'gap' && <p>{other.label}: <Solved task={item.task} answer={other.answer} /></p>}
+            </>
           ) : (
             <>
               <p className={partly && !wrongPrep ? 'verdict partly' : 'verdict'}>{partly && !wrongPrep ? 'Næsten rigtigt' : wrongPrep ? 'Forkert præposition' : ERROR_LABELS[result.errorType ?? 'other']}</p>

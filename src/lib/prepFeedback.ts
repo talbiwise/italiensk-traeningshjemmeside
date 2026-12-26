@@ -86,6 +86,18 @@ export function acceptedAnswer(item: Item, input: string): string {
   return item.answers.find((a) => normalize(a) === normalize(input)) ?? item.display
 }
 
+/** Skrev brugeren en anden godtaget form end den første, vises den første også, så man ikke tror, den var forkert. */
+export function alsoRight(item: Item, input: string): { label: string; answer: string } | undefined {
+  if (item.kind !== 'gap' || (item.area !== 'preposizioni' && item.area !== 'pronomi')) return undefined
+  const mine = normalize(input)
+  const first = item.answers[0]
+  if (normalize(first) === mine || !item.answers.some((a) => normalize(a) === mine)) return undefined
+  // Tra og fra betyder det samme. Det siger forklaringen i forvejen.
+  if (mine.replace(/^fra\b/, 'tra') === normalize(first).replace(/^fra\b/, 'tra')) return undefined
+  // Senza te, contro me …: formen med di er den, man oftest hører.
+  return { label: normalize(first) === `${mine} di` ? 'Mest almindeligt' : 'Også rigtigt', answer: first }
+}
+
 const HEAVY_MEANING = new Map(HEAVY_PREPS.flatMap((g) => g.rows).filter(([prep]) => !prep.includes('/')).map(([prep, da]) => [prep.split(' ')[0], da]))
 
 /** Tunge præpositioner: sammentrækning af den lette del, og hvad brugerens svar betyder. */
