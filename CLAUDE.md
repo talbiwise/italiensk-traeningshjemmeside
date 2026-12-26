@@ -144,6 +144,11 @@ og skriv princippet her, hvis det er nyt.
    opgaven (`src/lib/hint.ts`, `HintBox.tsx`), og det skrevne bliver stående. Hjælpen må ikke afsløre svaret: præpositioner vises som et tema med flere
    muligheder (`src/data/prepThemes.ts`), pronominer med trin og tabel, verber med et andet verbum som mønster, ord og samtaler med de første bogstaver, når man
    beder om dem. Før svaret åbner hjælpesiden øverst i området, efter svaret ved det rigtige afsnit. En ny brug i `prepUses.ts` skal have et tema (testet).
+15. **Er det forkerte svar et rigtigt ord, så forklar forskellen.** Skriver brugeren frutta for frutto, er «der skal stå o, ikke a» ikke nok: sig, hvad frutta betyder,
+   og stil ordene op mod hinanden med hver sit eksempel. Boksene står i `src/data/wordPairs.ts`, knyttet til nøgleordets grundform (`lemmas`), så de følger med,
+   når ordet kommer igen i et nyt kapitel. Vises også ved rigtigt svar. Ved hvert nyt nøgleord: findes der et ord, der ligner (sogno/sonno), eller som dansk ikke
+   skelner fra (soffitta/soffitto, in ritardo/tardi)? Så tilføj et par. Er det andet ord også rigtigt i sætningen (coda for fila), så godtag det.
+   Skal svaret stå i flertal, skal `explain` sige, hvad i sætningen der viser det.
 
 ## Hjælpesider (altid tilgængelige)
 
