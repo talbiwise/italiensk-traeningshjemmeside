@@ -47,6 +47,8 @@ const MAX_RETRIES = 2
 
 export const MIXED_NOTE = 'Blandet øvelse føles sværere end én tid ad gangen – men du husker mere bagefter.'
 
+const wrongPrepOf = (item: Item | undefined, result: CheckResult | null) => item?.area === 'preposizioni' && result?.errorType === 'other'
+
 /** Hele sætningen med svaret fremhævet, med stort bogstav når hullet begynder en sætning. */
 function Solved({ task, answer }: { task: string; answer: string }) {
   const [before, after] = task.split('___')
@@ -205,8 +207,9 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const wordPair = item && wordPairFor(item)
   const mixed = item && result && !result.correct ? mixedUp(item, input) : undefined
   const partly = item && result ? partlyRight(item, input, result) : undefined
+  const showPair = pair && (!pair.onlyWrong || wrongPrepOf(item, result))
   const other = item && result?.correct ? alsoRight(item, input) : undefined
-  const wrongPrep = item?.area === 'preposizioni' && result?.errorType === 'other'
+  const wrongPrep = wrongPrepOf(item, result)
   const done = pos >= queue.length
   const answered = result !== null
   useAboveKeyboard(checkRef, pos, !answered && !hint)
@@ -359,7 +362,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               <ConjBox conj={item.conj} />
             </>
           )}
-          {pair && <PairBox pair={pair} />}
+          {showPair && <PairBox pair={pair} />}
           {wordPair && <WordPairBox pair={wordPair} />}
           {(item.area === 'preposizioni' || item.area === 'pronomi') && (() => {
             const fb = (item.area === 'pronomi' ? pronounFeedback : prepFeedback)(item, input, result.correct)
@@ -367,7 +370,14 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               <div className="prep-more">
                 {fb.contraction && <p>{fb.contraction}</p>}
                 {fb.yours && !(partly && item.area === 'preposizioni' && fb.yours.startsWith('Præpositionen')) && <p>{fb.yours}</p>}
-                {fb.use && (
+                {fb.use && showPair && (
+                  <details className="small">
+                    <summary>Regel og flere eksempler</summary>
+                    <p>{fb.use.rule}</p>
+                    <ul className="plain">{fb.use.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}</ul>
+                  </details>
+                )}
+                {fb.use && !showPair && (
                   <div className="prep-use">
                     <p><strong>Regel:</strong> {fb.use.rule}</p>
                     <ul>

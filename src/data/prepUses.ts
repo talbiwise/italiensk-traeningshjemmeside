@@ -236,14 +236,14 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Arrivo tra cinque minuti.', 'Jeg kommer om fem minutter.'], ['Ci vediamo fra due settimane.', 'Vi ses om to uger.'], ['Tra un anno finisco gli studi.', 'Om et år er jeg færdig med studierne.']],
   },
   {
-    rule: 'Mellem to steder eller ting: tra eller fra … e.', ids: 't3 t10 t13 t17 t18 t19',
+    rule: 'Mellem to steder eller ting: tra eller fra … e. Har det ene ord artikel, har det andet det normalt også.', ids: 't3 t10 t13 t17 t18 t19',
     examples: [['Il cane è tra le due sedie.', 'Hunden er mellem de to stole.'], ['La banca è tra il bar e la chiesa.', 'Banken ligger mellem baren og kirken.']],
   },
   {
     rule: 'Et tidspunkt et sted imellem: tra … e.', ids: 't4 t21 t22',
     examples: [['Ti chiamo tra le due e le tre.', 'Jeg ringer til dig engang mellem to og tre.'], ['Il treno arriva tra mezzogiorno e l’una.', 'Toget ankommer engang mellem tolv og et.']],
   },
-  { rule: 'Blandt flere personer eller ting: tra eller fra.', ids: 't5 t6 t9 t15 t20', examples: [['Tra i miei amici c’è un medico.', 'Blandt mine venner er der en læge.'], ['Scelgo tra molti colori.', 'Jeg vælger mellem mange farver.']] },
+  { rule: 'Blandt flere personer eller ting: tra eller fra. Bestemte personer eller ting får artikel (tra i miei amici).', ids: 't5 t6 t9 t15 t20', examples: [['Tra i miei amici c’è un medico.', 'Blandt mine venner er der en læge.'], ['Scelgo tra molti colori.', 'Jeg vælger mellem mange farver.']] },
   { rule: 'Indbyrdes hedder tra noi, tra voi, tra loro. Man kan sætte et ekstra di ind: tra di noi.', ids: 't7 t11', examples: [['Si aiutano tra loro.', 'De hjælper hinanden.'], ['Parlano danese tra di loro.', 'De taler dansk med hinanden.']] },
   // tunge
   {
