@@ -1,7 +1,6 @@
 import dialoghi from '../assets/photos/dialoghi.webp'
 import katedral from '../assets/photos/katedral.webp'
 import letture from '../assets/photos/letture.webp'
-import palermo from '../assets/photos/palermo.webp'
 import preposizioni from '../assets/photos/preposizioni.webp'
 import pronomi from '../assets/photos/pronomi.webp'
 import riflessivi from '../assets/photos/riflessivi.webp'
@@ -23,10 +22,10 @@ import slutVerbi from '../assets/photos/slut-verbi.webp'
 import verbi from '../assets/photos/verbi.webp'
 import type { Area, Item } from '../lib/items'
 
-// Rigtige steder: `palermo`, `katedral` og samtalerne `mercato`, `autobus` og `strada` (se PHOTO_CREDITS).
+// Rigtige steder: `katedral` og samtalerne `mercato`, `autobus` og `strada` (se PHOTO_CREDITS).
 // Resten er lavet med AI (Recraft, brugerens betalte plan) og er scener inspireret af Palermo, ikke bestemte steder.
 
-export const PHOTO = { palermo, katedral }
+export const PHOTO = { katedral }
 export const AREA_PHOTO: Record<Area, string> = { verbi, riflessivi, pronomi, preposizioni, dialoghi, letture }
 
 /** Et billede per samtale (nøglen er samtalens id). */
@@ -48,7 +47,6 @@ export function endPhoto(items: Pick<Item, 'area' | 'sub'>[]): string {
 
 /** CC BY 2.0 fra Flickr (fundet i Open Images). Licensen kræver, at fotografen nævnes, og at ændringer fremgår. */
 export const PHOTO_CREDITS: { what: string; by: string; url: string; changed: string }[] = [
-  { what: 'Quattro Canti', by: 'Verity Cridland', url: 'https://www.flickr.com/photos/58789412@N00/7420320304', changed: 'beskåret' },
   { what: 'Katedralen', by: 'Ulbrecht Hopper', url: 'https://www.flickr.com/photos/125857513@N06/14786296025', changed: 'beskåret' },
   { what: 'Stranden i Mondello', by: 'Brett Neilson', url: 'https://www.flickr.com/photos/brettneilson/2525121914', changed: 'beskåret' },
   { what: 'Markedet Ballarò', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14723671682', changed: 'beskåret og gjort lysere' },

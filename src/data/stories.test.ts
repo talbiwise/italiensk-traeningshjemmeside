@@ -1,3 +1,4 @@
+import { BASE_FORMS, lemmaFor } from './lemmas'
 import { describe, expect, it } from 'vitest'
 import { CHAPTERS, chaptersAt, STORIES } from './stories'
 import { PALERMO_B1 } from './palermoB1'
@@ -126,5 +127,17 @@ describe('noveller', () => {
       expect(p.caption, key).toBeTruthy()
       expect(Boolean(p.by), key).toBe(Boolean(p.url))
     }
+  })
+
+  it('viser grundformen til alle bøjede ord i ordforklaringerne', () => {
+    const base = new Set(BASE_FORMS)
+    const missing = CHAPTERS.flatMap((c) => Object.entries(c.glosses)
+      .filter(([form, da]) => !lemmaFor(form, da) && !base.has(form.toLowerCase()))
+      .map(([form]) => `${c.id}: ${form}`))
+    expect(missing, 'skriv ordet i src/data/lemmas.ts, i LIST med grundform eller i BASE_FORMS').toEqual([])
+    expect(lemmaFor('vuota', 'tom')).toBe('vuoto')
+    expect(lemmaFor('hanno portato via', 'tog med sig')).toBe('portare via')
+    expect(lemmaFor('strette', 'knugede')).toBe('stringere')
+    expect(lemmaFor('strette', 'smalle')).toBe('stretto')
   })
 })
