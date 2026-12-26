@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { CHAPTER_BY_ID, chapterLevel } from '../data/stories'
+import { lemmaFor } from '../data/lemmas'
 import { STORY_PHOTOS, storyPhotoSrc } from '../data/storyPhotos'
 
 interface Gloss {
@@ -122,7 +123,7 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
 
   const glossMap = useMemo(() => {
     const m = new Map<string, Gloss>()
-    for (const [form, da] of Object.entries(chapter.glosses)) m.set(form.toLowerCase(), { da, key: false })
+    for (const [form, da] of Object.entries(chapter.glosses)) m.set(form.toLowerCase(), { da, key: false, lemma: lemmaFor(form, da) })
     for (const k of chapter.keys) for (const f of k.forms) m.set(f.toLowerCase(), { da: k.da, key: true, lemma: k.lemma })
     return m
   }, [chapter])
@@ -186,12 +187,11 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
 
       {selected && (
         <div className="gloss-bar" role="status" onClick={() => setSelected(null)}>
-          <strong lang="it">{selected.text}</strong>
+          <strong lang="it">{selected.text}</strong> = {selected.gloss.da}
           {selected.gloss.lemma && selected.gloss.lemma.toLowerCase() !== selected.text.toLowerCase() && (
-            <span className="muted" lang="it"> ({selected.gloss.lemma})</span>
-          )}{' '}
-          = {selected.gloss.da}
-          <span className="muted small"> · tryk for at lukke</span>
+            <span className="gloss-lemma">Grundform: <strong lang="it">{selected.gloss.lemma}</strong></span>
+          )}
+          <span className="muted small"> Tryk for at lukke</span>
         </div>
       )}
 

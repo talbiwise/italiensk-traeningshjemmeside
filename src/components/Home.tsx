@@ -2,9 +2,10 @@ import { useState, type ReactNode } from 'react'
 import { AREAS, ITEMS, type Area, type Tense } from '../lib/items'
 import { stats, type Progress, type ProgressMap, type Stats } from '../lib/srs'
 import { StatusTubes, Tube } from './Tubes'
-import { FlagRibbon } from './Flag'
 import { goalLeft, goalText } from '../lib/goal'
-import { AREA_PHOTO, PHOTO, PHOTO_CREDITS, TALK_PHOTO } from '../data/photos'
+import { HERO_PHOTOS } from '../data/heroPhotos'
+import { HeroGallery } from './HeroGallery'
+import { AREA_PHOTO, PHOTO_CREDITS, TALK_PHOTO } from '../data/photos'
 import { daysLeft, greeting, tripRow, tripText, TRIP_KEY } from '../lib/trip'
 import { MIXED_NOTE } from './Practice'
 import { DIALOGUES } from '../data/dialogues'
@@ -212,10 +213,7 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
 
   return (
     <div className="home">
-      <div className="cover">
-        <img src={PHOTO.palermo} alt="Quattro Canti i Palermo med det italienske flag" width="1024" height="676" />
-        <FlagRibbon />
-      </div>
+      <HeroGallery />
       <section className="hero">
         <Trip progress={progress} now={now} onTrip={onTrip} />
         <h1>{greeting(new Date(now).getHours())}, Tonny!</h1>
@@ -312,6 +310,18 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
             <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer">{c.what}</a>, foto: {c.by} ({c.changed})</li>
           ))}
         </ul>
+        <details>
+          <summary>Billederne øverst på forsiden</summary>
+          <p>Rigtige fotos, alle beskåret, brugt efter licensen <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>, hvis der ikke står andet. Et tryk på billedet åbner en italiensk side om motivet.</p>
+          <ul className="plain">
+            {HERO_PHOTOS.map((p) => (
+              <li key={p.key}>
+                <a href={p.url} target="_blank" rel="noreferrer">{p.caption}</a>, foto: {p.by}
+                {p.license && <> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">{p.license}</a>)</>}
+              </li>
+            ))}
+          </ul>
+        </details>
         <p>I historierne står fotografen under hvert billede. De fotos har samme licens, hvis der ikke står andet, og er beskåret.</p>
         <p>De andre billeder er lavet med AI (Recraft). De er inspireret af Palermo og viser ikke bestemte steder.</p>
       </details>

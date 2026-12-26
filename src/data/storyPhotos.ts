@@ -9,7 +9,7 @@ export interface StoryPhoto {
   by?: string
   url?: string
   /** Kun når licensen ikke er CC BY 2.0. */
-  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC0' | 'offentlig ejendom'
+  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 4.0' | 'CC0' | 'offentlig ejendom'
   /** Andre ændringer end beskæring. */
   changed?: string
 }
@@ -55,6 +55,8 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
   },
   'cannoli': { caption: 'Cannoli siciliani', by: 'Stefano Mortellaro', url: 'https://www.flickr.com/photos/fazen/4397582' },
   'cassata': { caption: 'Cassata siciliana', by: 'Kimberly Vardeman', url: 'https://www.flickr.com/photos/kimberlykv/3163357645' },
+  'frutta-martorana': { caption: 'Frutta martorana i et konditori på Sicilien', by: 'OppidumNissenae', url: 'https://commons.wikimedia.org/wiki/File:Frutta_martorana_2024_CL_08.jpg', license: 'CC BY-SA 4.0' },
+  'frutta-martorana-taet': { caption: 'Frutta martorana: en figen, en mandarin og to kirsebær af mandler og sukker', by: 'Auregann', url: 'https://commons.wikimedia.org/wiki/File:Frutta_martorana_1.jpg', license: 'CC BY-SA 4.0' },
   'gade-aften': { caption: 'En gade i Palermo om aftenen', by: 'Mishkabear', url: 'https://www.flickr.com/photos/mishkabear/5385309264' },
   'bologna-tage': { caption: 'Bolognas røde tage', by: 'Elizabeth LoNigro', url: 'https://www.flickr.com/photos/lizeist/13709942715' },
 

@@ -179,9 +179,13 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
   - `src/data/stories.ts`: én serie per niveau med samme personer. A2 «Una nuova vita a Bologna» (3 kapitler,
     ca. 300 ord), B1 «Il segreto di Villa Rosa» (3 kapitler, ca. 500 ord). Flere kapitler/serier tilføjes sidst.
   - 6 nøgleord per kapitel, mindst 3 gange i kapitlet; mindst halvdelen kommer igen i næste kapitel (testet).
-  - Tryk på et ord giver dansk betydning (`Reader.tsx`). Nøgleord er fremhævet.
+  - Tryk på et ord giver dansk betydning (`Reader.tsx`). Nøgleord er fremhævet. Er ordet bøjet, vises grundformen også (brugerens ønske): vuota → vuoto,
+    hanno portato via → portare via, arance → l’arancia. Grundformerne står i `src/data/lemmas.ts`. Hvert ord i `glosses` skal stå dér, enten i `LIST` med grundform
+    eller i `BASE_FORMS`, hvis det allerede er i grundform (testet).
   - «Oversæt» efter hvert afsnit åbner hele kapitlet med italiensk og dansk afsnit for afsnit (som hjælpesiden).
     Hvert kapitel har `translations` med ét dansk afsnit per afsnit (testet).
+  - Mindst ét billede skal vise det, historien handler om: handler den om mandelfrugter, skal man se mandelfrugterne, ikke kun kirken ved siden af (brugerens ønske).
+    Findes der intet frit foto af det, så vælg et andet emne.
   - Billeder i teksten (brugerens ønske): mindst 2 per kapitel (testet), `photos: [{ key, after }]`, hvor `after` er antal afsnit før billedet.
     Lageret er `src/data/storyPhotos.ts` med filer i `src/assets/photos/storie/`. Fotografen står under billedet, eller «Lavet med AI».
     Billedet skal passe til det afsnit, det står ved, og må ikke røbe noget, der først sker senere.
@@ -244,7 +248,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - **Billeder:** 2–4 per kapitel fra lageret i `storyPhotos.ts`, mindst ét, der ikke er brugt i serien før. Vælg emne, så der er et rigtigt foto af stedet.
   Lageret dækker bl.a. Cappella Palatina, Monreale, Teatro Massimo, Politeama, la Zisa, San Cataldo, la Martorana, Quattro Canti, Piazza Pretoria,
   Orto Botanico, Mondello, La Cala, Villa Giulia, San Giovanni degli Eremiti, San Domenico, katedralen, posthuset, pupi, cannoli og cassata.
-  Et nyt foto kræver licensen CC BY 2.0 (eller friere), fotograf og link. Kald aldrig et billede noget, det ikke viser.
+  Et nyt foto kræver licensen CC BY 2.0, CC BY-SA 4.0 (eller friere), fotograf og link. Kald aldrig et billede noget, det ikke viser.
 - Kør `npm ci`, `npm test`, `npm run lint`, `npm run build`, commit på dansk til `main`, push og tjek udgivelsen.
 
 ## Arbejdsform med brugeren
@@ -260,7 +264,11 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - Hver øvelse viser øverst, hvilket område den hører til (`AreaTag`), også i dagens repetition. For præpositioner og pronominer vises delen ikke, da den kan afsløre svaret.
 - Forsiden: hilsen, dagens repetition, næste samtale og ét område per række, som foldes ud.
 - Rejsedatoen sættes af brugeren på forsiden og gemmes i brugerens egen status som `trip:palermo` (`src/lib/trip.ts`), ikke i repoet.
-- Forsiden åbner med et foto fra Palermo og et bølgende italiensk flag (`Flag.tsx`). Områderne har hver sit lille foto. Øvelser og læsning har kun en tynd stribe i flagets farver, så der er ro.
+- **Billederne øverst på forsiden** (brugerens ønske): 100 rigtige fotos af bygninger, steder og scener fra Palermo og omegn (`src/data/heroPhotos.ts`, `HeroGallery.tsx`).
+  De skifter selv hvert 8. sekund i tilfældig rækkefølge, kan bladres med fingeren eller pilene, og et tryk åbner en italiensk side om netop det motiv.
+  Kun det viste billede og naboerne hentes. Et nyt foto skal have fotograf, licens, kilde og en italiensk side, der er åbnet og læst (`it.wikipedia.org` er tilladt i miljøet,
+  men API'et svarer 429, så hent selve siden). Flickr-fotos i fuld størrelse ligger på `live.staticflickr.com`. Fotos af malerier, hvor maleren ikke har været død i 70 år, må ikke bruges.
+- Under galleriet bølger det italienske flag (`Flag.tsx`). Områderne har hver sit lille foto. Øvelser og læsning har kun en tynd stribe i flagets farver, så der er ro.
 - Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, `samtale-<id>.webp`; en ny samtale skal have et, testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
 - Billeder ligger i `src/assets/photos/`, og `src/data/photos.ts` har kilder. Kun billeder med en licens, der tillader brug i et offentligt repo. Hvor stedet betyder noget, bruges rigtige fotos (Quattro Canti, katedralen, Mondello, Ballarò og en gade); fotograf og ændringer nævnes i `PHOTO_CREDITS` og under «Om billederne». Recraft må gerne forbedre lys og farver ud fra et rigtigt foto, men stedet skal kunne kendes, og ændringen skal nævnes. Resten er lavet med Recraft på brugerens betalte plan; billeder fra gratisplanen må ikke bruges her. AI-billeder må ikke kaldes fotos af bestemte steder.
 - Ikonet (`public/ikon-flag-*.png`) er et fotorealistisk pastarør på det italienske flag, lavet med Recraft og valgt af brugeren. Skiftes det, så giv filerne nye navne,

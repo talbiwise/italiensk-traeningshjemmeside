@@ -234,7 +234,7 @@ export const PALERMO: Story = {
       date: '2026-12-24',
       level: 'A2',
       title: 'I frutti delle suore',
-      photos: [{ key: 'martorana', after: 3 }, { key: 'martorana-mosaik', after: 4 }, { key: 'familiemiddag', after: 8 }],
+      photos: [{ key: 'martorana', after: 3 }, { key: 'martorana-mosaik', after: 4 }, { key: 'frutta-martorana', after: 7 }, { key: 'frutta-martorana-taet', after: 9 }],
       paragraphs: [
         'È il 24 dicembre. Sofie è contenta: il dolce danese è pronto per la festa di stasera. Alle undici apre la porta ed esce con il dolce in mano. Vuole portarlo da Pietro, il vicino. Ma non guarda il gradino davanti alla porta, e cade! Anche il dolce è caduto per terra.',
         'Sofie telefona subito a Pietro. «Pietro, sono caduta con il dolce!» «Stai bene?» le chiede lui. «Io sì, ma il dolce no!» Pietro ride. «Puoi contare su di me», dice. «Ti aiuto a trovare un altro dolce. Conosco un dolce delle suore!»',
