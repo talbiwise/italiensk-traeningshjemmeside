@@ -122,6 +122,15 @@ export const VERB_PAIRS: VerbPair[] = [
     ids: 'pp:a42 pp:a43 pp:p22 pp:p35',
   },
   {
+    title: 'A eller da: hvem får, og hvem giver?',
+    intro: 'Begge handler om en person og en gave, men retningen er modsat.',
+    sides: [
+      { verb: 'dare, regalare, mandare', takes: 'a + den, der får (dativ)', examples: [['Mando un libro a Paolo.', 'Jeg sender en bog til Paolo.'], ['Gli mando un libro.', 'Jeg sender ham en bog.']] },
+      { verb: 'ricevere', takes: 'da + den, der giver', examples: [['Ricevo un libro da Paolo.', 'Jeg får en bog af Paolo.']] },
+    ],
+    ids: 'pp:da37 pp:a5 pp:a12 pp:a37 pp:a38',
+  },
+  {
     title: 'A eller con om en ting?',
     intro: 'Siger det, hvilken slags ting det er, eller hvad der er på den?',
     sides: [
@@ -135,6 +144,9 @@ export const VERB_PAIRS: VerbPair[] = [
 
 /** Da over for a ved agens, på hjælpesiden under begge præpositioner. */
 export const AGENT_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:da18'))!
+
+/** Den, der får (a), over for den, der giver (da), på hjælpesiden under begge præpositioner. */
+export const GIVE_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:da37'))!
 
 /** A over for con om mønstre og dele, på hjælpesiden under begge præpositioner. */
 export const PATTERN_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:a44'))!

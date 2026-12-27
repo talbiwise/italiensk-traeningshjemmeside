@@ -119,7 +119,7 @@ og skriv princippet her, hvis det er nyt.
    dal/dalla dentista, tra/fra, esco per/a comprare, nel/sul libro, sul/nel giornale, a/con le righe.
    Skriver brugeren en anden godtaget form end den første, vises den første også øverst i svaret (`alsoRight`): senza te er rigtigt, men senza di te er mest almindeligt.
 2. **Sig, hvad der afgør præpositionen.** Er det verbet, så begynd med det: scrivere a qualcuno, aiutare qualcuno a fare, partire per.
-   Modtageren står i dativ.
+   Modtageren står i dativ (do un regalo a mia sorella). Giveren står med da: ho ricevuto un regalo da mia sorella. Stil de to retninger op mod hinanden (`GIVE_PAIR`).
 3. **Ved undtagelser får den almindelige regel først ret:** landsdele tager normalt in (andiamo in Sicilia), men partire tager per.
    In treno er reglen, men con il treno delle otto, fordi delle otto siger hvilket. Skriver brugeren reglens svar, så begynd med, at det er rigtigt tænkt (`wrong`), og peg på ordet, der ændrer det.
 4. **Forklaringen af brugerens eget svar skal passe til netop den sætning.** Den må ikke udelade den brug, der ligner mest

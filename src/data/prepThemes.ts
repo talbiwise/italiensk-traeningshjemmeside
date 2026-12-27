@@ -71,10 +71,10 @@ export const PREP_THEMES: PrepTheme[] = [
       { prep: 'a', when: 'modtager, altså dativ: den, man giver eller siger noget til', examples: [['Mando un messaggio a Paolo.', 'Jeg sender en besked til Paolo.'], ['Offro un gelato a Sara.', 'Jeg giver Sara en is.']] },
       { prep: 'per', when: 'den, noget er beregnet til', examples: [['La torta è per Sara.', 'Kagen er til Sara.']] },
       { prep: 'con', when: 'den, man er sammen med', examples: [['Ballo con Sara.', 'Jeg danser med Sara.']] },
-      { prep: 'da', when: 'agens: den, der har gjort noget («af»)', examples: [['un quadro dipinto da Sara', 'et billede malet af Sara']] },
+      { prep: 'da', when: 'den, man får noget fra, eller den, der har gjort noget (agens)', examples: [['una lettera da Paolo', 'et brev fra Paolo'], ['un quadro dipinto da Sara', 'et billede malet af Sara']] },
       { prep: 'di', when: 'genitiv: den, der ejer noget', examples: [['il cane di Sara', 'Saras hund'], ['la moto di Sara', 'Saras motorcykel']] },
     ],
-    uses: 'a5 p1 c1 da18',
+    uses: 'a5 p1 c1 da18 da37',
   },
   {
     id: 'ting', title: 'Noget, der beskriver en ting', ask: 'Hvad fortæller ordet efter hullet om tingen?',
