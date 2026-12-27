@@ -24,6 +24,8 @@ export const VERB_RULE: { prep: string; when: string }[] = [
   { prep: 'a', when: 'bevægelse, begynde og fortsætte, lære, prøve, hjælpe og lykkes, overtale' },
   { prep: '–', when: 'kunne, skulle, ville og foretrække, se, høre og lade' },
   { prep: 'di', when: 'næsten alle andre' },
+  { prep: 'per', when: '«for at»: telefono per sapere' },
+  { prep: 'da', when: 'efter qualcosa, niente, molto eller en ting: qualcosa da leggere' },
 ]
 export const VERB_RULE_TIP: [string, string] = ['cercare di', 'prøve']
 

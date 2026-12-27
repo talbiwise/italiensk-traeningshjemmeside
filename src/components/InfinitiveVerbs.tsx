@@ -3,15 +3,15 @@ import { INFINITIVE_VERBS, VERB_CATEGORIES, VERB_RULE, VERB_RULE_TIP, isExceptio
 
 const TITLE = new Map(VERB_CATEGORIES.map((c) => [c.id, c.title]))
 
-/** Huskereglen i tre linjer. Før svaret gives `task` med: undtagelsen nævnes ikke, når den selv er svaret. */
+/** Huskereglen foran et verbum. Før svaret gives `task` med: undtagelsen nævnes ikke, når den selv er svaret. */
 export function VerbRule({ task }: { task?: string }) {
   const tip = !task || !revealsTip(task)
   return (
     <div className="verb-rule">
+      <p><strong>Et verbum: a, di, per, da eller intet?</strong></p>
       <ul>{VERB_RULE.map((r) => <li key={r.prep}><strong lang="it">{r.prep === '–' ? 'intet' : r.prep}</strong><span>{r.when}</span></li>)}</ul>
       <p>I tvivl? Gæt på di.{tip && <> Vigtigste undtagelse: <span lang="it">{VERB_RULE_TIP[0]}</span> ({VERB_RULE_TIP[1]}).</>}</p>
       {!tip && <p>Pas på: «prøve» hedder både provare og cercare, og de tager ikke det samme. Reglen gælder provare.</p>}
-      <p className="muted small">Gælder efter et verbum. «For at» er per, og efter qualcosa, molto og niente er det da.</p>
     </div>
   )
 }

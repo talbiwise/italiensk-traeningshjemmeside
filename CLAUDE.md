@@ -166,15 +166,14 @@ og skriv princippet her, hvis det er nyt.
    Hjælpesiden har én kompakt, alfabetisk tabel med 100 verber foran et andet verbum og deres præposition (a, di, per, da, in, con eller ingen; brugerens ønske 27/12-2026):
    `src/data/infinitiveVerbs.ts`. Øvelser med præposition + grundform linker til den. Tabellen er Claudes udvalg, ikke en frekvensliste.
    Hvert verbum har en kategori som huskehjælp (brugerens ønske), og tabellen kan vises alfabetisk eller efter kategori. Undtagelser fra kategoriens præposition markeres selv (`isException`).
-   Huskereglen er brugerens egen korte version (`VERB_RULE`): a ved bevægelse, begynde, fortsætte, lære, prøve og hjælpe; intet ved kunne, skulle og ville; ellers di. Hav kun denne ene regel.
+   Huskereglen er brugerens egen korte version (`VERB_RULE`): a ved bevægelse, begynde, fortsætte, lære, prøve og hjælpe; intet ved kunne, skulle og ville; ellers di; per er «for at», og da står efter qualcosa og niente. Hav kun denne ene regel.
    Den kan åbnes med ét tryk på «Huskeregel» før svaret i alle øvelser med præposition + grundform (brugerens ønske), men når undtagelsen er svaret, advarer den kun om, at provare og cercare er forskellige (`revealsTip`).
-18. **Huskeregler skal gøre det nemmere** (brugerens ønske 27/12-2026): korte, højst fire linjer, og de skal holde for hver øvelse, de vises ved. Knappen «Huskeregel»
-   står før og efter svaret, men kun hvor der er en regel (`memoryRule` i `src/data/memoryRules.ts`, `RuleBox.tsx`, testet). Findes der ingen god regel, så lav ikke en:
-   steder som a casa, al cinema og in ufficio, faste udtryk, uregelmæssig presente, læsning og samtaler har ingen. Reglen stiller muligheder op og røber ikke svaret.
-   En ny øvelse med en `prepUses`-regel, der allerede har en huskeregel, får den selv; passer den ikke, så brug `except`. Pronominer får den kun, hvis id'et skrives på.
-   Er «Regel:»-teksten under svaret selv kort og holdbar, skal den også findes som huskeregel, stillet op mod det, den forveksles med (tra … e over for da … a).
-   Den regel, der gælder, skal være hovedreglen, aldrig en grå note under en anden: niente/qualcosa/molto har sin egen (da + verbum, di + tillægsord), «for at» har sin, og
-   tillægsord og avere-udtryk har deres. Reglen om a, di og intet vises kun, når det er verbet, der bestemmer.
+18. **Få huskeregler** (brugerens valg 27/12-2026, da 51 var alt for mange): 15 korte regler plus `VERB_RULE`, i alt 16. Lav ikke en ny uden at spørge; ret hellere en af dem, der er.
+   Præpositioner vælges efter, hvad der står efter hullet: person, verbum (`VERB_RULE`: a, intet, di, per, da), sted, tid og ting. Pronominer har fem (kasus med piacere, to sammen, ne/ci, io/me, il mio),
+   refleksive verber én (bruges også blandt pronominerne) og verberne én per tid. Alt det sjældne (alder, «større end», farcela, tunge præpositioner …) står kun i svarets forklaring.
+   Tid med brugerens egne ord: da = periode, der stadig er i gang; per = afsluttet eller afgrænset periode.
+   Knappen «Huskeregel» står før og efter svaret, men kun hvor reglen holder (`memoryRule` i `src/data/memoryRules.ts`, `RuleBox.tsx`, testet); ellers vises den slet ikke: a casa, al cinema, in ufficio,
+   faste udtryk, uregelmæssig presente, læsning og samtaler. Reglen stiller muligheder op og røber ikke svaret: eksemplerne må ikke selv være en øvelse (testet). Alle 16 skal stå under «Alle huskeregler» på hjælpesiderne.
 
 ## Hjælpesider (altid tilgængelige)
 

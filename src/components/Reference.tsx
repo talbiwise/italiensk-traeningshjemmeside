@@ -517,7 +517,6 @@ function Praepositioner({ focus }: { focus?: string }) {
       {PREP_EXAMPLES.map((e) => <PrepSection key={e.prep} prep={e.prep} rows={e.rows} focus={!!focus && prepId(focus) === prepId(e.prep)} />)}
       <section id="prep-verber" className={`card ref-section ${focus === 'verber' ? 'focus' : ''}`}>
         <h2>{INFINITIVE_VERBS_TITLE}</h2>
-        <h3>Huskeregel: a, di eller ingenting?</h3>
         <InfinitiveVerbs />
         <p>Skal det betyde «for at», kan per stå efter næsten alle verber: studio per imparare. Efter bevægelse (andare, venire) er a det normale.</p>
       </section>
