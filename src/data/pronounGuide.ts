@@ -60,7 +60,7 @@ export const PRONOUN_SECTIONS: GuideSection[] = [
       'Er «det» ikke en bestemt ting, men noget, man har sagt, hedder det altid lo: non lo so (det ved jeg ikke).',
       'Mi, ti og vi kan også forkortes (m’aspetti), men det behøver du ikke.',
       'Får eller lader du nogen gøre noget, står personen i akkusativ: la faccio entrare (jeg lader hende komme ind).',
-      'Er der også en ting med, bliver personen dativ: gli faccio leggere il libro (jeg får ham til at læse bogen).',
+      'Er der også en ting med, bliver personen dativ: gli faccio leggere il libro (jeg får ham til at læse bogen). Med navn bruges a: faccio leggere il libro a Marco. I passiv hedder det da: il libro è letto da Marco.',
     ],
   },
   {

@@ -101,7 +101,20 @@ export const VERB_PAIRS: VerbPair[] = [
     tip: 'Her ser da tilbage til begyndelsen, og tra ser frem fra nu. Men er det en start i fremtiden, bruges også da: da domani (fra i morgen). Fra betyder det samme som tra.',
     ids: 'pp:da3 pp:da12 pp:da13 pp:da26 pp:da27 pp:da28 pp:t1 pp:t2 pp:t8 pp:t12 pp:t14 pp:t16 pp:p3 pp:p10 pp:p21 pp:p31 dl:farmacia:1',
   },
+  {
+    title: 'Da eller a om den, der gør det?',
+    intro: 'Kig på verbet: Er det passiv, eller er det fare + grundform?',
+    sides: [
+      { verb: 'da', takes: 'altid i passiv («af»)', examples: [['La bici è riparata da Marco.', 'Cyklen bliver repareret af Marco.']] },
+      { verb: 'a', takes: 'oftest efter fare + grundform + en ting (dativ)', examples: [['Faccio riparare la bici a Marco.', 'Jeg får Marco til at reparere cyklen.'], ['Gli faccio riparare la bici.', 'Jeg får ham til at reparere cyklen.']] },
+    ],
+    tip: 'Efter fare kan da også bruges, især når a kan misforstås: Faccio scrivere una lettera da Anna. Med a Anna kunne brevet være til hende.',
+    ids: 'pp:da18 pp:da38',
+  },
 ]
+
+/** Da over for a ved agens, på hjælpesiden under begge præpositioner. */
+export const AGENT_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:da18'))!
 
 /** Da over for tra på hjælpesiden: den om fremtiden først, resten foldet ud. */
 export const DA_TRA_PAIRS = VERB_PAIRS.filter((p) => /^Da(?: eller|,) tra/.test(p.title)).sort((a, b) => Number(b.title.includes('fremtiden')) - Number(a.title.includes('fremtiden')))
