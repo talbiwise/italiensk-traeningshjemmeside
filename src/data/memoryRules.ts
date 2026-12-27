@@ -43,7 +43,7 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
   { id: 'for-at', title: 'Kan du sige «for at»?', lines: [['per', 'ja: formålet, og efter troppo (for meget til at)'], ['a', 'går også efter bevægelse: andare, venire, uscire']], note: 'Hvis nej, er det verbet foran, der bestemmer: a, di eller intet.', uses: 'p6' },
   { id: 'tillaegsord', title: 'Efter tillægsord og avere + ord', lines: [['di', 'de fleste: felice di, ho paura di, ho bisogno di'], ['a', 'nogle få: pronto a (klar til), abituato a (vant til)'], ['da', 'let eller svær at: facile da, difficile da']], uses: '' },
   { id: 'tunge-med', title: 'Skal der a, di eller da med?', lines: [['a', 'foran, tæt på og rundt om'], ['da', 'langt fra'], ['di', 'før'], ['ingen', 'efter']], note: 'Det lille ord smelter sammen med artiklen: a + il = al.', uses: 'h8', except: '' },
-  { id: 'transport', title: 'Med bil, tog og cykel: in eller con?', lines: [['in', 'uden artikel: transport i almindelighed'], ['con', 'med artikel: en bestemt bil eller et bestemt tog']], uses: 'in4 c5' },
+  { id: 'transport', title: 'Med bil, tog og cykel: in eller con?', lines: [['in', 'i almindelighed, uden artikel: in autobus (med bus)'], ['con', '+ artikel, når der står hvilken: con l’autobus delle dieci (med bussen klokken ti)']], note: 'Kig efter ord som mio, di Paolo eller et klokkeslæt. De siger, hvilken det er.', uses: 'in4 c5' },
   { id: 'ekstra-di', title: 'Skal der et ekstra di med?', lines: [['di', 'foran me, te, lui, noi …'], ['intet di', 'foran et navneord eller et navn']], note: 'Gælder senza, sopra, sotto, dietro, contro, dopo og su.', uses: 'h2', except: '' },
 ]
 // Øvelser, der får en regel, selv om resten af deres brug ikke har den.

@@ -206,7 +206,11 @@ describe('præpositioner', () => {
     expect(park.contraction).toBe('per + il skrives hver for sig.')
     expect(park.yours).toContain('«mellem»')
     expect(prepFeedback(get('pp:c5'), 'con', false).yours).toBe('Præpositionen «con» er rigtig, men artiklen mangler.')
-    expect(prepFeedback(get('pp:c5'), 'in la', false).yours).toMatch(/^Du skrev «in la» \(skrives sammen: nella\)\. «in» bruges/)
+    expect(prepFeedback(get('pp:p11'), 'in la', false).yours).toMatch(/^Du skrev «in la» \(skrives sammen: nella\)\. «in» bruges/)
+    // Et bestemt transportmiddel: reglens svar (in) får ret først, og «nella» forklares for sig.
+    expect(prepFeedback(get('pp:c5'), 'in', false).yours).toMatch(/^Du skrev «in»\. Det er rigtigt tænkt/)
+    expect(prepFeedback(get('pp:c17'), 'in', false).yours).toContain('hvilket tog')
+    expect(prepFeedback(get('pp:c5'), 'in la', false).yours).toMatch(/^Du skrev «in la» \(skrives sammen: nella\)\. Nella mia macchina/)
     expect(prepFeedback(get('pp:in19'), 'in la', false).yours).toBe('Du skrev «in la», men det skrives sammen: nella.')
     expect(prepFeedback(get('pp:c4'), 'col', true).contraction).toBe('Sammentrækning: col = con + il')
     expect(prepFeedback(get('pp:p1'), 'per', true).contraction).toBeUndefined()

@@ -224,7 +224,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['un panino con il formaggio', 'en sandwich med ost'], ['una casa con giardino', 'et hus med have'], ['un uomo con la barba', 'en mand med skæg']],
   },
   { rule: 'Redskabet, man bruger, står med con, som regel med artikel.', ids: 'c3 c10', examples: [['Taglio il pane con il coltello.', 'Jeg skærer brødet med kniven.'], ['Pago con la carta.', 'Jeg betaler med kort.']] },
-  { rule: 'Et bestemt transportmiddel står med con + artikel. I almindelighed hedder det in macchina, in treno.', ids: 'c5 c17', examples: [['Partiamo con l’autobus delle dieci.', 'Vi tager af sted med bussen klokken ti.'], ['Vengo con la macchina di Paolo.', 'Jeg kommer i Paolos bil.']] },
+  { rule: 'In treno er «med tog» i almindelighed. Står der, hvilket tog eller hvis bil, bruges con + artikel.', ids: 'c5 c17', examples: [['Partiamo con l’autobus delle dieci.', 'Vi tager af sted med bussen klokken ti.'], ['Vengo con la macchina di Paolo.', 'Jeg kommer i Paolos bil.']] },
   {
     rule: 'Nogle verber og tillægsord har fast con, også når dansk siger «på» eller «over for».', ids: 'c7 c9 c11 c18',
     examples: [['È gentile con tutti.', 'Hun er venlig over for alle.'], ['Parlo con il cameriere.', 'Jeg taler med tjeneren.'], ['Sono arrabbiato con Luca.', 'Jeg er vred på Luca.']],
