@@ -3,7 +3,7 @@ import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABL
 import { PREP_PHRASES, PREP_SHORT } from './prepositionGuide'
 import { PREP_SUBS } from './prepositions'
 import { PREP_USES } from './prepUses'
-import { INFINITIVE_VERBS } from './infinitiveVerbs'
+import { INFINITIVE_VERBS, VERB_CATEGORIES, isException } from './infinitiveVerbs'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES, pronounHelpSub } from './pronounUses'
@@ -183,6 +183,10 @@ describe('100 verber foran et andet verbum', () => {
     expect(verbs).toHaveLength(100)
     expect(new Set(verbs).size).toBe(100)
     expect(verbs).toEqual([...verbs].sort((a, b) => a.localeCompare(b, 'it')))
+  })
+  it('har en kategori ved hvert verbum, og kun få undtagelser', () => {
+    for (const c of VERB_CATEGORIES) expect(INFINITIVE_VERBS.filter((v) => v[3] === c.id).length, c.title).toBeGreaterThan(3)
+    expect(INFINITIVE_VERBS.filter(isException).map(([v]) => v)).toEqual(['avere', 'cercare', 'divertirsi', 'insistere', 'rinunciare', 'sforzarsi', 'tentare'])
   })
   it('siger det samme som øvelserne', () => {
     const prep = new Map(INFINITIVE_VERBS.map(([v, p]) => [v, p.split(' / ')]))
