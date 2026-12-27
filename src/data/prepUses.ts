@@ -275,7 +275,7 @@ export const PREP_USE_BY_ID = new Map(PREP_USES.flatMap((u) => u.ids.split(' ').
 // «øvelse:præposition» → en øvelse, der har den rigtige regel.
 const ALT: Record<string, string> = {
   'p22:a': 'a42', 'p35:a': 'a42', 'a34:in': 'in3', 'a35:in': 'in3', 'a48:in': 'in6', 'in4:con': 'c17', 'in10:con': 'c17', 'in30:con': 'c17',
-  'in20:su': 'su7', 'in41:per': 'p30', 'su4:in': 'in4', 'su7:in': 'in6', 'p30:in': 'in41', 'c2:a': 'a11', 'c8:a': 'a11',
+  'in20:su': 'su7', 'in41:per': 'p30', 'su4:in': 'in4', 'su7:in': 'in6', 'p30:in': 'in41', 'c2:a': 'a11', 'c8:a': 'a11', 'a44:con': 'c13',
 }
 
 /** Reglen bag det svar, brugeren skrev. Undefined, når præpositionen er en anden end øvelsens egen og ikke har en regel her. */

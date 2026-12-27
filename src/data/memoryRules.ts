@@ -31,7 +31,7 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
   { id: 'mellem', title: 'Mellem eller fra … til: tra eller da?', lines: [['tra … e', 'mellem to steder eller ting. Italiensk «fra» betyder det samme'], ['tra', 'blandt flere, og indbyrdes'], ['da … a', 'fra det ene sted til det andet']], note: 'Har det ene ord artikel, har det andet det normalt også: tra il bagno e la cucina.', uses: 't3 t5 t7', except: '' },
   {
     id: 'ting', title: 'Kop, kjole, pizza: di, da, a eller con?',
-    lines: [['di', 'ejeren, indholdet, materialet eller en del af noget'], ['da', 'det, tingen bruges til'], ['a', 'smag, sauce og mønster'], ['con', 'noget, den har eller serveres med']],
+    lines: [['di', 'ejeren, indholdet, materialet eller en del af noget'], ['da', 'det, tingen bruges til'], ['a', 'smag, sauce og mønster (ternet, blomstret)'], ['con', 'en del eller noget ekstra: lommer, altan, tilbehør']],
     uses: 'di1 di3 di12 da6 a11 a44 c2',
   },
   { id: 'end', title: 'Større end, størst: di eller tra?', lines: [['di', '«end», og stedet efter «den største»'], ['tra', '«blandt»: når man vælger ud af flere']], uses: 'di11 di42' },
