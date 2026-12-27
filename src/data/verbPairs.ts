@@ -121,10 +121,23 @@ export const VERB_PAIRS: VerbPair[] = [
     tip: 'Per kan også stå efter bevægelse, når formålet er det vigtige: esco per comprare il latte.',
     ids: 'pp:a42 pp:a43 pp:p22 pp:p35',
   },
+  {
+    title: 'A eller con om en ting?',
+    intro: 'Siger det, hvilken slags ting det er, eller hvad der er på den?',
+    sides: [
+      { verb: 'a', takes: 'mønster eller type, uden artikel. Dansk har tit ét ord', examples: [['una gonna a fiori', 'en blomstret nederdel']] },
+      { verb: 'con', takes: 'en del eller noget ekstra', examples: [['una gonna con le tasche', 'en nederdel med lommer']] },
+    ],
+    tip: 'Con le righe («med striberne») kan også siges, især når striberne beskrives: con le righe blu. Men «stribet» er normalt a righe.',
+    ids: 'pp:a44',
+  },
 ]
 
 /** Da over for a ved agens, på hjælpesiden under begge præpositioner. */
 export const AGENT_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:da18'))!
+
+/** A over for con om mønstre og dele, på hjælpesiden under begge præpositioner. */
+export const PATTERN_PAIR = VERB_PAIRS.find((p) => p.ids.includes('pp:a44'))!
 
 /** Da over for tra på hjælpesiden: den om fremtiden først, resten foldet ud. */
 export const DA_TRA_PAIRS = VERB_PAIRS.filter((p) => /^Da(?: eller|,) tra/.test(p.title)).sort((a, b) => Number(b.title.includes('fremtiden')) - Number(a.title.includes('fremtiden')))
