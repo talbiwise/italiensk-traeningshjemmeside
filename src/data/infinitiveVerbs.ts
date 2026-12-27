@@ -19,6 +19,17 @@ export const VERB_CATEGORIES: { id: VerbCategory; title: string; prep?: string }
   { id: 'andre', title: 'Andre' },
 ]
 
+/** Brugerens egen korte huskeregel. Den eneste om a og di foran grundform: vises øverst ved tabellen og med ét tryk under svaret. */
+export const VERB_RULE: { prep: string; when: string }[] = [
+  { prep: 'a', when: 'bevægelse, begynde og fortsætte, lære, prøve, hjælpe og lykkes, overtale' },
+  { prep: '–', when: 'kunne, skulle, ville og foretrække, se, høre og lade' },
+  { prep: 'di', when: 'næsten alle andre' },
+]
+export const VERB_RULE_TIP: [string, string] = ['cercare di', 'prøve']
+
+/** Handler øvelsen selv om undtagelsen (cerco ___ dormire)? */
+export const revealsTip = (task: string): boolean => /\bcerc\p{L}+ ___/iu.test(task)
+
 export type InfinitiveVerb = [verb: string, prep: string, da: string, category: VerbCategory]
 
 export const isException = ([, prep, , category]: InfinitiveVerb): boolean => {

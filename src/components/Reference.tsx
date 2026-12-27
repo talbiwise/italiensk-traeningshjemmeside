@@ -465,7 +465,7 @@ function Praepositioner({ focus }: { focus?: string }) {
       <div className="jump">
         {PREP_EXAMPLES.map((e) => <button key={e.prep} className="link" onClick={() => jump(prepId(e.prep))}>{e.prep}</button>)}
         <button className="link" onClick={() => jump('prep-doppie')}>To i træk</button>
-        <button className="link" onClick={() => jump('prep-verber')}>100 verber</button>
+        <button className="link" onClick={() => jump('prep-verber')}>Huskeregel og 100 verber</button>
         <button className="link" onClick={() => jump('prep-par')}>Ligner hinanden</button>
         <button className="link" onClick={() => jump('prep-tunge')}>Tunge præpositioner</button>
       </div>
@@ -510,9 +510,9 @@ function Praepositioner({ focus }: { focus?: string }) {
       {PREP_EXAMPLES.map((e) => <PrepSection key={e.prep} prep={e.prep} rows={e.rows} focus={!!focus && prepId(focus) === prepId(e.prep)} />)}
       <section id="prep-verber" className={`card ref-section ${focus === 'verber' ? 'focus' : ''}`}>
         <h2>{INFINITIVE_VERBS_TITLE}</h2>
-        <p>Find det første verbum, og se, hvad der står før det næste: vado <strong>a</strong> dormire, cerco <strong>di</strong> dormire, voglio dormire (–).</p>
-        <p>Skal det betyde «for at», kan per stå efter næsten alle verber: studio per imparare. Efter bevægelse (andare, venire) er a det normale.</p>
+        <h3>Huskeregel: a, di eller ingenting?</h3>
         <InfinitiveVerbs />
+        <p>Skal det betyde «for at», kan per stå efter næsten alle verber: studio per imparare. Efter bevægelse (andare, venire) er a det normale.</p>
       </section>
       <section id="prep-doppie" className={`card ref-section ${focus === 'doppie' ? 'focus' : ''}`}>
         <h2>To præpositioner i træk</h2>

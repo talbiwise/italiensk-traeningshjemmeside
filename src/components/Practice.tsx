@@ -11,6 +11,7 @@ import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugati
 import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { VerbRule } from './InfinitiveVerbs'
 import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { numberNote } from '../data/numberNotes'
 import type { WordPair } from '../data/wordPairs'
@@ -182,7 +183,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const [input, setInput] = useState('')
   const [result, setResult] = useState<CheckResult | null>(null)
   const [score, setScore] = useState({ answered: 0, correct: 0 })
-  const [hint, setHint] = useState(false)
+  const [hint, setHint] = useState<false | 'help' | 'rule'>(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const checkRef = useRef<HTMLButtonElement>(null)
@@ -296,11 +297,21 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       <Prompt
         item={item}
         given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined}
-        action={!result && <button type="button" className="link" aria-expanded={hint} onClick={() => setHint((h) => !h)}>{hint ? 'Skjul hjælp' : 'Vis hjælp'}</button>}
+        action={!result && (
+          <span className="hint-actions">
+            {item.area === 'preposizioni' && beforeInfinitive(item) && <button type="button" className="link" aria-expanded={hint === 'rule'} onClick={() => setHint((h) => (h === 'rule' ? false : 'rule'))}>{hint === 'rule' ? 'Skjul regel' : 'Huskeregel'}</button>}
+            <button type="button" className="link" aria-expanded={hint === 'help'} onClick={() => setHint((h) => (h === 'help' ? false : 'help'))}>{hint === 'help' ? 'Skjul hjælp' : 'Vis hjælp'}</button>
+          </span>
+        )}
       />
 
       {!result && <form onSubmit={submit}>
-        {hint && <HintBox hint={hintFor(item)} onMore={onExplain && (() => onExplain(item, 'area'))} />}
+        {hint === 'rule' && (
+          <div className="hint" role="region" aria-label="Huskeregel">
+            <VerbRule task={'task' in item ? item.task : undefined} />
+          </div>
+        )}
+        {hint === 'help' && <HintBox hint={hintFor(item)} onMore={onExplain && (() => onExplain(item, 'area'))} />}
         <input
           ref={inputRef}
           className="answer"
@@ -384,7 +395,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             )
           })()}
           {onExplain && item.area === 'preposizioni' && ['a', 'di', 'per'].includes(item.sub) && beforeInfinitive(item) && (
-            <p><button className="link" onClick={() => onExplain(item, 'answer', 'verber')}>{INFINITIVE_VERBS_TITLE}</button></p>
+            <details className="more">
+              <summary>Huskeregel: a, di eller ingenting?</summary>
+              <VerbRule />
+              <p><button className="link" onClick={() => onExplain(item, 'answer', 'verber')}>{INFINITIVE_VERBS_TITLE}</button></p>
+            </details>
           )}
           {onExplain && hasDoublePrep(item) && (
             <p><button className="link" onClick={() => onExplain(item, 'double')}>Se «To præpositioner i træk» på hjælpesiden</button></p>
