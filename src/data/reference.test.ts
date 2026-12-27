@@ -3,6 +3,7 @@ import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABL
 import { PREP_PHRASES, PREP_SHORT } from './prepositionGuide'
 import { PREP_SUBS } from './prepositions'
 import { PREP_USES } from './prepUses'
+import { INFINITIVE_VERBS } from './infinitiveVerbs'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES, pronounHelpSub } from './pronounUses'
@@ -172,6 +173,22 @@ describe('pronominer forklarer det, man selv skal vælge', () => {
     for (const i of pool) {
       if (!('source' in i) || !i.source || !/(?:^|\W|glie|me|te|ce|ve|se)(?:lo|la|li|le)$/.test(i.answers[0]) || i.id === 'pr:d18') continue
       expect(i.explain, i.id).toMatch(/hankøn|hunkøn|en mand|en kvinde|De/i)
+    }
+  })
+})
+
+describe('100 verber foran et andet verbum', () => {
+  it('er 100, alfabetiske og uden gentagelser', () => {
+    const verbs = INFINITIVE_VERBS.map(([v]) => v)
+    expect(verbs).toHaveLength(100)
+    expect(new Set(verbs).size).toBe(100)
+    expect(verbs).toEqual([...verbs].sort((a, b) => a.localeCompare(b, 'it')))
+  })
+  it('siger det samme som øvelserne', () => {
+    const prep = new Map(INFINITIVE_VERBS.map(([v, p]) => [v, p.split(' / ')]))
+    for (const [v, p] of [['imparare', 'a'], ['cominciare', 'a'], ['aiutare', 'a'], ['continuare', 'a'], ['riuscire', 'a'], ['venire', 'a'], ['andare', 'a'], ['uscire', 'a'], ['uscire', 'per'],
+      ['finire', 'di'], ['cercare', 'di'], ['decidere', 'di'], ['dimenticare', 'di'], ['sperare', 'di'], ['chiedere', 'di'], ['dire', 'di'], ['ricordarsi', 'di'], ['avere voglia', 'di'], ['smettere', 'di']]) {
+      expect(prep.get(v), v).toContain(p)
     }
   })
 })

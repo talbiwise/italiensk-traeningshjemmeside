@@ -160,6 +160,10 @@ og skriv princippet her, hvis det er nyt.
 16. **Er tallet forskelligt på dansk og italiensk, så sig hvorfor.** Trappen er ental, men le scale er flertal, og la gente er ental, selv om dansk siger «folk».
    Ordene står i `src/data/numberNotes.ts`; forklaringen kommer selv frem i alle øvelser, hvor ordet står i sætningen, og listen vises på hjælpesiden.
    Bruger en ny øvelse et nyt ord af den slags, så tilføj det dér.
+17. **Reglen, eksemplerne og linket skal passe til det svar, brugeren skrev,** når flere præpositioner godtages. Esco a comprare får reglen om a efter bevægelse,
+   ikke den om per («for at»). `ALT` i `prepUses.ts` peger på den rigtige regel; mangler den, står der «Regel for «per»».
+   Hjælpesiden har én kompakt, alfabetisk tabel med 100 verber foran et andet verbum og deres præposition (a, di, per, da, in, con eller ingen; brugerens ønske 27/12-2026):
+   `src/data/infinitiveVerbs.ts`. Øvelser med præposition + grundform linker til den. Tabellen er Claudes udvalg, ikke en frekvensliste.
 
 ## Hjælpesider (altid tilgængelige)
 

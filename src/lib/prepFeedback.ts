@@ -1,6 +1,6 @@
 import { PREP_RULES } from '../data/reference'
 import { HEAVY_PREPS, type Phrase } from '../data/prepositionGuide'
-import { PREP_USE_BY_ID } from '../data/prepUses'
+import { PREP_USE_BY_ID, prepUseFor } from '../data/prepUses'
 import type { Item } from './items'
 import { normalize, prepBase } from './check'
 
@@ -78,7 +78,7 @@ export interface PrepFeedback {
   ruleTitle?: string
   rules?: string[]
   /** Reglen bag netop denne øvelse og et par andre eksempler. */
-  use?: { rule: string; examples: Phrase[] }
+  use?: { rule: string; examples: Phrase[]; label?: string }
 }
 
 /** Det godkendte svar, brugeren skrev, ellers det svar, appen viser. */
@@ -125,11 +125,20 @@ function heavyFeedback(item: Item, answer: string, input: string, correct: boole
   return fb
 }
 
+/** Den præposition, svaret handler om: brugerens egen, når den er rigtig, ellers øvelsens. */
+export function answerPrep(item: Item, input: string, correct: boolean): string {
+  return (correct && item.sub !== 'tunge' ? prepBase(normalize(acceptedAnswer(item, input))) : undefined) ?? item.sub
+}
+
 export function prepFeedback(item: Item, input: string, correct: boolean): PrepFeedback {
-  const use = PREP_USE_BY_ID.get(item.id.replace(/^pp:/, ''))
+  const id = item.id.replace(/^pp:/, '')
+  // Har brugerens præposition ingen regel her, vises øvelsens egen med navn, så de to ikke blandes sammen.
+  const prep = answerPrep(item, input, correct)
+  const mine = prepUseFor(id, prep, item.sub)
+  const use = mine ?? PREP_USE_BY_ID.get(id)
   const answer = acceptedAnswer(item, input)
   const fb = item.sub === 'tunge' && !prepBase(normalize(answer)) ? heavyFeedback(item, answer, input, correct) : lightFeedback(item, input, correct)
-  return use ? { ...fb, use: { rule: use.rule, examples: use.examples } } : fb
+  return use ? { ...fb, use: { rule: use.rule, examples: use.examples, label: mine ? undefined : `Regel for «${item.sub}»` } } : fb
 }
 
 function lightFeedback(item: Item, input: string, correct: boolean): PrepFeedback {
