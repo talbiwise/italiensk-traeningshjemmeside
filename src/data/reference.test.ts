@@ -3,7 +3,7 @@ import { ESSERE_GROUPS, IRREGULAR_VERBS, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABL
 import { PREP_PHRASES, PREP_SHORT } from './prepositionGuide'
 import { PREP_SUBS } from './prepositions'
 import { PREP_USES } from './prepUses'
-import { INFINITIVE_VERBS, VERB_CATEGORIES, isException } from './infinitiveVerbs'
+import { INFINITIVE_VERBS, VERB_CATEGORIES, VERB_RULE_TIP, revealsTip, isException } from './infinitiveVerbs'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES, pronounHelpSub } from './pronounUses'
@@ -183,6 +183,14 @@ describe('100 verber foran et andet verbum', () => {
     expect(verbs).toHaveLength(100)
     expect(new Set(verbs).size).toBe(100)
     expect(verbs).toEqual([...verbs].sort((a, b) => a.localeCompare(b, 'it')))
+  })
+  it('huskereglens undtagelse passer med tabellen', () => {
+    const [verb, prep] = VERB_RULE_TIP[0].split(' ')
+    const row = INFINITIVE_VERBS.find(([v]) => v === verb)!
+    expect(row[1]).toBe(prep)
+    expect(isException(row)).toBe(true)
+    expect(revealsTip('Cerco ___ dormire.')).toBe(true)
+    expect(revealsTip('Esco ___ comprare il latte.')).toBe(false)
   })
   it('har en kategori ved hvert verbum, og kun få undtagelser', () => {
     for (const c of VERB_CATEGORIES) expect(INFINITIVE_VERBS.filter((v) => v[3] === c.id).length, c.title).toBeGreaterThan(3)
