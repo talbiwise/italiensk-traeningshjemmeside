@@ -251,7 +251,11 @@ export const PREP_USES: PrepUse[] = [
   { rule: 'Indbyrdes hedder tra noi, tra voi, tra loro. Man kan sætte et ekstra di ind: tra di noi.', ids: 't7 t11', examples: [['Si aiutano tra loro.', 'De hjælper hinanden.'], ['Parlano danese tra di loro.', 'De taler dansk med hinanden.']] },
   // tunge
   {
-    rule: 'Tunge præpositioner om sted svarer næsten altid til ét dansk ord og smelter ikke sammen med artiklen.', ids: 'h3 h4 h6 h11 h12 h13 h15 h16 h17 h18',
+    rule: '«Hos» en person hedder da. Presso betyder det samme, men er mere formelt.', ids: 'h18',
+    examples: [['Dormo da un’amica.', 'Jeg sover hos en veninde.'], ['Lavora presso una ditta danese.', 'Han arbejder hos et dansk firma.']],
+  },
+  {
+    rule: 'Tunge præpositioner om sted svarer næsten altid til ét dansk ord og smelter ikke sammen med artiklen.', ids: 'h3 h4 h6 h11 h12 h13 h15 h16 h17',
     examples: [['La borsa è sotto la sedia.', 'Tasken er under stolen.'], ['Camminiamo verso la spiaggia.', 'Vi går hen mod stranden.'], ['Passeggiamo lungo il mare.', 'Vi går tur langs havet.']],
   },
   {

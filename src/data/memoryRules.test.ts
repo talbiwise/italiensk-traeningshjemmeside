@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ITEMS } from '../lib/items'
-import { beforeInfinitive } from '../lib/prepFeedback'
+import { beforeInfinitive, prepFeedback } from '../lib/prepFeedback'
 import { VERB_RULE } from './infinitiveVerbs'
 import { memoryRule, RULES_BY_AREA } from './memoryRules'
 
@@ -39,6 +39,8 @@ describe('huskeregler', () => {
 
   it('følger det, der står efter hullet', () => {
     expect(['pp:a16', 'pp:da37', 'pp:di1'].map(rule)).toEqual(['person', 'person', 'person'])
+    expect(['pp:h18', 'pp:da18', 'pp:c7'].map(rule)).toEqual(['person', 'person', 'person'])
+    expect(prepFeedback(ITEMS.find((i) => i.id === 'pp:h18')!, 'al', false).yours).toContain('artiklen er allerede med')
     expect(['pp:a1', 'pp:p26', 'pp:t3'].map(rule)).toEqual(['sted', 'sted', 'sted'])
     expect(['pp:da43', 'pp:t4', 'pp:da39', 'pp:p10'].map(rule)).toEqual(['tid', 'tid', 'tid', 'tid'])
     expect(['pp:di3', 'pp:c17'].map(rule)).toEqual(['ting', 'ting'])

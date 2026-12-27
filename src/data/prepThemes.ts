@@ -74,7 +74,7 @@ export const PREP_THEMES: PrepTheme[] = [
       { prep: 'da', when: 'den, man får noget fra, eller den, der har gjort noget (agens)', examples: [['una lettera da Paolo', 'et brev fra Paolo'], ['un quadro dipinto da Sara', 'et billede malet af Sara']] },
       { prep: 'di', when: 'genitiv: den, der ejer noget', examples: [['il cane di Sara', 'Saras hund'], ['la moto di Sara', 'Saras motorcykel']] },
     ],
-    uses: 'a5 p1 c1 da18 da37',
+    uses: 'a5 p1 c1 da18 da37 h18',
   },
   {
     id: 'ting', title: 'Noget, der beskriver en ting', ask: 'Hvad fortæller ordet efter hullet om tingen?',

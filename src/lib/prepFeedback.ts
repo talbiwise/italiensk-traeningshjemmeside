@@ -138,6 +138,12 @@ export function prepFeedback(item: Item, input: string, correct: boolean): PrepF
   const use = mine ?? PREP_USE_BY_ID.get(id)
   const answer = acceptedAnswer(item, input)
   const fb = item.sub === 'tunge' && !prepBase(normalize(answer)) ? heavyFeedback(item, answer, input, correct) : lightFeedback(item, input, correct)
+  // Al foran una: artiklen er der to gange. Sig det, uanset om præpositionen er rigtig.
+  const split = correct ? undefined : splitArticulated(normalize(input))
+  if (split && 'task' in item && /___ un(?:[oa]? |['’])/.test(item.task)) {
+    const twice = `«${normalize(input)}» er ${split}, så artiklen er allerede med. Foran un, uno og una bruges præpositionen alene.`
+    fb.yours = fb.yours ? `${fb.yours} ${twice}` : `Du skrev «${normalize(input)}». ${twice}`
+  }
   return use ? { ...fb, use: { rule: use.rule, examples: use.examples, label: mine ? undefined : `Regel for «${item.sub}»` } } : fb
 }
 
