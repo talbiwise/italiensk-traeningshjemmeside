@@ -11,7 +11,8 @@ import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugati
 import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID } from '../data/verbPairs'
 import { PairBox } from './PairBox'
-import { VerbRule } from './InfinitiveVerbs'
+import { hasRule } from '../data/memoryRules'
+import { RuleBox } from './RuleBox'
 import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { numberNote } from '../data/numberNotes'
 import type { WordPair } from '../data/wordPairs'
@@ -299,7 +300,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
         given={result ? { text: input.trim(), ok: result.correct, parts: partly?.parts } : undefined}
         action={!result && (
           <span className="hint-actions">
-            {item.area === 'preposizioni' && beforeInfinitive(item) && <button type="button" className="link" aria-expanded={hint === 'rule'} onClick={() => setHint((h) => (h === 'rule' ? false : 'rule'))}>{hint === 'rule' ? 'Skjul regel' : 'Huskeregel'}</button>}
+            {hasRule(item) && <button type="button" className="link" aria-expanded={hint === 'rule'} onClick={() => setHint((h) => (h === 'rule' ? false : 'rule'))}>{hint === 'rule' ? 'Skjul regel' : 'Huskeregel'}</button>}
             <button type="button" className="link" aria-expanded={hint === 'help'} onClick={() => setHint((h) => (h === 'help' ? false : 'help'))}>{hint === 'help' ? 'Skjul hjælp' : 'Vis hjælp'}</button>
           </span>
         )}
@@ -308,7 +309,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
       {!result && <form onSubmit={submit}>
         {hint === 'rule' && (
           <div className="hint" role="region" aria-label="Huskeregel">
-            <VerbRule task={'task' in item ? item.task : undefined} />
+            <RuleBox item={item} before />
           </div>
         )}
         {hint === 'help' && <HintBox hint={hintFor(item)} onMore={onExplain && (() => onExplain(item, 'area'))} />}
@@ -394,11 +395,11 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               </div>
             )
           })()}
-          {onExplain && item.area === 'preposizioni' && ['a', 'di', 'per'].includes(item.sub) && beforeInfinitive(item) && (
+          {hasRule(item) && (
             <details className="more">
-              <summary>Huskeregel: a, di eller ingenting?</summary>
-              <VerbRule />
-              <p><button className="link" onClick={() => onExplain(item, 'answer', 'verber')}>{INFINITIVE_VERBS_TITLE}</button></p>
+              <summary>Huskeregel</summary>
+              <RuleBox item={item} />
+              {onExplain && item.area === 'preposizioni' && beforeInfinitive(item) && <p><button className="link" onClick={() => onExplain(item, 'answer', 'verber')}>{INFINITIVE_VERBS_TITLE}</button></p>}
             </details>
           )}
           {onExplain && hasDoublePrep(item) && (

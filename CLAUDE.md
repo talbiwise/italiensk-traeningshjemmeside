@@ -167,6 +167,10 @@ og skriv princippet her, hvis det er nyt.
    Hvert verbum har en kategori som huskehjælp (brugerens ønske), og tabellen kan vises alfabetisk eller efter kategori. Undtagelser fra kategoriens præposition markeres selv (`isException`).
    Huskereglen er brugerens egen korte version (`VERB_RULE`): a ved bevægelse, begynde, fortsætte, lære, prøve og hjælpe; intet ved kunne, skulle og ville; ellers di. Hav kun denne ene regel.
    Den kan åbnes med ét tryk på «Huskeregel» før svaret i alle øvelser med præposition + grundform (brugerens ønske), men når undtagelsen er svaret, advarer den kun om, at provare og cercare er forskellige (`revealsTip`).
+18. **Huskeregler skal gøre det nemmere** (brugerens ønske 27/12-2026): korte, højst fire linjer, og de skal holde for hver øvelse, de vises ved. Knappen «Huskeregel»
+   står før og efter svaret, men kun hvor der er en regel (`memoryRule` i `src/data/memoryRules.ts`, `RuleBox.tsx`, testet). Findes der ingen god regel, så lav ikke en:
+   steder som a casa, al cinema og in ufficio, faste udtryk, uregelmæssig presente, læsning og samtaler har ingen. Reglen stiller muligheder op og røber ikke svaret.
+   En ny øvelse med en `prepUses`-regel, der allerede har en huskeregel, får den selv; passer den ikke, så brug `except`. Pronominer får den kun, hvis id'et skrives på.
 
 ## Hjælpesider (altid tilgængelige)
 
