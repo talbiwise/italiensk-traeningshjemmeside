@@ -15,9 +15,9 @@ function Lines({ rule }: { rule: MemoryRule }) {
 
 /** Huskereglen til øvelsen. `before`: vist før svaret, så undtagelser, der er svaret, ikke nævnes. */
 export function RuleBox({ item, before }: { item: Item; before?: boolean }) {
-  if (item.area === 'preposizioni' && beforeInfinitive(item)) return <VerbRule task={before && 'task' in item ? item.task : undefined} />
   const rule = memoryRule(item)
-  return rule ? <Lines rule={rule} /> : null
+  if (rule) return <Lines rule={rule} />
+  return item.area === 'preposizioni' && beforeInfinitive(item) ? <VerbRule task={before && 'task' in item ? item.task : undefined} /> : null
 }
 
 /** Alle huskeregler i et område, foldet sammen på hjælpesiden. */

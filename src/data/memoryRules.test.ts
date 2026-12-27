@@ -23,10 +23,20 @@ describe('huskeregler', () => {
 
   it('i præpositioner nævner reglen den præposition, der er svaret', () => {
     for (const i of ITEMS) {
-      const r = i.area === 'preposizioni' && !beforeInfinitive(i) ? memoryRule(i) : undefined
+      const r = i.area === 'preposizioni' ? memoryRule(i) : undefined
       if (!r || i.sub === 'tunge') continue
       expect(r.lines.some(([w]) => w.split(' ')[0] === i.sub), `${i.id} ${r.id}`).toBe(true)
     }
+  })
+
+  it('foran grundform vises reglen om a, di og intet kun, når verbet bestemmer', () => {
+    for (const i of ITEMS) {
+      if (i.area !== 'preposizioni' || !beforeInfinitive(i)) continue
+      if (i.sub === 'da') expect(memoryRule(i)?.id, i.id).toBe('niente')
+      if (i.sub === 'per') expect(memoryRule(i)?.id, i.id).toBe('for-at')
+    }
+    for (const id of ['pp:di25', 'pp:di26', 'pp:di43']) expect(rule(id)).toBe('tillaegsord')
+    for (const id of ['pp:a9', 'pp:a42', 'pp:di7', 'pp:di15']) expect(rule(id)).toBeUndefined()
   })
 
   it('findes ikke, hvor ingen regel gør det nemmere', () => {
