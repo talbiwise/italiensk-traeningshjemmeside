@@ -39,12 +39,15 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
   { id: 'gennem', title: 'Gennem, i eller hen til: per, in eller a?', lines: [['per', 'igennem eller rundt i'], ['in', 'inde i'], ['a', 'hen til']], uses: 'p5' },
   { id: 'af', title: 'Af: da eller di?', lines: [['da', 'den, der gør det: skrevet af, bygget af'], ['di', 'ejeren eller materialet']], uses: 'da18' },
   { id: 'alder', title: 'Alder: a, di, da eller su?', lines: [['a', 'så gammel var man, da noget skete'], ['di', 'beskriver personen: en kvinde på 30 år'], ['da', '«som»: som ung, som voksen'], ['su', '«omkring» en alder']], uses: 'a24 di45 da17 su13', except: 'su26' },
+  { id: 'niente', title: 'Niente, qualcosa, molto: da eller di?', lines: [['da', '+ verbum: qualcosa da mangiare (noget at spise)'], ['di', '+ tillægsord: qualcosa di buono (noget godt)']], note: 'Da + verbum også efter poco, tanto, nulla og en ting: una casa da vendere.', uses: 'da7' },
+  { id: 'for-at', title: 'Kan du sige «for at»?', lines: [['per', 'ja: formålet, og efter troppo (for meget til at)'], ['a', 'går også efter bevægelse: andare, venire, uscire']], note: 'Hvis nej, er det verbet foran, der bestemmer: a, di eller intet.', uses: 'p6' },
+  { id: 'tillaegsord', title: 'Efter tillægsord og avere + ord', lines: [['di', 'de fleste: felice di, ho paura di, ho bisogno di'], ['a', 'nogle få: pronto a (klar til), abituato a (vant til)'], ['da', 'let eller svær at: facile da, difficile da']], uses: '' },
   { id: 'tunge-med', title: 'Skal der a, di eller da med?', lines: [['a', 'foran, tæt på og rundt om'], ['da', 'langt fra'], ['di', 'før'], ['ingen', 'efter']], note: 'Det lille ord smelter sammen med artiklen: a + il = al.', uses: 'h8', except: '' },
   { id: 'transport', title: 'Med bil, tog og cykel: in eller con?', lines: [['in', 'uden artikel: transport i almindelighed'], ['con', 'med artikel: en bestemt bil eller et bestemt tog']], uses: 'in4 c5' },
   { id: 'ekstra-di', title: 'Skal der et ekstra di med?', lines: [['di', 'foran me, te, lui, noi …'], ['intet di', 'foran et navneord eller et navn']], note: 'Gælder senza, sopra, sotto, dietro, contro, dopo og su.', uses: 'h2', except: '' },
 ]
 // Øvelser, der får en regel, selv om resten af deres brug ikke har den.
-const PREP_OWN: Record<string, string> = { da39: 'periode', h3: 'ekstra-di', h4: 'ekstra-di', h6: 'ekstra-di', h24: 'tunge-med' }
+const PREP_OWN: Record<string, string> = { da39: 'periode', h3: 'ekstra-di', h4: 'ekstra-di', h6: 'ekstra-di', h24: 'tunge-med', di25: 'tillaegsord', di26: 'tillaegsord', di43: 'tillaegsord' }
 
 const AKK: MemoryRule = {
   id: 'kasus', title: 'Lo, la, li, le eller gli, le?',
@@ -91,7 +94,7 @@ const TENSE: Record<string, MemoryRule> = {
   condizionale: { id: 'condizionale', title: 'Sådan laver du condizionale', lines: [['først', 'tag futuro uden endelse'], ['-ei -esti -ebbe', 'jeg, du, han og hun'], ['-emmo -este -ebbero', 'vi, I, de']], note: 'Pas på vi: futuro har ét m, condizionale har to.' },
 }
 
-const byUse = new Map(PREP.flatMap((r) => r.uses.split(' ').map((id) => [PREP_USE_BY_ID.get(id)!, r] as const)))
+const byUse = new Map(PREP.flatMap((r) => r.uses.split(' ').filter(Boolean).map((id) => [PREP_USE_BY_ID.get(id)!, r] as const)))
 const byPron = new Map<string, MemoryRule>(PRON.flatMap((r) => r.ids.split(' ').map((id) => [id, r] as const)))
 
 /** Er hele presente dannet helt efter reglen? Verber som andare og capire får ingen regel. */
@@ -101,7 +104,7 @@ const REGULAR = new Set(VERBS.filter((v) => {
 }).map((v) => v.inf))
 const ODD_IMPERFETTO = ['essere', 'fare', 'dire', 'bere']
 
-/** Huskereglen til en øvelse (foran grundform vises brugerens egen regel, `VERB_RULE`). Undefined, når der ikke er en, der gør det nemmere. */
+/** Huskereglen til en øvelse (mangler den foran grundform, er det verbet, der bestemmer, og så vises brugerens egen regel, `VERB_RULE`). Undefined, når der ikke er en, der gør det nemmere. */
 export function memoryRule(item: Item): MemoryRule | undefined {
   const id = item.id.slice(item.id.indexOf(':') + 1)
   if (item.area === 'preposizioni') {

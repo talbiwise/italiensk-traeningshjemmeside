@@ -172,6 +172,8 @@ og skriv princippet her, hvis det er nyt.
    steder som a casa, al cinema og in ufficio, faste udtryk, uregelmæssig presente, læsning og samtaler har ingen. Reglen stiller muligheder op og røber ikke svaret.
    En ny øvelse med en `prepUses`-regel, der allerede har en huskeregel, får den selv; passer den ikke, så brug `except`. Pronominer får den kun, hvis id'et skrives på.
    Er «Regel:»-teksten under svaret selv kort og holdbar, skal den også findes som huskeregel, stillet op mod det, den forveksles med (tra … e over for da … a).
+   Den regel, der gælder, skal være hovedreglen, aldrig en grå note under en anden: niente/qualcosa/molto har sin egen (da + verbum, di + tillægsord), «for at» har sin, og
+   tillægsord og avere-udtryk har deres. Reglen om a, di og intet vises kun, når det er verbet, der bestemmer.
 
 ## Hjælpesider (altid tilgængelige)
 
