@@ -9,7 +9,7 @@ export interface StoryPhoto {
   by?: string
   url?: string
   /** Kun når licensen ikke er CC BY 2.0. */
-  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 4.0' | 'CC0' | 'offentlig ejendom'
+  license?: 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0' | 'CC0' | 'offentlig ejendom'
   /** Andre ændringer end beskæring. */
   changed?: string
 }
@@ -60,6 +60,9 @@ export const STORY_PHOTOS: Record<string, StoryPhoto> = {
   'santa-rosalia': { caption: 'Statuen af santa Rosalia i grotten på Monte Pellegrino', by: 'Gaetano Ceravolo', url: 'https://commons.wikimedia.org/wiki/File:Statua_di_Santa_Rosalia_di_Gregorio_Tedeschi_(1625).jpg', license: 'CC BY-SA 4.0' },
   'frutta-martorana': { caption: 'Frutta martorana i et konditori på Sicilien', by: 'OppidumNissenae', url: 'https://commons.wikimedia.org/wiki/File:Frutta_martorana_2024_CL_08.jpg', license: 'CC BY-SA 4.0' },
   'frutta-martorana-taet': { caption: 'Frutta martorana: en figen, en mandarin og to kirsebær af mandler og sukker', by: 'Auregann', url: 'https://commons.wikimedia.org/wiki/File:Frutta_martorana_1.jpg', license: 'CC BY-SA 4.0' },
+  'kapuciner-gang': { caption: 'En gang i kapucinernes katakomber', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14743643113' },
+  'kapuciner-munke': { caption: 'Munkenes gang i kapucinernes katakomber', by: 'Gmihail', url: 'https://commons.wikimedia.org/wiki/File:Catacombe_dei_Cappuccini_Corridoio_Frati_Cappucini.jpg', license: 'CC BY-SA 3.0' },
+  'kapuciner-hylder': { caption: 'Mumier i nicher og på hylder i kapucinernes katakomber', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14723761545', changed: 'gjort skarpere med Recraft-AI' },
   'gade-aften': { caption: 'En gade i Palermo om aftenen', by: 'Mishkabear', url: 'https://www.flickr.com/photos/mishkabear/5385309264' },
   'bologna-tage': { caption: 'Bolognas røde tage', by: 'Elizabeth LoNigro', url: 'https://www.flickr.com/photos/lizeist/13709942715' },
 

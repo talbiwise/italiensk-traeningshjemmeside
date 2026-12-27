@@ -4,6 +4,8 @@
 // Testet: hvert ord i `glosses` skal enten stå her eller i BASE_FORMS, så et nyt ord aldrig glemmes.
 
 const LIST = `
+abbiamo aspettato > aspettare
+abbiamo gridato > gridare
 accendeva > accendere
 addormentato > addormentarsi
 aggiunge > aggiungere
@@ -28,8 +30,10 @@ arance > l’arancia
 arancine > l’arancina
 arrugginita > arrugginito
 artisti > l’artista
+ascolta > ascoltare
 aspetta > aspettare
 attenta > attento
+avvocati > l’avvocato
 avvolto > avvolgere
 baci > il bacio
 baffi > i baffi (oftest flertal)
@@ -42,19 +46,24 @@ bianche > bianco
 borse > la borsa
 brava > bravo
 brilla > brillare
+brutti sogni > il brutto sogno
 buia > buio
 buona > buono
 buonissime > buono
 buonissimo > buono
 cade > cadere
 calde > caldo
+cambia > cambiare
 cammina > camminare
 camminano > camminare
 cammino > camminare
 cantano > cantare
+capelli > il capello
 capitelli > il capitello
 cappotti > il cappotto
+cappuccini > il cappuccino
 carabinieri > il carabiniere
+carte > la carta
 ceci > il cece
 cerca > cercare
 cerca di > cercare di
@@ -64,6 +73,7 @@ chi comanda > comandare
 chiama > chiamare
 chiavi > la chiave
 chiese > la chiesa
+chiusi > chiuso
 ci ha creduto > crederci
 ci ho messo un po’ di più > metterci
 colline > la collina
@@ -87,12 +97,15 @@ controllava > controllare
 conventi > il convento
 convinta > convinto
 coprono > coprire
+corpi > il corpo
+corridoi > il corridoio
 cosa ne pensi > pensare
 costruisci > costruire
 crede > credere
 credi > credere
 credo > credere
 cugini > il cugino
+curiosa > curioso
 c’era traffico > essere
 da sola > solo
 danesi > danese
@@ -131,6 +144,7 @@ fichi > il fico
 figurati > figurarsi
 file > la fila
 file=rækker > la fila
+finestre > la finestra
 fiori > il fiore
 fratelli > il fratello
 fresca > fresco
@@ -164,16 +178,20 @@ ha mosso > muovere
 ha mostrato > mostrare
 ha notato > notare
 ha passeggiato > passeggiare
+ha pubblicata > pubblicare
 ha pubblicato > pubblicare
+ha saputo > sapere
 ha scoperto > scoprire
 ha scosso la testa > scuotere la testa
 ha scritto > scrivere
 ha sete > avere sete
+ha spento > spegnere
 ha vinto > vincere
 hai fatto colazione > fare colazione
 hai messo > mettere
 hanno aperto > aprire
 hanno aspettato > aspettare
+hanno cambiato > cambiare
 hanno chiuso > chiudere
 hanno continuato > continuare
 hanno demolito > demolire
@@ -186,6 +204,7 @@ hanno messo insieme > mettere insieme
 hanno portato via > portare via
 hanno pregato > pregare
 hanno restaurato > restaurare
+hanno scelto > scegliere
 hanno scolpito > scolpire
 hanno tagliato > tagliare
 hanno toccato > toccare
@@ -193,6 +212,7 @@ hanno tolto > togliere
 hanno trovato > trovare
 hanno votato > votare
 ho chiuso > chiudere
+ho deciso > decidere
 ho dovuto > dovere
 ho fatto un sogno > fare un sogno
 ho imparato > imparare
@@ -205,6 +225,7 @@ impiegata > l’impiegato
 indica > indicare
 indicando > indicare
 intatta > intatto
+intatti > intatto
 invita > invitare
 la cerca > cercare
 la chiamano > chiamare
@@ -217,6 +238,7 @@ li aspetta > aspettare
 li ha fatti > fare
 li sbaglia > sbagliare
 limoni > il limone
+lo dicono in molti > dire
 lo ha stancato > stancare
 lo porto > portare
 lo sapete > sapere
@@ -229,17 +251,22 @@ manda giù > mandare
 mandorle > la mandorla
 mangiamo > mangiare
 marionette > la marionetta
+medici > il medico
 meglio non andarci > andarci
 metri quadrati > il metro quadrato
 mette > mettere
 mi dispiace > dispiacere
 mi hanno insegnato > insegnare
+mi prendono > prendere
 mi sbrigo > sbrigarsi
+mi stanco > stancarsi
 moltissimo > molto
 monaci > il monaco
 monete > la moneta
+morti > il morto
 mosaici > il mosaico
 mostra > mostrare
+mummie > la mummia
 muove > muovere
 muri > il muro
 ne parlava > parlare
@@ -248,6 +275,7 @@ nipoti > il nipote, la nipote
 non capisce niente > capire
 non ci serve > servire
 non c’è più > esserci
+non hanno più > avere
 non ho potuto > potere
 non importa > importare
 non lo ha più lasciato > lasciare
@@ -271,6 +299,7 @@ palermitani > il palermitano
 panelle > la panella
 panini > il panino
 pantaloni > i pantaloni (kun flertal)
+parenti > il parente
 pareti > la parete
 parte > partire
 parti > la parte
@@ -281,6 +310,7 @@ passano per > passare per
 pensa > pensare
 pensano > pensare
 per ore > l’ora
+perderla > perdere
 persone > la persona
 pesanti > pesante
 pesci > il pesce
@@ -288,6 +318,7 @@ pezzi > il pezzo
 piangeva > piangere
 piedi > il piede
 piena di gente > pieno di
+piove > piovere
 pittori > il pittore
 più bella > bello
 più famosi > famoso
@@ -305,6 +336,8 @@ prega > pregare
 pregato > pregare
 prende appunti > prendere appunti
 prenota > prenotare
+preoccupata > preoccupato
+preti > il prete
 prezzi > il prezzo
 promette > promettere
 proprietaria > il proprietario
@@ -324,6 +357,7 @@ racconta > raccontare
 resta > restare
 restano > restare
 ricca > ricco
+ricche > ricco
 ride > ridere
 ridendo > ridere
 ridono > ridere
@@ -345,8 +379,10 @@ sarebbe entrata > entrare
 sarà uno scherzo > essere
 sbucciarla > sbucciare
 scale > la scala
+scavano > scavare
 scende > scendere
 scendono > scendere
+scendono le scale > scendere
 scene > la scena
 scritto a mano > scrivere
 scriva > scrivere
@@ -363,10 +399,12 @@ si gira > girarsi
 si incontrano > incontrarsi
 si muoveva > muoversi
 si muovono > muoversi
+si ritira > ritirarsi
 si rompe > rompersi
 si siede > sedersi
 si siedono > sedersi
 si sveglia > svegliarsi
+si toglie > togliersi
 si trova > trovarsi
 si veste > vestirsi
 si è coperta il viso > coprirsi
@@ -376,9 +414,11 @@ si è girato verso > girarsi
 si è guardata intorno > guardarsi intorno
 siciliana > siciliano
 siciliane > siciliano
+so bene > sapere
 soldati > il soldato
 sono cominciati > cominciare
 sono diventate > diventare
+sono diventati > diventare
 sono entrati > entrare
 sono morte > morire
 sono nate > nascere
@@ -386,6 +426,7 @@ sono nati > nascere
 sono rimasti > rimanere
 sono rimasto > rimanere
 sono stati > essere
+sono venuti a trovarli > venire a trovare
 sorride > sorridere
 sospese > sospeso
 sottili > sottile
@@ -396,6 +437,7 @@ sta bene > stare bene
 stai bene > stare bene
 stanca > stanco
 stanze > la stanza
+statue > la statua
 stava per rinunciare > stare per
 stessa > stesso
 sto bene > stare bene
@@ -418,6 +460,7 @@ ti aiuto a > aiutare a
 ti ha vista > vedere
 ti offro > offrire
 ti sbrighi > sbrigarsi
+tocca > toccare
 toccato > toccare
 torri > la torre
 tremavano > tremare
@@ -447,6 +490,7 @@ vuota > vuoto
 è nata > nascere
 è nato > nascere
 è nato da > nascere da
+è rimasta > rimanere
 è rimasta senza parole > rimanere senza parole
 è salita > salire
 è sparito > sparire
@@ -499,4 +543,7 @@ telo | tempio | terra | terrazzo | terribile | tesoro | tomba | torcia | tra due
 trenta | triste | tronco | troppo | troppo tardi | trovare | tua moglie | tuo padre | turno | un po’ meno | undici | uscire | valigia | valle
 vendere | venditore | venti | ventidue | ventitré | verdura | verità | vero | vescovo | vestito | viaggio | viale | vicino | vicino alla | villaggio
 visione | visita | vivo | voce | zucchero | sveglia
+a voce molto bassa | all’inizio | cappella | chiusura | cimitero | cinquecento | compleanno | del tutto | dio | dormire | e poi | fare i coraggiosi | fermata | giacca
+in piedi | lungo le pareti | là sotto | maestro | morire | movimento | niente foto | ogni tanto | ombrello | pelle | per settimane | più avanti | più forte | più tardi
+polmonite | purtroppo | ricetta | secolo | segno | sorpresa | sotto terra | stesso | studioso | testamento | una volta | verso | vetrina
 `.trim().split(/\s*[|\n]\s*/)

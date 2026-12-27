@@ -257,7 +257,8 @@ Brugeren skal snart bo 4 uger i Palermo. En planlagt opgave skriver hver morgen 
 til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`, flere samme dag med `-2`, `-3` …; nyeste sidst).
 
 - **Historier på B1, skrevet på bestilling,** ligger i `src/data/palermoB1.ts` (id `b1-palermo-<nr>`), så den daglige serie er uberørt: de tæller ikke som «nyeste kapitel»,
-  og nøgleordene følger ikke derfra. Men emner og fotos dér må heller ikke gentages: Monreale og figentræet i Orto Botanico er brugt.
+  og nøgleordene følger ikke derfra. Men emner og fotos dér må heller ikke gentages: Monreale, figentræet i Orto Botanico og kapucinernes katakomber er brugt.
+  Mumierne er mennesker: vis dem nænsomt, og brug ikke billeder af børnene (Claudes valg).
 - **Kun brugerens egne svar:** Supabase læses kun (ingen skrivning), og altid med `where user_id = '<brugerens id>'`.
   Id'et står i opgavens prompt, ikke her. Andre brugeres data må aldrig bruges.
 - **Emner:** en blanding af byens historie, seværdigheder og dagligdag (brugerens ønske 24/12-2026).
@@ -290,7 +291,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - Hver øvelse viser øverst, hvilket område den hører til (`AreaTag`), også i dagens repetition. For præpositioner og pronominer vises delen ikke, da den kan afsløre svaret.
 - Forsiden: hilsen, dagens repetition, næste samtale og ét område per række, som foldes ud.
 - Rejsedatoen sættes af brugeren på forsiden og gemmes i brugerens egen status som `trip:palermo` (`src/lib/trip.ts`), ikke i repoet.
-- **Billederne øverst på forsiden** (brugerens ønske): 100 rigtige fotos af bygninger, steder og scener fra Palermo og omegn (`src/data/heroPhotos.ts`, `HeroGallery.tsx`).
+- **Billederne øverst på forsiden** (brugerens ønske): 104 rigtige fotos af bygninger, steder og scener fra Palermo og omegn, også krypter og mumier (ønsket 27/12-2026) (`src/data/heroPhotos.ts`, `HeroGallery.tsx`).
   De skifter selv hvert 8. sekund i tilfældig rækkefølge, kan bladres med fingeren eller pilene, og et tryk åbner en italiensk side om netop det motiv.
   Kun det viste billede og naboerne hentes. Et nyt foto skal have fotograf, licens, kilde og en italiensk side, der er åbnet og læst (`it.wikipedia.org` er tilladt i miljøet,
   men API'et svarer 429, så hent selve siden). Flickr-fotos i fuld størrelse ligger på `live.staticflickr.com`. Fotos af malerier, hvor maleren ikke har været død i 70 år, må ikke bruges.

@@ -1,4 +1,4 @@
-// Billederne øverst på forsiden (`HeroGallery.tsx`): 100 bygninger, steder og scener fra Palermo og omegn.
+// Billederne øverst på forsiden (`HeroGallery.tsx`): 104 bygninger, steder og scener fra Palermo og omegn.
 // Filerne ligger i `src/assets/photos/hero/<nøgle>.webp` (960×738). Alle er rigtige fotos, beskåret, med licensen CC BY 2.0,
 // medmindre `license` siger andet. `page` er en italiensk side om netop det motiv. Alle sider er åbnet og læst, før de kom med.
 
@@ -11,7 +11,7 @@ export interface HeroPhoto {
   url: string
   /** Italiensk side om motivet, som åbnes ved et tryk. */
   page: string
-  license?: 'CC BY-SA 4.0'
+  license?: 'CC BY-SA 2.0' | 'CC BY-SA 4.0'
   /** Andre ændringer end beskæring. */
   changed?: string
 }
@@ -117,6 +117,10 @@ export const HERO_PHOTOS: HeroPhoto[] = [
   { key: 'cassata', caption: 'Cassata siciliana', by: 'Kimberly Vardeman', url: 'https://www.flickr.com/photos/kimberlykv/3163357645', page: 'https://it.wikipedia.org/wiki/Cassata_siciliana' },
   { key: 'arancine', caption: 'Arancine med ris, kødsauce og ærter', by: 'Francesco Zaia', url: 'https://www.flickr.com/photos/rohypnol/3525951155', page: 'https://it.wikipedia.org/wiki/Arancino' },
   { key: 'frutta-martorana', caption: 'Frutta martorana, frugter af mandler og sukker', by: 'OppidumNissenae', url: 'https://commons.wikimedia.org/wiki/File:Frutta_martorana_2024_CL_08.jpg', page: 'https://it.wikipedia.org/wiki/Frutta_di_Martorana', license: 'CC BY-SA 4.0' },
+  { key: 'kapuciner-gang', caption: 'Mumierne i kapucinernes katakomber', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14743643113', page: 'https://it.wikipedia.org/wiki/Catacombe_dei_Cappuccini' },
+  { key: 'kapuciner-hylder', caption: 'Mumie i en niche i kapucinernes katakomber', by: 'Juan Antonio F. Segal', url: 'https://www.flickr.com/photos/jafsegal/14723761545', page: 'https://it.wikipedia.org/wiki/Catacombe_dei_Cappuccini', changed: 'gjort skarpere med Recraft-AI' },
+  { key: 'beati-paoli', caption: 'Beati Paolis grotte under kvarteret Capo', by: 'Rino Porrovecchio', url: 'https://commons.wikimedia.org/wiki/File:Grotta_dei_Beati_Paoli^1_-_Flickr_-_Rino_Porrovecchio.jpg', page: 'https://it.wikipedia.org/wiki/Beati_Paoli', license: 'CC BY-SA 2.0', changed: 'gjort skarpere med Recraft-AI' },
+  { key: 'katedral-krypt-figur', caption: 'Gravfigur i katedralens krypt', by: 'Verity Cridland', url: 'https://www.flickr.com/photos/58789412@N00/7420309036', page: 'https://it.wikipedia.org/wiki/Cattedrale_di_Palermo' },
 ]
 
 const FILES = import.meta.glob<string>('../assets/photos/hero/*.webp', { eager: true, query: '?url', import: 'default' })

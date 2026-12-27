@@ -317,7 +317,7 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
             {HERO_PHOTOS.map((p) => (
               <li key={p.key}>
                 <a href={p.url} target="_blank" rel="noreferrer">{p.caption}</a>, foto: {p.by}
-                {p.license && <> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">{p.license}</a>)</>}
+                {p.license && <> (<a href={`https://creativecommons.org/licenses/by-sa/${p.license.slice(-3)}/`} target="_blank" rel="noreferrer">{p.license}</a>)</>}
                 {p.changed && ` (${p.changed})`}
               </li>
             ))}
