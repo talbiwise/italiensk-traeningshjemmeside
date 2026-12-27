@@ -157,6 +157,9 @@ og skriv princippet her, hvis det er nyt.
    når ordet kommer igen i et nyt kapitel. Vises også ved rigtigt svar. Ved hvert nyt nøgleord: findes der et ord, der ligner (sogno/sonno), eller som dansk ikke
    skelner fra (soffitta/soffitto, in ritardo/tardi)? Så tilføj et par. Er det andet ord også rigtigt i sætningen (coda for fila), så godtag det.
    Skal svaret stå i flertal, skal `explain` sige, hvad i sætningen der viser det.
+16. **Er tallet forskelligt på dansk og italiensk, så sig hvorfor.** Trappen er ental, men le scale er flertal, og la gente er ental, selv om dansk siger «folk».
+   Ordene står i `src/data/numberNotes.ts`; forklaringen kommer selv frem i alle øvelser, hvor ordet står i sætningen, og listen vises på hjælpesiden.
+   Bruger en ny øvelse et nyt ord af den slags, så tilføj det dér.
 
 ## Hjælpesider (altid tilgængelige)
 

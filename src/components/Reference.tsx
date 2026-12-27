@@ -12,6 +12,7 @@ import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP,
 import { splitUses } from '../lib/prepFeedback'
 import { AGENT_PAIR, DA_TRA_PAIRS } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { NUMBER_NOTES } from '../data/numberNotes'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
   PENSARE_NOTE, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABLE, type CaseGroup,
@@ -486,6 +487,10 @@ function Praepositioner({ focus }: { focus?: string }) {
         <p>A, da, di, in og su smelter sammen med «den» og «det»: a + il → al.</p>
         <pre className="articulated">{ARTICULATED_TABLE}</pre>
         <p className="muted small">Con og per skrives normalt for sig selv: con il, per la. Tra og fra trækkes aldrig sammen.</p>
+        <More title="Ental på dansk, flertal på italiensk (og omvendt)">
+          <p>Artiklen følger det italienske ord, ikke det danske. Vi sidder på trappen: siamo seduti <strong>sulle</strong> scale (su + le).</p>
+          <ul className="plain">{NUMBER_NOTES.map((n) => <li key={n.word}><strong lang="it">{n.word}</strong> ({n.da}): {n.number}. {n.why}</li>)}</ul>
+        </More>
         <More title="Genitiv, dativ og agens">
           {PREP_ROLES.map((r) => (
             <div key={r.role}>
