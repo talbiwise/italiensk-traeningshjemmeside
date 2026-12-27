@@ -121,6 +121,7 @@ og skriv princippet her, hvis det er nyt.
 2. **Sig, hvad der afgør præpositionen.** Er det verbet, så begynd med det: scrivere a qualcuno, aiutare qualcuno a fare, partire per.
    Modtageren står i dativ.
 3. **Ved undtagelser får den almindelige regel først ret:** landsdele tager normalt in (andiamo in Sicilia), men partire tager per.
+   In treno er reglen, men con il treno delle otto, fordi delle otto siger hvilket. Skriver brugeren reglens svar, så begynd med, at det er rigtigt tænkt (`wrong`), og peg på ordet, der ændrer det.
 4. **Forklaringen af brugerens eget svar skal passe til netop den sætning.** Den må ikke udelade den brug, der ligner mest
    (a foran grundform, su om avis og internet), og må ikke være så bred, at den også passer på sætningen
    («noget, der skal gøres» om da passede også på traslocare).
