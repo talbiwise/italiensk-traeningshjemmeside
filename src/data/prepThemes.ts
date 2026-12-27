@@ -46,8 +46,8 @@ export const PREP_THEMES: PrepTheme[] = [
     id: 'tid', title: 'Tid', ask: 'Er det et tidspunkt, en hel periode, noget der er i gang, eller noget der først sker senere?',
     rows: [
       { prep: 'a', when: 'et klokkeslæt eller et bestemt tidspunkt', examples: [['Mi sveglio alle sei.', 'Jeg vågner klokken seks.'], ['Mi alzo a mezzogiorno.', 'Jeg står op klokken tolv.']] },
-      { prep: 'da', when: 'det begyndte før og er i gang endnu, starten på en periode (da … a), eller «som» om en alder', examples: [['Lavoro qui da un mese.', 'Jeg har arbejdet her i en måned (og gør det stadig).'], ['Dormo da mezzanotte alle sei.', 'Jeg sover fra midnat til seks.']] },
-      { prep: 'tra', when: 'det sker først senere («om»), eller på et tidspunkt mellem to andre (tra … e)', examples: [['Comincio tra un’ora.', 'Jeg begynder om en time.'], ['Ti chiamo tra le due e le tre.', 'Jeg ringer engang mellem to og tre.']] },
+      { prep: 'da', when: 'det begyndte før og er i gang endnu, starten på en periode, også i fremtiden («fra»), eller «som» om en alder', examples: [['Lavoro qui da un mese.', 'Jeg har arbejdet her i en måned (og gør det stadig).'], ['Dormo da mezzanotte alle sei.', 'Jeg sover fra midnat til seks.']] },
+      { prep: 'tra', when: 'der går et stykke tid, før det sker («om»), eller det er på et tidspunkt mellem to andre (tra … e)', examples: [['Comincio tra un’ora.', 'Jeg begynder om en time.'], ['Ti chiamo tra le due e le tre.', 'Jeg ringer engang mellem to og tre.']] },
       { prep: 'per', when: 'hvor længe noget varer i alt, eller en frist', examples: [['Ho dormito per nove ore.', 'Jeg sov i ni timer.'], ['Resto per un mese.', 'Jeg bliver i en måned.']] },
       { prep: 'in', when: 'måned, årstid og årstal, eller hvor lang tid noget tager', examples: [['Sono nato nel 1990.', 'Jeg er født i 1990.'], ['In autunno piove.', 'Om efteråret regner det.']] },
       { prep: 'di', when: 'en vane på en bestemt tid af døgnet', examples: [['Di notte non esco.', 'Om natten går jeg ikke ud.']] },

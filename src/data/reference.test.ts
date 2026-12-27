@@ -134,9 +134,9 @@ describe('verbumpar', () => {
     for (const i of ITEMS) {
       if (i.kind !== 'gap' || !/^(?:da|dal|dalle|dall'|tra|fra|per)(?: |$)/.test(i.display) || !time.test(i.task)) continue
       n++
-      expect(shown.get(i.id), `${i.id} ${i.task}`).toMatch(/om tid\?$/)
+      expect(shown.get(i.id), `${i.id} ${i.task}`).toMatch(/om (tid|fremtiden)\?$/)
     }
-    expect(n).toBe([...shown.values()].filter((x) => x.endsWith('om tid?')).length)
+    expect(n).toBe([...shown.values()].filter((x) => /om (tid|fremtiden)\?$/.test(x)).length)
   })
   it('alle øvelser med telefonare, og med chiamare om at ringe til nogen, viser forskellen', () => {
     const shown = new Set(VERB_PAIRS[0].ids.split(' '))
