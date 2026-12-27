@@ -270,7 +270,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 footer .link { flex-shrink: 0; }
 
 /* Området over hver øvelse */
-.area-tag { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; }
+.area-tag { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 44px; margin: 0; }
 .area-tag p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; margin: 0; }
 .area-tag .link { flex-shrink: 0; }
 .area-tag .badge { margin: 0; color: var(--accent); }
@@ -371,5 +371,7 @@ footer .link { flex-shrink: 0; }
 .verb-rule ul { list-style: none; margin: 6px 0; padding: 0; }
 .verb-rule li { display: grid; grid-template-columns: 3.2rem 1fr; margin: 4px 0; line-height: 1.35; }
 .verb-rule li strong { color: var(--accent); }
-.hint-actions { display: flex; gap: 16px; }
+.hint-actions { display: flex; gap: 16px; margin-left: auto; }
 .hint .verb-rule p:last-child { margin-bottom: 0; }
+.verb-rule li.wide { grid-template-columns: 5.6rem 1fr; }
+.verb-rule li { column-gap: 10px; }

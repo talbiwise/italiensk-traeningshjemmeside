@@ -12,6 +12,7 @@ import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP,
 import { splitUses } from '../lib/prepFeedback'
 import { AGENT_PAIR, DA_TRA_PAIRS } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { AreaRules } from './RuleBox'
 import { InfinitiveVerbs } from './InfinitiveVerbs'
 import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { NUMBER_NOTES } from '../data/numberNotes'
@@ -208,6 +209,7 @@ function Verber({ focus }: { focus?: Tense }) {
         <button className="link" onClick={() => jump('essere')}>Verber med essere</button>
       </div>
       <div id="tider" />
+      <AreaRules area="verbi" />
       <Tider focus={focus} />
       <Uregelmaessige />
       <Essere />
@@ -258,6 +260,7 @@ function Pronominer({ focus }: { focus?: string }) {
       <div className="jump">
         {PRONOUN_SECTIONS.map((s) => <button key={s.id} className="link" onClick={() => jump(s.id)}>{s.title}</button>)}
       </div>
+      <AreaRules area="pronomi" />
       <section className="card ref-section">
         <h2>Pronominer</h2>
         <Lesson short="Pronominer er små ord som «ham», «det» og «min». De står i stedet for noget, man allerede har nævnt. Kun ved «ham», «hende», «den», «det» og «dem» er der forskel på akkusativ og dativ." />
@@ -330,6 +333,7 @@ function Riflessivi() {
   const alzo = REFL_VERBS[0].pres.split(' ')
   return (
     <>
+      <AreaRules area="riflessivi" />
       <section className="card ref-section">
         <h2>Refleksive verber</h2>
         <ul className="plain">{REFLEXIVE_RULES.map((r) => <li key={r}>{r}</li>)}</ul>
@@ -469,6 +473,7 @@ function Praepositioner({ focus }: { focus?: string }) {
         <button className="link" onClick={() => jump('prep-par')}>Ligner hinanden</button>
         <button className="link" onClick={() => jump('prep-tunge')}>Tunge præpositioner</button>
       </div>
+      <AreaRules area="preposizioni" />
       <section className="card ref-section">
         <h2>Præpositioner</h2>
         <Lesson short="En præposition er et lille ord som «i», «på» og «til». Den kan sjældent oversættes ord for ord. Spørg derfor ikke «hvad hedder på?», men «hvad vil jeg sige?»." />
