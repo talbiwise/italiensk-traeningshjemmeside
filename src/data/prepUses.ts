@@ -141,8 +141,12 @@ export const PREP_USES: PrepUse[] = [
   { rule: 'Alder og mål, der beskriver nogen eller noget, står med di.', ids: 'di45', examples: [['un bambino di tre anni', 'et barn på tre år'], ['un viaggio di dieci ore', 'en rejse på ti timer']] },
   // da
   {
-    rule: 'Udgangspunktet, altså hvor nogen eller noget kommer fra, står med da.', ids: 'da1 da5 da9 da19 da20 da21 da29 da36 da37 da40 da41',
-    examples: [['L’aereo arriva da Londra.', 'Flyet kommer fra London.'], ['Esco dalla banca.', 'Jeg går ud af banken.'], ['Ho una lettera da un amico.', 'Jeg har et brev fra en ven.']],
+    rule: 'Udgangspunktet, altså hvor nogen eller noget kommer fra, står med da.', ids: 'da1 da5 da9 da19 da20 da21 da29 da36 da40 da41',
+    examples: [['L’aereo arriva da Londra.', 'Flyet kommer fra London.'], ['Esco dalla banca.', 'Jeg går ud af banken.'], ['Scendo dal treno.', 'Jeg står af toget.']],
+  },
+  {
+    rule: 'Den, man får noget fra, står med da, fx efter ricevere (få) og comprare (købe).', ids: 'da37',
+    examples: [['Ho ricevuto una lettera da un amico.', 'Jeg har fået et brev fra en ven.'], ['Compro le uova da un contadino.', 'Jeg køber æggene af en bonde.']],
   },
   {
     rule: 'Hen til og hos en person hedder da. Steder tager a eller in.', ids: 'da2 da4 da8 da10 da11 da23 da24 da25 da35 da42',

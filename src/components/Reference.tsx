@@ -10,7 +10,7 @@ import {
 } from '../data/prepositionGuide'
 import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS, THING_TABLE } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
-import { AGENT_PAIR, DA_TRA_PAIRS, PATTERN_PAIR } from '../data/verbPairs'
+import { AGENT_PAIR, DA_TRA_PAIRS, GIVE_PAIR, PATTERN_PAIR } from '../data/verbPairs'
 import { PairBox } from './PairBox'
 import { AreaRules } from './RuleBox'
 import { InfinitiveVerbs } from './InfinitiveVerbs'
@@ -449,6 +449,7 @@ function PrepSection({ prep, rows, focus }: { prep: string; rows: [string, strin
       )}
       {['a', 'di', 'per'].includes(key) && <p><button className="link" onClick={() => document.getElementById('prep-verber')?.scrollIntoView({ block: 'start' })}>{INFINITIVE_VERBS_TITLE}</button></p>}
       {(key === 'da' || key === 'a') && <More title={AGENT_PAIR.title}><PairBox pair={AGENT_PAIR} /></More>}
+      {(key === 'da' || key === 'a') && <More title={GIVE_PAIR.title}><PairBox pair={GIVE_PAIR} /></More>}
       {(key === 'a' || key === 'con') && <More title={PATTERN_PAIR.title}><PairBox pair={PATTERN_PAIR} /></More>}
       <h3>Eksempler</h3>
       <PrepRows rows={rows.slice(0, 5)} />
