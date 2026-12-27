@@ -49,7 +49,7 @@ export const PREP_ROLES: { role: string; prep: string; rule: string; examples: P
   },
   {
     role: 'Agens', prep: 'da',
-    rule: 'I passiv står den, der udfører handlingen, med da. Dansk siger «af».',
+    rule: 'I passiv står den, der udfører handlingen, med da. Dansk siger «af». Får man nogen til at gøre noget (fare + grundform + en ting), står personen derimod oftest med a: faccio riparare la bici a Marco.',
     examples: [['Il pane è fatto da mio nonno.', 'Brødet er bagt af min bedstefar.'], ['Siamo stati invitati dai vicini.', 'Vi er blevet inviteret af naboerne.']],
   },
 ]
