@@ -171,6 +171,7 @@ og skriv princippet her, hvis det er nyt.
    står før og efter svaret, men kun hvor der er en regel (`memoryRule` i `src/data/memoryRules.ts`, `RuleBox.tsx`, testet). Findes der ingen god regel, så lav ikke en:
    steder som a casa, al cinema og in ufficio, faste udtryk, uregelmæssig presente, læsning og samtaler har ingen. Reglen stiller muligheder op og røber ikke svaret.
    En ny øvelse med en `prepUses`-regel, der allerede har en huskeregel, får den selv; passer den ikke, så brug `except`. Pronominer får den kun, hvis id'et skrives på.
+   Er «Regel:»-teksten under svaret selv kort og holdbar, skal den også findes som huskeregel, stillet op mod det, den forveksles med (tra … e over for da … a).
 
 ## Hjælpesider (altid tilgængelige)
 
