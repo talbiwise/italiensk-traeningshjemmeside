@@ -10,6 +10,8 @@ import {
 } from '../data/prepositionGuide'
 import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS, THING_TABLE } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
+import { DA_TRA_PAIRS } from '../data/verbPairs'
+import { PairBox } from './PairBox'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
   PENSARE_NOTE, PREP_EXAMPLES, PREP_RULES, PRONOUN_TABLE, type CaseGroup,
@@ -432,6 +434,12 @@ function PrepSection({ prep, rows, focus }: { prep: string; rows: [string, strin
       <h2 lang="it">{prep}</h2>
       <Lesson short={PREP_SHORT[key].short} />
       <p><strong>Husk:</strong> {PREP_SHORT[key].tip}</p>
+      {(key === 'da' || key === 'tra') && (
+        <>
+          <PairBox pair={DA_TRA_PAIRS[0]} />
+          <More title="Da eller tra om perioder og steder">{DA_TRA_PAIRS.slice(1).map((p) => <PairBox key={p.title} pair={p} />)}</More>
+        </>
+      )}
       <h3>Eksempler</h3>
       <PrepRows rows={rows.slice(0, 5)} />
       {rows.length > 5 && <More title="Flere eksempler"><PrepRows rows={rows.slice(5)} /></More>}

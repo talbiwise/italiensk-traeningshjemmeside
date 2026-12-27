@@ -143,7 +143,7 @@ og skriv princippet her, hvis det er nyt.
    (tra le otto e le dodici). Den danske sætning skal vise, hvad der menes. Alle svar om perioder og tidsrum forklarer da over for tra, også når svaret er
    rigtigt: boksene «Da eller tra om tid?» og «Da, tra eller per om tid?» i `src/data/verbPairs.ts`. Nye øvelser om tid skal have deres id dér (testet).
    Nævnes kun starten, er sammenligningen en anden: da + tidspunkt (da domani, «fra») over for tra + et stykke tid (tra due giorni, «om»). Begge kan handle om fremtiden,
-   så skriv aldrig, at kun tra gør det («Da eller tra om fremtiden?»).
+   så skriv aldrig, at kun tra gør det («Da eller tra om fremtiden?»). Sammenligningerne af da og tra vises også på hjælpesiden under både da og tra (`DA_TRA_PAIRS`).
    Det samme gælder steder: da … a er fra ét sted til et andet, tra … e er imellem to («Da eller tra om steder?»). Italiensk fra betyder tra, ikke dansk «fra».
    Skal der artikel efter tra, siger forklaringen, hvordan man ser det (tra la banca e **il** bar; bestemte personer og ting); er der ingen, siger den hvorfor.
 14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Vis hjælp» ved siden af området folder den relevante regel eller sammenligning ud under

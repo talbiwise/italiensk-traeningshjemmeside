@@ -6,7 +6,7 @@ import { PREP_USES } from './prepUses'
 import { PRONOUN_SUBS } from './pronouns'
 import { PRONOUN_HELP, PRONOUN_SECTIONS } from './pronounGuide'
 import { PRONOUN_USES, pronounHelpSub } from './pronounUses'
-import { VERB_PAIRS } from './verbPairs'
+import { DA_TRA_PAIRS, VERB_PAIRS } from './verbPairs'
 import { TENSE_INTROS } from './tenses'
 import { ITEMS } from '../lib/items'
 
@@ -120,6 +120,9 @@ describe('forklaringer', () => {
 })
 
 describe('verbumpar', () => {
+  it('hjælpesiden viser da over for tra, med fremtiden først', () => {
+    expect(DA_TRA_PAIRS.map((p) => p.title)).toEqual(['Da eller tra om fremtiden?', 'Da eller tra om tid?', 'Da eller tra om steder?', 'Da, tra eller per om tid?'])
+  })
   it('hvert par hører til øvelser, der findes, og en øvelse har højst ét par', () => {
     const items = new Map(ITEMS.map((i) => [i.id, i]))
     const ids = VERB_PAIRS.flatMap((p) => p.ids.split(' '))

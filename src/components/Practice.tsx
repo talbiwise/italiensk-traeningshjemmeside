@@ -9,7 +9,8 @@ import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
 import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugation'
 import type { Conjugation } from '../data/stories'
-import { VERB_PAIR_BY_ID, type VerbPair } from '../data/verbPairs'
+import { VERB_PAIR_BY_ID } from '../data/verbPairs'
+import { PairBox } from './PairBox'
 import type { WordPair } from '../data/wordPairs'
 import { mixedUp, wordPairFor } from '../lib/wordNote'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
@@ -154,7 +155,7 @@ function ConjBox({ conj }: { conj: Conjugation }) {
   )
 }
 
-/** To verber med samme betydning, der styrer forskelligt, stillet op under hinanden. */
+/** To ord, der ligner hinanden, stillet op under hinanden. */
 function WordPairBox({ pair }: { pair: WordPair }) {
   return (
     <div className="prep-more prep-use">
@@ -168,23 +169,6 @@ function WordPairBox({ pair }: { pair: WordPair }) {
           </li>
         ))}
       </ul>
-      {pair.tip && <p>{pair.tip}</p>}
-    </div>
-  )
-}
-
-function PairBox({ pair }: { pair: VerbPair }) {
-  return (
-    <div className="prep-more prep-use">
-      <p><strong>{pair.title}</strong> {pair.intro}</p>
-      {pair.sides.map((s) => s && (
-        <div key={s.verb}>
-          <p><strong lang="it">{s.verb}</strong>: {s.takes}</p>
-          <ul>
-            {s.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
-          </ul>
-        </div>
-      ))}
       {pair.tip && <p>{pair.tip}</p>}
     </div>
   )
