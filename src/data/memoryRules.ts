@@ -22,12 +22,12 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
     id: 'person', title: 'En person: a, da, con, di eller per?',
     lines: [
       ['a', 'den, der får noget: give, skrive, spørge, svare (dativ). Også ved piacere'],
-      ['da', 'den, det kommer fra. Også hjemme hos og hen til: da Carla'],
-      ['con', 'sammen med'],
+      ['da', 'den, det kommer fra, eller som har gjort det. Også hos og hen til: da Carla (formelt: presso)'],
+      ['con', 'med og sammen med'],
       ['di', 'ejeren: la moto di Carla'],
       ['per', 'noget er til personen eller for personens skyld'],
     ],
-    note: 'Kig på verbet: Hvem giver, og hvem får?', uses: 'a5 da37 da2 c1 p1',
+    note: 'Kig på verbet: Hvem giver, og hvem får?', uses: 'a5 da37 da2 da18 c1 c7 p1 h18', except: 'c9',
   },
   {
     id: 'sted', title: 'Et sted: a, in, per, su, da eller tra?',
@@ -45,12 +45,12 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
     id: 'tid', title: 'Tid: a, in, da, per eller tra?',
     lines: [
       ['a', 'klokkeslæt: alle quattro'],
-      ['in', 'måned, årstid og årstal: in agosto, nel 2027'],
+      ['in', 'måned, årstid, årstal og århundrede: in agosto, nel 2027'],
       ['da', 'periode, der stadig er i gang: da sei mesi. Også «fra»: dalle nove alle dieci'],
       ['per', 'afsluttet eller afgrænset periode: per sei mesi'],
       ['tra', '«om»: tra sei mesi. Også «mellem»: tra le nove e le dieci'],
     ],
-    note: 'Dalle … alle er hele tiden, tra le … e le er engang imellem.', uses: 'a4 in8 in15 da3 da22 p3 t1 t4', except: 'in38',
+    note: 'Dalle … alle er hele tiden, tra le … e le er engang imellem.', uses: 'a4 in8 in15 da3 da22 p3 t1 t4',
   },
   {
     id: 'ting', title: 'En ting: di, da, a, con eller in?',
@@ -58,10 +58,10 @@ const PREP: (MemoryRule & { uses: string; except?: string })[] = [
       ['di', 'ejer, indhold og materiale'],
       ['da', 'det, den bruges til: scarpe da ballo'],
       ['a', 'smag og mønster: al cioccolato'],
-      ['con', 'noget ekstra, den har'],
+      ['con', 'noget ekstra, den har, eller redskabet, man bruger'],
       ['in', 'transport: in taxi. Siger ordene hvilken, er det con: con il taxi di Luca'],
     ],
-    uses: 'di1 di3 di12 da6 a11 a44 c2 in4 c5',
+    uses: 'di1 di3 di12 da6 a11 a44 c2 c3 in4 c5',
   },
 ]
 // Øvelser, der får en anden regel end resten af deres brug: ejeren er en person, og «fra i morgen» er tid.
@@ -74,11 +74,11 @@ const PRON: (MemoryRule & { ids: string })[] = [
     id: 'kasus', title: 'Lo, la, li, le eller gli, le?',
     lines: [['lo la li le', 'akkusativ: verbet har intet foran personen (chiamo Giulia)'], ['gli, le', 'dativ: verbet har a foran personen (telefono a Giulia). Også piacere. Gli: ham, dem. Le: hende'], ['mi ti ci vi', 'ens i begge']],
     note: 'Piace om én ting eller om at gøre noget, piacciono om flere ting.',
-    ids: 'd1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d14 d15 d16 d17 d19 d20 d21 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11 i12 i13 i14 i15 i17 i18 i19 i20 i21 i22 i23 i24 i25 i26 i27 i33 f1 f2 f3 f5 f6 f7 f8 f9 f11 m1 m2 m3 m4 m10 m16 l10',
+    ids: 'd1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d14 d15 d16 d17 d19 d20 d21 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11 i12 i13 i14 i15 i17 i18 i19 i20 i21 i22 i23 i24 i25 i26 i27 i29 i33 f1 f2 f3 f5 f6 f7 f8 f9 f11 m1 m2 m3 m4 m10 m16 l10',
   },
   { id: 'to', title: 'To pronominer sammen', lines: [['me te ce ve se', 'personen først, og i bliver til e'], ['glie-', 'både gli og le, i ét ord med det næste'], ['til sidst', 'tingen: lo, la, li, le eller ne']], ids: 'c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 r8 r9 r10 r11 f4 f10 m17 m18 l9 n13' },
   { id: 'ne-ci', title: 'Ne, ci eller lo?', lines: [['ne', 'di + noget, eller et antal'], ['ci', 'a eller in + noget, eller et sted'], ['lo la li le', 'en bestemt ting uden præposition']], ids: 'n1 n2 n3 n4 n5 n6 n7 n8 n10 n11 ci1 ci2 ci3 ci4 ci5 ci6 ci7 ci9' },
-  { id: 'me-io', title: 'Io eller me, tu eller te?', lines: [['io, tu', 'den, der gør noget, eller «det er mig»'], ['me, te', 'alt andet: efter præposition og come, og når der er tryk på'], ['de andre', 'lui, lei, noi, voi og loro er ens']], ids: 'b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b17 b18' },
+  { id: 'me-io', title: 'Io eller me, tu eller te?', lines: [['io, tu', 'den, der gør noget, eller «det er mig»'], ['me, te', 'alt andet: efter præposition og come, og når der er tryk på'], ['de andre', 'lui, lei, noi, voi og loro er ens']], ids: 'b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b17 b18 ci12' },
   { id: 'min', title: 'Il mio, la mia eller bare mio?', lines: [['il, la, i, le', 'følger tingen, ikke ejeren'], ['ingen artikel', 'ét familiemedlem: far, mor, bror'], ['med artikel', 'loro, og familie med tillægsord eller kælenavn']], ids: 'po1 po2 po3 po4 po5 po6 po7 po8 po9 po10 po11 po12 po13 po14 po15 po16 po17 po27 po28' },
 ]
 
