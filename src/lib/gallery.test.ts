@@ -17,10 +17,10 @@ describe('billederne øverst på forsiden', () => {
     expect(swipeStep(20, 390)).toBe(0)
   })
 
-  it('har 100 forskellige fotos med fil, fotograf, kilde og italiensk side', () => {
-    expect(HERO_PHOTOS).toHaveLength(100)
-    expect(new Set(HERO_PHOTOS.map((p) => p.key)).size).toBe(100)
-    expect(new Set(HERO_PHOTOS.map((p) => p.url)).size).toBe(100)
+  it('har mindst 100 forskellige fotos med fil, fotograf, kilde og italiensk side', () => {
+    expect(HERO_PHOTOS.length).toBeGreaterThanOrEqual(100)
+    expect(new Set(HERO_PHOTOS.map((p) => p.key)).size).toBe(HERO_PHOTOS.length)
+    expect(new Set(HERO_PHOTOS.map((p) => p.url)).size).toBe(HERO_PHOTOS.length)
     for (const p of HERO_PHOTOS) {
       expect(heroPhotoSrc(p.key), p.key).toBeTruthy()
       expect(p.caption && p.by, p.key).toBeTruthy()

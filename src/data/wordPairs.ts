@@ -364,4 +364,20 @@ export const WORD_PAIRS: WordPair[] = [
       w('improvviso', 'pludselig som tillægsord, sammen med et navneord', 'improvviso improvvisa', 'Un temporale improvviso.', 'Et pludseligt tordenvejr.'),
     ],
   },
+  {
+    title: 'Frate eller fratello?',
+    lemmas: ['il frate'],
+    words: [
+      w('il frate', 'munken', 'frate frati', 'Il frate vive in convento.', 'Munken bor i et kloster.'),
+      w('il fratello', 'broren', 'fratello fratelli', 'Mio fratello vive a Roma.', 'Min bror bor i Rom.'),
+    ],
+  },
+  {
+    title: 'Vestito eller vestiti?',
+    lemmas: ['il vestito'],
+    words: [
+      w('il vestito', 'jakkesættet eller kjolen', 'vestito', 'Porta un vestito elegante.', 'Han har et elegant jakkesæt på.'),
+      w('i vestiti', 'tøjet i det hele taget. Står i flertal', 'vestiti', 'I vestiti sono nell’armadio.', 'Tøjet er i skabet.'),
+    ],
+  },
 ]
