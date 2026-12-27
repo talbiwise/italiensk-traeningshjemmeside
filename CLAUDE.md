@@ -164,6 +164,7 @@ og skriv princippet her, hvis det er nyt.
    ikke den om per («for at»). `ALT` i `prepUses.ts` peger på den rigtige regel; mangler den, står der «Regel for «per»».
    Hjælpesiden har én kompakt, alfabetisk tabel med 100 verber foran et andet verbum og deres præposition (a, di, per, da, in, con eller ingen; brugerens ønske 27/12-2026):
    `src/data/infinitiveVerbs.ts`. Øvelser med præposition + grundform linker til den. Tabellen er Claudes udvalg, ikke en frekvensliste.
+   Hvert verbum har en kategori som huskehjælp (brugerens ønske), og tabellen kan vises alfabetisk eller efter kategori. Undtagelser fra kategoriens præposition markeres selv (`isException`).
 
 ## Hjælpesider (altid tilgængelige)
 
