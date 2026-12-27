@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { ITEMS } from '../lib/items'
 import { beforeInfinitive } from '../lib/prepFeedback'
+import { VERB_RULE } from './infinitiveVerbs'
 import { memoryRule, RULES_BY_AREA } from './memoryRules'
 
 const bare = (id: string) => id.slice(id.indexOf(':') + 1)
 const rule = (id: string) => memoryRule(ITEMS.find((i) => i.id === id)!)?.id
 
 describe('huskeregler', () => {
-  it('er korte: højst fire linjer', () => {
+  it('er få og korte: højst seks linjer', () => {
+    expect(Object.values(RULES_BY_AREA).map((r) => r.length)).toEqual([5, 1, 5, 4])
     for (const r of Object.values(RULES_BY_AREA).flat()) {
-      expect(r.lines.length, r.id).toBeLessThanOrEqual(4)
+      expect(r.lines.length, r.id).toBeLessThanOrEqual(6)
       for (const [word, when] of r.lines) expect(when.length, `${r.id} ${word}`).toBeLessThanOrEqual(100)
     }
   })
@@ -29,14 +31,27 @@ describe('huskeregler', () => {
     }
   })
 
-  it('foran grundform vises reglen om a, di og intet kun, når verbet bestemmer', () => {
+  it('foran grundform vises altid reglen om verber', () => {
     for (const i of ITEMS) {
-      if (i.area !== 'preposizioni' || !beforeInfinitive(i)) continue
-      if (i.sub === 'da') expect(memoryRule(i)?.id, i.id).toBe('niente')
-      if (i.sub === 'per') expect(memoryRule(i)?.id, i.id).toBe('for-at')
+      if (i.area === 'preposizioni' && beforeInfinitive(i)) expect(memoryRule(i), i.id).toBeUndefined()
     }
-    for (const id of ['pp:di25', 'pp:di26', 'pp:di43']) expect(rule(id)).toBe('tillaegsord')
-    for (const id of ['pp:a9', 'pp:a42', 'pp:di7', 'pp:di15']) expect(rule(id)).toBeUndefined()
+  })
+
+  it('følger det, der står efter hullet', () => {
+    expect(['pp:a16', 'pp:da37', 'pp:di1'].map(rule)).toEqual(['person', 'person', 'person'])
+    expect(['pp:a1', 'pp:p26', 'pp:t3'].map(rule)).toEqual(['sted', 'sted', 'sted'])
+    expect(['pp:da43', 'pp:t4', 'pp:da39', 'pp:p10'].map(rule)).toEqual(['tid', 'tid', 'tid', 'tid'])
+    expect(['pp:di3', 'pp:c17'].map(rule)).toEqual(['ting', 'ting'])
+  })
+
+  it('eksemplerne i præpositionsreglerne er ikke selv en øvelse', () => {
+    const lines = [...RULES_BY_AREA.preposizioni.flatMap((r) => r.lines.map(([, when]) => when)), ...VERB_RULE.map((r) => r.when)]
+    const examples = lines.flatMap((l) => l.split(/[.:] |, /).slice(1)).filter((e) => e.includes(' '))
+    for (const i of ITEMS) {
+      if (i.area !== 'preposizioni' || !('task' in i)) continue
+      const full = i.task.replace('___', i.answers[0]).toLowerCase()
+      expect(examples.filter((e) => full.includes(e)), i.id).toEqual([])
+    }
   })
 
   it('findes ikke, hvor ingen regel gør det nemmere', () => {

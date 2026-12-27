@@ -24,7 +24,10 @@ export function RuleBox({ item, before }: { item: Item; before?: boolean }) {
 export function AreaRules({ area }: { area: keyof typeof RULES_BY_AREA }) {
   return (
     <section className="card ref-section">
-      <details className="more"><summary>Alle huskeregler</summary>{RULES_BY_AREA[area].map((r) => <Lines key={r.id} rule={r} />)}</details>
+      <details className="more"><summary>Alle huskeregler</summary>
+        {RULES_BY_AREA[area].map((r) => <Lines key={r.id} rule={r} />)}
+        {area === 'preposizioni' && <VerbRule />}
+      </details>
     </section>
   )
 }
