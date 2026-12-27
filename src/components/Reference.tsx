@@ -12,6 +12,7 @@ import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP,
 import { splitUses } from '../lib/prepFeedback'
 import { AGENT_PAIR, DA_TRA_PAIRS } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { INFINITIVE_VERBS, INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { NUMBER_NOTES } from '../data/numberNotes'
 import {
   ACCUSATIVE_TRAPS, DATIVE_GROUPS, ESSERE_GROUPS, ESSERE_RULES, IRREGULAR_VERBS,
@@ -441,6 +442,7 @@ function PrepSection({ prep, rows, focus }: { prep: string; rows: [string, strin
           <More title="Da eller tra om perioder og steder">{DA_TRA_PAIRS.slice(1).map((p) => <PairBox key={p.title} pair={p} />)}</More>
         </>
       )}
+      {['a', 'di', 'per'].includes(key) && <p><button className="link" onClick={() => document.getElementById('prep-verber')?.scrollIntoView({ block: 'start' })}>{INFINITIVE_VERBS_TITLE}</button></p>}
       {(key === 'da' || key === 'a') && <More title={AGENT_PAIR.title}><PairBox pair={AGENT_PAIR} /></More>}
       <h3>Eksempler</h3>
       <PrepRows rows={rows.slice(0, 5)} />
@@ -462,6 +464,7 @@ function Praepositioner({ focus }: { focus?: string }) {
       <div className="jump">
         {PREP_EXAMPLES.map((e) => <button key={e.prep} className="link" onClick={() => jump(prepId(e.prep))}>{e.prep}</button>)}
         <button className="link" onClick={() => jump('prep-doppie')}>To i træk</button>
+        <button className="link" onClick={() => jump('prep-verber')}>100 verber</button>
         <button className="link" onClick={() => jump('prep-par')}>Ligner hinanden</button>
         <button className="link" onClick={() => jump('prep-tunge')}>Tunge præpositioner</button>
       </div>
@@ -504,6 +507,17 @@ function Praepositioner({ focus }: { focus?: string }) {
         </More>
       </section>
       {PREP_EXAMPLES.map((e) => <PrepSection key={e.prep} prep={e.prep} rows={e.rows} focus={!!focus && prepId(focus) === prepId(e.prep)} />)}
+      <section id="prep-verber" className={`card ref-section ${focus === 'verber' ? 'focus' : ''}`}>
+        <h2>{INFINITIVE_VERBS_TITLE}</h2>
+        <p>Find det første verbum, og se, hvad der står før det næste: vado <strong>a</strong> dormire, cerco <strong>di</strong> dormire, voglio dormire (–).</p>
+        <p>Skal det betyde «for at», kan per stå efter næsten alle verber: studio per imparare. Efter bevægelse (andare, venire) er a det normale.</p>
+        <div className="table-wrap">
+          <table className="ref-table verb-preps">
+            <thead><tr><th>Verbum</th><th>+</th><th>Dansk</th></tr></thead>
+            <tbody>{INFINITIVE_VERBS.map(([verb, prep, da]) => <tr key={verb}><td lang="it">{verb}</td><td lang="it"><strong>{prep}</strong></td><td>{da}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
       <section id="prep-doppie" className={`card ref-section ${focus === 'doppie' ? 'focus' : ''}`}>
         <h2>To præpositioner i træk</h2>
         <Lesson short={DOUBLE_PREP.short} steps={DOUBLE_PREP.steps} />

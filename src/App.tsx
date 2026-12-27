@@ -102,13 +102,13 @@ function Main({ store, email }: { store: Store; email?: string }) {
   const current = useRef<{ item: Item; answered: boolean } | null>(null)
   const onCurrent = useCallback((item: Item | undefined, answered: boolean) => { current.current = item ? { item, answered } : null }, [])
 
-  function explainItem(item: Item, at: 'answer' | 'area' | 'double' = 'answer') {
+  function explainItem(item: Item, at: 'answer' | 'area' | 'double' = 'answer', prep?: string) {
     if (at === 'double') return setExplain({ area: 'preposizioni', prep: 'doppie' })
     // Ved et bøjet verbum i en læseøvelse er det verbesiden med den rigtige tid, der hjælper.
     if (item.kind === 'gap' && item.conj) return setExplain({ area: 'verbi', tense: item.conj.tense })
     // Før svaret åbnes området øverst: afsnittet ville afsløre præpositionen eller kasus.
     if (at === 'area' && item.area !== 'verbi') return setExplain({ area: item.area })
-    setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
+    setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? prep ?? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
   }
 
   function openHelp() {

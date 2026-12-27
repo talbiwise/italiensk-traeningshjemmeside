@@ -111,6 +111,16 @@ export const VERB_PAIRS: VerbPair[] = [
     tip: 'Efter fare kan da også bruges, især når a kan misforstås: Faccio scrivere una lettera da Anna. Med a Anna kunne brevet være til hende.',
     ids: 'pp:da18 pp:da38',
   },
+  {
+    title: 'A eller per foran grundform?',
+    intro: 'Kig på det første verbum: Er det bevægelse?',
+    sides: [
+      { verb: 'a', takes: 'efter bevægelse: andare, venire, uscire, tornare, passare', examples: [['Torno a prendere la borsa.', 'Jeg går tilbage og henter tasken.']] },
+      { verb: 'per', takes: '«for at» efter andre verber', examples: [['Studio per imparare.', 'Jeg læser for at lære.']] },
+    ],
+    tip: 'Per kan også stå efter bevægelse, når formålet er det vigtige: esco per comprare il latte.',
+    ids: 'pp:a42 pp:a43 pp:p22 pp:p35',
+  },
 ]
 
 /** Da over for a ved agens, på hjælpesiden under begge præpositioner. */

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
-import { alsoRight, hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
+import { answerPrep, beforeInfinitive, alsoRight, hasDoublePrep, prepFeedback } from '../lib/prepFeedback'
 import { pronounFeedback } from '../lib/pronounFeedback'
 import { PRONOUN_HELP } from '../data/pronounGuide'
 import { pronounHelpSub } from '../data/pronounUses'
@@ -11,6 +11,7 @@ import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugati
 import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { numberNote } from '../data/numberNotes'
 import type { WordPair } from '../data/wordPairs'
 import { mixedUp, wordPairFor } from '../lib/wordNote'
@@ -40,7 +41,7 @@ interface Props {
    * Åbner hjælpesiden for den aktuelle øvelse uden at afbryde runden. `at` er afsnittet:
    * «answer» = ved svaret, «area» = øverst i området, så svaret ikke afsløres, «double» = to præpositioner i træk.
    */
-  onExplain?: (item: Item, at: 'answer' | 'area' | 'double') => void
+  onExplain?: (item: Item, at: 'answer' | 'area' | 'double', prep?: string) => void
   /** Fortæller, hvilken øvelse der vises, og om den er besvaret (til «Hjælp» i toppen). */
   onCurrent?: (item: Item | undefined, answered: boolean) => void
 }
@@ -195,6 +196,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const number = item && item.kind !== 'verb' ? numberNote(`${item.kind === 'gap' ? item.source ?? '' : ''} ${item.task.replace('___', item.display)}`) : undefined
   const showPair = pair && (!pair.onlyWrong || wrongPrepOf(item, result))
   const other = item && result?.correct ? alsoRight(item, input) : undefined
+  const helpPrep = item?.area === 'preposizioni' ? answerPrep(item, input, result?.correct ?? false) : undefined
   const wrongPrep = wrongPrepOf(item, result)
   const done = pos >= queue.length
   const answered = result !== null
@@ -366,7 +368,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
                 )}
                 {fb.use && !showPair && (
                   <div className="prep-use">
-                    <p><strong>Regel:</strong> {fb.use.rule}</p>
+                    <p><strong>{fb.use.label ?? 'Regel'}:</strong> {fb.use.rule}</p>
                     <ul>
                       {fb.use.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
                     </ul>
@@ -381,11 +383,14 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
               </div>
             )
           })()}
+          {onExplain && item.area === 'preposizioni' && ['a', 'di', 'per'].includes(item.sub) && beforeInfinitive(item) && (
+            <p><button className="link" onClick={() => onExplain(item, 'answer', 'verber')}>{INFINITIVE_VERBS_TITLE}</button></p>
+          )}
           {onExplain && hasDoublePrep(item) && (
             <p><button className="link" onClick={() => onExplain(item, 'double')}>Se «To præpositioner i træk» på hjælpesiden</button></p>
           )}
           {onExplain && (!result.correct || item.area === 'preposizioni' || item.area === 'pronomi') && (
-            <p><button className="link" onClick={() => onExplain(item, 'answer')}>{item.area === 'preposizioni' ? `Se «${item.sub === 'tra' ? 'tra / fra' : item.sub === 'tunge' ? 'tunge præpositioner' : item.sub}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[pronounHelpSub(item)].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
+            <p><button className="link" onClick={() => onExplain(item, 'answer', helpPrep)}>{item.area === 'preposizioni' ? `Se «${helpPrep === 'tra' ? 'tra / fra' : helpPrep === 'tunge' ? 'tunge præpositioner' : helpPrep}» på hjælpesiden` : item.area === 'pronomi' ? `Se «${PRONOUN_HELP[pronounHelpSub(item)].label}» på hjælpesiden` : 'Se hjælpesiden'}</button></p>
           )}
         </div>
       )}

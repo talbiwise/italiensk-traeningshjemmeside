@@ -36,7 +36,7 @@ export const PREP_USES: PrepUse[] = [
     examples: [['Imparo a nuotare.', 'Jeg lærer at svømme.'], ['Comincia a piovere.', 'Det begynder at regne.'], ['Mi aiuti a cercare le chiavi?', 'Hjælper du mig med at lede efter nøglerne?']],
   },
   {
-    rule: 'Efter bevægelse (andare, venire, uscire) står det, man skal gøre, med a + grundform.', ids: 'a42 a43',
+    rule: 'Efter bevægelse (andare, venire, uscire, tornare, passare) står det, man skal gøre, med a + grundform.', ids: 'a42 a43',
     examples: [['Vado a dormire.', 'Jeg går i seng.'], ['Vengo a prenderti.', 'Jeg kommer og henter dig.'], ['Usciamo a bere qualcosa.', 'Vi går ud og drikker noget.']],
   },
   {
@@ -270,3 +270,13 @@ export const PREP_USES: PrepUse[] = [
 
 /** Øvelsens id (uden pp:) → reglen bag den. */
 export const PREP_USE_BY_ID = new Map(PREP_USES.flatMap((u) => u.ids.split(' ').map((id) => [id, u] as const)))
+
+// Godtages flere præpositioner, skal reglen passe til den, brugeren skrev: «esco a comprare» får reglen om a, ikke om per.
+// «øvelse:præposition» → en øvelse, der har den rigtige regel.
+const ALT: Record<string, string> = {
+  'p22:a': 'a42', 'p35:a': 'a42', 'a34:in': 'in3', 'a35:in': 'in3', 'a48:in': 'in6', 'in4:con': 'c17', 'in10:con': 'c17', 'in30:con': 'c17',
+  'in20:su': 'su7', 'in41:per': 'p30', 'su4:in': 'in4', 'su7:in': 'in6', 'p30:in': 'in41', 'c2:a': 'a11', 'c8:a': 'a11',
+}
+
+/** Reglen bag det svar, brugeren skrev. Undefined, når præpositionen er en anden end øvelsens egen og ikke har en regel her. */
+export const prepUseFor = (id: string, prep: string, own: string): PrepUse | undefined => PREP_USE_BY_ID.get(prep === own ? id : ALT[`${id}:${prep}`] ?? '')
