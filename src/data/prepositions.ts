@@ -238,7 +238,7 @@ export const PREPOSITIONS: GapData[] = [
   { id: 'su25', sub: 'su', da: 'Billedet hænger på væggen.', task: 'Il quadro è ___ parete.', answers: ['sulla', 'alla'], explain: 'På en væg: sulla parete (su + la). Appeso alla parete (hængt op på væggen) bruges også, så begge godtages.' },
   { id: 'su26', sub: 'su', da: 'Det koster omkring 50 euro.', task: 'Costa ___ cinquanta euro.', answers: ['sui'], explain: '«Omkring» et tal: su + artikel. Sui cinquanta euro = cirka 50 euro. Ligesom sui trent’anni.' },
   { id: 'su27', sub: 'su', da: 'Bogen ligger på gulvet.', task: 'Il libro è ___ pavimento.', answers: ['sul'], explain: 'Oven på: su. Il pavimento → su + il → sul. (Per terra = på gulvet / jorden betyder det samme.)' },
-  { id: 'su28', sub: 'su', da: 'Vi sidder på trappen.', task: 'Siamo seduti ___ scale.', answers: ['sulle'], explain: 'Oven på: su. Le scale → su + le → sulle.' },
+  { id: 'su28', sub: 'su', da: 'Vi sidder på trappen.', task: 'Siamo seduti ___ scale.', answers: ['sulle'], explain: 'Oven på: su. Le scale (trappen) er hunkøn flertal → su + le → sulle.' },
   { id: 'su29', sub: 'su', da: 'ni ud af ti personer', task: 'nove persone ___ dieci', answers: ['su'], explain: '«Ud af» ved tal: su. Nove su dieci = ni ud af ti. Ingen artikel.' },
   { id: 'su30', sub: 'su', da: 'Hun stiger op på stolen.', task: 'Sale ___ sedia.', answers: ['sulla'], explain: 'Salire su = stige op på. La sedia → su + la → sulla.' },
 

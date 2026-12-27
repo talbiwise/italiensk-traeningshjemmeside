@@ -11,6 +11,7 @@ import { conjForms, PERSONS_DA, PERSONS_IT, wrongPerson } from '../lib/conjugati
 import type { Conjugation } from '../data/stories'
 import { VERB_PAIR_BY_ID } from '../data/verbPairs'
 import { PairBox } from './PairBox'
+import { numberNote } from '../data/numberNotes'
 import type { WordPair } from '../data/wordPairs'
 import { mixedUp, wordPairFor } from '../lib/wordNote'
 import { review, type Progress, type ProgressMap } from '../lib/srs'
@@ -191,6 +192,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const wordPair = item && wordPairFor(item)
   const mixed = item && result && !result.correct ? mixedUp(item, input) : undefined
   const partly = item && result ? partlyRight(item, input, result) : undefined
+  const number = item && item.kind !== 'verb' ? numberNote(`${item.kind === 'gap' ? item.source ?? '' : ''} ${item.task.replace('___', item.display)}`) : undefined
   const showPair = pair && (!pair.onlyWrong || wrongPrepOf(item, result))
   const other = item && result?.correct ? alsoRight(item, input) : undefined
   const wrongPrep = wrongPrepOf(item, result)
@@ -340,6 +342,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             </>
           )}
           <p className="explain">{item.explain}</p>
+          {number && <p><strong lang="it">{number.word}</strong> er {number.number} på italiensk, selv om dansk siger «{number.da}». {number.why}</p>}
           {item.kind === 'gap' && item.conj && (
             <>
               {!result.correct && wrongPerson(item.conj, input, item.display) && <p>{wrongPerson(item.conj, input, item.display)}</p>}
