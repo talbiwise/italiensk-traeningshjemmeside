@@ -22,11 +22,11 @@ export const PREP_SHORT: Record<string, { short: string; tip: string }> = {
   a: { short: 'A peger på et punkt: en by, et klokkeslæt eller den person, der får noget.', tip: 'Tænk «til»: til Rom, til Marco. Husk, at a også dækker «i» om byer: abito a Roma.' },
   in: { short: 'In er «inde i» noget, der er større end et punkt: et land, et rum eller en bil.', tip: 'By er a, land er in: a Palermo, men in Sicilia og in Italia.' },
   di: { short: 'Di viser, hvad noget hører til. Det svarer tit til dansk -s eller til et sammensat ord.', tip: 'Vend det danske om: «Marcos bog» bliver til «bogen af Marco», il libro di Marco.' },
-  da: { short: 'Da har to hovedbetydninger: «fra» et sted og «hen til» eller «hos» en person.', tip: 'Er det en person? Så er det da: dal medico, da Marco. Da bruges også om tid, der stadig løber: studio da due anni.' },
+  da: { short: 'Da har to hovedbetydninger: «fra» et sted og «hen til» eller «hos» en person.', tip: 'Er det en person? Så er det da: dal medico, da Marco. Da bruges også om tid: noget, der stadig løber (studio da due anni), eller en start (da domani, fra i morgen).' },
   su: { short: 'Su er «på» i betydningen oven på. Det bruges også om et emne: en bog om Sicilien.', tip: 'Kan man lægge noget ovenpå, er det su. Dansk «på arbejde» og «på kontoret» er ikke su.' },
   per: { short: 'Per er «til» eller «for»: gaven er til dig, jeg gør det for at lære noget.', tip: 'Kan du sige «for at» på dansk, er det per. Partire tager også per: parto per Roma.' },
   con: { short: 'Con betyder «med», næsten altid som på dansk.', tip: 'Con smelter normalt ikke sammen med artiklen: con il cane.' },
-  tra: { short: 'Tra og fra betyder det samme: «mellem» to ting, eller «om» lidt tid.', tip: 'Tra due giorni er om to dage, altså frem i tiden. Fra er ikke dansk «fra»: det hedder da.' },
+  tra: { short: 'Tra og fra betyder det samme: «mellem» to ting, eller «om» lidt tid.', tip: 'Tra due giorni er om to dage: efter tra står et stykke tid. Fra er ikke dansk «fra»: det hedder da.' },
 }
 
 export const PREP_INTRO = [

@@ -103,4 +103,7 @@ export const VERB_PAIRS: VerbPair[] = [
   },
 ]
 
+/** Da over for tra på hjælpesiden: den om fremtiden først, resten foldet ud. */
+export const DA_TRA_PAIRS = VERB_PAIRS.filter((p) => /^Da(?: eller|,) tra/.test(p.title)).sort((a, b) => Number(b.title.includes('fremtiden')) - Number(a.title.includes('fremtiden')))
+
 export const VERB_PAIR_BY_ID = new Map(VERB_PAIRS.flatMap((p) => p.ids.split(' ').map((id) => [id, p] as const)))
