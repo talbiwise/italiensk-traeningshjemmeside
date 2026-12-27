@@ -66,8 +66,18 @@ export const VERB_PAIRS: VerbPair[] = [
       { verb: 'da … a', takes: 'hele perioden, fra start til slut', examples: [['Il mercato è aperto dalle sette alle due.', 'Markedet har åbent fra syv til to (hele tiden).']] },
       { verb: 'tra … e', takes: 'ét tidspunkt et sted imellem', examples: [['Passo al mercato tra le sette e le due.', 'Jeg kigger forbi markedet engang mellem syv og to.']] },
     ],
-    tip: 'Kig på ordet, der binder de to tider sammen: a, al eller alle («til») hører til da, og e («og») hører til tra. Nævnes kun starten, bruges da: aperto dalle sette. Fra betyder det samme som tra.',
-    ids: 'pp:da22 pp:da39 pp:da43 pp:da44 pp:da45 pp:da46 pp:da47 pp:da48 pp:da49 pp:da50 pp:t4 pp:t21 pp:t22',
+    tip: 'Kig på ordet, der binder de to tider sammen: a, al eller alle («til») hører til da, og e («og») hører til tra. Fra betyder det samme som tra.',
+    ids: 'pp:da22 pp:da43 pp:da44 pp:da45 pp:da46 pp:da48 pp:da49 pp:da50 pp:t4 pp:t21 pp:t22',
+  },
+  {
+    title: 'Da eller tra om fremtiden?',
+    intro: 'Begge kan pege frem. Spørg dig selv: Står der, hvornår det starter, eller hvor lang tid der går?',
+    sides: [
+      { verb: 'da + tidspunkt', takes: 'starten («fra»), og så fortsætter det', examples: [['Da lunedì lavoro a casa.', 'Fra mandag arbejder jeg hjemme.']] },
+      { verb: 'tra + et stykke tid', takes: 'så længe går der, før det sker («om»)', examples: [['Tra due giorni lavoro a casa.', 'Om to dage arbejder jeg hjemme.']] },
+    ],
+    tip: 'Domani, lunedì og le sette er tidspunkter. Due giorni, un’ora og un mese er stykker tid.',
+    ids: 'pp:da39 pp:da47',
   },
   {
     title: 'Da eller tra om steder?',
@@ -88,7 +98,7 @@ export const VERB_PAIRS: VerbPair[] = [
       { verb: 'tra', takes: 'det sker først senere («om»)', examples: [['Comincio a lavorare tra un mese.', 'Jeg begynder at arbejde om en måned.']] },
       { verb: 'per', takes: 'hvor længe det varede eller skal vare («i»)', examples: [['Ho lavorato lì per un mese.', 'Jeg arbejdede der i en måned (det er slut).']] },
     ],
-    tip: 'Da ser tilbage til begyndelsen, og tra ser frem fra nu. Fra betyder det samme som tra.',
+    tip: 'Her ser da tilbage til begyndelsen, og tra ser frem fra nu. Men er det en start i fremtiden, bruges også da: da domani (fra i morgen). Fra betyder det samme som tra.',
     ids: 'pp:da3 pp:da12 pp:da13 pp:da26 pp:da27 pp:da28 pp:t1 pp:t2 pp:t8 pp:t12 pp:t14 pp:t16 pp:p3 pp:p10 pp:p21 pp:p31 dl:farmacia:1',
   },
 ]

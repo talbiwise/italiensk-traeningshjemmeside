@@ -150,6 +150,10 @@ export const PREP_PAIRS: { note: string; rows: Phrase[] }[] = [
     rows: [['Lavoro dalle otto alle dodici.', 'Jeg arbejder fra otte til tolv.'], ['Arrivo tra le otto e le dodici.', 'Jeg kommer engang mellem otte og tolv.']],
   },
   {
+    note: 'Både da og tra kan handle om fremtiden. Da + tidspunkt er starten («fra»). Tra + et stykke tid er, hvor længe der går («om»).',
+    rows: [['Da domani studio di più.', 'Fra i morgen læser jeg mere.'], ['Tra due giorni ho un esame.', 'Om to dage har jeg en eksamen.']],
+  },
+  {
     note: 'Da: det er i gang endnu. Tra: det sker først senere. Per: hele varigheden.',
     rows: [['Studio da un’ora.', 'Jeg har læst i en time (og læser stadig).'], ['Studio tra un’ora.', 'Jeg læser om en time.'], ['Ho studiato per un’ora.', 'Jeg læste i en time (det er slut).']],
   },
