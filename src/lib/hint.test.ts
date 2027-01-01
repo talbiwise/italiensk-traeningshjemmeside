@@ -54,6 +54,8 @@ describe('hjælp før svaret', () => {
       const shown = (hintFor(i).words ?? []).map(([w]) => w)
       for (const a of i.answers) expect(shown, i.id).not.toContain(a.toLowerCase())
     }
+    // En vending fra en samtale må ikke give en forkert betydning i en anden sætning.
+    expect(lookUp('I miei amici sono stanchi.').words[0]).toEqual(['i miei', 'mine'])
     expect([...missing], 'mangler i src/data/wordList.ts').toEqual([])
   })
   it('første bogstaver', () => {
