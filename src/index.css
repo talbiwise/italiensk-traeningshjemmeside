@@ -439,3 +439,7 @@ footer .link { flex-shrink: 0; }
 .gloss-say .say { align-items: center; }
 .gloss-say .say .speaker { transform: none; }
 .prep-use li .say span { display: inline; }
+
+/* Lektionerne på de serbiske hjælpesider */
+.unit { scroll-margin-top: 12px; }
+.unit > summary { cursor: pointer; font-weight: 700; font-size: 1.08rem; }

@@ -5,7 +5,7 @@ import type { CefrLevel } from '../lib/levels'
 // Serbisk A0: øvelserne. Skrevet af Claude på ekavisk, som man taler i Beograd.
 // Id'er må ikke ændres: status i databasen er knyttet til dem. Alle begynder med `sr:`.
 
-export type SrArea = 'slova' | 'reci' | 'biti' | 'razgovori' | 'citanje'
+export type SrArea = 'slova' | 'reci' | 'biti' | 'glagoli' | 'padezi' | 'recenice' | 'razgovori' | 'citanje'
 
 export interface SrItem {
   id: string
@@ -27,6 +27,10 @@ export interface SrItem {
   read?: boolean
   /** Hjælp før svaret. Må ikke afsløre det. */
   tip?: string
+  /** Ordet i grundform, når det skal bøjes. Vises under opgaven. */
+  base?: string
+  /** Ordforråd: grundform og dansk. */
+  vocabulary?: [string, string]
 }
 
 type Sentence = [id: string, da: string, task: string, answers: string, explain: string, tip: string, more?: [string, string][]]

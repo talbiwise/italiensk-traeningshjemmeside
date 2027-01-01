@@ -8,11 +8,18 @@ export type Gloss = { da: string; lemma?: string }
 
 const LEX = new Map<string, Gloss>()
 for (const entry of [LEX_A0].join('|').split('|')) {
-  const [form, rest] = entry.trim().split('=')
-  if (!rest) continue
+  const at = entry.indexOf('=')
+  if (at < 0) continue
+  const form = entry.slice(0, at).trim()
+  const rest = entry.slice(at + 1).trim()
   const [da, lemma] = rest.split('<')
   // Den første forklaring gælder: lavere niveauer står først.
   if (!LEX.has(form)) LEX.set(form, lemma ? { da, lemma } : { da })
+}
+
+/** Ord fra lektionernes ordlister. Det, der allerede står i ordlisten, ændres ikke. */
+export function learn(words: [string, string][]) {
+  for (const [w, da] of words) if (!LEX.has(w)) LEX.set(w, { da })
 }
 
 export const wordsIn = (s: string) => s.match(/\p{L}+/gu) ?? []

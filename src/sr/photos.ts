@@ -1,6 +1,7 @@
 import type { HeroPhoto } from '../data/heroPhotos'
 import type { StoryPhoto } from '../data/storyPhotos'
 import type { SrArea } from './data'
+import { SR_POOL } from './pool'
 
 // Rigtige fotos fra Serbien, beskåret. Licensen er CC BY 2.0 (Flickr, fundet i Open Images), medmindre `license` siger andet.
 // Filerne ligger i src/assets/photos/sr/: hero- (960×738), historie- (960×640), samtale-, omraade- og slut-.
@@ -48,15 +49,17 @@ const STORY: Record<string, StoryPhoto> = {
   'pekara': { caption: 'Et bageri. På skiltet står der Хлеб & кифле, brød og gifler', by: 'Daniel Enchev', url: flickr('danielenchev/17398594545') },
   'burek': { caption: 'Burek', by: 'Tom Anderson', url: flickr('twic/14532861454') },
 }
-export const srStoryPhoto = (key: string) => ({ photo: STORY[key], src: file(`historie-${key}`) })
+export const srStoryPhoto = (key: string) => STORY[key] ? { photo: STORY[key], src: file(`historie-${key}`) } : { photo: SR_POOL[key], src: file(`lager-${key}`) }
 
-export const srTalkPhoto = (id: string) => file(`samtale-${id}`)
+/** Samtalens billede: fra lageret, eller de tre første samtalers egne filer. */
+export const srTalkPhoto = (key: string) => file(`samtale-${key}`) ?? file(`lager-${key}`) ?? file(`historie-${key}`)
 export const srAreaPhoto = (id: SrArea) => file(`omraade-${id}`)
 /** Slutskærmen: områdets billede, eller Skadarlija efter en blandet runde. */
 export const srEndPhoto = (items: { area: SrArea }[]) => file(`slut-${items[0] && items.every((i) => i.area === items[0].area) ? items[0].area : 'citanje'}`)
 
 /** Fotos ud over dem i galleriet og historierne. */
 export const SR_CREDITS = [
+  ...Object.values(SR_POOL).map((p) => ({ what: p.caption, by: p.by, url: p.url })),
   { what: 'Trappe mellem husene i Beograd', by: 'andreas_fischler', url: flickr('fischler/13912113538') },
   { what: 'Fæstningen med udsigt over floden', by: 'Jorge Láscar', url: flickr('jlascar/13807712985') },
   { what: 'Café i Beograd', by: 'Chris Shervey', url: flickr('34179117@N00/9309833096') },
