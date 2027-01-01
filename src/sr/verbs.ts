@@ -26,6 +26,7 @@ imati:have:imam:imao:imala|nemati:ikke have:nemam:nemao:nemala|znati:vide, kende
 |graditi:bygge:gradim:gradio:gradila|isključiti:slukke:isključim:isključio:isključila|izgovarati:udtale:izgovaram:izgovarao:izgovarala|izlaziti:gå ud:izlazim:izlazio:izlazila|ulaziti:gå ind:ulazim:ulazio:ulazila|iznajmiti:leje:iznajmim:iznajmio:iznajmila|izviniti:undskylde:izvinim:izvinio:izvinila|nastaviti:fortsætte:nastavim:nastavio:nastavila|objaviti:offentliggøre:objavim:objavio:objavila|odlaziti:gå væk:odlazim:odlazio:odlazila
 |poneti:tage med:ponesem:poneo:ponela|popraviti:reparere:popravim:popravio:popravila|požuriti:skynde sig:požurim:požurio:požurila|prestati:holde op:prestanem:prestao:prestala|prolaziti:gå forbi:prolazim:prolazio:prolazila|raskinuti:slå op:raskinem:raskinuo:raskinula|reciklirati:genbruge:recikliram:reciklirao:reciklirala|seliti:flytte:selim:selio:selila|sećati:huske:sećam:sećao:sećala|shvatati:forstå:shvatam:shvatao:shvatala|shvatiti:forstå, indse:shvatim:shvatio:shvatila
 |pogledati:kigge på:pogledam:pogledao:pogledala|zarađivati:tjene penge:zarađujem:zarađivao:zarađivala|završiti:blive færdig:završim:završio:završila|zaštititi:beskytte:zaštitim:zaštitio:zaštitila|ćutati:tie stille:ćutim:ćutao:ćutala|zaspati:falde i søvn:zaspim:zaspao:zaspala
+|dodati:tilføje, række:dodam:dodao:dodala|dugovati:skylde:dugujem:dugovao:dugovala|glasati:stemme:glasam:glasao:glasala|grešiti:tage fejl:grešim:grešio:grešila|naglasiti:understrege:naglasim:naglasio:naglasila|najesti:spise sig mæt:najedem:najeo:najela|nedostajati:mangle, savnes:nedostajem:nedostajao:nedostajala|nervirati:irritere:nerviram:nervirao:nervirala|nestati:forsvinde:nestanem:nestao:nestala|odlučivati:beslutte:odlučujem:odlučivao:odlučivala|oprostiti:tilgive:oprostim:oprostio:oprostila|pojavljivati:dukke op:pojavljujem:pojavljivao:pojavljivala|pojaviti:dukke op:pojavim:pojavio:pojavila|pokazivati:vise:pokazujem:pokazivao:pokazivala|potpisivati:skrive under:potpisujem:potpisivao:potpisivala|predati:aflevere:predam:predao:predala:predaju|prekinuti:afbryde:prekinem:prekinuo:prekinula|prepisati:skrive af:prepišem:prepisao:prepisala|opisati:beskrive:opišem:opisao:opisala|preterivati:overdrive:preterujem:preterivao:preterivala|prevesti:oversætte:prevedem:preveo:prevela|priznati:indrømme:priznam:priznao:priznala|prodati:sælge:prodam:prodao:prodala:prodaju|rasti:vokse, stige:rastem:rastao:rasla|sagraditi:bygge:sagradim:sagradio:sagradila|služiti:tjene:služim:služio:služila|smatrati:regne for, mene:smatram:smatrao:smatrala|raspakovati:pakke ud:raspakujem:raspakovao:raspakovala|tvrditi:påstå:tvrdim:tvrdio:tvrdila|ubeđivati:prøve at overtale:ubeđujem:ubeđivao:ubeđivala|ubediti:overbevise:ubedim:ubedio:ubedila|ugasiti:slukke:ugasim:ugasio:ugasila|ulagati:investere:ulažem:ulagao:ulagala|upozoriti:advare:upozorim:upozorio:upozorila|zauzeti:optage:zauzmem:zauzeo:zauzela|štedeti:spare:štedim:štedeo:štedela|žaliti:klage, beklage:žalim:žalio:žalila|zasmejati:få til at le:zasmejem:zasmejao:zasmejala|posedeti:sidde lidt:posedim:posedeo:posedela|naspavati:sove nok:naspavam:naspavao:naspavala|zavoleti:komme til at holde af:zavolim:zavoleo:zavolela|potpisati:skrive under:potpišem:potpisao:potpisala
 `
 
 /** Former, der ikke følger mønsteret: ti, on, mi, vi, oni efter jeg-formen. */
@@ -82,6 +83,20 @@ export function formsOf(base: string, answer: string): Forms | undefined {
   if (past.some(([, f]) => words.includes(f))) return { title: `${base}, perfekt`, rows: past.map(([who, form]) => ({ who, form, now: words.includes(form) })) }
   const ask = imperativeOf(verb)
   if (ask.some((f) => words.includes(f))) return { title: `${base}, bydeform`, rows: ask.map((form, i) => ({ who: ['til én ven', 'lad os', 'høfligt eller til flere'][i], form: form + se, now: words.includes(form) })) }
+  if (verb.inf === 'biti') {
+    const rows = ['budem', 'budeš', 'bude', 'budemo', 'budete', 'budu'].map((form, i) => ({ who: people[i], form, now: words.includes(form) }))
+    if (rows.some((r) => r.now)) return { title: 'biti, budem (om fremtiden)', rows }
+  }
+  const word = words[0]
+  if (/(ući|eći|vši)$/.test(word) && word !== verb.inf) {
+    const now = word.endsWith('vši')
+    return { title: `${base}, formen på ${now ? '-vši' : '-ći'}`, rows: [{ who: now ? 'on (mand) i datid' : 'oni (de) i nutid', form: now ? verb.m : verb.present[5], now: false }, { who: now ? 'efter at have …' : 'mens man …', form: word + se, now: true }] }
+  }
+  const passive = /^(.+[nt])([aoei]?)$/.exec(word)
+  if (passive && word !== verb.inf) {
+    const rows = ([['hankøn', ''], ['hunkøn', 'a'], ['intetkøn', 'o'], ['hankøn flertal', 'i'], ['hunkøn flertal', 'e']] as const).map(([who, end]) => ({ who, form: passive[1] + end, now: end === passive[2] }))
+    return { title: `${base}, passiv`, rows }
+  }
   const future = futureOf(verb.inf)
   if (future.some((f) => answer.toLowerCase().startsWith(f))) return { title: `${base}, futur`, rows: future.map((form, i) => ({ who: people[i], form: form + se, now: answer.toLowerCase().startsWith(form) })) }
   return undefined

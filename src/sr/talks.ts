@@ -6,12 +6,13 @@ import { TALKS_A0, TOPICS_A0 } from './talks/a0'
 import { TALKS_A1, TOPICS_A1 } from './talks/a1'
 import { TALKS_A2, TOPICS_A2 } from './talks/a2'
 import { TALKS_B1, TOPICS_B1 } from './talks/b1'
+import { TALKS_B2, TOPICS_B2 } from './talks/b2'
 
 // Serbiske samtaler på A0, skrevet af Claude. Samme form som de italienske (src/data/dialogues.ts).
 // Samtalernes id'er og replikkernes rækkefølge må ikke ændres (`sr:dl:<samtale>:<nr>`, gennemført: `sr:talk:<samtale>`).
 // Brugerens svar passer uanset køn. Priser og åbningstider må ikke stå som fakta.
 
-const TOPICS = [...TOPICS_A0, ...TOPICS_A1, ...TOPICS_A2, ...TOPICS_B1]
+const TOPICS = [...TOPICS_A0, ...TOPICS_A1, ...TOPICS_A2, ...TOPICS_B1, ...TOPICS_B2]
 const order = (t: SrTalk) => ALL_LEVELS.indexOf(t.level) * 100 + TOPICS.indexOf(t.topic)
 
 type SrTurn = Turn & { /** Kort om, hvordan svaret er bygget. Ordene med dansk kommer fra ordlisten. */ build: string }
@@ -175,7 +176,7 @@ const FIRST: SrTalk[] = TALKS.map((d) => ({
 }))
 
 /** Alle samtaler i den rækkefølge, de tages: niveau for niveau, emne for emne. */
-export const SR_TALKS: SrTalk[] = [...FIRST, ...TALKS_A0, ...TALKS_A1, ...TALKS_A2, ...TALKS_B1].sort((a, b) => order(a) - order(b))
+export const SR_TALKS: SrTalk[] = [...FIRST, ...TALKS_A0, ...TALKS_A1, ...TALKS_A2, ...TALKS_B1, ...TALKS_B2].sort((a, b) => order(a) - order(b))
 
 export const srTalkKey = (id: string) => `sr:talk:${id}`
 
