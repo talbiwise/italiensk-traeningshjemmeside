@@ -5,6 +5,7 @@ import { LANGUAGES } from '../lib/levels'
 import { checkSr, partsOf, readSr, solvedText, srHint, yours } from './check'
 import { SR_AREAS, SR_ITEM_BY_ID, SR_ITEMS } from './items'
 import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
+import { glossOf } from './lexicon'
 import { SR_CHAPTERS } from './stories'
 import { SR_TALKS } from './talks'
 import { SR_HERO, srAreaPhoto, srEndPhoto, srHeroSrc, srStoryPhoto, srTalkPhoto } from './photos'
@@ -73,7 +74,24 @@ describe('serbiske øvelser', () => {
   })
 })
 
+describe('ordlisten', () => {
+  it('har dansk til hvert ord i øvelserne, så hjælpen kan bruges fra begyndelsen', () => {
+    for (const i of SR_ITEMS.filter((x) => !x.read && x.sub !== 'lyde')) {
+      const own = i.answers.flatMap(words)
+      expect(words(i.task).filter((w) => !glossOf(w) && !own.includes(w)), i.id).toEqual([])
+    }
+  })
+})
+
 describe('serbiske samtaler', () => {
+  it('har hjælp til hvert svar: alle ord med dansk, og hvordan det er bygget', () => {
+    for (const t of SR_TALKS.flatMap((d) => d.turns)) {
+      const listed = new Set(t.help!.words.map(([w]) => w.toLowerCase()))
+      expect(words(t.reply).filter((w) => !listed.has(w)), t.reply).toEqual([])
+      expect(t.help!.build!.length, t.reply).toBeGreaterThan(20)
+      expect(t.help!.build!.toLowerCase(), t.reply).not.toContain(t.reply.toLowerCase().replace(/[.!?]$/, ''))
+    }
+  })
   it('hullet passer til svaret, og svaret godtages på begge alfabeter', () => {
     for (const d of SR_TALKS) {
       for (const t of d.turns) {

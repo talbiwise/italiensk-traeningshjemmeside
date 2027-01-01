@@ -84,6 +84,9 @@ Kør test og build før hvert push.
   sammenlign vendinger med tekster skrevet af serbere, og skriv om ved tvivl. Ti og Vi må ikke blandes i samme samtale.
 - **Billederne skal være fra Serbien** (brugerens ønske), rigtige fotos (`photos.ts`, filer i `src/assets/photos/sr/`). Open Images' liste søgt på «Belgrade», «Beograd» og «Serbia» gav de fleste (CC BY 2.0);
   filerne kan hentes fra `open-images-dataset.s3.amazonaws.com/<train|validation|test>/<id>.jpg`, når Flickr afviser. Siderne bag galleriet er fundet via sproglinket på italiensk Wikipedia, ikke åbnet.
+- **Hjælpen skal kunne bruges af en, der ikke kender ordene endnu** (brugerens ønske 1/1-2027). `src/sr/lexicon.ts` er ordlisten (form, dansk, grundform; filer i `src/sr/lex/`).
+  Alle ord i øvelserne og svarene skal stå der (testet), for hjælpen viser dem med dansk. Hvert svar i en samtale har `build`: hvordan sætningen er bygget.
+  I samtaler går hjælpen fra ordene til de første bogstaver og til sidst «Vis forslaget»; i øvelser kan man trykke «Jeg ved det ikke, vis svaret», og så tæller den som ikke kunnet og kommer igen.
 - Der er ingen huskeregler til serbisk endnu. Spørg, før de laves.
 
 ## Læringsmetode (aftalt med brugeren)

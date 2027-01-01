@@ -2,6 +2,11 @@ import type { Hint } from '../lib/hint'
 import type { Lang } from '../lib/levels'
 import { Say } from './Say'
 
+/** Ord med dansk betydning, som man kan trykke på og høre. */
+export function WordList({ words, lang }: { words: [string, string][]; lang: Lang }) {
+  return <ul className="word-list">{words.map(([w, da]) => <li key={w}><Say text={w} lang={lang}>{w}</Say> <span className="muted">{da}</span></li>)}</ul>
+}
+
 /** Hjælp til netop det spørgsmål, vist under opgaven, mens man svarer. */
 export function HintBox({ hint, onMore, lang = 'it' }: { hint: Hint; onMore?: () => void; lang?: Lang }) {
   return (
@@ -19,6 +24,7 @@ export function HintBox({ hint, onMore, lang = 'it' }: { hint: Hint; onMore?: ()
           ))}
         </dl>
       )}
+      {hint.words && hint.words.length > 0 && <><p><strong>Ordene i sætningen:</strong></p><WordList words={hint.words} lang={lang} /></>}
       {hint.table && (
         <div className="table-wrap">
           <table className="forms">
