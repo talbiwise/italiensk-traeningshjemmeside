@@ -40,6 +40,12 @@ describe('hjælp før svaret', () => {
       if (i.answers.some((a) => a.length > 5 && text(i).includes(a))) expect.fail(`${i.id}: ${i.answers} i ${text(i)}`)
     }
   })
+  it('dækker svaret, når opgaven selv står i lektionens tabel', () => {
+    const i = ITEMS.find((x) => x.kind === 'gap' && x.sub === 'essere' && x.task === '___ pronti?')!
+    const cells = hintFor(i).table!.rows.flat()
+    expect(cells).toContain('… pronti?')
+    expect(cells).toContain('siete')
+  })
   it('viser ordene i sætningen med dansk, uden svaret', () => {
     const missing = new Set<string>()
     for (const i of ITEMS) {

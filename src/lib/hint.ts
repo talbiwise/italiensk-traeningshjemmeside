@@ -174,7 +174,16 @@ const LONG = 5
 /** Grammatikkens regel, tabel og eksempler. Et langt svar dækkes, og eksempler, der ligner opgaven, udelades. */
 function grammarHint(item: Item): Hint {
   const t = TOPIC_BY_ID.get(item.sub)!
-  const cover = (s: string) => item.answers.filter((a) => a.length > LONG).reduce((x, a) => x.replaceAll(a, '…').replaceAll(a[0].toUpperCase() + a.slice(1), '…'), s)
+  const task = 'task' in item ? item.task.replace(/[.!?]+$/, '') : '___'
+  const swap = (s: string, find: string, put: string) => {
+    const at = s.toLowerCase().indexOf(find.toLowerCase())
+    return at < 0 ? s : s.slice(0, at) + put + s.slice(at + find.length)
+  }
+  // Står hele opgaven med svaret et sted i lektionen, dækkes svaret dér: «Siete pronti?» bliver «… pronti?».
+  const cover = (s: string) => item.answers.reduce((x, a) => {
+    const y = swap(x, task.replace('___', a), task.replace('___', '…'))
+    return a.length > LONG ? y.replaceAll(a, '…').replaceAll(a[0].toUpperCase() + a.slice(1), '…') : y
+  }, s)
   const examples = t.examples.filter(([it]) => !resembles(it, item) && cover(it) === it).slice(0, 2)
   return {
     title: cover(t.title), short: cover(t.short), steps: t.steps.map(cover),

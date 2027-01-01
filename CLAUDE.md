@@ -42,7 +42,7 @@ React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
   (`src/lib/pronounFeedback.ts`). Emner: akkusativ, dativ, ubundne, refleksive, to pronominer, ne, ci, plads, bydeform, høflig tiltale,
   possessive og faste udtryk. Huskeregel fra brugeren: akkusativ = direkte påvirket, dativ = indirekte påvirket.
   Piacere hører til under dativ, ikke i et særskilt afsnit (brugerens valg 24/12-2026): alle personer, piace/piacciono, grundform, mi piaci og passato prossimo.
-  Ved possessive hører artiklen med til svaret (`il mio`), for den er en del af det, der øves. Questo og quello venter, til brugeren siger til.
+  Ved possessive hører artiklen med til svaret (`il mio`), for den er en del af det, der øves. Questo og quello har deres egen lektion i Grammatik på A1 (brugeren sagde til 1/1-2027).
 - Artiklen må aldrig stå synligt efter hullet i præpositioner (testet), for så kan man gætte per/con/tra. Den hører med til svaret: `con la`.
 - Viser sætningen ikke kønnet, godtages begge: fx dal/dalla dentista (ord på -ista, collega, cliente, insegnante …). Forklaringen siger hvorfor.
 - Nye øvelser i et område fordeles på skift mellem delene (`interleaveBy` på `sub`), så man ikke kun får de første i listen.
@@ -67,10 +67,16 @@ Kør test og build før hvert push.
   Fælles: runden (`src/lib/useRound.ts`, `Round.tsx`), rammen (`Frame.tsx`), forsidens dele (`HomeParts.tsx`), `Reader`, `Conversation`, `StatsView`, `HeroGallery` og `Flag`.
 - **Valget** (`src/lib/levels.ts`, `Choose.tsx`) gemmes i brugerens egen status som `lang:current` og `level:<sprog>`; tallet står i `correct`, så rækkefølgen i listerne må ikke ændres.
   Brugere fra før januar 2027 lærer italiensk og bliver spurgt om niveau én gang.
-- **Niveauerne er A0, A1, A2, B1, B2 og C1.** Kun niveauer med indhold kan vælges (italiensk A1–B1, serbisk A0); resten vises som «Kommer senere». Nyt indhold på et niveau: tilføj det i `LANGUAGES`.
+- **Niveauerne er A0, A1, A2, B1, B2 og C1.** Kun niveauer med indhold kan vælges (italiensk A0–C1); resten vises som «Kommer senere». Nyt indhold på et niveau: tilføj det i `LANGUAGES`.
 - **Niveauet styrer kun det nye.** Dagens repetition tager alt, man er begyndt på i sproget. Forsiden viser det valgte niveau, og man kan kigge tilbage på de lavere.
   Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
+- **Italiensk skal dække det, en lærebog har på hvert niveau** (brugerens ønske 1/1-2027: alt på niveauet, mange samtaler per emne og rigtig hjælp til øvelserne). Emnerne er Claudes udvalg, ikke et officielt pensum:
+  - **Grammatik** (`src/data/grammar/<niveau>.ts`, 68 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
+  - **Ordforråd** (`src/data/words/`, 47 temaer med 12 ord, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
+  - Et emne eller tema er en lektion. Den vises, første gang man åbner den (`Lesson.tsx`), og på kortet «Næste lektion» (`src/lib/lessons.ts`), og står altid på hjælpesiden. Den er begyndt, når én øvelse er besvaret; der gemmes ingen markør.
+  - Id'er og rækkefølgen af øvelser må ikke ændres. Nye øvelser tilføjes sidst i emnet.
+  - Områder uden øvelser på det viste niveau vises ikke på forsiden.
 - Hvert sprog har sit eget dagsmål: italiensk 40, serbisk 20 (`goal:repetition:sr`).
 - **Den daglige Palermo-opgave** skal se bort fra rækker, der begynder med `sr:`, `lang:` og `level:`, og fra `goal:repetition:sr`.
 
@@ -186,7 +192,8 @@ og skriv princippet her, hvis det er nyt.
 14. **Hjælpen skal kunne findes, før man svarer, på alle spørgsmål.** «Vis hjælp» ved siden af området folder den relevante regel eller sammenligning ud under
    opgaven (`src/lib/hint.ts`, `HintBox.tsx`), og det skrevne bliver stående. Hjælpen må ikke afsløre svaret: præpositioner vises som et tema med flere
    muligheder (`src/data/prepThemes.ts`), pronominer med trin og tabel, verber med et andet verbum som mønster, ord og samtaler med de første bogstaver, når man
-   beder om dem. Før svaret åbner hjælpesiden øverst i området, efter svaret ved det rigtige afsnit. En ny brug i `prepUses.ts` skal have et tema (testet).
+   beder om dem. **Hjælpen skal kunne bruges af en, der ikke kender ordene** (brugerens ønske 1/1-2027): alle ord i sætningen vises med dansk, undtagen svaret. De slås op i `src/lib/wordHelp.ts`,
+   som samler ord fra hele appen; mangler et ord, tilføjes det i `src/data/wordList.ts` (testet). Med «Jeg ved det ikke, vis svaret» tæller øvelsen som ikke kunnet og kommer igen. Før svaret åbner hjælpesiden øverst i området, efter svaret ved det rigtige afsnit. En ny brug i `prepUses.ts` skal have et tema (testet).
 15. **Er det forkerte svar et rigtigt ord, så forklar forskellen.** Skriver brugeren frutta for frutto, er «der skal stå o, ikke a» ikke nok: sig, hvad frutta betyder,
    og stil ordene op mod hinanden med hver sit eksempel. Boksene står i `src/data/wordPairs.ts`, knyttet til nøgleordets grundform (`lemmas`), så de følger med,
    når ordet kommer igen i et nyt kapitel. Vises også ved rigtigt svar. Ved hvert nyt nøgleord: findes der et ord, der ligner (sogno/sonno), eller som dansk ikke
@@ -235,6 +242,7 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
 - Niveau til at starte med: A2–B1 på den europæiske skala (CEFR: A1–A2 begynder, B1–B2 selvstændig, C1–C2 avanceret).
   Der skal kunne vælges mellem flere sværhedsgrader.
 - Bygget efter forslag, som brugeren sagde ja til (december 2026):
+  - Serierne på A0, A1, B2 og C1 står i `src/data/novelle/` i et kort tekstformat (`types.ts`) med grundformen ved hvert ord. På A0 og A1 skal alle ord have en forklaring (testet).
   - `src/data/stories.ts`: én serie per niveau med samme personer. A2 «Una nuova vita a Bologna» (3 kapitler,
     ca. 300 ord), B1 «Il segreto di Villa Rosa» (3 kapitler, ca. 500 ord). Flere kapitler/serier tilføjes sidst.
   - 6 nøgleord per kapitel, mindst 3 gange i kapitlet; mindst halvdelen kommer igen i næste kapitel (testet).
@@ -278,7 +286,9 @@ Forskning om historier og ordindlæring (læst december 2026):
 
 ## Samtaler (hverdagen i Palermo)
 
-- Område `dialoghi`, data i `src/data/dialogues.ts` (8 samtaler, 47 svar), visning i `src/components/Conversation.tsx`.
+- Område `dialoghi`, 111 samtaler fra A0 til C1, visning i `src/components/Conversation.tsx`. De første 8 står i `src/data/dialogues.ts`, resten i `src/data/talks/<niveau>.ts` i et kort tekstformat, forklaret i `talks/types.ts`.
+  Nye samtaler skal stå under et emne i `TALK_TOPICS` (testet) og vælge et billede i `TALK_PHOTOS` (`photos.ts`, filer `tema-<nøgle>.webp`).
+- Hvert svar har `help`: ordene med dansk og gerne `build`, hvordan sætningen er bygget. På A0 og A1 skal alle ord i svaret være med (testet).
 - Først spilles samtalen: den anden taler, og brugeren skriver selv hele svaret ud fra en dansk besked. `src/lib/reply.ts`
   sammenligner med kendte svar. Et ukendt svar kaldes ikke forkert, men vises ved siden af forslaget. Tæller ikke i status.
 - Derefter øves ét hul fra hvert svar (id `dl:<samtale>:<nr>`), også i den daglige repetition. Gennemført samtale gemmes som `talk:<samtale>`.
@@ -329,7 +339,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
   Kun det viste billede og naboerne hentes. Et nyt foto skal have fotograf, licens, kilde og en italiensk side, der er åbnet og læst (`it.wikipedia.org` er tilladt i miljøet,
   men API'et svarer 429, så hent selve siden). Flickr-fotos i fuld størrelse ligger på `live.staticflickr.com`. Fotos af malerier, hvor maleren ikke har været død i 70 år, må ikke bruges.
 - Under galleriet bølger det italienske flag (`Flag.tsx`). Områderne har hver sit lille foto. Øvelser og læsning har kun en tynd stribe i flagets farver, så der er ro.
-- Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, `samtale-<id>.webp`; en ny samtale skal have et, testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
+- Alle billeder tager udgangspunkt i Palermo og passer til det, de står ved: hver samtale har sit eget (`TALK_PHOTO`, eller et fra lageret `TALK_PHOTOS`; testet), og hvert område har sit (`AREA_PHOTO`). Slutskærmen følger runden (`endPhoto`): samtalens billede, områdets eller rigatoni ved blandede runder.
 - Billeder ligger i `src/assets/photos/`, og `src/data/photos.ts` har kilder. Kun billeder med en licens, der tillader brug i et offentligt repo. Hvor stedet betyder noget, bruges rigtige fotos (Quattro Canti, katedralen, Mondello, Ballarò og en gade); fotograf og ændringer nævnes i `PHOTO_CREDITS` og under «Om billederne». Recraft må gerne forbedre lys og farver ud fra et rigtigt foto, men stedet skal kunne kendes, og ændringen skal nævnes. Resten er lavet med Recraft på brugerens betalte plan; billeder fra gratisplanen må ikke bruges her. AI-billeder må ikke kaldes fotos af bestemte steder.
 - Ikonet (`public/ikon-flag-*.png`) er et fotorealistisk pastarør på det italienske flag, lavet med Recraft og valgt af brugeren. Skiftes det, så giv filerne nye navne,
   så browseren ikke viser det gamle. En iPhone beholder det gamle ikon, til siden lægges på hjemmeskærmen igen.
