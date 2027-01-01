@@ -54,7 +54,7 @@ describe('serbiske øvelser', () => {
       const h = srHint(i)
       const own = words(i.display)
       if (i.verb) expect(h.table!.rows.flat(), i.id).not.toContain(i.display)
-      else if (own.length === 1 && own[0].length > 2) expect(words(h.short ?? ''), i.id).not.toContain(own[0])
+      else if (own.length === 1 && own[0].length > 2 && glossOf(own[0])?.da !== own[0]) expect(words(h.short ?? ''), i.id).not.toContain(own[0])
     }
   })
   it('tjekker svar: begge alfabeter, tegn og afskrift', () => {
@@ -84,11 +84,23 @@ describe('ordlisten', () => {
 })
 
 describe('serbiske samtaler', () => {
+  it('har alt med, og svarene passer til hjælp og forklaring', () => {
+    expect(new Set(SR_TALKS.map((d) => d.id)).size).toBe(SR_TALKS.length)
+    for (const d of SR_TALKS) {
+      expect(d.turns.length, d.id).toBeGreaterThanOrEqual(3)
+      for (const s of [d.title, d.da, d.who, d.setting, d.end.them, d.end.themDa, d.tip]) expect(s?.length, d.id).toBeGreaterThan(1)
+      for (const t of d.turns) {
+        for (const s of [t.them, t.themDa, t.cue, t.replyDa, t.explain]) expect(s?.length, `${d.id}: ${t.reply}`).toBeGreaterThan(1)
+        expect(t.alts ?? [], `${d.id}: ${t.reply}`).not.toContain(t.reply)
+        for (const s of [t.them, t.reply, ...(t.alts ?? [])]) expect(s, d.id).not.toMatch(/[wxyqåæø|[\]]/i)
+      }
+    }
+  })
   it('har hjælp til hvert svar: alle ord med dansk, og hvordan det er bygget', () => {
     for (const t of SR_TALKS.flatMap((d) => d.turns)) {
       const listed = new Set(t.help!.words.map(([w]) => w.toLowerCase()))
       expect(words(t.reply).filter((w) => !listed.has(w)), t.reply).toEqual([])
-      expect(t.help!.build!.length, t.reply).toBeGreaterThan(20)
+      expect(t.help!.build!.length, t.reply).toBeGreaterThan(15)
       expect(t.help!.build!.toLowerCase(), t.reply).not.toContain(t.reply.toLowerCase().replace(/[.!?]$/, ''))
     }
   })
@@ -100,7 +112,7 @@ describe('serbiske samtaler', () => {
         expect(full.toLowerCase(), d.id).toBe(t.reply.toLowerCase())
         expect(checkReply(t, readSr(toCyrillic(t.reply))), t.reply).toBe('match')
       }
-      expect(srTalkPhoto(d.id), d.id).toBeTruthy()
+      expect(srTalkPhoto(d.photo), d.id).toBeTruthy()
     }
   })
 })

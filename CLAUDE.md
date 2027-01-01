@@ -78,7 +78,10 @@ Kør test og build før hvert push.
 
 - **Alle id'er begynder med `sr:`** og må ikke ændres. Ekavisk, som i Beograd. Øvelserne skrives med latinske bogstaver; den kyrilliske udgave regnes ud (`script.ts`) og vises under svaret.
   Begge alfabeter godtages, undtagen når opgaven er at læse kyrillisk. Manglende tegn (č, ć, đ, š, ž) er en fejl, som accenter på italiensk.
-- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 3 samtaler og 4 små historier om Ida og Marko. Kasus begynder på A1, som ikke er skrevet.
+- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 38 samtaler og 4 små historier om Ida og Marko. Kasus begynder på A1, som ikke er skrevet.
+- **Samtaler** (brugerens ønske 1/1-2027: mange, som i en lærebog, ikke 3 eller 12): de står som tekst i `src/sr/talks/<niveau>.ts`, samlet i emner, og formatet er forklaret i `src/sr/dsl.ts`.
+  Alle skal kunne ses på forsiden under emnerne, og kortet «Næste samtale» har et link til dem. Brugerens svar skal passe uanset køn.
+  Billedet vælges i lageret `src/sr/pool.ts` (filer `lager-<nøgle>.webp`), som også kan bruges i historierne.
 - I historierne skal hvert ord have en forklaring med grundform (`words`, testet), 4 nøgleord per kapitel, og hver replik står på sin egen linje (`\n`).
 - **Sproget skal lyde naturligt** (brugerens ønske). Ingen med serbisk som modersmål læser det igennem, så: korte, almindelige sætninger, slå ordformerne op i en ordliste (UniMorph hbs, hyppighedsliste fra undertekster),
   sammenlign vendinger med tekster skrevet af serbere, og skriv om ved tvivl. Ti og Vi må ikke blandes i samme samtale.
