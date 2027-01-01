@@ -3,6 +3,8 @@
 // Betyder den samme form to ting, skrives den danske forklaring med: `strette=knugede > stringere`.
 // Testet: hvert ord i `glosses` skal enten stå her eller i BASE_FORMS, så et nyt ord aldrig glemmes.
 
+import { NOVELLA_LEMMAS } from './novelle/types'
+
 const LIST = `
 abbiamo aspettato > aspettare
 abbiamo gridato > gridare
@@ -504,7 +506,7 @@ const LEMMAS = new Map(LIST.trim().split('\n').map((l) => l.toLowerCase().split(
 /** Grundformen til en bøjet form i teksten. Undefined, når ordet allerede står i grundform. */
 export const lemmaFor = (form: string, da: string): string | undefined => {
   const f = form.toLowerCase()
-  return LEMMAS.get(`${f}=${da.toLowerCase()}`) ?? LEMMAS.get(f)
+  return NOVELLA_LEMMAS.get(`${f}=${da.toLowerCase()}`) ?? LEMMAS.get(`${f}=${da.toLowerCase()}`) ?? LEMMAS.get(f)
 }
 
 /** Ord og faste udtryk, der ikke skal have en grundform, fordi de allerede står i den eller ikke bøjes. Bruges kun i testen. */
