@@ -3,6 +3,7 @@ import { LEX_A1 } from './lex/a1'
 import { LEX_A2 } from './lex/a2'
 import { LEX_B1 } from './lex/b1'
 import { LEX_B2 } from './lex/b2'
+import { LEX_C1 } from './lex/c1'
 
 // Ordlisten til hele den serbiske del: hver bøjet form med dansk og grundform. Den bruges til ordene i historierne,
 // til hjælpen i øvelserne og til ordene, man skal bruge i samtalerne. Format: `form=dansk<grundform`, adskilt af |.
@@ -11,7 +12,7 @@ import { LEX_B2 } from './lex/b2'
 export type Gloss = { da: string; lemma?: string }
 
 const LEX = new Map<string, Gloss>()
-for (const entry of [LEX_A0, LEX_A1, LEX_A2, LEX_B1, LEX_B2].join('|').split('|')) {
+for (const entry of [LEX_A0, LEX_A1, LEX_A2, LEX_B1, LEX_B2, LEX_C1].join('|').split('|')) {
   const at = entry.indexOf('=')
   if (at < 0) continue
   const form = entry.slice(0, at).trim()

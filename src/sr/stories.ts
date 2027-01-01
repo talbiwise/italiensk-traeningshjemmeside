@@ -4,6 +4,7 @@ import { STORIES_A1 } from './stories/a1'
 import { STORIES_A2 } from './stories/a2'
 import { STORIES_B1 } from './stories/b1'
 import { STORIES_B2 } from './stories/b2'
+import { STORIES_C1 } from './stories/c1'
 import type { CefrLevel } from '../lib/levels'
 
 // «Ida u Beogradu»: fire små kapitler på serbisk A0, skrevet af Claude. Kun nutid, korte sætninger og de samme to personer.
@@ -18,6 +19,7 @@ export const SR_SERIES: Partial<Record<CefrLevel, { title: string; intro: string
   A2: { title: 'Pismo iz lifta', intro: 'Elevatoren bliver endelig repareret, og bag knapperne ligger et gammelt brev. Hvem er Mira?' },
   B1: { title: 'Knjižara na uglu', intro: 'Den lille boghandel, hvor Ida arbejder om lørdagen, skal lukke. Samtidig får Marko et tilbud fra Wien.' },
   B2: { title: 'Vasina harmonika', intro: 'Tre dage før Jovanas bryllup er Vasas gamle harmonika væk. I kassen ligger der fem kilo kartofler.' },
+  C1: { title: 'Koverat bez marke', intro: 'I en gammel digtsamling finder Ida et brev, som aldrig blev afleveret. Hr. Petrović siger, at hun skal smide det ud.' },
 }
 
 const FIRST: Omit<SrChapter, 'level'>[] = [
@@ -200,7 +202,7 @@ const FIRST: Omit<SrChapter, 'level'>[] = [
   },
 ]
 
-export const SR_CHAPTERS: SrChapter[] = [...FIRST.map((c): SrChapter => ({ ...c, level: 'A0' })), ...STORIES_A0, ...STORIES_A1, ...STORIES_A2, ...STORIES_B1, ...STORIES_B2]
+export const SR_CHAPTERS: SrChapter[] = [...FIRST.map((c): SrChapter => ({ ...c, level: 'A0' })), ...STORIES_A0, ...STORIES_A1, ...STORIES_A2, ...STORIES_B1, ...STORIES_B2, ...STORIES_C1]
 
 export const SR_CHAPTER_BY_ID = new Map(SR_CHAPTERS.map((c) => [c.id, { ...c, index: SR_CHAPTERS.filter((x) => x.level === c.level).indexOf(c), glosses: Object.fromEntries(Object.entries(c.words).map(([f, w]) => [f, typeof w === 'string' ? w : w[0]])) }]))
 

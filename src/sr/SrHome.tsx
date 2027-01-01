@@ -41,7 +41,8 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
   const all = stats(SR_ITEMS, progress, now)
   const goal = goalLeft(progress, all.due, now, SR_GOAL)
   const started = all.fresh < all.total
-  const nextUnit = started ? SR_UNITS.find((u) => u.level === level && !u.items.some((i) => progress[i.id])) : undefined
+  const beginner = !started && level === 'A0'
+  const nextUnit = !beginner ? SR_UNITS.find((u) => u.level === level && !u.items.some((i) => progress[i.id])) : undefined
   const talks = SR_TALKS.filter((d) => d.level === shown)
   const chapters = SR_CHAPTERS.filter((c) => c.level === shown)
   const own = SR_TALKS.filter((d) => d.level === level)
@@ -71,8 +72,8 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
       <section className="hero">
         <LangPill lang="sr" level={level} onClick={onSettings} />
         <h1>{srGreeting(new Date(now).getHours())}, Tonny!</h1>
-        <p className="muted">{started ? goalText(goal) : 'Begynd med bogstaverne, og tag så de første ord. Lidt hver dag er nok.'}</p>
-        {!started && <button className="primary wide" onClick={() => onStart({ area: 'slova', sub: 'snyder' })}>Lær de første bogstaver</button>}
+        <p className="muted">{started ? goalText(goal) : beginner ? 'Begynd med bogstaverne, og tag så de første ord. Lidt hver dag er nok.' : 'Begynd med den første lektion herunder. Lidt hver dag er nok.'}</p>
+        {beginner && <button className="primary wide" onClick={() => onStart({ area: 'slova', sub: 'snyder' })}>Lær de første bogstaver</button>}
         {all.due > 0 && (
           <button className={goal.today > 0 ? 'primary wide' : 'secondary wide'} onClick={() => onStart({ size: goal.today || undefined })}>
             {goal.today > 0 ? 'Start dagens repetition' : 'Tag en runde mere'}
