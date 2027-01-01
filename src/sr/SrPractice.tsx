@@ -11,6 +11,8 @@ import { FORMS, PERSONS } from './verb'
 import { SR_AREAS } from './items'
 import { srEndPhoto } from './photos'
 import type { SrItem } from './data'
+import { SR_UNIT_BY_ID } from './units'
+import { formsOf, type Forms } from './verbs'
 
 const ACCENTS = ['č', 'ć', 'đ', 'š', 'ž']
 const AREA = new Map(SR_AREAS.map((a) => [a.id, a]))
@@ -18,16 +20,16 @@ const AREA = new Map(SR_AREAS.map((a) => [a.id, a]))
 const KIND_TITLE = { short: 'At være', neg: 'Ikke at være', long: 'De lange former i korte svar' }
 
 /** De seks former af «at være» med den rigtige fremhævet. */
-function BeBox({ verb }: { verb: NonNullable<SrItem['verb']> }) {
+const beForms = (verb: NonNullable<SrItem['verb']>): Forms => ({
+  title: KIND_TITLE[verb.kind], rows: PERSONS.map(([p, da], i) => ({ who: `${p} (${da})`, form: FORMS[verb.kind][i], now: i === verb.person })),
+})
+
+function FormsBox({ forms }: { forms: Forms }) {
   return (
     <div className="prep-more">
-      <p><strong>{KIND_TITLE[verb.kind]}:</strong></p>
+      <p><strong>{forms.title}:</strong></p>
       <table className="forms">
-        <tbody>
-          {PERSONS.map(([p, da], i) => (
-            <tr key={p} className={i === verb.person ? 'current' : ''}><td className="muted">{p} ({da})</td><td lang="sr">{FORMS[verb.kind][i]}</td></tr>
-          ))}
-        </tbody>
+        <tbody>{forms.rows.map((r) => <tr key={r.who} className={r.now ? 'current' : ''}><td className="muted">{r.who}</td><td lang="sr">{r.form}</td></tr>)}</tbody>
       </table>
     </div>
   )
@@ -47,6 +49,9 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
   if (r.done || !item) return <RoundEnd photo={srEndPhoto(initial)} score={r.score} onExit={onExit} />
 
   const area = AREA.get(item.area)!
+  const unit = SR_UNIT_BY_ID.get(item.sub)
+  const forms = item.verb ? beForms(item.verb) : item.base ? formsOf(item.base, item.display) : undefined
+  const examples = item.more ?? unit?.examples.slice(0, 2) ?? []
   const [before, after] = item.task.split('___')
   const parts = result && partsOf(item, r.input, result)
   const skipped = result && !result.correct && !r.input.trim()
@@ -71,6 +76,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
         {item.read
           ? <><div className="task cyr" lang="sr-Cyrl">{item.task}</div>{given && <div className="task">{given}</div>}</>
           : <div className="task" lang="sr">{before}{given || <span className="gap">_____</span>}{after}</div>}
+        {item.base && !result && <p className="muted">Grundform: <strong lang="sr">{item.base}</strong></p>}
       </div>
 
       {!result && (
@@ -113,11 +119,12 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
           <p>{!result.correct && 'Rigtigt svar: '}<strong className="right-word" lang="sr">{solvedText(item)}</strong>{!item.read && <span className="cyr-line" lang="sr-Cyrl">{solvedCyrillic(item)}</span>}</p>
           {note && <p>{note}</p>}
           <p className="explain">{item.explain}</p>
-          {item.verb && <BeBox verb={item.verb} />}
-          {item.more && (
+          {forms && <FormsBox forms={forms} />}
+          {unit && !item.vocabulary && <p className="small"><strong>Reglen:</strong> {unit.short}</p>}
+          {examples.length > 0 && (
             <div className="prep-more prep-use">
               <p><strong>Flere eksempler:</strong></p>
-              <ul>{item.more.map(([s, da]) => <li key={s}><Say text={s} lang="sr">{s}</Say><span className="muted">{da}</span><span className="muted" lang="sr-Cyrl">{toCyrillic(s)}</span></li>)}</ul>
+              <ul>{examples.map(([s, da]) => <li key={s}><Say text={s} lang="sr">{s}</Say><span className="muted">{da}</span><span className="muted" lang="sr-Cyrl">{toCyrillic(s)}</span></li>)}</ul>
             </div>
           )}
           {!result.correct && <p><button className="link" onClick={() => onExplain(item)}>Se «{area.label}» på hjælpesiden</button></p>}

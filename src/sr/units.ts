@@ -1,0 +1,11 @@
+import { ALL_LEVELS } from '../lib/levels'
+import type { SrUnit } from './dsl'
+import { learn } from './lexicon'
+import { UNITS_A0 } from './units/a0'
+
+/** Alle lektioner i lærebogens rækkefølge. */
+export const SR_UNITS: SrUnit[] = [...UNITS_A0].sort((a, b) => ALL_LEVELS.indexOf(a.level) - ALL_LEVELS.indexOf(b.level))
+export const SR_UNIT_BY_ID = new Map(SR_UNITS.map((u) => [u.id, u]))
+
+// Ordene i temaerne hører med til ordlisten, så de ikke skal skrives to gange.
+for (const u of SR_UNITS) learn(u.words)

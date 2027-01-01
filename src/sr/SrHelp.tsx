@@ -5,6 +5,9 @@ import { LONG, NEG, PERSONS, SHORT } from './verb'
 import { SR_AREAS } from './items'
 import { SR_TALK_RULES } from './talks'
 import { SR_READING_RULES } from './stories'
+import { lowerLevels, type CefrLevel } from '../lib/levels'
+import { UnitBody } from './UnitBody'
+import { SR_UNITS } from './units'
 import type { SrArea } from './data'
 
 const GROUPS: { kind: LetterKind; title: string; text: string }[] = [
@@ -110,7 +113,7 @@ function Words() {
 function Be() {
   return (
     <>
-      <p className="lesson-short">«At være» hedder biti. Det er det eneste verbum på A0, og det har en form til hver person.</p>
+      <p className="lesson-short">«At være» hedder biti. Det har en form til hver person, og det er det verbum, du får mest brug for.</p>
       <section className="card">
         <h2>De tre rækker</h2>
         <div className="table-wrap">
@@ -138,8 +141,11 @@ function Be() {
 const Rules = ({ rules }: { rules: string[] }) => <section className="card"><ul className="plain">{rules.map((r) => <li key={r}>{r}</li>)}</ul></section>
 
 /** Hjælpesiderne til serbisk. Lægger sig oven på, så en runde ikke går tabt. */
-export function SrHelp({ area, onClose }: { area: SrArea; onClose: () => void }) {
+export function SrHelp({ area, unit, level, onClose }: { area: SrArea; unit?: string; level: CefrLevel; onClose: () => void }) {
   const [tab, setTab] = useState(area)
+  const seen = [...lowerLevels('sr', level), level]
+  const units = SR_UNITS.filter((u) => u.area === tab && (seen.includes(u.level) || u.id === unit))
+  useEffect(() => { if (unit) document.getElementById(`lektion-${unit}`)?.scrollIntoView({ block: 'start' }) }, [unit])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -153,11 +159,22 @@ export function SrHelp({ area, onClose }: { area: SrArea; onClose: () => void })
           <button className="primary small" onClick={onClose}>Luk</button>
         </div>
         <div className="tabs" role="tablist">
-          {SR_AREAS.map((a) => <button key={a.id} role="tab" aria-selected={tab === a.id} className={tab === a.id ? 'tab active' : 'tab'} onClick={() => setTab(a.id)}>{a.label}</button>)}
+          {SR_AREAS.filter((a) => a.id === area || !['glagoli', 'padezi', 'recenice'].includes(a.id) || SR_UNITS.some((u) => u.area === a.id && seen.includes(u.level))).map((a) => <button key={a.id} role="tab" aria-selected={tab === a.id} className={tab === a.id ? 'tab active' : 'tab'} onClick={() => setTab(a.id)}>{a.label}</button>)}
         </div>
         {tab === 'slova' && <Letters />}
         {tab === 'reci' && <Words />}
         {tab === 'biti' && <Be />}
+        {[...new Set(units.map((u) => u.level))].map((l) => (
+          <section key={l}>
+            <h2>{l}</h2>
+            {units.filter((u) => u.level === l).map((u) => (
+              <details className="card unit" key={u.id} id={`lektion-${u.id}`} open={u.id === unit || undefined}>
+                <summary>{u.title}</summary>
+                <UnitBody unit={u} />
+              </details>
+            ))}
+          </section>
+        ))}
         {tab === 'razgovori' && <Rules rules={SR_TALK_RULES} />}
         {tab === 'citanje' && <Rules rules={SR_READING_RULES} />}
       </div>
