@@ -18,6 +18,18 @@ interface Source extends Omit<Talk, 'level' | 'turns' | 'end'> {
   end: string
 }
 
+// De helt faste ord lægges til hjælpen af sig selv, så de ikke skal skrives i hver linje.
+const COMMON: [string, string][] = [
+  ['ciao', 'hej'], ['buongiorno', 'goddag'], ['buonasera', 'godaften'], ['sì', 'ja'], ['no', 'nej'],
+  ['grazie', 'tak'], ['per favore', 'vær så venlig'], ['scusi', 'undskyld (til en, man er De’s med)'], ['scusa', 'undskyld (til en, man er dus med)'],
+]
+
+function help(words: [string, string][], reply: string): [string, string][] {
+  const has = (text: string, w: string) => ` ${text.toLowerCase().replace(/[^a-zàèéìòù’]+/g, ' ')} `.includes(` ${w} `)
+  const listed = words.map(([w]) => w).join(' ; ')
+  return [...words, ...COMMON.filter(([w]) => has(reply, w) && !has(listed, w))]
+}
+
 function turn(line: string): Turn {
   const c = line.split('|').map((x) => x.trim())
   if (c.length < 7 || c.length > 9) throw new Error(`Forventede syv til ni felter: ${line}`)
@@ -31,7 +43,7 @@ function turn(line: string): Turn {
     reply: c[3].replace(gap[0], answers[0]), replyDa: c[4],
     task: c[3].replace(gap[0], '___'), answers: [answers[0][0].toLowerCase() + answers[0].slice(1), ...answers.slice(1)],
     explain: c[5],
-    help: { words: c[6].split(';').map((w) => w.trim().split('=') as [string, string]), ...(c[7] && { build: c[7] }) },
+    help: { words: help(c[6].split(';').map((w) => w.trim().split('=') as [string, string]), c[3].replace(gap[0], answers[0])), ...(c[7] && { build: c[7] }) },
     ...(c[8] && { alts: c[8].split('//').map((x) => x.trim()) }),
   }
 }
