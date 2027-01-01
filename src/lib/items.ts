@@ -6,8 +6,11 @@ import { SENTENCES } from '../data/sentences'
 import { buildReflexiveItems, REFLEXIVE_SUBS } from '../data/reflexives'
 import { CHAPTERS, chapterLevel, type Conjugation } from '../data/stories'
 import { DIALOGUES } from '../data/dialogues'
+import { TOPICS } from '../data/grammar'
+import { THEMES } from '../data/words'
+import type { Exercise } from '../data/grammar/types'
 
-export type Area = 'verbi' | 'riflessivi' | 'pronomi' | 'preposizioni' | 'dialoghi' | 'letture'
+export type Area = 'verbi' | 'riflessivi' | 'pronomi' | 'preposizioni' | 'grammatica' | 'lessico' | 'dialoghi' | 'letture'
 export type Tense = 'presente' | 'passato' | 'imperfetto' | 'futuro' | 'condizionale'
 
 export const AREAS: { id: Area; label: string; subs: Record<string, string> }[] = [
@@ -25,6 +28,8 @@ export const AREAS: { id: Area; label: string; subs: Record<string, string> }[] 
   { id: 'riflessivi', label: 'Refleksive verber', subs: REFLEXIVE_SUBS },
   { id: 'pronomi', label: 'Pronominer', subs: PRONOUN_SUBS },
   { id: 'preposizioni', label: 'Præpositioner', subs: PREP_SUBS },
+  { id: 'grammatica', label: 'Grammatik', subs: Object.fromEntries(TOPICS.map((t) => [t.id, t.title])) },
+  { id: 'lessico', label: 'Ordforråd', subs: Object.fromEntries(THEMES.map((t) => [t.id, t.title])) },
   { id: 'dialoghi', label: 'Samtaler', subs: Object.fromEntries(DIALOGUES.map((d) => [d.id, d.title])) },
   {
     id: 'letture',
@@ -70,6 +75,8 @@ export interface GapItem extends BaseItem {
   wrong?: Record<string, string>
   /** Verbets bøjning (læseøvelser). */
   conj?: Conjugation
+  /** Ordene i sætningen med dansk, når øvelsen selv har dem med (samtaler). */
+  words?: [string, string][]
 }
 
 export interface SentenceItem extends BaseItem {
@@ -182,6 +189,13 @@ function gapItems(list: GapData[], area: Area, prefix: string): GapItem[] {
   }))
 }
 
+/** Øvelserne i en lektion: `gr:<emne>:<nr>` og `ls:<tema>:<nr>`. */
+const lessonItems = (area: Area, prefix: string, list: { id: string; title: string; exercises: Exercise[] }[]): GapItem[] =>
+  list.flatMap((t) => t.exercises.map((e, i): GapItem => ({
+    kind: 'gap', id: `${prefix}:${t.id}:${i}`, area, sub: t.id, badge: t.title,
+    da: e.da, task: e.task, answers: e.answers, display: e.answers[0], explain: e.explain,
+  })))
+
 export const FORM_ITEMS: VerbItem[] = formItems()
 
 export const ITEMS: Item[] = [
@@ -192,11 +206,13 @@ export const ITEMS: Item[] = [
     kind: 'gap', id: `rf:${r.id}`, area: 'riflessivi', sub: r.sub, badge: r.badge,
     source: r.source, da: r.da, task: r.task, answers: r.answers, display: r.answers[0], explain: r.explain,
   })),
+  ...lessonItems('grammatica', 'gr', TOPICS),
+  ...lessonItems('lessico', 'ls', THEMES.map((t) => ({ ...t, exercises: t.words }))),
   ...DIALOGUES.flatMap((d) =>
     d.turns.map((t, i): GapItem => ({
       kind: 'gap', id: `dl:${d.id}:${i}`, area: 'dialoghi', sub: d.id,
       badge: d.title, source: `${t.who ?? d.who}: «${t.them}»`,
-      da: t.replyDa, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain,
+      da: t.replyDa, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain, words: t.help?.words,
     })),
   ),
   ...CHAPTERS.flatMap((c) =>
@@ -211,3 +227,13 @@ export const ITEMS: Item[] = [
 ]
 
 export const ITEM_BY_ID = new Map<string, Item>(ITEMS.map((i) => [i.id, i]))
+
+/** Øvelserne i hver del, fx `grammatica:essere`. */
+const BY_SUB = new Map<string, Item[]>()
+for (const i of ITEMS) {
+  const key = `${i.area}:${i.sub}`
+  const list = BY_SUB.get(key)
+  if (list) list.push(i)
+  else BY_SUB.set(key, [i])
+}
+export const itemsIn = (area: Area, sub: string): Item[] => BY_SUB.get(`${area}:${sub}`) ?? []

@@ -14,6 +14,7 @@ import { AGENT_PAIR, DA_TRA_PAIRS, GIVE_PAIR, PATTERN_PAIR } from '../data/verbP
 import { Say } from './Say'
 import { PairBox } from './PairBox'
 import { AreaRules } from './RuleBox'
+import { LessonGuide } from './Lesson'
 import { InfinitiveVerbs } from './InfinitiveVerbs'
 import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { NUMBER_NOTES } from '../data/numberNotes'
@@ -584,7 +585,7 @@ function Praepositioner({ focus }: { focus?: string }) {
 interface Props {
   area: Area
   tense?: Tense
-  /** Præpositionen eller pronomendelen, siden skal åbne ved. */
+  /** Lektionen, præpositionen eller pronomendelen, siden skal åbne ved. */
   prep?: string
   onClose: () => void
 }
@@ -619,6 +620,7 @@ export function Reference({ area: initialArea, tense, prep, onClose }: Props) {
         {area === 'riflessivi' && <Riflessivi />}
         {area === 'dialoghi' && <Samtaler />}
         {area === 'letture' && <Laesning />}
+        {(area === 'grammatica' || area === 'lessico') && <LessonGuide key={area} area={area} focus={area === initialArea ? prep : undefined} />}
         {area === 'pronomi' && <Pronominer focus={prep} />}
         {area === 'preposizioni' && <Praepositioner focus={prep} />}
       </div>

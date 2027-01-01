@@ -1,4 +1,7 @@
 import { chapterLevel, CHAPTER_BY_ID } from './stories'
+import { TALKS } from './talks'
+import { TOPIC_BY_ID } from './grammar'
+import { THEME_BY_ID } from './words'
 import { PREP_USES } from './prepUses'
 import type { Item, Tense } from '../lib/items'
 import type { CefrLevel } from '../lib/levels'
@@ -10,6 +13,7 @@ export const TENSE_LEVEL: Record<Tense, CefrLevel> = { presente: 'A1', passato: 
 
 export const TALK_LEVEL: Record<string, CefrLevel> = {
   bar: 'A1', strada: 'A1', mercato: 'A2', casa: 'A2', autobus: 'A2', ristorante: 'A2', farmacia: 'A2', vicina: 'A2',
+  ...Object.fromEntries(TALKS.map((t) => [t.id, t.level])),
 }
 
 const SUB_LEVEL: Record<string, CefrLevel> = {
@@ -34,6 +38,8 @@ const PREP_LEVEL = new Map<string, CefrLevel>(PREP_USES.flatMap((u) => {
 export function itemLevel(item: Item): CefrLevel {
   if (item.area === 'verbi') return TENSE_LEVEL[item.sub as Tense]
   if (item.area === 'dialoghi') return TALK_LEVEL[item.sub]
+  if (item.area === 'grammatica') return TOPIC_BY_ID.get(item.sub)!.level
+  if (item.area === 'lessico') return THEME_BY_ID.get(item.sub)!.level
   if (item.area === 'letture') return chapterLevel(CHAPTER_BY_ID.get(item.sub)!)
   return OWN[item.id] ?? SUB_LEVEL[`${item.area}:${item.sub}`] ?? PREP_LEVEL.get(item.id) ?? 'A2'
 }

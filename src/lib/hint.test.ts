@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FORM_ITEMS, ITEMS, ITEM_BY_ID, type Item } from './items'
 import { hintFor } from './hint'
+import { lookUp } from './wordHelp'
 import { firstLetters } from './letters'
 import { prepBase, normalize } from './check'
 import { hasDoublePrep } from './prepFeedback'
@@ -38,6 +39,16 @@ describe('hjælp før svaret', () => {
       }
       if (i.answers.some((a) => a.length > 5 && text(i).includes(a))) expect.fail(`${i.id}: ${i.answers} i ${text(i)}`)
     }
+  })
+  it('viser ordene i sætningen med dansk, uden svaret', () => {
+    const missing = new Set<string>()
+    for (const i of ITEMS) {
+      if (i.kind === 'verb') continue
+      for (const w of lookUp(i.task).missing) missing.add(w)
+      const shown = (hintFor(i).words ?? []).map(([w]) => w)
+      for (const a of i.answers) expect(shown, i.id).not.toContain(a.toLowerCase())
+    }
+    expect([...missing], 'mangler i src/data/wordList.ts').toEqual([])
   })
   it('første bogstaver', () => {
     expect(firstLetters('Ho mal di gola.')).toBe('H… m… d… g…')
