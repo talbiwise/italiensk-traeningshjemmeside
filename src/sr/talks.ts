@@ -1,9 +1,15 @@
 import type { Dialogue, Turn } from '../data/dialogues'
+import { ALL_LEVELS } from '../lib/levels'
+import type { SrTalk } from './dsl'
 import { glossary } from './lexicon'
+import { TALKS_A0, TOPICS_A0 } from './talks/a0'
 
 // Serbiske samtaler på A0, skrevet af Claude. Samme form som de italienske (src/data/dialogues.ts).
 // Samtalernes id'er og replikkernes rækkefølge må ikke ændres (`sr:dl:<samtale>:<nr>`, gennemført: `sr:talk:<samtale>`).
 // Brugerens svar passer uanset køn. Priser og åbningstider må ikke stå som fakta.
+
+const TOPICS = [...TOPICS_A0]
+const order = (t: SrTalk) => ALL_LEVELS.indexOf(t.level) * 100 + TOPICS.indexOf(t.topic)
 
 type SrTurn = Turn & { /** Kort om, hvordan svaret er bygget. Ordene med dansk kommer fra ordlisten. */ build: string }
 
@@ -160,7 +166,13 @@ const TALKS: (Omit<Dialogue, 'turns'> & { turns: SrTurn[] })[] = [
   },
 ]
 
-export const SR_TALKS: Dialogue[] = TALKS.map((d) => ({ ...d, turns: d.turns.map((t) => ({ ...t, help: { words: glossary(t.reply), build: t.build } })) }))
+const FIRST: SrTalk[] = TALKS.map((d) => ({
+  ...d, level: 'A0', topic: d.id === 'kafic' ? 'Kafić og restaurant' : 'At møde folk', photo: d.id,
+  turns: d.turns.map((t) => ({ ...t, help: { words: glossary(t.reply), build: t.build } })),
+}))
+
+/** Alle samtaler i den rækkefølge, de tages: niveau for niveau, emne for emne. */
+export const SR_TALKS: SrTalk[] = [...FIRST, ...TALKS_A0].sort((a, b) => order(a) - order(b))
 
 export const srTalkKey = (id: string) => `sr:talk:${id}`
 

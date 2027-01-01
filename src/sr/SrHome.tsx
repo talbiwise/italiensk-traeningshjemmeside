@@ -35,7 +35,16 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
   const all = stats(SR_ITEMS, progress, now)
   const goal = goalLeft(progress, all.due, now, SR_GOAL)
   const started = all.fresh < all.total
-  const nextTalk = SR_TALKS.find((d) => !talked.includes(d.id))
+  const talks = SR_TALKS.filter((d) => d.level === level)
+  const nextTalk = talks.find((d) => !talked.includes(d.id))
+  const talksDone = talks.filter((d) => talked.includes(d.id)).length
+
+  /** Folder alle samtalerne ud og ruller derned. */
+  function showTalks() {
+    setOpen('razgovori')
+    sessionStorage.setItem(OPEN_KEY, 'razgovori')
+    requestAnimationFrame(() => document.getElementById('area-razgovori')?.parentElement?.scrollIntoView({ block: 'start' }))
+  }
 
   function toggle(id: SrArea) {
     const next = open === id ? null : id
@@ -63,14 +72,15 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
 
       {nextTalk && (
         <section className="card next-talk">
-          <img className="card-photo" src={srTalkPhoto(nextTalk.id)} alt="" width="1024" height="666" loading="lazy" />
+          <img className="card-photo" src={srTalkPhoto(nextTalk.photo)} alt="" width="1024" height="666" loading="lazy" />
           <div className="area-head">
             <h2>Næste samtale</h2>
-            <span className="muted small">{talked.length} af {SR_TALKS.length} klaret</span>
+            <span className="muted small">{talksDone} af {talks.length} klaret</span>
           </div>
           <p className="next-title" lang="sr">{nextTalk.title}</p>
-          <p className="muted">{nextTalk.da}</p>
+          <p className="muted">{nextTalk.da} · {nextTalk.topic}</p>
           <button className="secondary wide" onClick={() => onTalk(nextTalk.id)}>Tag samtalen</button>
+          <button className="link give-up" onClick={showTalks}>Se alle {talks.length} samtaler</button>
         </section>
       )}
 
@@ -90,7 +100,7 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
                 </button>
                 <button className="link" onClick={() => onHelp(a.id)}>Hjælp</button>
               </div>
-              {a.id === 'razgovori' && <p className="muted small">Skriv selv dine svar i samtalen, og øv dem så bagefter.</p>}
+              {a.id === 'razgovori' && <p className="muted small">Vælg en samtale. Skriv selv dine svar, og øv dem så bagefter.</p>}
               {a.id === 'citanje' && <p className="muted small">{SR_STORY.intro} Læs et kapitel, og øv så nøgleordene.</p>}
               {ready.length > 0 && <p className="muted small">{counts(s)}</p>}
               {a.id === 'citanje' ? (
@@ -105,15 +115,24 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
                     ))}
                   </div>
                 </>
+              ) : a.id === 'razgovori' ? (
+                [...new Set(talks.map((d) => d.topic))].map((topic) => (
+                  <div key={topic}>
+                    <h3>{topic}</h3>
+                    <div className="chapter-list">
+                      {talks.filter((d) => d.topic === topic).map((d) => (
+                        <button key={d.id} className="sub" onClick={() => onTalk(d.id)}>
+                          <span className="sub-label"><span>{d.da}</span>{talked.includes(d.id) && sub(d.id).due > 0 && <span className="due">{sub(d.id).due}</span>}</span>
+                          <span className="muted small" lang="sr">{d.title}</span>
+                          {talked.includes(d.id) && <StatusTubes s={sub(d.id)} n={d.turns.length} />}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))
               ) : (
                 <div className="subs">
-                  {a.id === 'razgovori' ? SR_TALKS.map((d) => (
-                    <button key={d.id} className="sub" onClick={() => onTalk(d.id)}>
-                      <span className="sub-label"><span lang="sr">{d.title}</span>{talked.includes(d.id) && sub(d.id).due > 0 && <span className="due">{sub(d.id).due}</span>}</span>
-                      <span className="muted small">{d.da}</span>
-                      {talked.includes(d.id) && <StatusTubes s={sub(d.id)} n={5} />}
-                    </button>
-                  )) : Object.entries(a.subs).map(([id, label]) => (
+                  {Object.entries(a.subs).map(([id, label]) => (
                     <button key={id} className="sub" onClick={() => onStart({ area: a.id, sub: id })}>
                       <span className="sub-label">{label}{sub(id).due > 0 && <span className="due">{sub(id).due}</span>}</span>
                       <StatusTubes s={sub(id)} n={5} />
