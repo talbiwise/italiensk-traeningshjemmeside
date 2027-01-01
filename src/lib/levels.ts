@@ -41,7 +41,7 @@ export const LANGUAGES: Record<Lang, Language> = {
   },
   sr: {
     id: 'sr', label: 'Serbisk', name: 'serbisk', sub: 'Øvelser og historier fra Beograd', levels: ['A0'],
-    content: { A0: ['30 bogstaver, latinsk og kyrillisk', 'Hilsner, tal, køn og spørgeord', 'At være: sam, si, je', 'Samtaler og små historier'] },
+    content: { A0: ['30 bogstaver, latinsk og kyrillisk', 'Hilsner, tal, familie, mad, byen og farver', 'At være, at have og de første verber', '38 samtaler og 8 små historier'] },
   },
 }
 

@@ -3,8 +3,10 @@ import type { Part } from '../lib/partial'
 import type { Hint } from '../lib/hint'
 import { firstLetters } from '../lib/letters'
 import type { SrItem } from './data'
-import { glossary, wordsIn } from './lexicon'
+import { glossary, glossOf, wordsIn } from './lexicon'
 import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
+import { SR_UNIT_BY_ID } from './units'
+import { formsOf } from './verbs'
 import { FORMS, NEG, PERSONS, SHORT } from './verb'
 
 const plain = (s: string) => normalize(toLatin(s)).replace(/[.!?,;:–-]+/g, ' ').replace(/\s+/g, ' ').trim()
@@ -42,7 +44,15 @@ export function yours(item: SrItem, input: string): string | undefined {
       return `«${given}» er formen for «${PERSONS[p][1]}». Her er det «${PERSONS[item.verb.person][1]}».`
     }
   }
-  return undefined
+  if (!item.base || !given) return undefined
+  if (given === plain(item.base)) return `«${item.base}» er grundformen. Her skal ordet bøjes.`
+  const forms = formsOf(item.base, given)
+  const right = formsOf(item.base, item.display)
+  const who = forms?.rows.find((r) => r.now)?.who
+  if (who && right && forms.title === right.title) return `«${given}» er formen for ${who}. Her er det ${right.rows.find((r) => r.now)?.who}.`
+  if (who && forms) return `«${given}» er en form af ${forms.title}, men den passer ikke her.`
+  const known = glossOf(given)
+  return known?.lemma === item.base ? `«${given}» er en anden form af ${item.base}: ${known.da}.` : undefined
 }
 
 /** Del af svaret, der er rigtig. Ved manglende tegn er det kun de bogstaver, der er røde. */
@@ -82,6 +92,14 @@ function wayTo(item: SrItem): Hint {
       ...base,
       steps: [...steps, kind === 'long' ? 'Et kort ja-svar kan ikke bestå af den lille form alene. Den lange form begynder med je-.' : 'Tabellen viser «er ikke». Tag ni- væk, så har du «er». Ved nije bliver det til je.'],
       table: { head: ['Person', 'Er ikke'], rows: PERSONS.map(([p, da], i) => [`${p} (${da})`, NEG[i]]) },
+    }
+  }
+  const unit = SR_UNIT_BY_ID.get(item.sub)
+  if (item.vocabulary) return { title: 'Find ordet', short: `Der mangler ordet for «${item.vocabulary[1]}». Det skal måske bøjes, så det passer i sætningen.`, letters: firstLetters(item.display) }
+  if (unit) {
+    return {
+      title: unit.title, short: item.tip ?? unit.tip ?? unit.short, steps: unit.steps.length > 0 ? unit.steps : undefined,
+      table: unit.table && { ...unit.table, rows: unit.table.rows.map((row) => row.map((c, i) => (i > 0 && item.answers.includes(c) ? '?' : c))) }, letters: firstLetters(item.display),
     }
   }
   return { title: item.area === 'razgovori' ? 'Tænk på samtalen' : 'Et skridt på vejen', short: item.tip ?? 'Det er et ord, du selv skrev i samtalen.', letters: firstLetters(item.display) }

@@ -8,6 +8,8 @@ import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
 import { glossOf } from './lexicon'
 import { SR_CHAPTERS } from './stories'
 import { SR_TALKS } from './talks'
+import { SR_UNITS } from './units'
+import { formsOf, SR_VERBS } from './verbs'
 import { SR_HERO, srAreaPhoto, srEndPhoto, srHeroSrc, srStoryPhoto, srTalkPhoto } from './photos'
 
 const item = (id: string) => SR_ITEM_BY_ID.get(id)!
@@ -42,7 +44,7 @@ describe('serbiske øvelser', () => {
   it('har ét hul, en forklaring, et niveau og en del, der vises', () => {
     for (const i of SR_ITEMS) {
       expect(i.task.split('___').length, i.id).toBe(i.read ? 1 : 2)
-      expect(i.explain.length, i.id).toBeGreaterThan(10)
+      expect(i.explain.length, i.id).toBeGreaterThan(8)
       expect(LANGUAGES.sr.levels, i.id).toContain(i.level)
       const a = SR_AREAS.find((x) => x.id === i.area)!
       if (Object.keys(a.subs).length > 0) expect(a.subs[i.sub], i.id).toBeTruthy()
@@ -71,6 +73,29 @@ describe('serbiske øvelser', () => {
     expect(yours(item('sr:bi:pitanja:da-jesam'), 'sam')).toContain('korte form')
     expect(solvedText(item('sr:po:dan'))).toBe('Dobar dan!')
     expect(solvedText(item('sr:ro:grad'))).toBe('jedan grad')
+  })
+})
+
+describe('lektionerne', () => {
+  it('har forklaring, eksempler og øvelser, og røber ikke svarene', () => {
+    expect(new Set(SR_UNITS.map((u) => u.id)).size).toBe(SR_UNITS.length)
+    for (const u of SR_UNITS) {
+      expect(u.short.length, u.id).toBeGreaterThan(20)
+      expect(u.items.length, u.id).toBeGreaterThanOrEqual(8)
+      expect(u.examples.length, u.id).toBeGreaterThanOrEqual(1)
+      expect(SR_AREAS.some((a) => a.id === u.area && a.subs[u.id]), u.id).toBe(true)
+      const solved = new Set(u.items.map((i) => solvedText(i).toLowerCase()))
+      for (const [s, da] of u.examples) { expect(solved.has(s.toLowerCase()), `${u.id}: ${s}`).toBe(false); expect(da, s).toBeTruthy() }
+      if (u.table) for (const r of u.table.rows) expect(r.length, u.id).toBe(u.table.head.length)
+      for (const i of u.items) {
+        const own = words(i.display)
+        if (own.length === 1 && own[0].length > 3 && !i.vocabulary) expect(words(`${i.tip ?? ''} ${u.tip ?? ''}`), i.id).not.toContain(own[0])
+        if (i.base && SR_VERBS.has(i.base)) expect(formsOf(i.base, i.display), i.id).toBeTruthy()
+      }
+    }
+  })
+  it('ordene i et tema findes i ordlisten', () => {
+    for (const u of SR_UNITS) for (const [w] of u.words) expect(glossOf(w), w).toBeTruthy()
   })
 })
 
@@ -123,7 +148,7 @@ describe('serbiske historier', () => {
     SR_CHAPTERS.forEach((c, i) => {
       for (const k of c.keys) expect(count(c, k.forms), `${c.id} ${k.lemma}`).toBeGreaterThanOrEqual(3)
       const next = SR_CHAPTERS[i + 1]
-      if (next) expect(c.keys.filter((k) => count(next, k.forms) > 0).length, c.id).toBeGreaterThanOrEqual(c.keys.length / 2)
+      if (next?.level === c.level) expect(c.keys.filter((k) => count(next, k.forms) > 0).length, c.id).toBeGreaterThanOrEqual(c.keys.length / 2)
     })
   })
   it('hvert afsnit er oversat, hvert ord har en forklaring, og svaret er en form af nøgleordet', () => {

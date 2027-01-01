@@ -1,0 +1,63 @@
+import { PERSONS } from './verb'
+
+// Verberne i den serbiske del. Bøjningen vises under svaret og på hjælpesiden.
+// Format: grundform:dansk:jeg-form:han:hun. Resten regnes ud. «de»-formen skrives til sidst, når den ikke følger reglen.
+// -am → aju, -im → e, -em → u.
+
+const SOURCE = `
+imati:have:imam:imao:imala|nemati:ikke have:nemam:nemao:nemala|znati:vide, kende:znam:znao:znala|čitati:læse:čitam:čitao:čitala|gledati:se, kigge:gledam:gledao:gledala|slušati:lytte til:slušam:slušao:slušala
+|kuvati:lave mad, koge:kuvam:kuvao:kuvala|čekati:vente på:čekam:čekao:čekala|spavati:sove:spavam:spavao:spavala|igrati:spille, danse:igram:igrao:igrala|pevati:synge:pevam:pevao:pevala|pitati:spørge:pitam:pitao:pitala
+|trebati:behøve:trebam:trebao:trebala|uzimati:tage:uzimam:uzimao:uzimala|otvarati:åbne:otvaram:otvarao:otvarala|zatvarati:lukke:zatvaram:zatvarao:zatvarala|šetati:gå tur:šetam:šetao:šetala|plivati:svømme:plivam:plivao:plivala
+|morati:skulle, være nødt til:moram:morao:morala|odgovarati:svare:odgovaram:odgovarao:odgovarala|pomagati:hjælpe:pomažem:pomagao:pomagala|kupovati:købe:kupujem:kupovao:kupovala|putovati:rejse:putujem:putovao:putovala|stanovati:bo:stanujem:stanovao:stanovala
+|raditi:arbejde, lave:radim:radio:radila|učiti:lære:učim:učio:učila|govoriti:tale:govorim:govorio:govorila|misliti:tro, tænke:mislim:mislio:mislila|voleti:elske, kunne lide:volim:voleo:volela|videti:se:vidim:video:videla|želeti:ønske, ville:želim:želeo:želela
+|nositi:bære, gå med:nosim:nosio:nosila|dolaziti:komme:dolazim:dolazio:dolazila|plaćati:betale:plaćam:plaćao:plaćala|tražiti:lede efter, bede om:tražim:tražio:tražila|trčati:løbe:trčim:trčao:trčala|sedeti:sidde:sedim:sedeo:sedela|stajati:stå:stojim:stajao:stajala
+|ići:gå, tage:idem:išao:išla|piti:drikke:pijem:pio:pila|jesti:spise:jedem:jeo:jela|pisati:skrive:pišem:pisao:pisala|razumeti:forstå:razumem:razumeo:razumela:razumeju|moći:kunne:mogu:mogao:mogla|hteti:ville:hoću:hteo:htela|smeti:måtte:smem:smeo:smela:smeju|umeti:kunne (have lært):umem:umeo:umela:umeju
+|živeti:leve, bo:živim:živeo:živela|zvati:kalde, ringe til:zovem:zvao:zvala|davati:give:dajem:davao:davala|ostajati:blive:ostajem:ostajao:ostajala|ustajati:stå op:ustajem:ustajao:ustajala|prati:vaske:perem:prao:prala|početi:begynde:počnem:počeo:počela|doći:komme:dođem:došao:došla|kazati:sige:kažem:kazao:kazala
+`
+
+/** Former, der ikke følger mønsteret: ti, on, mi, vi, oni efter jeg-formen. */
+const IRREGULAR: Record<string, string> = {
+  moći: 'mogu možeš može možemo možete mogu', hteti: 'hoću hoćeš hoće hoćemo hoćete hoće', biti: 'sam si je smo ste su', 'ne hteti': 'neću nećeš neće nećemo nećete neće',
+}
+
+export interface SrVerb { inf: string; da: string; present: string[]; m: string; f: string }
+
+function present(inf: string, first: string, they?: string): string[] {
+  if (IRREGULAR[inf]) return IRREGULAR[inf].split(' ')
+  const stem = first.slice(0, -2)
+  const v = first[first.length - 2]
+  return [first, `${stem}${v}š`, `${stem}${v}`, `${stem}${v}mo`, `${stem}${v}te`, they ?? (v === 'a' ? `${stem}aju` : v === 'i' ? `${stem}e` : `${stem}u`)]
+}
+
+export const SR_VERBS = new Map<string, SrVerb>(SOURCE.split('|').map((e): [string, SrVerb] => {
+  const [inf, da, first, m, f, they] = e.trim().split(':')
+  return [inf, { inf, da, present: present(inf, first, they), m, f }]
+}))
+SR_VERBS.set('biti', { inf: 'biti', da: 'være', present: IRREGULAR.biti.split(' '), m: 'bio', f: 'bila' })
+
+const FUTURE = ['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']
+const SELF = (v: string) => v.replace(/ se$/, '')
+
+/** «raditi» → radiću, «ići» → ići ću. */
+export const futureOf = (inf: string) => FUTURE.map((e) => (inf.endsWith('ći') ? `${inf} ${e}` : inf.replace(/ti$/, '') .replace(/s$/, 'š') + e))
+
+export interface Forms { title: string; rows: { who: string; form: string; now: boolean }[] }
+
+/** Skemaet til det verbum, der er svaret, med den rigtige form fremhævet. */
+export function formsOf(base: string, answer: string): Forms | undefined {
+  const verb = SR_VERBS.get(SELF(base))
+  if (!verb) return undefined
+  const se = base.endsWith(' se') ? ' se' : ''
+  const words = answer.toLowerCase().split(' ')
+  const people = PERSONS.map(([p, da]) => `${p} (${da})`)
+  if (words.some((w) => verb.present.includes(w))) {
+    const rows = verb.present.map((form, i) => ({ who: people[i], form: form + se, now: words.includes(form) }))
+    return { title: `${base}, prezent`, rows }
+  }
+  const stem = verb.f.slice(0, -1)
+  const past: [string, string][] = [['on (mand)', verb.m], ['ona (kvinde)', verb.f], ['ono', `${stem}o`], ['oni', `${stem}i`], ['one (kvinder)', `${stem}e`]]
+  if (past.some(([, f]) => words.includes(f))) return { title: `${base}, perfekt`, rows: past.map(([who, form]) => ({ who, form, now: words.includes(form) })) }
+  const future = futureOf(verb.inf)
+  if (future.some((f) => answer.toLowerCase().startsWith(f))) return { title: `${base}, futur`, rows: future.map((form, i) => ({ who: people[i], form: form + se, now: answer.toLowerCase().startsWith(form) })) }
+  return undefined
+}

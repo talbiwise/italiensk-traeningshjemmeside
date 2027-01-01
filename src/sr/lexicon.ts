@@ -17,6 +17,11 @@ for (const entry of [LEX_A0].join('|').split('|')) {
   if (!LEX.has(form)) LEX.set(form, lemma ? { da, lemma } : { da })
 }
 
+/** Ord fra lektionernes ordlister. Det, der allerede står i ordlisten, ændres ikke. */
+export function learn(words: [string, string][]) {
+  for (const [w, da] of words) if (!LEX.has(w)) LEX.set(w, { da })
+}
+
 export const wordsIn = (s: string) => s.match(/\p{L}+/gu) ?? []
 
 /** «Vi» med stort er De; ellers er store og små bogstaver ens. */
