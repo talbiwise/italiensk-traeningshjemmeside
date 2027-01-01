@@ -1,5 +1,3 @@
-import type { Item } from './items'
-
 // Leitner-kasser: kasse 0 = øves nu, derefter 1, 3, 7, 14, 30 og 60 dage.
 export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30, 60]
 export const MAX_BOX = INTERVAL_DAYS.length - 1
@@ -41,7 +39,7 @@ export function isDue(p: Progress | undefined, now: number): boolean {
   return p.due < new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime()
 }
 
-function shuffle<T>(a: T[]): T[] {
+export function shuffle<T>(a: T[]): T[] {
   const r = [...a]
   for (let i = r.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
@@ -50,11 +48,14 @@ function shuffle<T>(a: T[]): T[] {
   return r
 }
 
-export interface SessionOptions {
+/** Det eneste, planlægningen skal vide om en øvelse. Så virker den for alle sprog. */
+export interface HasId { id: string }
+
+export interface SessionOptions<T extends HasId> {
   size?: number
   maxNew?: number
   /** Fordel nye øvelser på skift mellem grupper (fx tider), så de blandes. */
-  interleaveBy?: (item: Item) => string
+  interleaveBy?: (item: T) => string
 }
 
 /** Tager ét element ad gangen fra hver gruppe på skift, i gruppernes oprindelige rækkefølge. */
@@ -77,7 +78,7 @@ export function roundRobin<T>(items: T[], key: (item: T) => string): T[] {
  * Vælger øvelser: først dem der skal gentages (kasse lavest først),
  * derefter nye. Er der intet, øves de svageste i forvejen.
  */
-export function buildSession(items: Item[], progress: ProgressMap, now: number, opts: SessionOptions = {}): Item[] {
+export function buildSession<T extends HasId>(items: T[], progress: ProgressMap, now: number, opts: SessionOptions<T> = {}): T[] {
   const size = opts.size ?? 20
   const maxNew = opts.maxNew ?? 8
   const due = items
@@ -108,7 +109,7 @@ export interface Stats {
   due: number
 }
 
-export function stats(items: Item[], progress: ProgressMap, now: number): Stats {
+export function stats(items: HasId[], progress: ProgressMap, now: number): Stats {
   const s: Stats = { total: items.length, fresh: 0, learning: 0, mastered: 0, due: 0 }
   for (const i of items) {
     const p = progress[i.id]
@@ -119,3 +120,5 @@ export function stats(items: Item[], progress: ProgressMap, now: number): Stats 
   }
   return s
 }
+
+export const counts = (s: Stats) => `${s.mastered} lært · ${s.learning} i gang · ${s.fresh} nye`

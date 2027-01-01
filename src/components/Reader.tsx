@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
-import { CHAPTER_BY_ID, chapterLevel } from '../data/stories'
-import { lemmaFor } from '../data/lemmas'
-import { STORY_PHOTOS, storyPhotoSrc } from '../data/storyPhotos'
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import type { Chapter } from '../data/stories'
+import type { StoryPhoto } from '../data/storyPhotos'
+import type { Lang } from '../lib/levels'
 
 interface Gloss {
   da: string
@@ -9,7 +9,7 @@ interface Gloss {
   lemma?: string
 }
 
-const WORD = /[A-Za-zÀ-ÖØ-öø-ÿ]+/g
+const WORD = /\p{L}+/gu
 const JOINERS = new Set([' ', '’', "'"])
 const MAX_PHRASE = 8
 
@@ -55,7 +55,14 @@ function splitParagraph(text: string, glosses: Map<string, Gloss>): Piece[] {
 }
 
 interface Props {
-  chapterId: string
+  chapter: Omit<Chapter, 'level'> & { index: number }
+  /** Fx «A2 · Storie di Palermo». */
+  heading: string
+  lang: Lang
+  lemmaFor: (form: string, da: string) => string | undefined
+  photoOf: (key: string) => { photo: StoryPhoto; src: string }
+  /** Ekstra under hvert afsnit, fx den kyrilliske udgave. */
+  below?: (paragraph: string) => ReactNode
   read: boolean
   onDone: () => void
   onNext?: () => void
@@ -63,12 +70,11 @@ interface Props {
 }
 
 /** Et billede i historien med billedtekst og fotograf (eller at det er lavet med AI). */
-function StoryFigure({ id, first }: { id: string; first: boolean }) {
-  const photo = STORY_PHOTOS[id]
+function StoryFigure({ photo, src, first }: { photo: StoryPhoto; src: string; first: boolean }) {
   const notes = [photo.license, photo.changed].filter(Boolean).join(', ')
   return (
     <figure className="story-photo" lang="da">
-      <img src={storyPhotoSrc(id)} alt={photo.caption} width="960" height="640" loading={first ? 'eager' : 'lazy'} />
+      <img src={src} alt={photo.caption} width="960" height="640" loading={first ? 'eager' : 'lazy'} />
       <figcaption className="muted small">
         {photo.caption}.{' '}
         {photo.by ? <>Foto: <a href={photo.url} target="_blank" rel="noreferrer">{photo.by}</a>{notes && ` (${notes})`}</> : 'Lavet med AI'}
@@ -78,7 +84,8 @@ function StoryFigure({ id, first }: { id: string; first: boolean }) {
 }
 
 /** Hele kapitlet med italiensk og dansk afsnit for afsnit – ligesom hjælpesiden lægger den sig oven på. */
-function TranslationView({ title, paragraphs, translations, start, onClose }: {
+function TranslationView({ lang, title, paragraphs, translations, start, onClose }: {
+  lang: Lang
   title: string
   paragraphs: string[]
   translations: string[]
@@ -99,10 +106,10 @@ function TranslationView({ title, paragraphs, translations, start, onClose }: {
           <h1>Oversættelse</h1>
           <button className="primary small" onClick={onClose}>Luk</button>
         </div>
-        <p className="muted small" lang="it">{title}</p>
+        <p className="muted small" lang={lang}>{title}</p>
         {paragraphs.map((p, i) => (
           <div key={i} ref={i === start ? startRef : undefined} className={`tr-pair ${i === start ? 'current' : ''}`}>
-            <p className="tr-it" lang="it">{p}</p>
+            <p className="tr-it" lang={lang}>{p}</p>
             <p className="tr-da">{translations[i]}</p>
           </div>
         ))}
@@ -112,43 +119,42 @@ function TranslationView({ title, paragraphs, translations, start, onClose }: {
   )
 }
 
-export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
-  const chapter = CHAPTER_BY_ID.get(chapterId)!
+export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read, onDone, onNext, onBack }: Props) {
   const [selected, setSelected] = useState<{ text: string; gloss: Gloss } | null>(null)
   const [translateFrom, setTranslateFrom] = useState<number | null>(null)
 
   // Begynd øverst ved titlen og det første billede, også når forsiden var rullet ned.
   // Klammerne er nødvendige: nye browsere lader scrollTo returnere et løfte, og React ville kalde det som oprydning og vise en tom side.
-  useEffect(() => { window.scrollTo(0, 0) }, [chapterId])
+  useEffect(() => { window.scrollTo(0, 0) }, [chapter.id])
 
   const glossMap = useMemo(() => {
     const m = new Map<string, Gloss>()
     for (const [form, da] of Object.entries(chapter.glosses)) m.set(form.toLowerCase(), { da, key: false, lemma: lemmaFor(form, da) })
     for (const k of chapter.keys) for (const f of k.forms) m.set(f.toLowerCase(), { da: k.da, key: true, lemma: k.lemma })
     return m
-  }, [chapter])
+  }, [chapter, lemmaFor])
 
   const paragraphs = useMemo(() => chapter.paragraphs.map((p) => splitParagraph(p, glossMap)), [chapter, glossMap])
 
   const photosAfter = (n: number) =>
-    chapter.photos.filter((p) => p.after === n).map((p) => <StoryFigure key={p.key} id={p.key} first={n === 0} />)
+    chapter.photos.filter((p) => p.after === n).map((p) => <StoryFigure key={p.key} {...photoOf(p.key)} first={n === 0} />)
 
   return (
     <div className="screen reader">
       <div className="area-head">
         <span className="muted small">
-          {chapterLevel(chapter)} · {chapter.story.title}{chapter.date ? ` · ${chapter.date}` : ''}
+          {heading}{chapter.date ? ` · ${chapter.date}` : ''}
         </span>
         <button className="link" onClick={onBack}>← Tilbage</button>
       </div>
-      <h1 lang="it">
+      <h1 lang={lang}>
         {chapter.index + 1}. {chapter.title}
       </h1>
       <p className="muted small">
         Tryk på et understreget ord for at se betydningen. <span className="key-sample">Nøgleord</span> kommer igen flere gange. Forstår du ikke et helt afsnit, så tryk «Oversæt» efter det.
       </p>
 
-      <div className="story" lang="it">
+      <div className="story" lang={lang}>
         {photosAfter(0)}
         {paragraphs.map((pieces, pi) => (
           <Fragment key={pi}>
@@ -170,6 +176,7 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
                 Oversæt
               </button>
             </p>
+            {below?.(chapter.paragraphs[pi])}
             {photosAfter(pi + 1)}
           </Fragment>
         ))}
@@ -177,6 +184,7 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
 
       {translateFrom !== null && (
         <TranslationView
+          lang={lang}
           title={chapter.title}
           paragraphs={chapter.paragraphs}
           translations={chapter.translations}
@@ -187,9 +195,9 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
 
       {selected && (
         <div className="gloss-bar" role="status" onClick={() => setSelected(null)}>
-          <strong lang="it">{selected.text}</strong> = {selected.gloss.da}
+          <strong lang={lang}>{selected.text}</strong> = {selected.gloss.da}
           {selected.gloss.lemma && selected.gloss.lemma.toLowerCase() !== selected.text.toLowerCase() && (
-            <span className="gloss-lemma">Grundform: <strong lang="it">{selected.gloss.lemma}</strong></span>
+            <span className="gloss-lemma">Grundform: <strong lang={lang}>{selected.gloss.lemma}</strong></span>
           )}
           <span className="muted small"> Tryk for at lukke</span>
         </div>
@@ -221,11 +229,11 @@ export function Reader({ chapterId, read, onDone, onNext, onBack }: Props) {
       <h3>Nøgleord</h3>
       <div className="table-wrap">
         <table className="ref-table">
-          <thead><tr><th>Italiensk</th><th>Dansk</th></tr></thead>
+          <thead><tr><th>{lang === 'it' ? 'Italiensk' : 'Serbisk'}</th><th>Dansk</th></tr></thead>
           <tbody>
             {chapter.keys.map((k) => (
               <tr key={k.lemma}>
-                <td lang="it"><strong>{k.lemma}</strong></td>
+                <td lang={lang}><strong>{k.lemma}</strong></td>
                 <td>{k.da}</td>
               </tr>
             ))}

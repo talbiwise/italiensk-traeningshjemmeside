@@ -1,5 +1,5 @@
 import { endPhoto } from '../data/photos'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
@@ -17,12 +17,12 @@ import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { numberNote } from '../data/numberNotes'
 import type { WordPair } from '../data/wordPairs'
 import { mixedUp, wordPairFor } from '../lib/wordNote'
-import { review, type Progress, type ProgressMap } from '../lib/srs'
+import type { Progress, ProgressMap } from '../lib/srs'
+import { useRound } from '../lib/useRound'
 import type { Store } from '../lib/store'
-import { StepTubes } from './Tubes'
+import { Accents, RoundEnd, RoundHead } from './Round'
 import { HintBox } from './HintBox'
 import { hintFor } from '../lib/hint'
-import { useAboveAddressBar, useAboveKeyboard } from '../lib/keyboard'
 
 const ACCENTS = ['à', 'è', 'é', 'ì', 'ò', 'ù', "'"]
 
@@ -47,8 +47,6 @@ interface Props {
   /** Fortæller, hvilken øvelse der vises, og om den er besvaret (til «Hjælp» i toppen). */
   onCurrent?: (item: Item | undefined, answered: boolean) => void
 }
-
-const MAX_RETRIES = 2
 
 export const MIXED_NOTE = 'Blandet øvelse føles sværere end én tid ad gangen – men du husker mere bagefter.'
 
@@ -179,18 +177,9 @@ function WordPairBox({ pair }: { pair: WordPair }) {
 }
 
 export function Practice({ title, initial, progress, store, onProgress, onExit, record = true, onDone, endNote, onExplain, onCurrent }: Props) {
-  const [queue, setQueue] = useState<Item[]>(initial)
-  const [pos, setPos] = useState(0)
-  const [input, setInput] = useState('')
-  const [result, setResult] = useState<CheckResult | null>(null)
-  const [score, setScore] = useState({ answered: 0, correct: 0 })
-  const [hint, setHint] = useState<false | 'help' | 'rule'>(false)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const nextRef = useRef<HTMLButtonElement>(null)
-  const checkRef = useRef<HTMLButtonElement>(null)
-  const screenRef = useRef<HTMLDivElement>(null)
+  const { queue, pos, item, done, input, setInput, result, score, hint, setHint, inputRef, nextRef, checkRef, screenRef, submit, next, addChar } =
+    useRound<Item, CheckResult>({ initial, progress, store, check: checkAnswer, onProgress, record, onDone, onCurrent })
 
-  const item = queue[pos]
   const pair = item && VERB_PAIR_BY_ID.get(item.id)
   const wordPair = item && wordPairFor(item)
   const mixed = item && result && !result.correct ? mixedUp(item, input) : undefined
@@ -200,99 +189,14 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const other = item && result?.correct ? alsoRight(item, input) : undefined
   const helpPrep = item?.area === 'preposizioni' ? answerPrep(item, input, result?.correct ?? false) : undefined
   const wrongPrep = wrongPrepOf(item, result)
-  const done = pos >= queue.length
-  const answered = result !== null
-  useAboveKeyboard(checkRef, pos, !answered && !hint)
-  useAboveAddressBar(nextRef, screenRef, pos, answered)
-  useEffect(() => {
-    onCurrent?.(item, answered)
-    return () => onCurrent?.(undefined, false)
-  }, [item, answered, onCurrent])
 
-  const retries = useRef<Record<string, number>>({})
-  const doneCalled = useRef(false)
-  useEffect(() => {
-    if (done && !doneCalled.current) {
-      doneCalled.current = true
-      onDone?.()
-    }
-  }, [done, onDone])
-
-  useEffect(() => {
-    if (result) nextRef.current?.focus({ preventScroll: true })
-    else inputRef.current?.focus()
-  }, [result, pos])
-
-  function submit(e: FormEvent) {
-    e.preventDefault()
-    if (!item || result || !input.trim()) return
-    const r = checkAnswer(item, input)
-    setResult(r)
-    setScore((s) => ({ answered: s.answered + 1, correct: s.correct + (r.correct ? 1 : 0) }))
-    if (record) {
-      const p = review(progress[item.id], item.id, r.correct, Date.now(), r.errorType)
-      onProgress(p)
-      // Går det galt, ligger svaret i køen (outbox.ts) og sendes igen.
-      store.save(p).catch(() => {})
-      store.log({ itemId: item.id, correct: r.correct, answer: input, errorType: r.errorType }).catch(() => {})
-    }
-    if (!r.correct && (retries.current[item.id] ?? 0) < MAX_RETRIES) {
-      // Forkerte svar kommer igen om lidt i samme runde (højst to gange).
-      retries.current[item.id] = (retries.current[item.id] ?? 0) + 1
-      setQueue((q) => {
-        const copy = [...q]
-        copy.splice(Math.min(pos + 4, copy.length), 0, item)
-        return copy
-      })
-    }
-  }
-
-  function next() {
-    setResult(null)
-    setInput('')
-    setHint(false)
-    setPos((p) => p + 1)
-  }
-
-  function addChar(c: string) {
-    const el = inputRef.current
-    if (!el) return setInput((v) => v + c)
-    const start = el.selectionStart ?? input.length
-    const end = el.selectionEnd ?? input.length
-    const v = input.slice(0, start) + c + input.slice(end)
-    setInput(v)
-    requestAnimationFrame(() => {
-      el.focus()
-      el.setSelectionRange(start + c.length, start + c.length)
-    })
-  }
-
-  if (done) {
-    const pct = score.answered ? Math.round((score.correct / score.answered) * 100) : 0
-    return (
-      <div className="screen done">
-        <img className="card-photo" src={endPhoto(initial)} alt="" />
-        <h2>Runden er slut</h2>
-        <p className="big">{pct}% rigtige</p>
-        <p className="muted">
-          {score.correct} af {score.answered} svar var rigtige.{' '}
-          {record
-            ? 'De forkerte kommer igen snart, de rigtige først om nogle dage.'
-            : 'Opvarmningen tæller ikke med i din status.'}
-        </p>
-        {endNote && <p className="note">{endNote}</p>}
-        <button className="primary" onClick={onExit}>Tilbage til oversigten</button>
-      </div>
-    )
+  if (done || !item) {
+    return <RoundEnd photo={endPhoto(initial)} score={score} record={record} note={endNote} onExit={onExit} />
   }
 
   return (
     <div className="screen practice" ref={screenRef}>
-      <div className="practice-head">
-        <button className="link" onClick={onExit}>← Stop</button>
-        <StepTubes pos={pos} total={queue.length} />
-        <span className="muted small">{pos + 1} af {queue.length}</span>
-      </div>
+      <RoundHead pos={pos} total={queue.length} onExit={onExit} />
       {!record && <p className="muted small practice-title">{title}</p>}
 
       <Prompt
@@ -325,11 +229,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
           spellCheck={false}
           placeholder={item.area === 'preposizioni' ? 'Præposition, evt. med artikel' : 'Dit svar'}
         />
-        <div className="accents">
-          {ACCENTS.map((c) => (
-            <button type="button" key={c} onClick={() => addChar(c)}>{c}</button>
-          ))}
-        </div>
+        <Accents chars={ACCENTS} onChar={addChar} />
         <button ref={checkRef} className="primary wide" type="submit">Tjek</button>
       </form>}
 

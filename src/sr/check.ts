@@ -1,0 +1,91 @@
+import { normalize, stripAccents, type CheckResult } from '../lib/check'
+import type { Part } from '../lib/partial'
+import type { Hint } from '../lib/hint'
+import { firstLetters } from '../lib/letters'
+import type { SrItem } from './data'
+import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
+import { FORMS, NEG, PERSONS, SHORT } from './verb'
+
+const plain = (s: string) => normalize(toLatin(s)).replace(/[.!?,;:–-]+/g, ' ').replace(/\s+/g, ' ').trim()
+/** Uden tegn: č og ć bliver c, og đ bliver dj, som mange skriver det uden serbisk tastatur. */
+const bare = (s: string) => stripAccents(s).replace(/đ/g, 'dj')
+const bareD = (s: string) => stripAccents(s).replace(/đ/g, 'd')
+
+/** Begge alfabeter godtages, undtagen når opgaven er at læse kyrillisk: så skal svaret være latinsk. */
+export function checkSr(item: SrItem, input: string): CheckResult {
+  const given = item.read ? plain(/\p{Script=Cyrillic}/u.test(input) ? '' : input) : plain(input)
+  const answers = item.answers.map(plain)
+  if (answers.includes(given)) return { correct: true }
+  if (given && answers.some((a) => bare(a) === bare(given) || bareD(a) === bareD(given))) return { correct: false, errorType: 'accent' }
+  return { correct: false, errorType: 'other' }
+}
+
+/** Hele svar i samtaler sammenlignes med latinske bogstaver. */
+export const readSr = toLatin
+
+/** Forklarer brugerens eget forkerte svar, når det kan kendes. */
+export function yours(item: SrItem, input: string): string | undefined {
+  const given = plain(input)
+  if (item.read) {
+    if (/\p{Script=Cyrillic}/u.test(input)) return 'Du skrev ordet af med kyrilliske bogstaver. Her skal det skrives med latinske.'
+    const trap = lettersIn(item.display).find((l) => l.looks && given.includes(l.looks) && !item.display.includes(l.looks))
+    return trap && `Du har læst ${trap.cyr} som ${trap.looks}. Det ligner, men det er ${trap.lat}.`
+  }
+  if (item.verb) {
+    for (const kind of ['short', 'neg', 'long'] as const) {
+      const p = FORMS[kind].indexOf(given)
+      if (p < 0) continue
+      if (kind !== item.verb.kind && FORMS[kind][item.verb.person] === given) {
+        return item.verb.kind === 'long' ? `«${given}» er den korte form. Den kan ikke stå alene i et svar.` : item.verb.kind === 'neg' ? `«${given}» passer til personen, men sætningen er nægtende.` : `«${given}» passer til personen, men her skal der stå den korte form uden nægtelse.`
+      }
+      return `«${given}» er formen for «${PERSONS[p][1]}». Her er det «${PERSONS[item.verb.person][1]}».`
+    }
+  }
+  return undefined
+}
+
+/** Del af svaret, der er rigtig. Ved manglende tegn er det kun de bogstaver, der er røde. */
+export function partsOf(item: SrItem, input: string, result: CheckResult): Part[] | undefined {
+  if (result.errorType !== 'accent') return undefined
+  const given = input.trim()
+  const answer = item.answers.find((a) => bareD(plain(a)) === bareD(plain(given)))
+  if (!answer || [...answer].length !== [...given].length) return undefined
+  return [...toLatin(given)].map((c, i) => ({ text: c, ok: c.toLowerCase() === [...answer][i].toLowerCase() }))
+}
+
+/** Alle 30 bogstaver i tre søjler, så svarfeltet ikke skubbes langt ned. Lydene står på hjælpesiden. */
+const letterRows = Array.from({ length: 10 }, (_, i) => [0, 10, 20].map((n) => `${LETTERS[i + n].cyr} = ${LETTERS[i + n].lat}`))
+
+/** Hjælp før svaret. Viser vejen, aldrig selve svaret. */
+export function srHint(item: SrItem): Hint {
+  if (item.read) {
+    return {
+      title: 'Læs ét bogstav ad gangen',
+      short: 'Hvert bogstav har altid samme lyd. Pas på В, Н, Р, С, У og Х: de ligner b, h, p, c, y og x, men er v, n, r, s, u og h.',
+      table: { head: ['А til И', 'Ј til Р', 'С til Ш'], rows: letterRows },
+    }
+  }
+  if (item.verb) {
+    const { kind } = item.verb
+    const base = { title: 'Hvem er det, der «er»?' }
+    const steps = ['Find personen: jeg, du, han/hun/det, vi, I/De eller de.']
+    if (kind === 'neg') {
+      return { ...base, steps: [...steps, 'Tag den korte form fra tabellen, og sæt ni- foran i ét ord. Ved je bliver det nije.'], table: { head: ['Person', 'Kort form'], rows: PERSONS.map(([p, da], i) => [`${p} (${da})`, SHORT[i]]) } }
+    }
+    return {
+      ...base,
+      steps: [...steps, kind === 'long' ? 'Et kort ja-svar kan ikke bestå af den lille form alene. Den lange form begynder med je-.' : 'Tabellen viser «er ikke». Tag ni- væk, så har du «er». Ved nije bliver det til je.'],
+      table: { head: ['Person', 'Er ikke'], rows: PERSONS.map(([p, da], i) => [`${p} (${da})`, NEG[i]]) },
+    }
+  }
+  return { title: item.area === 'razgovori' ? 'Tænk på samtalen' : 'Et skridt på vejen', short: item.tip ?? 'Det er et ord, du selv skrev i samtalen.', letters: firstLetters(item.display) }
+}
+
+/** Det kyrilliske under svaret: hele sætningen, hvor svaret er sat ind. */
+export function solvedText(item: SrItem): string {
+  if (item.read || !item.task.includes('___')) return item.display
+  const [before, after] = item.task.split('___')
+  const start = /(^|[.!?–]\s*)$/.test(before) && /[.!?]$/.test(after)
+  return before + (start ? item.display[0].toUpperCase() + item.display.slice(1) : item.display) + after
+}
+export const solvedCyrillic = (item: SrItem) => toCyrillic(solvedText(item))

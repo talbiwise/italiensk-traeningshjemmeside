@@ -1,7 +1,8 @@
 import type { Hint } from '../lib/hint'
+import type { Lang } from '../lib/levels'
 
 /** Hjælp til netop det spørgsmål, vist under opgaven, mens man svarer. */
-export function HintBox({ hint, onMore }: { hint: Hint; onMore?: () => void }) {
+export function HintBox({ hint, onMore, lang = 'it' }: { hint: Hint; onMore?: () => void; lang?: Lang }) {
   return (
     <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
       <p><strong>{hint.title}</strong></p>
@@ -11,8 +12,8 @@ export function HintBox({ hint, onMore }: { hint: Hint; onMore?: () => void }) {
         <dl>
           {hint.choices.map((c) => (
             <div key={c.word}>
-              <dt lang="it">{c.word}</dt>
-              <dd>{c.when}{c.example && <><span className="ex" lang="it">{c.example[0]}</span><span className="muted small">{c.example[1]}</span></>}</dd>
+              <dt lang={lang}>{c.word}</dt>
+              <dd>{c.when}{c.example && <><span className="ex" lang={lang}>{c.example[0]}</span><span className="muted small">{c.example[1]}</span></>}</dd>
             </div>
           ))}
         </dl>
@@ -26,7 +27,7 @@ export function HintBox({ hint, onMore }: { hint: Hint; onMore?: () => void }) {
         </div>
       )}
       {hint.notes?.map((n) => <p key={n} className="small">{n}</p>)}
-      {hint.letters && <details><summary>Vis de første bogstaver</summary><p lang="it">{hint.letters}</p></details>}
+      {hint.letters && <details><summary>Vis de første bogstaver</summary><p lang={lang}>{hint.letters}</p></details>}
       {onMore && <button type="button" className="link small" onClick={onMore}>Åbn hele hjælpesiden</button>}
     </div>
   )

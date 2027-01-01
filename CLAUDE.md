@@ -1,6 +1,6 @@
-# Rigatonny – træningsside til italiensk grammatik
+# Rigatonny – træningsside til italiensk og serbisk
 
-Webside til at træne italienske verbalbøjninger, pronominer og præpositioner. Den bruges på computer og telefon.
+Webside til at træne grammatik, læsning og samtaler. Man vælger sprog (italiensk eller serbisk) og niveau. Den bruges på computer og telefon.
 Brugeren er logget ind, siden husker status per område, og den spørger igen om det, brugeren har svært ved.
 Al tekst i siden og i dette repo er på dansk.
 
@@ -60,6 +60,31 @@ React 19 + Vite + TypeScript, `@supabase/supabase-js`, Vitest, oxlint.
 
 Kommandoer: `npm test`, `npm run build`, `npm run lint`, `npm run dev`.
 Kør test og build før hvert push.
+
+## Sprog og niveau (bygget januar 2027)
+
+- **Opdeling:** `src/App.tsx` står for login, lagring og valg af sprog og niveau. `src/ItalianApp.tsx` og `src/sr/SerbianApp.tsx` er hvert sit sprog og hentes først, når det er valgt.
+  Fælles: runden (`src/lib/useRound.ts`, `Round.tsx`), rammen (`Frame.tsx`), forsidens dele (`HomeParts.tsx`), `Reader`, `Conversation`, `StatsView`, `HeroGallery` og `Flag`.
+- **Valget** (`src/lib/levels.ts`, `Choose.tsx`) gemmes i brugerens egen status som `lang:current` og `level:<sprog>`; tallet står i `correct`, så rækkefølgen i listerne må ikke ændres.
+  Brugere fra før januar 2027 lærer italiensk og bliver spurgt om niveau én gang.
+- **Niveauerne er A0, A1, A2, B1, B2 og C1.** Kun niveauer med indhold kan vælges (italiensk A1–B1, serbisk A0); resten vises som «Kommer senere». Nyt indhold på et niveau: tilføj det i `LANGUAGES`.
+- **Niveauet styrer kun det nye.** Dagens repetition tager alt, man er begyndt på i sproget. Forsiden viser det valgte niveau, og man kan kigge tilbage på de lavere.
+  Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
+- **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
+- Hvert sprog har sit eget dagsmål: italiensk 40, serbisk 20 (`goal:repetition:sr`).
+- **Den daglige Palermo-opgave** skal se bort fra rækker, der begynder med `sr:`, `lang:` og `level:`, og fra `goal:repetition:sr`.
+
+### Serbisk (`src/sr/`)
+
+- **Alle id'er begynder med `sr:`** og må ikke ændres. Ekavisk, som i Beograd. Øvelserne skrives med latinske bogstaver; den kyrilliske udgave regnes ud (`script.ts`) og vises under svaret.
+  Begge alfabeter godtages, undtagen når opgaven er at læse kyrillisk. Manglende tegn (č, ć, đ, š, ž) er en fejl, som accenter på italiensk.
+- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 3 samtaler og 4 små historier om Ida og Marko. Kasus begynder på A1, som ikke er skrevet.
+- I historierne skal hvert ord have en forklaring med grundform (`words`, testet), 4 nøgleord per kapitel, og hver replik står på sin egen linje (`\n`).
+- **Sproget skal lyde naturligt** (brugerens ønske). Ingen med serbisk som modersmål læser det igennem, så: korte, almindelige sætninger, slå ordformerne op i en ordliste (UniMorph hbs, hyppighedsliste fra undertekster),
+  sammenlign vendinger med tekster skrevet af serbere, og skriv om ved tvivl. Ti og Vi må ikke blandes i samme samtale.
+- **Billederne skal være fra Serbien** (brugerens ønske), rigtige fotos (`photos.ts`, filer i `src/assets/photos/sr/`). Open Images' liste søgt på «Belgrade», «Beograd» og «Serbia» gav de fleste (CC BY 2.0);
+  filerne kan hentes fra `open-images-dataset.s3.amazonaws.com/<train|validation|test>/<id>.jpg`, når Flickr afviser. Siderne bag galleriet er fundet via sproglinket på italiensk Wikipedia, ikke åbnet.
+- Der er ingen huskeregler til serbisk endnu. Spørg, før de laves.
 
 ## Læringsmetode (aftalt med brugeren)
 
@@ -263,7 +288,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - **Emner:** en blanding af byens historie, seværdigheder og dagligdag (brugerens ønske 24/12-2026).
 - **Springes over,** hvis det nyeste Palermo-kapitel ikke er læst endnu (ingen `read:`-række), så kapitlerne ikke hober sig op.
 - **Niveau:** start på A2. Gå mod B1, når svarene viser det (fx mindst ca. 80 % rigtige de seneste dage og de forrige
-  Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`), og A2/B1-valget viser kun kapitler på det niveau (`chaptersAt`).
+  Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`), og forsiden viser kun kapitler på det viste niveau.
 - **Grammatik:** kun tider, der er introduceret (`intro:<tid>`-rækker); presente er altid tilladt.
   Ord og strukturer, brugeren svarede forkert på dagen før, flettes ind i teksten.
 - **Sandt indhold:** virkelige begivenheder, personer og steder i Palermo, tjekket med websøgning. Personerne, der

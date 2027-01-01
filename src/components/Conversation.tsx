@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { DIALOGUE_BY_ID, type Turn } from '../data/dialogues'
+import type { Dialogue, Turn } from '../data/dialogues'
+import type { Lang } from '../lib/levels'
 import { useAboveKeyboard } from '../lib/keyboard'
 import { StepTubes } from './Tubes'
-import { firstLetters } from '../lib/hint'
+import { firstLetters } from '../lib/letters'
 import { checkReply, type ReplyResult } from '../lib/reply'
 
 const VERDICT: Record<ReplyResult, string> = {
@@ -11,11 +12,11 @@ const VERDICT: Record<ReplyResult, string> = {
   compare: 'Sammenlign med forslaget',
 }
 
-function Line({ who, it, da }: { who: string; it: string; da: string }) {
+function Line({ who, it, da, lang }: { who: string; it: string; da: string; lang: Lang }) {
   return (
     <div className="bubble them">
       <span className="muted small">{who}</span>
-      <p lang="it">{it}</p>
+      <p lang={lang}>{it}</p>
       <details className="small">
         <summary>Vis dansk</summary>
         <p>{da}</p>
@@ -24,15 +25,15 @@ function Line({ who, it, da }: { who: string; it: string; da: string }) {
   )
 }
 
-function Mine({ turn, text }: { turn: Turn; text: string }) {
-  const result = checkReply(turn, text)
+function Mine({ turn, text, lang, read }: { turn: Turn; text: string; lang: Lang; read: (s: string) => string }) {
+  const result = checkReply(turn, read(text))
   return (
     <div className={result === 'match' ? 'bubble me match' : 'bubble me'}>
-      <p lang="it">{text}</p>
+      <p lang={lang}>{text}</p>
       <p className={result === 'match' ? 'verdict-ok small' : 'verdict-near small'}>{VERDICT[result]}</p>
       {result !== 'match' && (
         <>
-          <p><span className="muted small">Forslag:</span> <strong lang="it">{turn.reply}</strong></p>
+          <p><span className="muted small">Forslag:</span> <strong lang={lang}>{turn.reply}</strong></p>
           <p className="muted small">{turn.replyDa}</p>
         </>
       )}
@@ -41,16 +42,20 @@ function Mine({ turn, text }: { turn: Turn; text: string }) {
 }
 
 interface Props {
-  dialogueId: string
+  dialogue: Dialogue
+  lang?: Lang
+  /** Oversætter det skrevne, før det tjekkes, fx fra kyrillisk til latinsk. */
+  read?: (s: string) => string
   /** Samtalen er gennemført før. */
   done: boolean
   onDone: () => void
   onBack: () => void
 }
 
+const same = (s: string) => s
+
 /** Spiller en samtale: den anden taler, og brugeren skriver selv hele svaret. */
-export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
-  const d = DIALOGUE_BY_ID.get(dialogueId)!
+export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDone, onBack }: Props) {
   const [replies, setReplies] = useState<string[]>([])
   const [input, setInput] = useState('')
   const [hint, setHint] = useState(false)
@@ -81,17 +86,17 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
         <button className="link" onClick={onBack}>← Tilbage</button>
         <StepTubes pos={replies.length} total={d.turns.length} />
       </div>
-      <h1 lang="it">{d.title}</h1>
+      <h1 lang={lang}>{d.title}</h1>
       <p className="muted small">{d.setting}</p>
 
       <div className="chat">
         {d.turns.slice(0, replies.length + 1).map((t, i) => (
           <div key={i} className="chat-turn">
-            <Line who={t.who ?? d.who} it={t.them} da={t.themDa} />
-            {i < replies.length && <Mine turn={t} text={replies[i]} />}
+            <Line who={t.who ?? d.who} it={t.them} da={t.themDa} lang={lang} />
+            {i < replies.length && <Mine turn={t} text={replies[i]} lang={lang} read={read} />}
           </div>
         ))}
-        {!turn && <Line who={d.who} it={d.end.them} da={d.end.themDa} />}
+        {!turn && <Line who={d.who} it={d.end.them} da={d.end.themDa} lang={lang} />}
       </div>
 
       {turn ? (
@@ -102,7 +107,7 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
             <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
               <p><strong>Det kan du sige på dansk:</strong> {turn.replyDa}</p>
               <p className="small">Oversæt det stykke for stykke. Du må gerne sige det kortere eller med andre ord.</p>
-              <details><summary>Vis de første bogstaver</summary><p lang="it">{firstLetters(turn.reply)}</p></details>
+              <details><summary>Vis de første bogstaver</summary><p lang={lang}>{firstLetters(turn.reply)}</p></details>
             </div>
           )}
           <input
@@ -110,13 +115,13 @@ export function Conversation({ dialogueId, done, onDone, onBack }: Props) {
             className="answer reply"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            lang="it"
+            lang={lang}
             autoCapitalize="sentences"
             autoCorrect="off"
             autoComplete="off"
             spellCheck={false}
             placeholder="Sig det højt, og skriv det"
-            aria-label="Dit svar på italiensk"
+            aria-label={lang === 'it' ? 'Dit svar på italiensk' : 'Dit svar på serbisk'}
           />
           <button ref={sendRef} className="primary wide" type="submit" disabled={!input.trim()}>Svar</button>
         </form>

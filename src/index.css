@@ -375,3 +375,40 @@ footer .link { flex-shrink: 0; }
 .hint .verb-rule p:last-child { margin-bottom: 0; }
 .verb-rule li.wide { grid-template-columns: 5.6rem 1fr; }
 .verb-rule li { column-gap: 10px; }
+
+/* Sprog og niveau. */
+.lang-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--card); font-weight: 600; }
+.lang-pill .chevron { color: var(--accent); margin: 0; }
+.level-card { margin-bottom: 24px; }
+.level-card > p { margin: 0 0 12px; }
+.level-card .wide { margin-top: 12px; }
+.level-card > .tubes + p { margin: 14px 0 0; }
+.choose h1 { margin: 10px 0 12px; }
+.choose h2 { margin: 28px 0 10px; }
+.choose > .muted { margin: 0 0 18px; }
+.lang-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lang-card { display: flex; flex-direction: column; gap: 4px; padding: 0 16px 16px; overflow: hidden; text-align: left; background: var(--card); border: 2px solid var(--card); border-radius: 22px; }
+.lang-card.on, .level-row.on { border-color: var(--accent); }
+.lang-flag { display: block; margin: 0 -16px 10px; height: 84px; position: relative; background: #1a1f1b; }
+.lang-flag .flag-ribbon { inset: 12px 0 auto; height: 60px; }
+.lang-name, .level-name { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
+.chosen { font-family: 'Figtree Variable', sans-serif; font-size: .85rem; font-weight: 700; color: var(--accent); }
+.level-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.level-row { width: 100%; display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; text-align: left; background: var(--card); border: 2px solid var(--card); border-radius: 18px; }
+.level-row:disabled { background: none; border-color: var(--line); cursor: default; }
+.level-row:disabled .level-id, .level-row:disabled .level-name { color: var(--muted); }
+.level-id { flex: 0 0 2.4rem; font-family: var(--display); font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--accent); }
+.level-text { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.level-name .small { font-family: 'Figtree Variable', sans-serif; font-weight: 500; }
+
+/* Serbisk. */
+.flag-line.sr { height: 6px; background: linear-gradient(#c6363c 33.3%, #0c4076 33.3% 66.6%, #f7f5ef 66.6%); }
+.prompt .task.cyr { font-size: 2.3rem; letter-spacing: .03em; }
+.cyr-line { display: block; color: var(--muted); font-weight: 400; }
+.cyr-block { margin: -6px 0 16px; }
+.cyr-block summary { cursor: pointer; color: var(--accent); font-size: .85rem; font-weight: 600; min-height: 28px; }
+.sr-table .cyr { font-family: var(--display); font-size: 1.25rem; font-weight: 700; }
+.sr-table td { vertical-align: top; }
+.sr-table .block { display: block; }
+/* Replikker i de serbiske historier står på hver sin linje. */
+.story[lang='sr'] p, .tr-pair p, .cyr-block p { white-space: pre-line; }

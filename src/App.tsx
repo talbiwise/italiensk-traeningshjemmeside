@@ -1,45 +1,31 @@
-import { pronounHelpSub } from './data/pronounUses'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { reloadIfNewer } from './lib/update'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import { LocalStore, SupabaseStore, type Store } from './lib/store'
 import { Outbox } from './lib/outbox'
-import { FORM_ITEMS, ITEMS, TENSES, type Area, type Item, type Tense } from './lib/items'
-import { buildSession, MAX_BOX, type Progress, type ProgressMap } from './lib/srs'
-import { COMMON_VERBS } from './data/tenses'
+import { MAX_BOX, type Progress, type ProgressMap } from './lib/srs'
+import { currentLang, currentLevel, LANGUAGES, langRow, levelRow, type CefrLevel, type Lang } from './lib/levels'
 import { Auth } from './components/Auth'
-import { Home, type Selection } from './components/Home'
-import { MIXED_NOTE, Practice } from './components/Practice'
-import { StatsView } from './components/StatsView'
-import { TenseView } from './components/TenseView'
-import { Reference } from './components/Reference'
-import { Tube } from './components/Tubes'
-import { FlagLine } from './components/Flag'
-import { Reader } from './components/Reader'
-import { Conversation } from './components/Conversation'
-import { DIALOGUES, DIALOGUE_BY_ID, talkKey } from './data/dialogues'
-import { CHAPTERS, CHAPTER_BY_ID, readKey } from './data/stories'
-import { countRepetition } from './lib/goal'
+import { FirstLang, FirstLevel, Settings } from './components/Choose'
+import { Frame } from './components/Frame'
 
-type View =
-  | { name: 'home' }
-  | { name: 'stats' }
-  | { name: 'tense'; tense: Tense }
-  | { name: 'practice'; title: string; items: Item[]; key: number; warmup?: Tense; mixed?: boolean }
-  | { name: 'reading'; chapterId: string }
-  | { name: 'talk'; dialogueId: string }
-
-const introKey = (t: Tense) => `intro:${t}`
-
-function shuffle<T>(a: T[]): T[] {
-  const r = [...a]
-  for (let i = r.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[r[i], r[j]] = [r[j], r[i]]
-  }
-  return r
+/** Er der udgivet en ny version, siden siden blev åbnet, findes den gamle fil ikke mere. Så hentes siden forfra, én gang. */
+const loaded = <T,>(m: T): T => {
+  sessionStorage.removeItem('rigatonny.chunk')
+  return m
 }
+
+function orReload(e: unknown): never {
+  if (!sessionStorage.getItem('rigatonny.chunk')) {
+    sessionStorage.setItem('rigatonny.chunk', '1')
+    window.location.reload()
+  }
+  throw e
+}
+
+// Kun det valgte sprog hentes.
+const ItalianApp = lazy(() => import('./ItalianApp').then(loaded, orReload))
+const SerbianApp = lazy(() => import('./sr/SerbianApp').then(loaded, orReload))
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
@@ -66,58 +52,17 @@ export default function App() {
   return <Main store={store!} email={session?.user.email} />
 }
 
+/** Henter brugerens status, og viser valget af sprog og niveau eller det valgte sprog. */
 function Main({ store, email }: { store: Store; email?: string }) {
   const [progress, setProgress] = useState<ProgressMap | null>(null)
   const [error, setError] = useState(false)
-  const [view, setView] = useState<View>({ name: 'home' })
+  const [settings, setSettings] = useState(false)
+  // Sproget, mens det vælges første gang. Gemmes først sammen med niveauet.
+  const [picked, setPicked] = useState<Lang | null>(null)
 
   // Svar, der ikke kunne sendes, venter i telefonen og sendes, når der er forbindelse igen.
   const [waiting, setWaiting] = useState(0)
   useEffect(() => (store instanceof Outbox ? store.start(setWaiting) : undefined), [store])
-
-  // Ny version? Hentes ved sideskift, og når appen åbnes igen. Aldrig midt i en øvelse,
-  // så sessionen ikke afbrydes; så ventes der til næste sideskift (svarene er gemt løbende).
-  const viewName = view.name
-  useEffect(() => {
-    if (viewName === 'practice' || viewName === 'talk') return
-    reloadIfNewer()
-    // iPhone-apps på hjemmeskærmen sender ikke altid visibilitychange, når de vækkes; derfor også focus,
-    // pageshow og et tjek hvert 5. minut.
-    const onVisible = () => { if (document.visibilityState === 'visible') reloadIfNewer() }
-    document.addEventListener('visibilitychange', onVisible)
-    window.addEventListener('focus', onVisible)
-    window.addEventListener('pageshow', onVisible)
-    const timer = window.setInterval(onVisible, 5 * 60 * 1000)
-    return () => {
-      document.removeEventListener('visibilitychange', onVisible)
-      window.removeEventListener('focus', onVisible)
-      window.removeEventListener('pageshow', onVisible)
-      window.clearInterval(timer)
-    }
-  }, [viewName])
-  // Forklaringen lægger sig oven på den aktuelle visning, så en igangværende runde ikke går tabt.
-  const [explain, setExplain] = useState<{ area: Area; tense?: Tense; prep?: string } | null>(null)
-
-  // Øvelsen på skærmen, så «Hjælp» i toppen også åbner det rigtige sted.
-  const current = useRef<{ item: Item; answered: boolean } | null>(null)
-  const onCurrent = useCallback((item: Item | undefined, answered: boolean) => { current.current = item ? { item, answered } : null }, [])
-
-  function explainItem(item: Item, at: 'answer' | 'area' | 'double' = 'answer', prep?: string) {
-    if (at === 'double') return setExplain({ area: 'preposizioni', prep: 'doppie' })
-    // Ved et bøjet verbum i en læseøvelse er det verbesiden med den rigtige tid, der hjælper.
-    if (item.kind === 'gap' && item.conj) return setExplain({ area: 'verbi', tense: item.conj.tense })
-    // Før svaret åbnes området øverst: afsnittet ville afsløre præpositionen eller kasus.
-    if (at === 'area' && item.area !== 'verbi') return setExplain({ area: item.area })
-    setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? prep ?? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
-  }
-
-  function openHelp() {
-    const c = current.current
-    if (view.name === 'practice' && c) return explainItem(c.item, c.answered ? 'answer' : 'area')
-    if (view.name === 'talk') return setExplain({ area: 'dialoghi' })
-    if (view.name === 'reading') return setExplain({ area: 'letture' })
-    setExplain({ area: 'verbi', tense: view.name === 'tense' ? view.tense : undefined })
-  }
 
   useEffect(() => {
     let timer: number | undefined
@@ -140,44 +85,8 @@ function Main({ store, email }: { store: Store; email?: string }) {
     }
   }, [store])
 
-  const introduced = progress ? TENSES.filter((t) => progress[introKey(t)]) : []
-  const readChapters = progress ? CHAPTERS.filter((c) => progress[readKey(c.id)]).map((c) => c.id) : []
-  const doneTalks = progress ? DIALOGUES.filter((d) => progress[talkKey(d.id)]).map((d) => d.id) : []
-
-  function start(sel: Selection) {
-    if (!progress) return
-    const pool = ITEMS.filter(
-      (i) =>
-        (!sel.area || i.area === sel.area) &&
-        (!sel.sub || i.sub === sel.sub) &&
-        // Verber øves kun i de tider, der er introduceret.
-        (i.area !== 'verbi' || introduced.includes(i.sub as Tense)) &&
-        // Svar fra samtaler øves kun, når samtalen er gennemført.
-        (i.area !== 'dialoghi' || doneTalks.includes(i.sub)) &&
-        // Ord fra læsning øves kun fra kapitler, der er læst.
-        (i.area !== 'letture' || readChapters.includes(i.sub)),
-    )
-    const verbs = sel.area === 'verbi'
-    const items = buildSession(pool, progress, Date.now(), {
-      size: Math.min(sel.size ?? 20, 20),
-      maxNew: sel.area ? 8 : 0,
-      // Nye øvelser fordeles på skift mellem delene (tider, præpositioner …), så det ikke kun er de første.
-      interleaveBy: sel.area && !sel.sub ? (i) => i.sub : undefined,
-    })
-    setView({ name: 'practice', title: sel.label, items, key: Date.now(), mixed: verbs && !sel.sub && introduced.length > 1 })
-  }
-
-  function warmup(t: Tense) {
-    const pool = FORM_ITEMS.filter((i) => i.sub === t && COMMON_VERBS.includes(i.verb))
-    const items = shuffle(pool).slice(0, 10)
-    setView({ name: 'practice', title: `Opvarmning: ${t === 'passato' ? 'passato prossimo' : t}`, items, key: Date.now(), warmup: t })
-  }
-
-  /** Gemmer en markør-række (tid introduceret, kapitel læst, samtale gennemført). Den forfalder aldrig. */
-  function saveMarker(itemId: string) {
-    if (progress?.[itemId]) return
-    const p: Progress = { itemId, box: MAX_BOX, due: Date.now() + 100 * 365 * 864e5, correct: 0, wrong: 0 }
-    saveRow(p)
+  function updateProgress(p: Progress) {
+    setProgress((m) => ({ ...m, [p.itemId]: p }))
   }
 
   function saveRow(p: Progress) {
@@ -185,122 +94,76 @@ function Main({ store, email }: { store: Store; email?: string }) {
     store.save(p).catch(() => {})
   }
 
-  function markIntroduced(t: Tense) {
-    saveMarker(introKey(t))
+  function saveMarker(itemId: string) {
+    if (progress?.[itemId]) return
+    saveRow({ itemId, box: MAX_BOX, due: Date.now() + 100 * 365 * 864e5, correct: 0, wrong: 0 })
   }
 
-  /** Markerer kapitlet som læst og starter en runde med kapitlets ord. */
-  function finishChapter(chapterId: string) {
-    saveMarker(readKey(chapterId))
-    const c = CHAPTER_BY_ID.get(chapterId)!
-    const items = shuffle(ITEMS.filter((i) => i.area === 'letture' && i.sub === chapterId))
-    setView({ name: 'practice', title: `Ord: ${c.title}`, items, key: Date.now() })
+  function choose(lang: Lang, level: CefrLevel) {
+    saveRow(langRow(lang))
+    saveRow(levelRow(lang, level))
+    setPicked(null)
+    setSettings(false)
+    window.scrollTo(0, 0)
   }
 
-  /** Markerer samtalen som gennemført og starter en runde med dens svar. */
-  function finishTalk(id: string) {
-    saveMarker(talkKey(id))
-    const items = shuffle(ITEMS.filter((i) => i.area === 'dialoghi' && i.sub === id))
-    setView({ name: 'practice', title: DIALOGUE_BY_ID.get(id)!.title, items, key: Date.now() })
-  }
-
-  function updateProgress(p: Progress) {
-    setProgress((m) => ({ ...m, [p.itemId]: p }))
-  }
-
-  const home = view.name === 'home' && progress !== null
-  return (
-    <div className={home ? 'app on-cover' : 'app'}>
-      <header>
-        <button className="logo link" onClick={() => setView({ name: 'home' })}><Tube tone="done" className="logo-tube" />Rigatonny</button>
-        <nav>
-          <button className="link" onClick={openHelp}>Hjælp</button>
-          <button className="link" onClick={() => setView({ name: 'stats' })}>Svære øvelser</button>
-        </nav>
-      </header>
-      {!home && <FlagLine />}
+  const notices = (
+    <>
       {!supabase && <p className="muted small demo">Demo: din status gemmes kun i denne browser.</p>}
       {error && <p className="muted">Ingen forbindelse lige nu. Prøver igen om lidt …</p>}
-      {!progress && !error && <p className="muted">Indlæser din status …</p>}
-      {progress && view.name === 'home' && (
-        <Home
-          progress={progress}
-          introduced={introduced}
-          onStart={start}
-          onTense={(t) => setView({ name: 'tense', tense: t })}
-          onHelp={(area) => setExplain({ area })}
-          readChapters={readChapters}
-          doneTalks={doneTalks}
-          onTrip={saveRow}
-          onTalk={(dialogueId) => setView({ name: 'talk', dialogueId })}
-          onRead={(chapterId) => setView({ name: 'reading', chapterId })}
-        />
-      )}
-      {progress && view.name === 'talk' && (
-        <Conversation
-          key={view.dialogueId}
-          dialogueId={view.dialogueId}
-          done={doneTalks.includes(view.dialogueId)}
-          onDone={() => finishTalk(view.dialogueId)}
-          onBack={() => setView({ name: 'home' })}
-        />
-      )}
-      {progress && view.name === 'reading' && (() => {
-        const c = CHAPTER_BY_ID.get(view.chapterId)!
-        const next = c.story.chapters[c.index + 1]
-        return (
-          <Reader
-            key={c.id}
-            chapterId={c.id}
-            read={readChapters.includes(c.id)}
-            onDone={() => finishChapter(c.id)}
-            onNext={next ? () => setView({ name: 'reading', chapterId: next.id }) : undefined}
-            onBack={() => setView({ name: 'home' })}
-          />
-        )
-      })()}
-      {progress && view.name === 'tense' && (
-        <TenseView
-          tense={view.tense}
-          introduced={introduced.includes(view.tense)}
-          known={introduced}
-          onWarmup={() => warmup(view.tense)}
-          onSkip={() => {
-            markIntroduced(view.tense)
-            setView({ name: 'home' })
-          }}
-          onPractice={() => start({ area: 'verbi', sub: view.tense, label: `Verber: ${view.tense === 'passato' ? 'passato prossimo' : view.tense}` })}
-          onBack={() => setView({ name: 'home' })}
-        />
-      )}
-      {progress && view.name === 'stats' && <StatsView progress={progress} onBack={() => setView({ name: 'home' })} />}
-      {progress && view.name === 'practice' && (
-        <Practice
-          key={view.key}
-          title={view.title}
-          initial={view.items}
-          progress={progress}
-          store={store}
-          onProgress={(p) => {
-            const row = countRepetition(progress, p.itemId, Date.now())
-            updateProgress(p)
-            if (row) saveRow(row)
-          }}
-          onExit={() => setView({ name: 'home' })}
-          record={!view.warmup}
-          onDone={view.warmup ? () => markIntroduced(view.warmup!) : undefined}
-          onExplain={explainItem}
-          onCurrent={onCurrent}
-          endNote={view.mixed ? MIXED_NOTE : view.warmup ? 'Tiden er nu med i de blandede sætningsøvelser.' : undefined}
-        />
-      )}
-      {supabase && view.name === 'home' && (
-        <footer className="muted small">
-          {email} <button className="link" onClick={() => supabase!.auth.signOut()}>Log ud</button>
-        </footer>
-      )}
       {waiting > 0 && <p className="muted small" role="status">Ingen forbindelse lige nu. Dine svar er gemt på denne enhed og sendes automatisk.</p>}
-      {explain && <Reference area={explain.area} tense={explain.tense} prep={explain.prep} onClose={() => setExplain(null)} />}
-    </div>
+    </>
+  )
+  if (!progress) return <Frame notices={notices}>{!error && <p className="muted">Indlæser din status …</p>}</Frame>
+
+  const lang = picked ?? currentLang(progress)
+  const level = lang && currentLevel(progress, lang)
+  const pickLang = (l: Lang) => {
+    // Er der kun ét niveau, er der ikke noget at spørge om.
+    if (LANGUAGES[l].levels.length === 1) choose(l, LANGUAGES[l].levels[0])
+    else setPicked(l)
+  }
+  if (!lang || picked) {
+    return (
+      <Frame notices={notices}>
+        {picked ? <FirstLevel lang={picked} onPick={(l) => choose(picked, l)} onBack={() => setPicked(null)} /> : <FirstLang onPick={pickLang} />}
+      </Frame>
+    )
+  }
+  if (settings) {
+    return (
+      <Frame lang={lang} notices={notices} onHome={() => setSettings(false)}>
+        <Settings lang={lang} levelOf={(l) => currentLevel(progress, l)} onSave={choose} onBack={() => setSettings(false)} />
+      </Frame>
+    )
+  }
+  if (!level) {
+    return (
+      <Frame lang={lang} notices={notices}>
+        <FirstLevel lang={lang} onPick={(l) => choose(lang, l)} onBack={() => setSettings(true)} />
+      </Frame>
+    )
+  }
+
+  const LangApp = lang === 'it' ? ItalianApp : SerbianApp
+  return (
+    <Suspense fallback={<Frame lang={lang}><p className="muted">Indlæser …</p></Frame>}>
+      <LangApp
+        progress={progress}
+        store={store}
+        level={level}
+        saveRow={saveRow}
+        saveMarker={saveMarker}
+        updateProgress={updateProgress}
+        onSettings={() => { setSettings(true); window.scrollTo(0, 0) }}
+        onLevel={(l) => choose(lang, l)}
+        notices={notices}
+        footer={supabase && (
+          <footer className="muted small">
+            {email} <button className="link" onClick={() => supabase!.auth.signOut()}>Log ud</button>
+          </footer>
+        )}
+      />
+    </Suspense>
   )
 }

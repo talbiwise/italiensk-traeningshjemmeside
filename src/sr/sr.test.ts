@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest'
+import { ITEMS } from '../lib/items'
+import { checkReply } from '../lib/reply'
+import { LANGUAGES } from '../lib/levels'
+import { checkSr, partsOf, readSr, solvedText, srHint, yours } from './check'
+import { SR_AREAS, SR_ITEM_BY_ID, SR_ITEMS } from './items'
+import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
+import { SR_CHAPTERS } from './stories'
+import { SR_TALKS } from './talks'
+import { SR_HERO, srAreaPhoto, srEndPhoto, srHeroSrc, srStoryPhoto, srTalkPhoto } from './photos'
+
+const item = (id: string) => SR_ITEM_BY_ID.get(id)!
+const words = (s: string) => s.toLowerCase().match(/\p{L}+/gu) ?? []
+
+describe('de to alfabeter', () => {
+  it('har 30 bogstaver og kan oversættes begge veje', () => {
+    expect(LETTERS).toHaveLength(30)
+    expect(toCyrillic('Ljubav, njihov džep i đak!')).toBe('Љубав, њихов џеп и ђак!')
+    expect(toLatin('Љубав, њихов џеп и ђак!')).toBe('Ljubav, njihov džep i đak!')
+    for (const i of SR_ITEMS) expect(toLatin(toCyrillic(i.display)), i.id).toBe(i.display)
+    for (const l of LETTERS) expect(toLatin(toCyrillic(l.word[0])), l.cyr).toBe(l.word[0])
+  })
+  it('ordene i hver gruppe bruger de rigtige bogstaver', () => {
+    for (const i of SR_ITEMS.filter((x) => x.read)) {
+      const kinds = new Set(lettersIn(i.display).map((l) => l.kind))
+      if (i.sub === 'kendte') expect([...kinds], i.id).toEqual(['same'])
+      if (i.sub === 'snyder') { expect(kinds.has('trap'), i.id).toBe(true); expect(kinds.has('new'), i.id).toBe(false) }
+      if (i.sub === 'nye') expect(kinds.has('new'), i.id).toBe(true)
+    }
+    const shown = new Set(SR_ITEMS.filter((x) => x.read).flatMap((i) => lettersIn(i.display).map((l) => l.lat)))
+    expect(LETTERS.map((l) => l.lat).filter((l) => !shown.has(l))).toEqual([])
+  })
+})
+
+describe('serbiske øvelser', () => {
+  it('har unikke id’er, som ikke blandes med de italienske', () => {
+    expect(new Set(SR_ITEMS.map((i) => i.id)).size).toBe(SR_ITEMS.length)
+    expect(SR_ITEMS.every((i) => i.id.startsWith('sr:'))).toBe(true)
+    expect(ITEMS.some((i) => i.id.startsWith('sr:'))).toBe(false)
+  })
+  it('har ét hul, en forklaring, et niveau og en del, der vises', () => {
+    for (const i of SR_ITEMS) {
+      expect(i.task.split('___').length, i.id).toBe(i.read ? 1 : 2)
+      expect(i.explain.length, i.id).toBeGreaterThan(10)
+      expect(LANGUAGES.sr.levels, i.id).toContain(i.level)
+      const a = SR_AREAS.find((x) => x.id === i.area)!
+      if (Object.keys(a.subs).length > 0) expect(a.subs[i.sub], i.id).toBeTruthy()
+      for (const s of [i.task, ...i.answers]) expect(s, i.id).not.toMatch(i.read ? /[wxyq]/i : /[wxyqåæø]/i)
+    }
+  })
+  it('hjælpen røber ikke svaret', () => {
+    for (const i of SR_ITEMS.filter((x) => !x.read && x.sub !== 'lyde')) {
+      const h = srHint(i)
+      const own = words(i.display)
+      if (i.verb) expect(h.table!.rows.flat(), i.id).not.toContain(i.display)
+      else if (own.length === 1 && own[0].length > 2) expect(words(h.short ?? ''), i.id).not.toContain(own[0])
+    }
+  })
+  it('tjekker svar: begge alfabeter, tegn og afskrift', () => {
+    expect(checkSr(item('sr:po:noc'), 'noć').correct).toBe(true)
+    expect(checkSr(item('sr:po:noc'), 'Ноћ.').correct).toBe(true)
+    expect(checkSr(item('sr:po:noc'), 'noc').errorType).toBe('accent')
+    expect(checkSr(item('sr:po:noc'), 'noč').errorType).toBe('accent')
+    expect(checkSr(item('sr:po:vidjenja'), 'vidjenja').errorType).toBe('accent')
+    expect(partsOf(item('sr:po:noc'), 'noc', { correct: false, errorType: 'accent' })!.map((p) => p.ok)).toEqual([true, true, false])
+    expect(checkSr(item('sr:sl:reka'), 'река').correct).toBe(false)
+    expect(checkSr(item('sr:sl:reka'), 'reka').correct).toBe(true)
+    expect(yours(item('sr:sl:reka'), 'peka')).toContain('Р')
+    expect(yours(item('sr:bi:sam:iz-danske'), 'si')).toBe('«si» er formen for «du». Her er det «jeg».')
+    expect(yours(item('sr:bi:pitanja:da-jesam'), 'sam')).toContain('korte form')
+    expect(solvedText(item('sr:po:dan'))).toBe('Dobar dan!')
+    expect(solvedText(item('sr:ro:grad'))).toBe('jedan grad')
+  })
+})
+
+describe('serbiske samtaler', () => {
+  it('hullet passer til svaret, og svaret godtages på begge alfabeter', () => {
+    for (const d of SR_TALKS) {
+      for (const t of d.turns) {
+        const a = t.task.startsWith('___') ? t.answers[0][0].toUpperCase() + t.answers[0].slice(1) : t.answers[0]
+        const full = t.task.replace(/([.!?] )___/, (_, p) => p + t.answers[0][0].toUpperCase() + t.answers[0].slice(1)).replace('___', a)
+        expect(full.toLowerCase(), d.id).toBe(t.reply.toLowerCase())
+        expect(checkReply(t, readSr(toCyrillic(t.reply))), t.reply).toBe('match')
+      }
+      expect(srTalkPhoto(d.id), d.id).toBeTruthy()
+    }
+  })
+})
+
+describe('serbiske historier', () => {
+  const count = (c: (typeof SR_CHAPTERS)[number], forms: string[]) => words(c.paragraphs.join(' ')).filter((w) => forms.includes(w)).length
+  it('nøgleord står mindst 3 gange, og halvdelen kommer igen i næste kapitel', () => {
+    SR_CHAPTERS.forEach((c, i) => {
+      for (const k of c.keys) expect(count(c, k.forms), `${c.id} ${k.lemma}`).toBeGreaterThanOrEqual(3)
+      const next = SR_CHAPTERS[i + 1]
+      if (next) expect(c.keys.filter((k) => count(next, k.forms) > 0).length, c.id).toBeGreaterThanOrEqual(c.keys.length / 2)
+    })
+  })
+  it('hvert afsnit er oversat, hvert ord har en forklaring, og svaret er en form af nøgleordet', () => {
+    for (const c of SR_CHAPTERS) {
+      expect(c.translations).toHaveLength(c.paragraphs.length)
+      const known = new Set([...Object.keys(c.words), ...c.keys.flatMap((k) => k.forms)].flatMap((f) => [f, ...words(f)]))
+      expect(words(c.paragraphs.join(' ')).filter((w) => !known.has(w)), c.id).toEqual([])
+      const text = c.paragraphs.join(' ').toLowerCase()
+      expect(Object.keys(c.words).filter((w) => !text.includes(w)), c.id).toEqual([])
+      expect(c.exercises).toHaveLength(c.keys.length)
+      c.exercises.forEach((e, i) => { expect(c.keys[i].forms, e.task).toContain(e.answers[0]); expect(e.explain, e.task).toBeTruthy() })
+      expect(c.facts && c.sources?.length, c.id).toBeTruthy()
+      expect(c.photos.length, c.id).toBeGreaterThanOrEqual(2)
+      for (const p of c.photos) { expect(srStoryPhoto(p.key).photo?.by, p.key).toBeTruthy(); expect(srStoryPhoto(p.key).src, p.key).toBeTruthy() }
+    }
+  })
+  it('alle billeder findes', () => {
+    for (const p of SR_HERO) expect(srHeroSrc(p.key), p.key).toBeTruthy()
+    for (const a of SR_AREAS) { expect(srAreaPhoto(a.id), a.id).toBeTruthy(); expect(srEndPhoto([{ area: a.id }]), a.id).toBeTruthy() }
+  })
+})
