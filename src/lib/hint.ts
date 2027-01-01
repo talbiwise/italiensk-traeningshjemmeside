@@ -17,6 +17,8 @@ export interface Hint {
   choices?: { word: string; when: string; example?: Phrase }[]
   table?: { head: string[]; rows: string[][] }
   notes?: string[]
+  /** Ordene i sætningen med dansk betydning. */
+  words?: [string, string][]
   /** Første bogstav i hvert ord. Vises først, når man beder om det. */
   letters?: string
 }

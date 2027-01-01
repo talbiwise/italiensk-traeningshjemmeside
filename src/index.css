@@ -325,6 +325,11 @@ footer .link { flex-shrink: 0; }
 .hint .forms { width: 100%; font-size: .92rem; }
 .hint summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
 
+.word-list { list-style: none; margin: 0 0 10px; padding: 0; }
+.word-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+.word-list .say { font-weight: 700; }
+.give-up { display: block; margin: 12px auto 0; }
+
 /* Billedgalleriet øverst på forsiden. */
 /* Fotoet begynder under navnet og menuen og fylder hele bredden, så næsten intet skæres af. */
 .gallery-view { position: relative; height: 366px; overflow: hidden; touch-action: pan-y; background: var(--card); }

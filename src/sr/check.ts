@@ -3,6 +3,7 @@ import type { Part } from '../lib/partial'
 import type { Hint } from '../lib/hint'
 import { firstLetters } from '../lib/letters'
 import type { SrItem } from './data'
+import { glossary, wordsIn } from './lexicon'
 import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
 import { FORMS, NEG, PERSONS, SHORT } from './verb'
 
@@ -56,8 +57,13 @@ export function partsOf(item: SrItem, input: string, result: CheckResult): Part[
 /** Alle 30 bogstaver i tre søjler, så svarfeltet ikke skubbes langt ned. Lydene står på hjælpesiden. */
 const letterRows = Array.from({ length: 10 }, (_, i) => [0, 10, 20].map((n) => `${LETTERS[i + n].cyr} = ${LETTERS[i + n].lat}`))
 
-/** Hjælp før svaret. Viser vejen, aldrig selve svaret. */
+/** Hjælp før svaret: vejen til svaret og ordene i sætningen med dansk. Aldrig selve svaret. */
 export function srHint(item: SrItem): Hint {
+  const words = item.read || item.sub === 'lyde' ? undefined : glossary(item.task, item.answers.flatMap((a) => wordsIn(a)))
+  return { ...wayTo(item), words }
+}
+
+function wayTo(item: SrItem): Hint {
   if (item.read) {
     return {
       title: 'Læs ét bogstav ad gangen',

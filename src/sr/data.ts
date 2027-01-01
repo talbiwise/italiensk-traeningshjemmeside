@@ -163,7 +163,7 @@ const reci: SrItem[] = [
   ...pozdravi.map(sentence('reci', 'pozdravi', 'po')),
   ...NUMBERS.map(([n, word]): SrItem => ({
     id: `sr:br:${n}`, area: 'reci', sub: 'brojevi', level: 'A0', da: 'Skriv tallet', task: `${n} = ___`, answers: [word], display: word,
-    explain: NUMBER_WHY[n], tip: n > 12 ? 'Større tal bygges af små: «to tiere».' : n > 10 ? 'Tallene fra 11 til 19 er det lille tal med en endelse.' : undefined,
+    explain: NUMBER_WHY[n], tip: n > 12 ? 'Større tal bygges af små: «to tiere».' : n > 10 ? 'Tallene fra 11 til 19 er det lille tal med endelsen -naest.' : `Tæl op til tallet: ${NUMBERS.slice(0, 10).map(([m, w]) => (m === n ? '?' : w)).join(', ')}.`,
   })),
   ...brojevi.map(sentence('reci', 'brojevi', 'br')),
   ...rod.map(sentence('reci', 'rod', 'ro')),

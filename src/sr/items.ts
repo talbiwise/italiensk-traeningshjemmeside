@@ -1,10 +1,12 @@
 import { GRAMMAR_ITEMS, type SrArea, type SrItem } from './data'
+import { glossary } from './lexicon'
 import { SR_CHAPTERS } from './stories'
 import { SR_TALKS } from './talks'
 
 /** Ét hul fra hvert svar i samtalerne, når samtalen er spillet. */
 const talks: SrItem[] = SR_TALKS.flatMap((d) => d.turns.map((t, i): SrItem => ({
   id: `sr:dl:${d.id}:${i}`, area: 'razgovori', sub: d.id, level: 'A0', da: `«${t.them}» ${t.cue}`, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain,
+  tip: `Det, der mangler, betyder «${glossary(t.answers[0]).map(([, da]) => da.replace(/ \(.*\)/, '')).join(' ')}».`,
 })))
 
 /** Nøgleordene fra et læst kapitel i nye sætninger. */

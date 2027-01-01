@@ -59,7 +59,17 @@ export function useRound<T extends HasId, R extends { correct: boolean; errorTyp
   function submit(e: FormEvent) {
     e.preventDefault()
     if (!item || result || !input.trim()) return
-    const r = check(item, input)
+    answer(item, input, check(item, input))
+  }
+
+  /** «Jeg ved det ikke»: viser svaret. Øvelsen tæller som ikke kunnet og kommer igen. */
+  function reveal() {
+    if (!item || result) return
+    setInput('')
+    answer(item, '', check(item, ''))
+  }
+
+  function answer(item: T, input: string, r: R) {
     setResult(r)
     setScore((s) => ({ answered: s.answered + 1, correct: s.correct + (r.correct ? 1 : 0) }))
     if (record) {
@@ -100,5 +110,5 @@ export function useRound<T extends HasId, R extends { correct: boolean; errorTyp
     })
   }
 
-  return { queue, pos, item, done, input, setInput, result, score, hint, setHint, inputRef, nextRef, checkRef, screenRef, submit, next, addChar }
+  return { queue, pos, item, done, input, setInput, result, score, hint, setHint, inputRef, nextRef, checkRef, screenRef, submit, reveal, next, addChar }
 }

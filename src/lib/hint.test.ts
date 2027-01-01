@@ -41,6 +41,7 @@ describe('hjælp før svaret', () => {
   })
   it('første bogstaver', () => {
     expect(firstLetters('Ho mal di gola.')).toBe('H… m… d… g…')
+    expect(firstLetters('Dobro. A Vi?')).toBe('D… A V…')
   })
 })
 
