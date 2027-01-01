@@ -1,3 +1,4 @@
+import { firstLetters } from './letters'
 import { FORM_ITEMS, PERSONS, REFLEXIVE, AUX_FORMS, type Item, type Tense } from './items'
 import { prepTheme } from '../data/prepThemes'
 import type { Phrase } from '../data/prepositionGuide'
@@ -21,11 +22,6 @@ export interface Hint {
 }
 
 const words = (s: string) => s.toLowerCase().match(/\p{L}+/gu) ?? []
-
-/** «mal di gola» → «m… d… g…» */
-export function firstLetters(text: string): string {
-  return text.replace(/\p{L}+/gu, (w) => (w.length > 1 ? `${w[0]}…` : '…')).replace(/[.,!?;:]/g, '').trim()
-}
 
 const SMALL = new Set(['alle', 'alla', 'allo', 'agli', 'dalle', 'dalla', 'dallo', 'dagli', 'delle', 'della', 'dello', 'degli', 'nelle', 'nella', 'nello', 'negli', 'sulle', 'sulla', 'sullo', 'sugli', 'sono'])
 

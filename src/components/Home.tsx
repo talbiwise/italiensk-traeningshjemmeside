@@ -1,19 +1,24 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { AREAS, ITEMS, type Area, type Tense } from '../lib/items'
-import { stats, type Progress, type ProgressMap, type Stats } from '../lib/srs'
-import { StatusTubes, Tube } from './Tubes'
+import { counts, stats, type Progress, type ProgressMap } from '../lib/srs'
+import { lowerLevels, type CefrLevel } from '../lib/levels'
+import { itemLevel, TALK_LEVEL, TENSE_LEVEL } from '../data/itemLevels'
+import { AreaRow, LangPill, Legend, LevelCard, LevelTabs } from './HomeParts'
+import { StatusTubes } from './Tubes'
 import { goalLeft, goalText } from '../lib/goal'
-import { HERO_PHOTOS } from '../data/heroPhotos'
+import { HERO_PHOTOS, heroPhotoSrc } from '../data/heroPhotos'
 import { HeroGallery } from './HeroGallery'
 import { AREA_PHOTO, PHOTO_CREDITS, TALK_PHOTO } from '../data/photos'
 import { daysLeft, greeting, tripRow, tripText, TRIP_KEY } from '../lib/trip'
 import { MIXED_NOTE } from './Practice'
 import { DIALOGUES } from '../data/dialogues'
-import { chaptersAt, LEVELS, STORIES, type Level } from '../data/stories'
+import { STORIES } from '../data/stories'
 
 export interface Selection {
   area?: Area
   sub?: string
+  /** Kun øvelser på netop dette niveau. */
+  level?: CefrLevel
   label: string
   /** Højst så mange øvelser (en runde er ellers 20). */
   size?: number
@@ -21,35 +26,6 @@ export interface Selection {
 
 /** Det senest åbne område huskes, til appen lukkes. */
 const OPEN_KEY = 'italiano.openArea'
-
-/** Et område på forsiden: en række, der foldes ud. */
-function AreaRow({ id, label, sub, s, open, onToggle, children }: {
-  id: Area
-  label: string
-  sub: string
-  s: Stats
-  open: boolean
-  onToggle: () => void
-  children: ReactNode
-}) {
-  return (
-    <section className="area">
-      <button className="area-row" aria-expanded={open} aria-controls={`area-${id}`} onClick={onToggle}>
-        <img className="area-photo" src={AREA_PHOTO[id]} alt="" width="72" height="72" />
-        <span className="area-text">
-        <span className="area-title">
-          <span>{label}</span>
-          {s.due > 0 && <span className="due" aria-label={`${s.due} venter`}>{s.due}</span>}
-          <svg className="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </span>
-        <span className="muted">{sub}</span>
-        <StatusTubes s={s} />
-        </span>
-      </button>
-      {open && <div className="area-body" id={`area-${id}`}>{children}</div>}
-    </section>
-  )
-}
 
 const AREA_SUB: Record<Area, string> = {
   verbi: 'Tiderne i hele sætninger',
@@ -60,9 +36,10 @@ const AREA_SUB: Record<Area, string> = {
   letture: 'Noveller og Storie di Palermo',
 }
 
-const counts = (s: Stats) => `${s.mastered} lært · ${s.learning} i gang · ${s.fresh} nye`
-
 interface Props {
+  level: CefrLevel
+  onSettings: () => void
+  onLevel: (l: CefrLevel) => void
   progress: ProgressMap
   introduced: Tense[]
   onStart: (s: Selection) => void
@@ -75,7 +52,8 @@ interface Props {
   onTrip: (p: Progress) => void
 }
 
-function TalkBody({ progress, now, doneTalks, onTalk, onStart, onHelp }: {
+function TalkBody({ level, progress, now, doneTalks, onTalk, onStart, onHelp }: {
+  level: CefrLevel
   progress: ProgressMap
   now: number
   doneTalks: string[]
@@ -84,6 +62,7 @@ function TalkBody({ progress, now, doneTalks, onTalk, onStart, onHelp }: {
   onHelp: (area: Area) => void
 }) {
   const all = ITEMS.filter((i) => i.area === 'dialoghi')
+  const talks = DIALOGUES.filter((d) => TALK_LEVEL[d.id] === level)
   const items = all.filter((i) => doneTalks.includes(i.sub))
   const s = stats(items, progress, now)
   return (
@@ -97,7 +76,8 @@ function TalkBody({ progress, now, doneTalks, onTalk, onStart, onHelp }: {
       <p className="muted small">Hverdagen i Palermo. Skriv selv dine svar i samtalen, og øv dem så bagefter.</p>
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
       <div className="subs">
-        {DIALOGUES.map((d) => {
+        {talks.length === 0 && <p className="muted">Der er ingen samtaler på {level} endnu. Vælg et andet niveau ovenfor for at se resten.</p>}
+        {talks.map((d) => {
           const done = doneTalks.includes(d.id)
           const ds = stats(all.filter((i) => i.sub === d.id), progress, now)
           return (
@@ -116,9 +96,8 @@ function TalkBody({ progress, now, doneTalks, onTalk, onStart, onHelp }: {
   )
 }
 
-const LEVEL_KEY = 'italiano.readingLevel'
-
-function ReadingBody({ progress, now, readChapters, onRead, onStart, onHelp }: {
+function ReadingBody({ level, progress, now, readChapters, onRead, onStart, onHelp }: {
+  level: CefrLevel
   progress: ProgressMap
   now: number
   readChapters: string[]
@@ -126,11 +105,7 @@ function ReadingBody({ progress, now, readChapters, onRead, onStart, onHelp }: {
   onStart: (s: Selection) => void
   onHelp: (area: Area) => void
 }) {
-  const [level, setLevel] = useState<Level>(() => (localStorage.getItem(LEVEL_KEY) as Level) || 'A2')
-  const choose = (l: Level) => {
-    setLevel(l)
-    localStorage.setItem(LEVEL_KEY, l)
-  }
+  const stories = STORIES.map((st) => ({ st, chapters: st.chapters.filter((c) => (c.level ?? st.level) === level) })).filter((x) => x.chapters.length > 0)
   const items = ITEMS.filter((i) => i.area === 'letture' && readChapters.includes(i.sub))
   const s = stats(items, progress, now)
   return (
@@ -142,21 +117,14 @@ function ReadingBody({ progress, now, readChapters, onRead, onStart, onHelp }: {
         <button className="link" onClick={() => onHelp('letture')}>Hjælp</button>
       </div>
       <p className="muted small">Noveller med de samme personer. Læs et kapitel, og øv så nøgleordene.</p>
-      <div className="level-switch" role="tablist">
-        {LEVELS.map((l) => (
-          <button key={l.id} role="tab" aria-selected={level === l.id} className={level === l.id ? 'tab active' : 'tab'} onClick={() => choose(l.id)}>
-            {l.label}
-          </button>
-        ))}
-      </div>
-      <p className="muted small">{LEVELS.find((l) => l.id === level)?.note}</p>
+      {stories.length === 0 && <p className="muted">Der er ingen historier på {level} endnu. {level === 'A1' ? 'De begynder på A2.' : 'Vælg et andet niveau ovenfor for at se resten.'}</p>}
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
-      {STORIES.filter((st) => chaptersAt(st, level).length > 0).map((st) => (
+      {stories.map(({ st, chapters }) => (
         <div key={st.id}>
           <h3 lang="it">{st.title}</h3>
           <p className="muted small">{st.intro}</p>
           <div className="chapter-list">
-            {chaptersAt(st, level).map((c) => {
+            {chapters.map((c) => {
               const isRead = readChapters.includes(c.id)
               const cs = stats(ITEMS.filter((it) => it.area === 'letture' && it.sub === c.id), progress, now)
               return (
@@ -197,12 +165,16 @@ function Trip({ progress, now, onTrip }: { progress: ProgressMap; now: number; o
   )
 }
 
-export function Home({ progress, introduced, onStart, onTense, onHelp, readChapters, onRead, doneTalks, onTalk, onTrip }: Props) {
+export function Home({ level, onSettings, onLevel, progress, introduced, onStart, onTense, onHelp, readChapters, onRead, doneTalks, onTalk, onTrip }: Props) {
   const [now] = useState(() => Date.now())
   const [open, setOpen] = useState<Area | null>(() => sessionStorage.getItem(OPEN_KEY) as Area | null)
   const all = stats(ITEMS, progress, now)
   const goal = goalLeft(progress, all.due, now)
-  const nextTalk = DIALOGUES.find((d) => !doneTalks.includes(d.id))
+  // Områderne viser ét niveau ad gangen. Det er det valgte, men man kan kigge tilbage på de lavere.
+  const [shown, setShown] = useState(level)
+  const visible = [...lowerLevels('it', level), level]
+  const nextTalk = [...visible].reverse().flatMap((l) => DIALOGUES.filter((d) => TALK_LEVEL[d.id] === l)).find((d) => !doneTalks.includes(d.id))
+  const levelStats = stats(ITEMS.filter((i) => itemLevel(i) === level), progress, now)
 
   function toggle(id: Area) {
     const next = open === id ? null : id
@@ -213,8 +185,9 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
 
   return (
     <div className="home">
-      <HeroGallery />
+      <HeroGallery photos={HERO_PHOTOS} src={heroPhotoSrc} label="Billeder fra Palermo" more="Læs mere på italiensk" lang="it" />
       <section className="hero">
+        <LangPill lang="it" level={level} onClick={onSettings} />
         <Trip progress={progress} now={now} onTrip={onTrip} />
         <h1>{greeting(new Date(now).getHours())}, Tonny!</h1>
         <p className="muted">
@@ -240,25 +213,31 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
         </section>
       )}
 
+      <LevelCard lang="it" level={level} s={levelStats} onNext={onLevel} />
+
+      <LevelTabs levels={visible} value={shown} onChange={setShown} />
       <div className="areas">
         {AREAS.map((area) => {
           const isVerbs = area.id === 'verbi'
-          const areaItems = ITEMS.filter((i) => i.area === area.id && (!isVerbs || introduced.includes(i.sub as Tense)))
+          // Verberne øves blandet på tværs af de tider, man har lært. De andre områder viser det valgte niveau.
+          const areaItems = ITEMS.filter((i) => i.area === area.id && (isVerbs ? introduced.includes(i.sub as Tense) : itemLevel(i) === shown))
+          const here = (sub: string) => ITEMS.filter((i) => i.area === area.id && i.sub === sub && itemLevel(i) === shown)
+          const subs = Object.entries(area.subs).filter(([sub]) => (isVerbs ? TENSE_LEVEL[sub as Tense] === shown : here(sub).length > 0))
           const s = stats(areaItems, progress, now)
           const disabled = isVerbs && introduced.length === 0
           return (
-            <AreaRow key={area.id} id={area.id} label={area.label} sub={AREA_SUB[area.id]} s={s} open={open === area.id} onToggle={() => toggle(area.id)}>
+            <AreaRow key={area.id} id={area.id} photo={AREA_PHOTO[area.id]} label={area.label} sub={AREA_SUB[area.id]} s={s} open={open === area.id} onToggle={() => toggle(area.id)}>
               {area.id === 'dialoghi' ? (
-                <TalkBody progress={progress} now={now} doneTalks={doneTalks} onTalk={onTalk} onStart={onStart} onHelp={onHelp} />
+                <TalkBody level={shown} progress={progress} now={now} doneTalks={doneTalks} onTalk={onTalk} onStart={onStart} onHelp={onHelp} />
               ) : area.id === 'letture' ? (
-                <ReadingBody progress={progress} now={now} readChapters={readChapters} onRead={onRead} onStart={onStart} onHelp={onHelp} />
+                <ReadingBody level={shown} progress={progress} now={now} readChapters={readChapters} onRead={onRead} onStart={onStart} onHelp={onHelp} />
               ) : (
                 <>
                   <div className="area-actions">
                     <button
                       className="primary small"
                       disabled={disabled}
-                      onClick={() => onStart({ area: area.id, label: isVerbs ? 'Verber (blandet)' : area.label })}
+                      onClick={() => onStart({ area: area.id, level: isVerbs ? undefined : shown, label: isVerbs ? 'Verber (blandet)' : area.label })}
                     >
                       {isVerbs ? 'Øv blandet' : 'Øv alle'}{s.due > 0 ? ` (${s.due})` : ''}
                     </button>
@@ -273,15 +252,15 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
                   )}
                   {areaItems.length > 0 && <p className="muted small">{counts(s)}</p>}
                   <div className="subs">
-                    {Object.entries(area.subs).map(([sub, label]) => {
+                    {subs.map(([sub, label]) => {
                       const started = !isVerbs || introduced.includes(sub as Tense)
-                      const ss = stats(ITEMS.filter((i) => i.area === area.id && i.sub === sub), progress, now)
+                      const ss = stats(here(sub), progress, now)
                       return (
                         <button
                           key={sub}
                           className="sub"
                           onClick={() =>
-                            isVerbs ? onTense(sub as Tense) : onStart({ area: area.id, sub, label: `${area.label}: ${label}` })
+                            isVerbs ? onTense(sub as Tense) : onStart({ area: area.id, sub, level: shown, label: `${area.label}: ${label}` })
                           }
                         >
                           <span className="sub-label">
@@ -299,9 +278,7 @@ export function Home({ progress, introduced, onStart, onTense, onHelp, readChapt
           )
         })}
       </div>
-      <p className="muted small legend">
-        <Tube tone="done" /> lært (kan huskes i 14+ dage) <Tube tone="now" /> i gang <Tube tone="new" /> ny
-      </p>
+      <Legend />
       <details className="credits muted small">
         <summary>Om billederne</summary>
         <p>Rigtige fotos fra Palermo, brugt efter licensen <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>:</p>

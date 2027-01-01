@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FORM_ITEMS, ITEMS, ITEM_BY_ID, type Item } from './items'
-import { firstLetters, hintFor } from './hint'
+import { hintFor } from './hint'
+import { firstLetters } from './letters'
 import { prepBase, normalize } from './check'
 import { hasDoublePrep } from './prepFeedback'
 

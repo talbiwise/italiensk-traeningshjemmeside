@@ -11,7 +11,7 @@ export interface HeroPhoto {
   url: string
   /** Italiensk side om motivet, som åbnes ved et tryk. */
   page: string
-  license?: 'CC BY-SA 2.0' | 'CC BY-SA 4.0'
+  license?: 'CC BY-SA 2.0' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   /** Andre ændringer end beskæring. */
   changed?: string
 }

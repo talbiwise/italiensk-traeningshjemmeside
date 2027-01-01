@@ -9,23 +9,27 @@ export const DAILY_GOAL = 40
  */
 export const GOAL_KEY = 'goal:repetition'
 
+/** Hvert sprog har sit eget mål og sin egen tæller. */
+export interface Goal { key: string; size: number }
+export const IT_GOAL: Goal = { key: GOAL_KEY, size: DAILY_GOAL }
+
 const day = (ms: number) => new Date(ms).toDateString()
 
-export function repeatedToday(progress: ProgressMap, now: number): number {
-  const row = progress[GOAL_KEY]
+export function repeatedToday(progress: ProgressMap, now: number, g: Goal = IT_GOAL): number {
+  const row = progress[g.key]
   return row && day(row.due) === day(now) ? row.correct : 0
 }
 
 /** Rækken, når et svar er en repetition. Et nyt forsøg i samme runde (kasse 0) tæller ikke igen. */
-export function countRepetition(progress: ProgressMap, itemId: string, now: number): Progress | undefined {
+export function countRepetition(progress: ProgressMap, itemId: string, now: number, g: Goal = IT_GOAL): Progress | undefined {
   const prev = progress[itemId]
   if (!prev || prev.box === 0 || !isDue(prev, now)) return undefined
-  return { itemId: GOAL_KEY, box: MAX_BOX, due: now, correct: repeatedToday(progress, now) + 1, wrong: 0 }
+  return { itemId: g.key, box: MAX_BOX, due: now, correct: repeatedToday(progress, now, g) + 1, wrong: 0 }
 }
 
 /** Hvad der mangler til dagens mål, og hvad der venter til senere. */
-export function goalLeft(progress: ProgressMap, due: number, now: number): { today: number; later: number } {
-  const today = Math.min(due, Math.max(0, DAILY_GOAL - repeatedToday(progress, now)))
+export function goalLeft(progress: ProgressMap, due: number, now: number, g: Goal = IT_GOAL): { today: number; later: number } {
+  const today = Math.min(due, Math.max(0, g.size - repeatedToday(progress, now, g)))
   return { today, later: due - today }
 }
 

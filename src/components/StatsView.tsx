@@ -1,14 +1,13 @@
-import { ITEM_BY_ID, type Item } from '../lib/items'
 import { ERROR_LABELS, type ErrorType } from '../lib/check'
 import type { ProgressMap } from '../lib/srs'
 
-function describe(item: Item) {
-  if (item.kind === 'verb') return `${item.verb} · ${item.tenseLabel} · ${item.person}`
-  return item.task
-}
-
-export function StatsView({ progress, onBack }: { progress: ProgressMap; onBack: () => void }) {
-  const list = Object.values(progress).filter((p) => ITEM_BY_ID.has(p.itemId))
+/** `find` giver opgaven og svaret for en øvelse, eller undefined hvis rækken ikke hører til sproget. */
+export function StatsView({ progress, find, onBack }: {
+  progress: ProgressMap
+  find: (id: string) => { task: string; answer: string } | undefined
+  onBack: () => void
+}) {
+  const list = Object.values(progress).filter((p) => find(p.itemId))
   const hardest = list
     .filter((p) => p.wrong > 0)
     .sort((a, b) => b.wrong / (b.correct + b.wrong) - a.wrong / (a.correct + a.wrong) || b.wrong - a.wrong)
@@ -52,11 +51,11 @@ export function StatsView({ progress, onBack }: { progress: ProgressMap; onBack:
           </thead>
           <tbody>
             {hardest.map((p) => {
-              const item = ITEM_BY_ID.get(p.itemId)!
+              const item = find(p.itemId)!
               return (
                 <tr key={p.itemId}>
-                  <td>{describe(item)}</td>
-                  <td><strong>{item.display}</strong></td>
+                  <td>{item.task}</td>
+                  <td><strong>{item.answer}</strong></td>
                   <td>{p.correct}/{p.wrong}</td>
                 </tr>
               )

@@ -6,6 +6,7 @@
 import { PALERMO } from './palermo'
 import { PALERMO_B1 } from './palermoB1'
 
+/** Niveauer med historier. */
 export type Level = 'A2' | 'B1'
 
 export interface KeyWord {
@@ -67,11 +68,6 @@ export interface Story {
   /** Serien vises uanset valgt niveau, og hvert kapitel har sit eget niveau. */
   adaptive?: boolean
 }
-
-export const LEVELS: { id: Level; label: string; note: string }[] = [
-  { id: 'A2', label: 'A2', note: 'Korte sætninger, mest presente og passato prossimo. Ca. 300 ord per kapitel.' },
-  { id: 'B1', label: 'B1', note: 'Længere sætninger, fortælling i passato prossimo og imperfetto. Ca. 500 ord per kapitel.' },
-]
 
 export const STORIES: Story[] = [
   PALERMO,

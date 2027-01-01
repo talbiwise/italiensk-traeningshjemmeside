@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { HERO_PHOTOS, heroPhotoSrc } from '../data/heroPhotos'
+import type { HeroPhoto } from '../data/heroPhotos'
+import type { Lang } from '../lib/levels'
 import { shuffled, slideAt, swipeStep } from '../lib/gallery'
 import { FlagRibbon } from './Flag'
 
@@ -8,11 +9,19 @@ const NEXT_MS = 8000
 const AFTER_SWIPE_MS = 20000
 
 /**
- * Billederne øverst på forsiden: skifter selv, kan bladres med fingeren eller pilene, og et tryk åbner en italiensk side om motivet.
+ * Billederne øverst på forsiden: skifter selv, kan bladres med fingeren eller pilene, og et tryk åbner en side om motivet.
  * Kun billedet, der vises, og naboerne hentes, så forsiden ikke bliver tung på mobilen.
  */
-export function HeroGallery() {
-  const [order] = useState(() => shuffled(HERO_PHOTOS.length))
+export function HeroGallery({ photos, src, label, more, lang }: {
+  photos: HeroPhoto[]
+  src: (key: string) => string
+  /** Fx «Billeder fra Palermo». */
+  label: string
+  /** Fx «Læs mere på italiensk». */
+  more: string
+  lang: Lang
+}) {
+  const [order] = useState(() => shuffled(photos.length))
   const [n, setN] = useState(0)
   const [drag, setDrag] = useState<number | null>(null)
   const [touched, setTouched] = useState(false)
@@ -58,13 +67,13 @@ export function HeroGallery() {
     }
   }
 
-  const current = HERO_PHOTOS[slideAt(order, n)]
+  const current = photos[slideAt(order, n)]
   return (
-    <div className="cover gallery" role="group" aria-roledescription="billedkarrusel" aria-label="Billeder fra Palermo">
+    <div className="cover gallery" role="group" aria-roledescription="billedkarrusel" aria-label={label}>
       <div className="gallery-view" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <div className={dragging ? 'gallery-track dragging' : 'gallery-track'} style={{ transform: `translateX(calc(${-n * 100}% + ${drag ?? 0}px))` }}>
           {[n - 1, n, n + 1].map((i) => {
-            const p = HERO_PHOTOS[slideAt(order, i)]
+            const p = photos[slideAt(order, i)]
             return (
               <a
                 key={i}
@@ -76,13 +85,13 @@ export function HeroGallery() {
                 draggable={false}
                 aria-hidden={i !== n}
                 tabIndex={i === n ? 0 : -1}
-                aria-label={`${p.caption}. Læs mere på italiensk`}
+                aria-label={`${p.caption}. ${more}`}
                 onClick={(e) => {
                   if (moved.current) e.preventDefault()
                   moved.current = false
                 }}
               >
-                <img src={heroPhotoSrc(p.key)} alt={p.caption} width="960" height="738" draggable={false} />
+                <img src={src(p.key)} alt={p.caption} width="960" height="738" draggable={false} />
               </a>
             )
           })}
@@ -96,7 +105,7 @@ export function HeroGallery() {
         <button className="gallery-arrow" aria-label="Forrige billede" onClick={() => step(-1)}>‹</button>
         <button className="gallery-arrow" aria-label="Næste billede" onClick={() => step(1)}>›</button>
       </div>
-      <FlagRibbon />
+      <FlagRibbon lang={lang} />
     </div>
   )
 }
