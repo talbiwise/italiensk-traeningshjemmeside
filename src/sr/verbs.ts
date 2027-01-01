@@ -13,6 +13,10 @@ imati:have:imam:imao:imala|nemati:ikke have:nemam:nemao:nemala|znati:vide, kende
 |nositi:bære, gå med:nosim:nosio:nosila|dolaziti:komme:dolazim:dolazio:dolazila|plaćati:betale:plaćam:plaćao:plaćala|tražiti:lede efter, bede om:tražim:tražio:tražila|trčati:løbe:trčim:trčao:trčala|sedeti:sidde:sedim:sedeo:sedela|stajati:stå:stojim:stajao:stajala
 |ići:gå, tage:idem:išao:išla|piti:drikke:pijem:pio:pila|jesti:spise:jedem:jeo:jela|pisati:skrive:pišem:pisao:pisala|razumeti:forstå:razumem:razumeo:razumela:razumeju|moći:kunne:mogu:mogao:mogla|hteti:ville:hoću:hteo:htela|smeti:måtte:smem:smeo:smela:smeju|umeti:kunne (have lært):umem:umeo:umela:umeju
 |živeti:leve, bo:živim:živeo:živela|zvati:kalde, ringe til:zovem:zvao:zvala|davati:give:dajem:davao:davala|ostajati:blive:ostajem:ostajao:ostajala|ustajati:stå op:ustajem:ustajao:ustajala|prati:vaske:perem:prao:prala|početi:begynde:počnem:počeo:počela|doći:komme:dođem:došao:došla|kazati:sige:kažem:kazao:kazala
+|doručkovati:spise morgenmad:doručkujem:doručkovao:doručkovala|ručati:spise frokost:ručam:ručao:ručala|večerati:spise aftensmad:večeram:večerao:večerala|vežbati:øve sig, træne:vežbam:vežbao:vežbala|mešati:røre, blande:mešam:mešao:mešala|padati:falde:padam:padao:padala|trajati:vare:trajem:trajao:trajala|donositi:komme med:donosim:donosio:donosila
+|kasniti:komme for sent:kasnim:kasnio:kasnila|čistiti:gøre rent:čistim:čistio:čistila|praviti:lave:pravim:pravio:pravila|pušiti:ryge:pušim:pušio:pušila|vraćati:vende tilbage:vraćam:vraćao:vraćala|odmarati:hvile:odmaram:odmarao:odmarala|osećati:føle:osećam:osećao:osećala|dešavati:ske:dešavam:dešavao:dešavala
+|tuširati:gå i bad:tuširam:tuširao:tuširala|oblačiti:tage på:oblačim:oblačio:oblačila|nalaziti:mødes, finde:nalazim:nalazio:nalazila|bojati:være bange:bojim:bojao:bojala|smejati:le:smejem:smejao:smejala|počinjati:begynde:počinjem:počinjao:počinjala|prezivati:hedde til efternavn:prezivam:prezivao:prezivala
+|preporučivati:anbefale:preporučujem:preporučivao:preporučivala|seći:skære:sečem:sekao:sekla:seku|mirisati:dufte:mirišem:mirisao:mirisala|poznavati:kende:poznajem:poznavao:poznavala|prodavati:sælge:prodajem:prodavao:prodavala|stavljati:lægge, sætte:stavljam:stavljao:stavljala|čuti:høre:čujem:čuo:čula
 `
 
 /** Former, der ikke følger mønsteret: ti, on, mi, vi, oni efter jeg-formen. */
@@ -33,6 +37,7 @@ export const SR_VERBS = new Map<string, SrVerb>(SOURCE.split('|').map((e): [stri
   const [inf, da, first, m, f, they] = e.trim().split(':')
   return [inf, { inf, da, present: present(inf, first, they), m, f }]
 }))
+SR_VERBS.set('ne hteti', { inf: 'ne hteti', da: 'ikke ville', present: IRREGULAR['ne hteti'].split(' '), m: 'nije hteo', f: 'nije htela' })
 SR_VERBS.set('biti', { inf: 'biti', da: 'være', present: IRREGULAR.biti.split(' '), m: 'bio', f: 'bila' })
 
 const FUTURE = ['ću', 'ćeš', 'će', 'ćemo', 'ćete', 'će']

@@ -1,5 +1,6 @@
 import type { SrChapter } from './dsl'
 import { STORIES_A0 } from './stories/a0'
+import { STORIES_A1 } from './stories/a1'
 import type { CefrLevel } from '../lib/levels'
 
 // «Ida u Beogradu»: fire små kapitler på serbisk A0, skrevet af Claude. Kun nutid, korte sætninger og de samme to personer.
@@ -10,6 +11,7 @@ const wiki = (title: string, page: string) => ({ title, url: `https://it.wikiped
 
 export const SR_SERIES: Partial<Record<CefrLevel, { title: string; intro: string }>> = {
   A0: { title: 'Ida u Beogradu', intro: 'Ida er fra Danmark og er i Beograd for første gang. Der møder hun Marko.' },
+  A1: { title: 'Ida i novi stan', intro: 'Ida kommer tilbage til Beograd for at lære serbisk. Hun lejer en lejlighed hos gospođa Nada og får nye naboer.' },
 }
 
 const FIRST: Omit<SrChapter, 'level'>[] = [
@@ -192,7 +194,7 @@ const FIRST: Omit<SrChapter, 'level'>[] = [
   },
 ]
 
-export const SR_CHAPTERS: SrChapter[] = [...FIRST.map((c): SrChapter => ({ ...c, level: 'A0' })), ...STORIES_A0]
+export const SR_CHAPTERS: SrChapter[] = [...FIRST.map((c): SrChapter => ({ ...c, level: 'A0' })), ...STORIES_A0, ...STORIES_A1]
 
 export const SR_CHAPTER_BY_ID = new Map(SR_CHAPTERS.map((c) => [c.id, { ...c, index: SR_CHAPTERS.filter((x) => x.level === c.level).indexOf(c), glosses: Object.fromEntries(Object.entries(c.words).map(([f, w]) => [f, typeof w === 'string' ? w : w[0]])) }]))
 
