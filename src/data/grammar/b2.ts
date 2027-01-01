@@ -53,9 +53,9 @@ Jeg håbede, de havde tid. (avere)|Speravo che ___ tempo.|avessero|De-formen af 
 Jeg ville ønske, du var her. (essere)|Vorrei che tu ___ qui.|fossi|Efter vorrei che bruges denne tid, også om nu: fossi.
 Han taler, som om han vidste alt. (sapere)|Parla come se ___ tutto.|sapesse|Come se kræver altid congiuntivo i fortiden: sapesse.
 Det var vigtigt, at vi talte sammen. (parlare)|Era importante che ___.|parlassimo / ci parlassimo|Vi-formen: parla- + ssimo = parlassimo.
-Jeg vidste ikke, at du drak kaffe uden sukker. Jeg troede, du drak den sød. (bere)|Pensavo che tu lo ___ dolce.|bevessi|Bere bygger på beve-: bevessi.
+Jeg troede, du drak kaffen sød. (bere)|Pensavo che tu ___ il caffè dolce.|bevessi|Bere bygger på beve-: bevessi.
 Lægen ville have, at jeg holdt op med at ryge. (smettere)|Il medico voleva che io ___ di fumare.|smettessi|Jeg-formen: smette- + ssi = smettessi.
-De troede, at vi lavede sjov. (fare)|Pensavano che noi ___ sul serio? No, per scherzo!|facessimo|Fare bygger på face-: facessimo. Fare sul serio er at mene det alvorligt.
+De troede, at vi spiste morgenmad på hotellet. (fare)|Pensavano che ___ colazione in albergo.|facessimo|Fare bygger på face-, og vi = facessimo.
 Gid det var sandt! (essere)|Magari ___ vero!|fosse|Magari + congiuntivo i fortiden er et ønske: fosse.
 Hun håbede, at I sagde ja. (dire)|Sperava che voi ___ di sì.|diceste|Dire bygger på dice-: I = diceste.
 Det var umuligt, at de kunne se os. (potere)|Era impossibile che ___ vederci.|potessero|De-formen: pote- + ssero = potessero.`,
