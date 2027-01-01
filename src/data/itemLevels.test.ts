@@ -32,7 +32,7 @@ describe('niveauer', () => {
     expect(currentLang({})).toBeUndefined()
     const sr = langRow('sr')
     expect(currentLang({ ...old, [sr.itemId]: sr })).toBe('sr')
-    expect(currentLevel(old, 'sr')).toBe('A0')
+    expect(currentLevel(old, 'sr')).toBeUndefined()
     const b1 = levelRow('it', 'B1')
     expect(currentLevel({ [b1.itemId]: b1 }, 'it')).toBe('B1')
     expect(nextLevel('it', 'A2')).toBe('B1')
