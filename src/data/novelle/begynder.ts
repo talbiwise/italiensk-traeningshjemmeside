@@ -120,8 +120,8 @@ Sabato mattina Clara esce di casa con una cartina in mano. Sulle scale c’è un
 > «Hvor skal du hen?» spørger Nino. «Jeg leder efter Quattro Canti», siger Clara og ser på kortet. Nino ler. «Kortet behøver du ikke! Jeg kender alle gaderne. Jeg er byens mindste guide!»
 La mamma di Nino è alla finestra. «Nino, un’ora, non di più!» «Va bene, mamma!» Nino cammina veloce. In ogni strada e a ogni angolo saluta qualcuno: il signore del bar, la signora con il cane, il ragazzo della frutta.
 > Ninos mor står ved vinduet. «Nino, en time, ikke mere!» «Okay, mor!» Nino går hurtigt. I hver gade og på hvert hjørne hilser han på nogen: manden fra baren, damen med hunden, fyren med frugten.
-Dopo dieci minuti arrivano in una piccola piazza con quattro palazzi uguali. «Ecco i Quattro Canti», dice Nino. «Ogni angolo ha una fontana. In ogni fontana c’è una stagione. Adesso cerchi tu: dov’è l’inverno?»
-> Efter ti minutter kommer de til en lille plads med fire ens palæer. «Her er Quattro Canti», siger Nino. «Hvert hjørne har et springvand. I hvert springvand er der en årstid. Nu leder du: hvor er vinteren?»
+Dopo dieci minuti arrivano in una piccola piazza con quattro palazzi uguali. «Ecco i Quattro Canti», dice Nino. «Quattro angoli! Ogni angolo ha una fontana. In ogni fontana c’è una stagione. Adesso cerchi tu: dov’è l’inverno?»
+> Efter ti minutter kommer de til en lille plads med fire ens palæer. «Her er Quattro Canti», siger Nino. «Fire hjørner! Hvert hjørne har et springvand. I hvert springvand er der en årstid. Nu leder du: hvor er vinteren?»
 Clara guarda e cerca. Trova un vecchio con il fuoco. «È lui! Ha freddo!» «Brava!» dice Nino. «Adesso la guida ha fame. Il gelato costa due euro.»
 > Clara kigger og leder. Hun finder en gammel mand med ild. «Det er ham! Han fryser!» «Flot!» siger Nino. «Nu er guiden sulten. Isen koster to euro.»
 Clara ride e mette la cartina nella borsa. Con una guida così, non serve più.
