@@ -6,6 +6,7 @@
 // Brugerens svar er skrevet, så de passer uanset brugerens køn.
 
 import { TALKS } from './talks'
+import { withCommon } from './talks/types'
 
 export interface Turn {
   /** Hvem der taler, hvis det skifter undervejs. Ellers bruges samtalens `who`. */
@@ -558,13 +559,15 @@ const FIRST: Dialogue[] = [
   },
 ]
 
+/** Alle samtaler: de otte første og dem i src/data/talks. */
+export const DIALOGUES: Dialogue[] = [
+  ...FIRST.map((d) => ({ ...d, turns: d.turns.map((t) => ({ ...t, help: t.help && { ...t.help, words: withCommon(t.help.words, t.reply) } })) })),
+  ...TALKS,
+]
+
 export const DIALOGUE_BY_ID = new Map(DIALOGUES.map((d) => [d.id, d]))
 
 /** Markør-række, der viser, at samtalen er gennemført. */
-
-/** Alle samtaler: de otte første og dem i src/data/talks. */
-export const DIALOGUES: Dialogue[] = [...FIRST, ...TALKS]
-
 export const talkKey = (id: string) => `talk:${id}`
 
 export const TALK_RULES: string[] = [

@@ -140,7 +140,7 @@ Maleriet skulle være i Schweiz nu. (essere)|Il quadro ___ ora in Svizzera.|sare
 Det er bekræftet: tyven er anholdt. (arrestare, passiv)|È confermato: il ladro ___.|è stato arrestato|Nu er det en kendsgerning: almindelig passiv, è stato arrestato.
 To personer skulle være såret. (rimanere ferito)|Due persone ___ ferite.|sarebbero rimaste / sarebbero state|Rimanere tager essere, og persone er hunkøn flertal: sarebbero rimaste.
 Projektet skulle koste tre millioner. (costare)|Il progetto ___ tre milioni.|costerebbe|Ubekræftet om nu: costerebbe.
-Ifølge vidnerne skulle de have set en rød bil. (vedere)|Stando ai testimoni, ___ un’auto rossa.|avrebbero visto|De = avrebbero, og vedere har participiet visto.
+Ifølge vidnerne skulle de have set en rød bil. (vedere)|Stando ai testimoni, ___ un’auto rossa.|avrebbero visto|Avrebbero visto: de = avrebbero, og vedere har participiet visto.
 Efter alt at dømme er de blevet skilt. (faste ord)|A quanto ___, si sono separati.|pare / sembra|Det faste udtryk er a quanto pare, og det tager almindelig form.
 Det lader til, at virksomheden lukker. (chiudere)|Pare che l’azienda ___.|chiuda / chiuderà|Pare che tager congiuntivo: chiuda.`,
   },
@@ -248,7 +248,7 @@ Hun blev fornærmet på mig. (prendersela)|___ con me.|se l'è presa|Essere brug
 Jeg har ikke mod på at køre i Palermo. (sentirsela)|Non ___ di guidare a Palermo.|me la sento|Sentirsela di, og jeg = me la sento.
 Hvordan går det med dig? (passarsela)|Come ___?|te la passi|Passarsela er «have det», og du = te la passi.
 Han fører sig frem. (tirarsela)|___ troppo.|se la tira|Tirarsela, og han = se la tira.
-Vi klarede os godt. (cavarsela)|___ bene.|ce la siamo cavata|Vi = ce la siamo, og participiet følger la: cavata.
+Vi klarede os godt. (cavarsela)|___ bene.|ce la siamo cavata|Ce la siamo cavata: vi = ce la siamo, og participiet følger la: cavata.
 Nyd ferien! (til en ven, godersi)|___ le vacanze!|goditi|Her nævnes det, man nyder, så der er intet la: goditi le vacanze.
 De har givet mig skylden og er sure. (prendersela)|___ sempre con me.|se la prendono|De = se la prendono. Prendersela con qualcuno er at lade det gå ud over nogen.`,
   },

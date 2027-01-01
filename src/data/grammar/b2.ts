@@ -17,8 +17,8 @@ Mi dispiace che siate già partiti.|Jeg er ked af, at I allerede er taget af ste
     more: ['Sker de to ting samtidig, bruger du congiuntivo presente: credo che capisca.', 'Ved samme person bruger man di + avere eller essere: credo di aver capito.', 'Den bruges også efter è strano che, è possibile che, sono contento che.', 'Den bruges efter den højeste grad: è il film più bello che io abbia visto.'],
     ex: `Jeg tror, Anna er rejst. (partire)|Credo che Anna ___.|sia partita|Det er sket, og partire tager essere. Anna er hunkøn: sia partita.
 Jeg er glad for, at du har ringet. (chiamare)|Sono contento che tu ___.|abbia chiamato / mi abbia chiamato|En følelse over for noget, der er sket: abbia chiamato.
-Det er mærkeligt, at de ikke har svaret. (rispondere)|È strano che non ___.|abbiano risposto|De = abbiano, og rispondere har participiet risposto.
-Jeg håber, I har sovet godt. (dormire)|Spero che ___ bene.|abbiate dormito|I = abbiate, og dormire tager avere.
+Det er mærkeligt, at de ikke har svaret. (rispondere)|È strano che non ___.|abbiano risposto|Abbiano risposto: de = abbiano, og rispondere har participiet risposto.
+Jeg håber, I har sovet godt. (dormire)|Spero che ___ bene.|abbiate dormito|Abbiate dormito: I = abbiate, og dormire tager avere.
 Jeg tror ikke, at han har forstået spørgsmålet. (capire)|Non credo che ___ la domanda.|abbia capito|Tvivl om noget, der er sket: abbia capito.
 Det er muligt, at toget allerede er kørt. (partire)|È possibile che il treno ___.|sia già partito / sia partito già|Il treno er hankøn, og partire tager essere: sia già partito.
 Jeg tror, at jeg har glemt nøglerne. (samme person, dimenticare)|Credo ___ le chiavi.|di aver dimenticato / di avere dimenticato|Det er mig i begge led. Så er det di + grundform: di aver dimenticato.
@@ -74,9 +74,9 @@ loro|avessero finito|fossero tornati/e`,
 Era strano che non fosse venuta.|Det var mærkeligt, at hun ikke var kommet.`,
     more: ['Den bruges også i «hvis jeg havde vidst det»: se l’avessi saputo. Det øver du i et senere emne.', 'Magari avessi studiato di più! er en fortrydelse: gid jeg havde læst mere.', 'Come se + denne tid: som om noget var sket: era pallido come se avesse visto un fantasma.'],
     ex: `Jeg troede, at du var rejst. (partire)|Pensavo che tu ___.|fossi partito / fossi partita|Rejsen lå før tanken, og partire tager essere: fossi partito, eller partita til en kvinde.
-Vi troede, I havde spist. (mangiare)|Credevamo che ___.|aveste mangiato / aveste già mangiato|I = aveste, og mangiare tager avere.
+Vi troede, I havde spist. (mangiare)|Credevamo che ___.|aveste mangiato / aveste già mangiato|Aveste mangiato: I = aveste, og mangiare tager avere.
 Det var mærkeligt, at ingen havde set ham. (vedere)|Era strano che nessuno lo ___.|avesse visto|Nessuno er ental: avesse visto.
-Jeg håbede, at de havde fundet hotellet. (trovare)|Speravo che ___ l’albergo.|avessero trovato|De = avessero, og trovare tager avere.
+Jeg håbede, at de havde fundet hotellet. (trovare)|Speravo che ___ l’albergo.|avessero trovato|Avessero trovato: de = avessero, og trovare tager avere.
 Hun så ud, som om hun havde grædt. (piangere)|Sembrava che ___.|avesse pianto|Piangere har participiet pianto: avesse pianto.
 Jeg vidste ikke, om hun var hjemme. Jeg troede, hun var på arbejde. (samtidig, essere)|Credevo che ___ al lavoro.|fosse|Det skete samtidig, så her er den enkle form: fosse.
 Gid jeg havde vidst det! (sapere)|Magari l’___!|avessi saputo|Et ønske om noget, der er forbi: avessi saputo.
@@ -146,11 +146,11 @@ Se non avesse piovuto, saremmo andati al mare.|Hvis det ikke havde regnet, var v
     ex: `Hvis jeg havde vidst det, var jeg kommet. (sapere)|Se l’___, sarei venuto.|avessi saputo|Efter se om noget, der er forbi: avessi saputo.
 Hvis du havde ringet, havde jeg hentet dig. (venire a prendere)|Se avessi chiamato, ___ a prenderti.|sarei venuto / sarei venuta|Venire tager essere: sarei venuto.
 Hvis vi var taget af sted før, havde vi nået toget. (partire)|Se ___ prima, avremmo preso il treno.|fossimo partiti / fossimo partite|Partire tager essere, og vi = fossimo partiti.
-Hvis det ikke havde regnet, havde vi spist udenfor. (mangiare)|Se non avesse piovuto, ___ fuori.|avremmo mangiato|Hovedleddet: avremmo + participium.
+Hvis det ikke havde regnet, havde vi spist udenfor. (mangiare)|Se non avesse piovuto, ___ fuori.|avremmo mangiato|Avremmo mangiato: hovedleddet: avremmo + participium.
 Hvis hun havde læst medicin, ville hun være læge nu. (essere)|Se avesse studiato medicina, ora ___ medico.|sarebbe|Følgen gælder nu. Så er det den enkle form: sarebbe.
-Hvis I havde spurgt, havde de hjulpet jer. (chiedere)|Se ___, vi avrebbero aiutato.|aveste chiesto|I = aveste, og chiedere har participiet chiesto.
+Hvis I havde spurgt, havde de hjulpet jer. (chiedere)|Se ___, vi avrebbero aiutato.|aveste chiesto|Aveste chiesto: I = aveste, og chiedere har participiet chiesto.
 Hvad ville du have gjort i mit sted? (fare)|Che cosa ___ al posto mio?|avresti fatto|Hovedleddet kan stå alene: avresti fatto.
-Hvis de havde set skiltet, var de stoppet. (vedere)|Se ___ il cartello, si sarebbero fermati.|avessero visto|De = avessero, og vedere har participiet visto.
+Hvis de havde set skiltet, var de stoppet. (vedere)|Se ___ il cartello, si sarebbero fermati.|avessero visto|Avessero visto: de = avessero, og vedere har participiet visto.
 Hvis jeg var mere tålmodig, havde jeg ventet. (sådan er jeg altid, essere)|Se ___ più paziente, avrei aspettato.|fossi|Det er en egenskab, der stadig gælder: den enkle form fossi.
 Uden din hjælp havde jeg ikke klaret det. (farcela)|Senza il tuo aiuto non ce l’___.|avrei fatta|«Uden» erstatter hele hvis-leddet. Farcela giver participiet fatta: avrei fatta.`,
   },
@@ -172,8 +172,8 @@ Du kunne have sagt det til mig! (potere)|___ dirmelo!|avresti potuto / me lo avr
 Jeg ville gerne have set koncerten. (volere)|___ vedere il concerto.|avrei voluto|Et ønske, der ikke blev til noget: avrei voluto.
 Hun sagde, at hun ville komme. (venire)|Ha detto che ___.|sarebbe venuta|Fremtid set fra fortiden, og venire tager essere: sarebbe venuta.
 Vi ville gerne være blevet længere. (piacere)|Ci ___ restare di più.|sarebbe piaciuto|Piacere tager essere, og det, vi kunne lide, er verbet restare: sarebbe piaciuto.
-De lovede, at de ville skrive. (scrivere)|Hanno promesso che ___.|avrebbero scritto / ci avrebbero scritto|De = avrebbero, og scrivere har participiet scritto.
-Jeg ville have købt den røde taske. (comprare)|Io ___ la borsa rossa.|avrei comprato|Jeg = avrei, og comprare tager avere.
+De lovede, at de ville skrive. (scrivere)|Hanno promesso che ___.|avrebbero scritto / ci avrebbero scritto|Avrebbero scritto: de = avrebbero, og scrivere har participiet scritto.
+Jeg ville have købt den røde taske. (comprare)|Io ___ la borsa rossa.|avrei comprato|Avrei comprato: jeg = avrei, og comprare tager avere.
 I burde have ventet. (dovere)|___ aspettare.|avreste dovuto|Aspettare tager avere, og I = avreste dovuto.
 Jeg var sikker på, at du ville vinde. (vincere)|Ero sicuro che ___.|avresti vinto|Fremtid set fra fortiden: avresti vinto.
 Han ville aldrig have gjort det. (fare)|Non l’___ mai fatto.|avrebbe|Hjælpeverbet i condizionale: avrebbe. Mai står før participiet.`,
@@ -199,7 +199,7 @@ Jeg taler langsomt, for at du kan forstå. (capire)|Parlo piano perché tu ___.|
 Du må gerne tage bilen, forudsat at du er hjemme klokken ti.|Puoi prendere la macchina, ___ torni alle dieci.|purché / a condizione che / a patto che|«Forudsat at» er purché, og torni er congiuntivo.
 Vi tager til stranden, medmindre det regner. (piovere)|Andiamo al mare, a meno che non ___.|piova|A meno che non kræver congiuntivo: piova. Non betyder ikke «ikke» her.
 Lad os gå, før det bliver mørkt. (fare)|Andiamo via prima che ___ buio.|faccia / si faccia|Prima che kræver congiuntivo: faccia.
-Før jeg går, lukker jeg vinduerne. (samme person, uscire)|Prima ___, chiudo le finestre.|di uscire / di andare|Samme person i begge led: prima di + grundform.
+Før jeg går, lukker jeg vinduerne. (samme person, uscire)|Prima ___, chiudo le finestre.|di uscire / di andare|Di uscire: samme person i begge led: prima di + grundform.
 Hun gik, uden at nogen så det. (accorgersi)|È uscita ___ nessuno se ne accorgesse.|senza che|«Uden at» med en ny person er senza che + congiuntivo.
 Selv om det regnede, gik vi ud. (piovere)|Nonostante ___, siamo usciti.|piovesse|Hovedleddet er i fortiden, så congiuntivo er det også: piovesse.
 Selv om det er dyrt, køber jeg det. (anche se, essere)|Anche se ___ caro, lo compro.|è|Anche se tager den almindelige form om noget virkeligt: è.`,
