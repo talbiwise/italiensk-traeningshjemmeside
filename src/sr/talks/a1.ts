@@ -768,7 +768,7 @@ E Rano er «tidligt». Det modsatte er kasno.
 Z Spavaš u kolima! | Du kan sove i bilen!
 ! Tara er en nationalpark i det vestlige Serbien med skov og udsigt over floden Drina.
 
-# a1-utakmica | Utakmica | Kampen | Deda Dragan | pivo | Du er hjemme hos Marko, og hans bedstefar ser fodbold. Han siger du, og du siger Vi (De).
+# a1-utakmica | Utakmica | Kampen | Deda Stevan | pivo | Du er hjemme hos Marko, og hans bedstefar ser fodbold. Han siger du, og du siger Vi (De).
 T Sedi, sedi! Počinje utakmica. | Sæt dig, sæt dig! Kampen begynder.
 C Spørg, hvem der spiller.
 R Ko [igra]? | Hvem spiller?

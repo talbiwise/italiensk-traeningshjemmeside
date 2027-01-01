@@ -40,8 +40,8 @@ export const LANGUAGES: Record<Lang, Language> = {
     },
   },
   sr: {
-    id: 'sr', label: 'Serbisk', name: 'serbisk', sub: 'Øvelser og historier fra Beograd', levels: ['A0', 'A1'],
-    content: { A0: ['30 bogstaver, latinsk og kyrillisk', 'Hilsner, tal, familie, mad, byen og farver', 'At være, at have og de første verber', '38 samtaler og 8 små historier'], A1: ['Nutid af alle slags verber, kan, vil og skal', 'Kasus: akkusativ, lokativ, genitiv og vokativ', 'Klokken, arbejde, bolig, tøj og transport', '32 samtaler og en historie i 6 kapitler'] },
+    id: 'sr', label: 'Serbisk', name: 'serbisk', sub: 'Øvelser og historier fra Beograd', levels: ['A0', 'A1', 'A2'],
+    content: { A0: ['30 bogstaver, latinsk og kyrillisk', 'Hilsner, tal, familie, mad, byen og farver', 'At være, at have og de første verber', '38 samtaler og 8 små historier'], A1: ['Nutid af alle slags verber, kan, vil og skal', 'Kasus: akkusativ, lokativ, genitiv og vokativ', 'Klokken, arbejde, bolig, tøj og transport', '32 samtaler og en historie i 6 kapitler'], A2: ['Datid, fremtid og bydeform', 'Dativ, instrumentalis og kasus i flertal', 'Krop, vejr, rejser og restaurant', '32 samtaler og en historie i 6 kapitler'] },
   },
 }
 

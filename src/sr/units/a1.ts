@@ -200,10 +200,10 @@ P Er det et levende væsen eller en ting? Og ender ordet på en konsonant eller 
 4 Vi venter på lægen. | Čekamo [lekara<lekar]. | Lekar er et menneske: -a.
 5 Hun elsker sin mand. | Ona voli svog [muža<muž]. | Muž er et menneske: -a. Svog er «sin».
 6 De har en hund. | Oni imaju [psa<pas]. | Pas er et dyr: -a. A’et i midten falder ud: psa.
-7 Jeg hører ikke læreren. | Ne čujem [nastavnika<nastavnik|profesora<nastavnik]. | Nastavnik er et menneske: -a. I gymnasiet og på universitetet siger man profesor.
+7 Jeg hører ikke læreren. | Ne čujem [nastavnika|profesora<nastavnik]. | Nastavnik er et menneske: -a. I gymnasiet og på universitetet siger man profesor.
 8 Kan du se den hest? | Vidiš li onog [konja<konj]? | Konj er et dyr: -a.
-9 Jeg venter på en ven. | Čekam [prijatelja<prijatelj|druga<prijatelj]. | Prijatelj er et menneske: -a. Drug bliver på samme måde til druga.
-10 Jeg spørger min far. | Pitam [tatu<tata|oca<tata]. | Tata er en mand, men ender på -a og bøjes som hunkøn: tatu. Det mere formelle otac bliver til oca.
+9 Jeg venter på en ven. | Čekam [prijatelja|druga<prijatelj]. | Prijatelj er et menneske: -a. Drug bliver på samme måde til druga.
+10 Jeg spørger min far. | Pitam [tatu|oca<tata]. | Tata er en mand, men ender på -a og bøjes som hunkøn: tatu. Det mere formelle otac bliver til oca.
 11 Kender du min nabo? | Poznaješ li mog [komšiju<komšija]? | Komšija ender på -a: komšiju. «Min» følger hankøn: mog.
 12 Jeg har en god ven i Niš. | Imam [dobrog<dobar] prijatelja u Nišu. | Vennen er et menneske i hankøn, så tillægsordet får -og.
 

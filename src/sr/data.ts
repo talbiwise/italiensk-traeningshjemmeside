@@ -29,6 +29,8 @@ export interface SrItem {
   tip?: string
   /** Ordet i grundform, når det skal bøjes. Vises under opgaven. */
   base?: string
+  /** To verber at vælge imellem, fx «čitati eller pročitati». Vises i stedet for grundformen, så svaret ikke røbes. */
+  choice?: string
   /** Ordforråd: grundform og dansk. */
   vocabulary?: [string, string]
 }

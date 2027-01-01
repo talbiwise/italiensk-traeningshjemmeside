@@ -17,6 +17,12 @@ imati:have:imam:imao:imala|nemati:ikke have:nemam:nemao:nemala|znati:vide, kende
 |kasniti:komme for sent:kasnim:kasnio:kasnila|čistiti:gøre rent:čistim:čistio:čistila|praviti:lave:pravim:pravio:pravila|pušiti:ryge:pušim:pušio:pušila|vraćati:vende tilbage:vraćam:vraćao:vraćala|odmarati:hvile:odmaram:odmarao:odmarala|osećati:føle:osećam:osećao:osećala|dešavati:ske:dešavam:dešavao:dešavala
 |tuširati:gå i bad:tuširam:tuširao:tuširala|oblačiti:tage på:oblačim:oblačio:oblačila|nalaziti:mødes, finde:nalazim:nalazio:nalazila|bojati:være bange:bojim:bojao:bojala|smejati:le:smejem:smejao:smejala|počinjati:begynde:počinjem:počinjao:počinjala|prezivati:hedde til efternavn:prezivam:prezivao:prezivala
 |preporučivati:anbefale:preporučujem:preporučivao:preporučivala|seći:skære:sečem:sekao:sekla:seku|mirisati:dufte:mirišem:mirisao:mirisala|poznavati:kende:poznajem:poznavao:poznavala|prodavati:sælge:prodajem:prodavao:prodavala|stavljati:lægge, sætte:stavljam:stavljao:stavljala|čuti:høre:čujem:čuo:čula
+|dati:give:dam:dao:dala:daju|napisati:skrive færdig:napišem:napisao:napisala|pročitati:læse færdig:pročitam:pročitao:pročitala|pojesti:spise op:pojedem:pojeo:pojela|popiti:drikke op:popijem:popio:popila|kupiti:købe:kupim:kupio:kupila|uzeti:tage:uzmem:uzeo:uzela|otvoriti:åbne:otvorim:otvorio:otvorila|zatvoriti:lukke:zatvorim:zatvorio:zatvorila
+|reći:sige:kažem:rekao:rekla|naći:finde:nađem:našao:našla|otići:gå væk, tage af sted:odem:otišao:otišla|ući:gå ind:uđem:ušao:ušla|izaći:gå ud:izađem:izašao:izašla|preći:krydse, gå over:pređem:prešao:prešla|proći:gå forbi:prođem:prošao:prošla|stići:nå frem:stignem:stigao:stigla|pomoći:hjælpe:pomognem:pomogao:pomogla
+|poslati:sende:pošaljem:poslao:poslala|sačekati:vente:sačekam:sačekao:sačekala|dobiti:få:dobijem:dobio:dobila|desiti:ske:desim:desio:desila|roditi:føde:rodim:rodio:rodila|vratiti:vende tilbage:vratim:vratio:vratila|ostati:blive:ostanem:ostao:ostala|postati:blive til:postanem:postao:postala|ustati:stå op:ustanem:ustao:ustala
+|sviđati:kunne lide:sviđam:sviđao:sviđala|svideti:synes om:svidim:svideo:svidela|boleti:gøre ondt:bolim:boleo:bolela|voziti:køre:vozim:vozio:vozila|zakasniti:komme for sent:zakasnim:zakasnio:zakasnila|zaboraviti:glemme:zaboravim:zaboravio:zaboravila|platiti:betale:platim:platio:platila|pokazati:vise:pokažem:pokazao:pokazala|pozvati:ringe til, invitere:pozovem:pozvao:pozvala
+|razgovarati:tale sammen:razgovaram:razgovarao:razgovarala|pričati:fortælle, snakke:pričam:pričao:pričala|slati:sende:šaljem:slao:slala|verovati:tro på:verujem:verovao:verovala|krenuti:tage af sted:krenem:krenuo:krenula|sesti:sætte sig:sednem:seo:sela|pasti:falde:padnem:pao:pala|izgubiti:miste, tabe:izgubim:izgubio:izgubila|naučiti:lære (færdig):naučim:naučio:naučila
+|počistiti:gøre rent (færdig):počistim:počistio:počistila|odlučiti:beslutte:odlučim:odlučio:odlučila|probati:prøve, smage:probam:probao:probala|sresti:møde:sretnem:sreo:srela|upoznati:lære at kende:upoznam:upoznao:upoznala|izgledati:se ud:izgledam:izgledao:izgledala|plakati:græde:plačem:plakao:plakala|vikati:råbe:vičem:vikao:vikala|preseliti:flytte:preselim:preselio:preselila
 `
 
 /** Former, der ikke følger mønsteret: ti, on, mi, vi, oni efter jeg-formen. */
@@ -46,6 +52,15 @@ const SELF = (v: string) => v.replace(/ se$/, '')
 /** «raditi» → radiću, «ići» → ići ću. */
 export const futureOf = (inf: string) => FUTURE.map((e) => (inf.endsWith('ći') ? `${inf} ${e}` : inf.replace(/ti$/, '') .replace(/s$/, 'š') + e))
 
+const IMPERATIVE: Record<string, string> = { reći: 'reci', biti: 'budi', pomoći: 'pomozi', seći: 'seci', peći: 'peci', stići: 'stigni', leći: 'lezi', pobeći: 'pobegni' }
+
+/** «čekaju» → čekaj, «dođu» → dođi; med -mo og -te. */
+export const imperativeOf = (v: SrVerb) => {
+  const stem = v.present[5].slice(0, -1)
+  const one = IMPERATIVE[v.inf] ?? (/[^ln]j$/.test(stem) ? stem : stem + 'i')
+  return [one, `${one}mo`, `${one}te`]
+}
+
 export interface Forms { title: string; rows: { who: string; form: string; now: boolean }[] }
 
 /** Skemaet til det verbum, der er svaret, med den rigtige form fremhævet. */
@@ -62,6 +77,8 @@ export function formsOf(base: string, answer: string): Forms | undefined {
   const stem = verb.f.slice(0, -1)
   const past: [string, string][] = [['on (mand)', verb.m], ['ona (kvinde)', verb.f], ['ono', `${stem}o`], ['oni', `${stem}i`], ['one (kvinder)', `${stem}e`]]
   if (past.some(([, f]) => words.includes(f))) return { title: `${base}, perfekt`, rows: past.map(([who, form]) => ({ who, form, now: words.includes(form) })) }
+  const ask = imperativeOf(verb)
+  if (ask.some((f) => words.includes(f))) return { title: `${base}, bydeform`, rows: ask.map((form, i) => ({ who: ['til én ven', 'lad os', 'høfligt eller til flere'][i], form: form + se, now: words.includes(form) })) }
   const future = futureOf(verb.inf)
   if (future.some((f) => answer.toLowerCase().startsWith(f))) return { title: `${base}, futur`, rows: future.map((form, i) => ({ who: people[i], form: form + se, now: answer.toLowerCase().startsWith(form) })) }
   return undefined
