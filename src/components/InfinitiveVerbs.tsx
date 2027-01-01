@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Say } from './Say'
 import { INFINITIVE_VERBS, VERB_CATEGORIES, VERB_RULE, VERB_RULE_TIP, isException, revealsTip, type InfinitiveVerb } from '../data/infinitiveVerbs'
 
 const TITLE = new Map(VERB_CATEGORIES.map((c) => [c.id, c.title]))
@@ -24,7 +25,7 @@ function Rows({ rows, grouped }: { rows: InfinitiveVerb[]; grouped?: boolean }) 
         <tbody>
           {rows.map((v) => (
             <tr key={v[0]}>
-              <td lang="it">{v[0]}</td>
+              <td><Say text={v[0]}>{v[0]}</Say></td>
               <td lang="it"><strong>{v[1]}</strong></td>
               <td>{v[2]}{!grouped && <span className="verb-cat">{TITLE.get(v[3])}</span>}{isException(v) && <span className="verb-exception">Undtagelse</span>}</td>
             </tr>

@@ -412,3 +412,25 @@ footer .link { flex-shrink: 0; }
 .sr-table .block { display: block; }
 /* Replikker i de serbiske historier står på hver sin linje. */
 .story[lang='sr'] p, .tr-pair p, .cyr-block p { white-space: pre-line; }
+
+/* Oplæsning. */
+.speaker { width: 1.05em; height: 1.05em; flex: none; vertical-align: -.16em; }
+.say { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 6px; margin: -6px 0; color: var(--accent); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.say-text { display: inline; padding: 4px 0; margin: 0; color: inherit; font: inherit; font-weight: inherit; text-align: left; white-space: normal; }
+.say-text .speaker { margin-left: 5px; color: var(--accent); width: .9em; height: .9em; vertical-align: -.1em; }
+.say.on, .say.on .speaker { color: var(--learning); }
+.bubble .say { font-size: 1.15rem; padding: 8px; margin: -8px -4px; }
+.bubble.match .say { color: inherit; }
+.story .say { font-size: .8rem; margin-left: 8px; }
+.story .speaking { border-left: 3px solid var(--learning); margin-left: -13px; padding-left: 10px; }
+.read-aloud { display: flex; align-items: center; gap: 20px; margin: 14px 0 18px; }
+.read-aloud .secondary { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); }
+.gloss-say { display: flex; gap: 14px; margin: 6px 0 -4px -6px; }
+.gloss-say .say { min-height: 44px; margin: 0; font-size: 1rem; }
+.feedback-say { float: right; margin-left: 10px; }
+.feedback-say .say { min-height: 36px; margin: -7px -6px -6px 0; }
+.speech-notice { z-index: 20; text-align: left; border-color: var(--learning); }
+.say:not(.say-text) .speaker { transform: translateY(.16em); }
+.gloss-say .say { align-items: center; }
+.gloss-say .say .speaker { transform: none; }
+.prep-use li .say span { display: inline; }

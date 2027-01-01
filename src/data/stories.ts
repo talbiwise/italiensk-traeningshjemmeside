@@ -452,6 +452,7 @@ export const READING_RULES = [
   'Tryk på et understreget ord for at se den danske betydning. Nøgleordene er fremhævet og kommer igen flere gange.',
   'Gæt gerne betydningen ud fra sammenhængen først, og tryk så for at se, om du havde ret.',
   'Forstår du ikke et helt afsnit, så tryk «Oversæt» efter det. Så ser du hele kapitlet med italiensk og dansk under hinanden. Læs afsnittet på italiensk igen bagefter.',
+  'Tryk «Læs historien op» for at høre det hele, eller «Læs op» efter et afsnit. Trykker du på et ord, kan du høre ordet eller hele sætningen. «Langsomt» sætter farten ned. Kommer der ingen lyd på iPhone, så tjek, at den ikke er på lydløs.',
   'Svar på spørgsmålene for dig selv, før du trykker «Vis svar».',
   'Bagefter skriver du nøgleordene i nye sætninger. De kommer derefter med i den daglige repetition.',
   'Forskningen viser, at man kun husker en lille del af de nye ord ved at læse alene. Det er øvelserne og gentagelsen bagefter, der får ordene til at sidde fast.',

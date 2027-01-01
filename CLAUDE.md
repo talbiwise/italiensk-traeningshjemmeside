@@ -331,6 +331,15 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - Safaris adresselinje svæver over de nederste ca. 75 px. «Næste» skal være fri af den: hold svaret kort (sætningen med svaret vises kun én gang, korte eksempler
   står på én linje med det danske), og `useAboveAddressBar` ruller resten, men aldrig forbi opgaven. Er svaret længere end skærmen, er der luft nok under knappen.
 
+## Oplæsning (brugerens ønske 1/1-2027)
+
+- `src/lib/speech.ts` bruger enhedens egne stemmer (Web Speech API), så nye historier og øvelser kan læses op uden lydfiler. `src/components/Say.tsx` er knappen; brug den til al ny italiensk og serbisk tekst.
+- Der læses kun op, når man trykker. **Oplæsning må ikke afsløre svaret:** i øvelser kommer knappen først efter svaret, og i samtaler kan kun den andens replik høres før.
+- Historier: hele kapitlet, et afsnit, et ord eller sætningen omkring ordet. «Langsomt» gemmes på enheden (`speech:slow`).
+- iPhone har ingen serbisk stemme. Så læser den kroatiske (Lana) op, og hjælpesiden siger det. En serbisk stemme foretrækkes altid, når den findes (Android, Edge).
+- Apples robotstemmer (Eddy, Flo, Grandma …) fravælges. En stemme, brugeren selv henter i bedre kvalitet, kan Safari ikke bruge.
+- Undgå lookbehind i regulære udtryk: ældre Safari kan ikke læse filen.
+
 ## Automatisk opdatering
 
 Hver build skriver `version.json` med et id (commit-sha). `src/lib/update.ts` tjekker den ved sideskift og når appen åbnes igen,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Say } from '../components/Say'
 import { LETTERS, toCyrillic, type LetterKind } from './script'
 import { LONG, NEG, PERSONS, SHORT } from './verb'
 import { SR_AREAS } from './items'
@@ -16,7 +17,7 @@ function Pairs({ rows }: { rows: [string, string][] }) {
   return (
     <div className="table-wrap">
       <table className="ref-table sr-table">
-        <tbody>{rows.map(([s, da]) => <tr key={s}><td lang="sr"><strong>{s}</strong><span className="cyr-line" lang="sr-Cyrl">{toCyrillic(s)}</span></td><td>{da}</td></tr>)}</tbody>
+        <tbody>{rows.map(([s, da]) => <tr key={s}><td lang="sr"><Say text={s} lang="sr"><strong>{s}</strong></Say><span className="cyr-line" lang="sr-Cyrl">{toCyrillic(s)}</span></td><td>{da}</td></tr>)}</tbody>
       </table>
     </div>
   )
@@ -43,7 +44,7 @@ function Letters() {
                   <tr key={l.cyr}>
                     <td className="cyr" lang="sr-Cyrl">{l.cyr} {l.cyr.toLowerCase()}</td>
                     <td><strong>{l.lat}</strong></td>
-                    <td>{l.sound}<span className="muted small block"><span lang="sr">{l.word[0]}</span> · <span lang="sr-Cyrl">{toCyrillic(l.word[0])}</span> · {l.word[1]}</span></td>
+                    <td>{l.sound}<span className="muted small block"><Say text={l.word[0]} lang="sr">{l.word[0]}</Say> · <span lang="sr-Cyrl">{toCyrillic(l.word[0])}</span> · {l.word[1]}</span></td>
                   </tr>
                 ))}
               </tbody>

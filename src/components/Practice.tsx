@@ -21,6 +21,8 @@ import type { Progress, ProgressMap } from '../lib/srs'
 import { useRound } from '../lib/useRound'
 import type { Store } from '../lib/store'
 import { Accents, RoundEnd, RoundHead } from './Round'
+import { Say } from './Say'
+import { spokenAnswer } from '../lib/speech'
 import { HintBox } from './HintBox'
 import { hintFor } from '../lib/hint'
 
@@ -165,8 +167,8 @@ function WordPairBox({ pair }: { pair: WordPair }) {
       <ul>
         {pair.words.map((w) => (
           <li key={w.word}>
-            <span><strong lang="it">{w.word}</strong>: {w.da}.</span>
-            <span lang="it">{w.example[0]}</span>
+            <span><Say text={w.word}><strong>{w.word}</strong></Say>: {w.da}.</span>
+            <Say text={w.example[0]}>{w.example[0]}</Say>
             <span className="muted">{w.example[1]}</span>
           </li>
         ))}
@@ -235,6 +237,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
 
       {result && (
         <div className={`feedback ${result.correct ? 'ok' : 'bad'}`}>
+          <div className="feedback-say"><Say text={spokenAnswer(item, input, result.correct)} label={item.kind === 'verb' ? 'Hør formen' : 'Hør sætningen'} /></div>
           {result.correct ? (
             <>
               <p className="verdict">✓ Rigtigt!</p>
@@ -275,14 +278,14 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
                   <details className="small">
                     <summary>Regel og flere eksempler</summary>
                     <p>{fb.use.rule}</p>
-                    <ul className="plain">{fb.use.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}</ul>
+                    <ul className="plain">{fb.use.examples.map(([it, da]) => <li key={it}><Say text={it}>{it}</Say> <span className="muted">{da}</span></li>)}</ul>
                   </details>
                 )}
                 {fb.use && !showPair && (
                   <div className="prep-use">
                     <p><strong>{fb.use.label ?? 'Regel'}:</strong> {fb.use.rule}</p>
                     <ul>
-                      {fb.use.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
+                      {fb.use.examples.map(([it, da]) => <li key={it}><Say text={it}>{it}</Say> <span className="muted">{da}</span></li>)}
                     </ul>
                   </div>
                 )}

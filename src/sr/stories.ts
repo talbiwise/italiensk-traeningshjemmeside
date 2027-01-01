@@ -205,6 +205,7 @@ export const srReadKey = (id: string) => `sr:read:${id}`
 
 export const SR_READING_RULES = [
   'Læs kapitlet en gang uden at slå alt op. Tryk på et ord, når du går i stå.',
+  'Tryk på højttaleren for at høre historien, et afsnit eller et ord. Har din telefon ingen serbisk stemme, og det har en iPhone ikke, læser en kroatisk stemme op. Lydene er næsten de samme, men tonefaldet kan være lidt anderledes.',
   'Tryk på «Kyrillisk» under et afsnit, når du vil øve dig i at læse det med de andre bogstaver.',
   'De fremhævede nøgleord kommer igen mange gange. Bagefter øver du dem i nye sætninger.',
   'Læs gerne kapitlet igen en anden dag. Det giver mere end at læse det to gange i træk.',

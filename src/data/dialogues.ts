@@ -514,6 +514,7 @@ export const talkKey = (id: string) => `talk:${id}`
 
 export const TALK_RULES: string[] = [
   'Sig svaret højt, før du skriver det. Det er dét, du skal kunne i Palermo.',
+  'Tryk på højttaleren for at høre, hvad den anden siger. Prøv at lytte, før du læser. Når du har svaret, kan du også høre svaret.',
   'Når du skriver hele svaret selv, findes der mange rigtige måder at sige det på. Appen kender kun nogle af dem, så sammenlign med forslaget. Denne del tæller ikke i din status.',
   'Bagefter øver du ét hul fra hvert svar. De svar tæller, og de kommer igen i Dagens repetition.',
   'Brug Lei til voksne, du ikke kender: prende, vuole, può, scusi. Brug tu til venner, børn og dem, der selv siger tu: prendi, vuoi, puoi, scusa.',
