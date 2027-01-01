@@ -3,6 +3,7 @@ import type { Dialogue, Turn } from '../data/dialogues'
 import type { Lang } from '../lib/levels'
 import { useAboveKeyboard } from '../lib/keyboard'
 import { Say, SlowToggle } from './Say'
+import { WordList } from './HintBox'
 import { StepTubes } from './Tubes'
 import { firstLetters } from '../lib/letters'
 import { checkReply, type ReplyResult } from '../lib/reply'
@@ -108,8 +109,15 @@ export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDo
           {hint && (
             <div className="hint" role="region" aria-label="Hjælp til spørgsmålet">
               <p><strong>Det kan du sige på dansk:</strong> {turn.replyDa}</p>
-              <p className="small">Oversæt det stykke for stykke. Du må gerne sige det kortere eller med andre ord.</p>
+              {turn.help ? (
+                <>
+                  <p><strong>Ordene, du skal bruge:</strong></p>
+                  <WordList words={turn.help.words} lang={lang} />
+                  {turn.help.build && <p><strong>Sådan bygges det:</strong> {turn.help.build}</p>}
+                </>
+              ) : <p className="small">Oversæt det stykke for stykke. Du må gerne sige det kortere eller med andre ord.</p>}
               <details><summary>Vis de første bogstaver</summary><p lang={lang}>{firstLetters(turn.reply)}</p></details>
+              <details><summary>Vis forslaget</summary><p lang={lang}>{turn.reply}</p></details>
             </div>
           )}
           <input

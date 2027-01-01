@@ -22,6 +22,8 @@ export interface Turn {
   task: string
   answers: string[]
   explain: string
+  /** Hjælp til den, der ikke kender ordene endnu: ordene med dansk, og kort om, hvordan svaret er bygget. */
+  help?: { words: [string, string][]; build?: string }
 }
 
 export interface Dialogue {

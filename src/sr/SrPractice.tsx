@@ -49,10 +49,11 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
   const area = AREA.get(item.area)!
   const [before, after] = item.task.split('___')
   const parts = result && partsOf(item, r.input, result)
-  const note = result && !result.correct ? yours(item, r.input) : undefined
+  const skipped = result && !result.correct && !r.input.trim()
+  const note = result && !result.correct && !skipped ? yours(item, r.input) : undefined
   const given = result && (parts
     ? <span className="gap filled">{parts.map((p, i) => <span key={i} className={p.ok ? 'part-ok' : 'part-bad'}>{p.text}</span>)}</span>
-    : <span className={result.correct ? 'gap filled ok' : 'gap filled bad'}>{r.input.trim()}</span>)
+    : <span className={result.correct ? 'gap filled ok' : 'gap filled bad'}>{r.input.trim() || '_____'}</span>)
 
   return (
     <div className="screen practice" ref={r.screenRef}>
@@ -89,6 +90,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
           />
           <Accents chars={ACCENTS} onChar={r.addChar} />
           <button ref={r.checkRef} className="primary wide" type="submit">Tjek</button>
+          <button type="button" className="link give-up" onClick={r.reveal}>Jeg ved det ikke, vis svaret</button>
         </form>
       )}
 
@@ -99,7 +101,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
             ? <p className="verdict">✓ Rigtigt!</p>
             : (
               <>
-                <p className={result.errorType === 'accent' ? 'verdict partly' : 'verdict'}>{result.errorType === 'accent' ? 'Næsten rigtigt' : item.verb ? ERROR_LABELS.other : 'Ikke rigtigt'}</p>
+                <p className={result.errorType === 'accent' ? 'verdict partly' : 'verdict'}>{skipped ? 'Her er svaret' : result.errorType === 'accent' ? 'Næsten rigtigt' : item.verb ? ERROR_LABELS.other : 'Ikke rigtigt'}</p>
                 {result.errorType === 'accent' && (
                   <ul className="partly-list">
                     <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> ordet</span></li>
