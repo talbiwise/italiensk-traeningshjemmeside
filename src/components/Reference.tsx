@@ -11,6 +11,7 @@ import {
 import { ARTICLE_TABLE, COMBINED_TABLE, PIACERE, POSSESSIVE_TABLE, PRONOUN_HELP, PRONOUN_SECTIONS, PRONOUN_WORDS, THING_TABLE } from '../data/pronounGuide'
 import { splitUses } from '../lib/prepFeedback'
 import { AGENT_PAIR, DA_TRA_PAIRS, GIVE_PAIR, PATTERN_PAIR } from '../data/verbPairs'
+import { Say } from './Say'
 import { PairBox } from './PairBox'
 import { AreaRules } from './RuleBox'
 import { InfinitiveVerbs } from './InfinitiveVerbs'
@@ -36,7 +37,7 @@ export function IrregularTable({ tense }: { tense: Tense }) {
           <tbody>
             {intro.irregular.map(([inf, form]) => (
               <tr key={inf}>
-                <td><strong>{inf}</strong></td>
+                <td><Say text={inf}><strong>{inf}</strong></Say></td>
                 <td>{form}</td>
                 <td>{DA_BY_INF.get(inf)}</td>
               </tr>
@@ -129,7 +130,7 @@ function Uregelmaessige() {
           <tbody>
             {list.map((v) => (
               <tr key={v.inf}>
-                <td><strong>{v.inf}</strong></td>
+                <td><Say text={v.inf}><strong>{v.inf}</strong></Say></td>
                 <td>{v.participioAlt ? `${v.participio} / ${v.participioAlt}` : v.participio}</td>
                 <td>{v.da}</td>
                 <td><span className={`aux aux-${v.aux}`}>{AUX_LABEL[v.aux]}</span></td>
@@ -155,7 +156,7 @@ function Uregelmaessige() {
               <tbody>
                 {forms.map((v) => (
                   <tr key={v.inf}>
-                    <td><strong>{v.inf}</strong></td>
+                    <td><Say text={v.inf}><strong>{v.inf}</strong></Say></td>
                     <td>{v.presente ? (v.presente.includes(',') ? v.presente : v.presente.split(' ').join(', ')) : ''}</td>
                     <td>{v.futuro ?? ''}</td>
                     <td>{v.imperfetto ?? ''}</td>
@@ -184,7 +185,7 @@ function Essere() {
               <tbody>
                 {g.verbs.map((v) => (
                   <tr key={v.inf}>
-                    <td><strong>{v.inf}</strong>{v.avereWithObject && ' *'}</td>
+                    <td><Say text={v.inf}><strong>{v.inf}</strong></Say>{v.avereWithObject && ' *'}</td>
                     <td>{v.participio}</td>
                     <td>{v.da}</td>
                   </tr>
@@ -315,8 +316,8 @@ function CaseTable({ group }: { group: CaseGroup }) {
           <tbody>
             {group.verbs.map((v) => (
               <tr key={v.inf}>
-                <td><strong>{v.inf}</strong></td>
-                <td lang="it">{v.example}</td>
+                <td><Say text={v.inf}><strong>{v.inf}</strong></Say></td>
+                <td><Say text={v.example}>{v.example}</Say></td>
                 <td>{v.da}</td>
               </tr>
             ))}
@@ -361,7 +362,7 @@ function Riflessivi() {
             <tbody>
               {REFL_VERBS.filter((v) => !v.inf.includes(' ')).map((v) => (
                 <tr key={v.inf}>
-                  <td><strong>{v.inf}</strong></td>
+                  <td><Say text={v.inf}><strong>{v.inf}</strong></Say></td>
                   <td>{v.part}o</td>
                   <td>{v.da}</td>
                 </tr>
@@ -396,7 +397,7 @@ function Samtaler() {
           <table className="ref-table prep-table">
             <thead><tr><th>Italiensk</th><th>Dansk</th></tr></thead>
             <tbody>
-              {RESCUE_PHRASES.map(([it, da]) => <tr key={it}><td lang="it"><strong>{it}</strong></td><td>{da}</td></tr>)}
+              {RESCUE_PHRASES.map(([it, da]) => <tr key={it}><td><Say text={it}><strong>{it}</strong></Say></td><td>{da}</td></tr>)}
             </tbody>
           </table>
         </div>
@@ -410,7 +411,7 @@ function PhraseTable({ rows, head }: { rows: Phrase[]; head: string }) {
     <div className="table-wrap">
       <table className="ref-table phrase-table">
         <thead><tr><th>{head}</th><th>Dansk</th></tr></thead>
-        <tbody>{rows.map(([it, da]) => <tr key={it}><td lang="it">{it}</td><td>{da}</td></tr>)}</tbody>
+        <tbody>{rows.map(([it, da]) => <tr key={it}><td><Say text={it}>{it}</Say></td><td>{da}</td></tr>)}</tbody>
       </table>
     </div>
   )
@@ -424,7 +425,7 @@ function PrepRows({ rows }: { rows: [string, string, string][] }) {
       <table className="ref-table prep-table">
         <thead><tr><th>Brug</th><th>Eksempel</th><th>Dansk</th></tr></thead>
         <tbody>
-          {rows.map(([use, it, da]) => <tr key={it}><td className="muted">{use}</td><td lang="it">{it}</td><td>{da}</td></tr>)}
+          {rows.map(([use, it, da]) => <tr key={it}><td className="muted">{use}</td><td><Say text={it}>{it}</Say></td><td>{da}</td></tr>)}
         </tbody>
       </table>
     </div>
@@ -487,7 +488,7 @@ function Praepositioner({ focus }: { focus?: string }) {
               {PREP_CHOICE.map(([situation, prep, it, da]) => (
                 <tr key={it}>
                   <td><strong lang="it">{prep}</strong><br /><span className="muted">{situation}</span></td>
-                  <td lang="it">{it}</td>
+                  <td><Say text={it}>{it}</Say></td>
                   <td>{da}</td>
                 </tr>
               ))}
@@ -529,8 +530,8 @@ function Praepositioner({ focus }: { focus?: string }) {
             <tbody>
               {EXTRA_DI.map(([a, b]) => (
                 <tr key={a[0]}>
-                  <td><span lang="it">{a[0]}</span><br /><span className="muted small">{a[1]}</span></td>
-                  <td><span lang="it">{b[0]}</span><br /><span className="muted small">{b[1]}</span></td>
+                  <td><Say text={a[0]}>{a[0]}</Say><br /><span className="muted small">{a[1]}</span></td>
+                  <td><Say text={b[0]}>{b[0]}</Say><br /><span className="muted small">{b[1]}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -564,7 +565,7 @@ function Praepositioner({ focus }: { focus?: string }) {
                   {g.rows.map(([prep, da, it, ex]) => (
                     <tr key={prep}>
                       <td><strong lang="it">{prep}</strong><br /><span className="muted">{da}</span></td>
-                      <td lang="it">{it}</td>
+                      <td><Say text={it}>{it}</Say></td>
                       <td>{ex}</td>
                     </tr>
                   ))}

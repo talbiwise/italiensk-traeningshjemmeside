@@ -1,5 +1,6 @@
 import type { Hint } from '../lib/hint'
 import type { Lang } from '../lib/levels'
+import { Say } from './Say'
 
 /** Hjælp til netop det spørgsmål, vist under opgaven, mens man svarer. */
 export function HintBox({ hint, onMore, lang = 'it' }: { hint: Hint; onMore?: () => void; lang?: Lang }) {
@@ -13,7 +14,7 @@ export function HintBox({ hint, onMore, lang = 'it' }: { hint: Hint; onMore?: ()
           {hint.choices.map((c) => (
             <div key={c.word}>
               <dt lang={lang}>{c.word}</dt>
-              <dd>{c.when}{c.example && <><span className="ex" lang={lang}>{c.example[0]}</span><span className="muted small">{c.example[1]}</span></>}</dd>
+              <dd>{c.when}{c.example && <><span className="ex"><Say text={c.example[0]} lang={lang}>{c.example[0]}</Say></span><span className="muted small">{c.example[1]}</span></>}</dd>
             </div>
           ))}
         </dl>

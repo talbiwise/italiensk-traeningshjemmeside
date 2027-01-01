@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Dialogue, Turn } from '../data/dialogues'
 import type { Lang } from '../lib/levels'
 import { useAboveKeyboard } from '../lib/keyboard'
+import { Say, SlowToggle } from './Say'
 import { StepTubes } from './Tubes'
 import { firstLetters } from '../lib/letters'
 import { checkReply, type ReplyResult } from '../lib/reply'
@@ -16,7 +17,7 @@ function Line({ who, it, da, lang }: { who: string; it: string; da: string; lang
   return (
     <div className="bubble them">
       <span className="muted small">{who}</span>
-      <p lang={lang}>{it}</p>
+      <p lang={lang}>{it} <Say text={it} lang={lang} /></p>
       <details className="small">
         <summary>Vis dansk</summary>
         <p>{da}</p>
@@ -29,11 +30,11 @@ function Mine({ turn, text, lang, read }: { turn: Turn; text: string; lang: Lang
   const result = checkReply(turn, read(text))
   return (
     <div className={result === 'match' ? 'bubble me match' : 'bubble me'}>
-      <p lang={lang}>{text}</p>
+      <p lang={lang}>{text}{result === 'match' && <> <Say text={turn.reply} lang={lang} /></>}</p>
       <p className={result === 'match' ? 'verdict-ok small' : 'verdict-near small'}>{VERDICT[result]}</p>
       {result !== 'match' && (
         <>
-          <p><span className="muted small">Forslag:</span> <strong lang={lang}>{turn.reply}</strong></p>
+          <p><span className="muted small">Forslag:</span> <strong lang={lang}>{turn.reply}</strong> <Say text={turn.reply} lang={lang} /></p>
           <p className="muted small">{turn.replyDa}</p>
         </>
       )}
@@ -88,6 +89,7 @@ export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDo
       </div>
       <h1 lang={lang}>{d.title}</h1>
       <p className="muted small">{d.setting}</p>
+      <SlowToggle />
 
       <div className="chat">
         {d.turns.slice(0, replies.length + 1).map((t, i) => (

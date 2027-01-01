@@ -2,6 +2,8 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from '
 import type { Chapter } from '../data/stories'
 import type { StoryPhoto } from '../data/storyPhotos'
 import type { Lang } from '../lib/levels'
+import { canSpeak, sentenceAt, speak, stopGroup, stopSpeech, useSpeech } from '../lib/speech'
+import { Say, SlowToggle, SpeakerIcon } from './Say'
 
 interface Gloss {
   da: string
@@ -15,6 +17,8 @@ const MAX_PHRASE = 8
 
 interface Piece {
   text: string
+  /** Pladsen i afsnittet, så sætningen omkring ordet kan findes. */
+  at: number
   gloss?: Gloss
 }
 
@@ -41,16 +45,16 @@ function splitParagraph(text: string, glosses: Map<string, Gloss>): Piece[] {
       }
     }
     if (match) {
-      if (words[i].start > pos) pieces.push({ text: text.slice(pos, words[i].start) })
+      if (words[i].start > pos) pieces.push({ at: pos, text: text.slice(pos, words[i].start) })
       const end = words[i + match.n - 1].end
-      pieces.push({ text: text.slice(words[i].start, end), gloss: match.gloss })
+      pieces.push({ at: words[i].start, text: text.slice(words[i].start, end), gloss: match.gloss })
       pos = end
       i += match.n
     } else {
       i++
     }
   }
-  if (pos < text.length) pieces.push({ text: text.slice(pos) })
+  if (pos < text.length) pieces.push({ at: pos, text: text.slice(pos) })
   return pieces
 }
 
@@ -109,7 +113,7 @@ function TranslationView({ lang, title, paragraphs, translations, start, onClose
         <p className="muted small" lang={lang}>{title}</p>
         {paragraphs.map((p, i) => (
           <div key={i} ref={i === start ? startRef : undefined} className={`tr-pair ${i === start ? 'current' : ''}`}>
-            <p className="tr-it" lang={lang}>{p}</p>
+            <p className="tr-it" lang={lang}>{p} <Say text={p} lang={lang} label="Læs op" /></p>
             <p className="tr-da">{translations[i]}</p>
           </div>
         ))}
@@ -120,7 +124,7 @@ function TranslationView({ lang, title, paragraphs, translations, start, onClose
 }
 
 export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read, onDone, onNext, onBack }: Props) {
-  const [selected, setSelected] = useState<{ text: string; gloss: Gloss } | null>(null)
+  const [selected, setSelected] = useState<{ text: string; gloss: Gloss; sentence: string } | null>(null)
   const [translateFrom, setTranslateFrom] = useState<number | null>(null)
 
   // Begynd øverst ved titlen og det første billede, også når forsiden var rullet ned.
@@ -135,6 +139,11 @@ export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read,
   }, [chapter, lemmaFor])
 
   const paragraphs = useMemo(() => chapter.paragraphs.map((p) => splitParagraph(p, glossMap)), [chapter, glossMap])
+
+  const speech = useSpeech()
+  const partKey = (i: number) => `${chapter.id}:${i}`
+  const readingAll = speech.group === chapter.id
+  useEffect(() => () => stopGroup(chapter.id), [chapter.id])
 
   const photosAfter = (n: number) =>
     chapter.photos.filter((p) => p.after === n).map((p) => <StoryFigure key={p.key} {...photoOf(p.key)} first={n === 0} />)
@@ -153,18 +162,29 @@ export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read,
       <p className="muted small">
         Tryk på et understreget ord for at se betydningen. <span className="key-sample">Nøgleord</span> kommer igen flere gange. Forstår du ikke et helt afsnit, så tryk «Oversæt» efter det.
       </p>
+      {canSpeak && (
+        <div className="read-aloud">
+          <button
+            className="secondary"
+            onClick={() => (readingAll ? stopSpeech() : speak(chapter.paragraphs.map((text, i) => ({ key: partKey(i), text })), lang, chapter.id))}
+          >
+            <SpeakerIcon on={readingAll} /> {readingAll ? 'Stop' : 'Læs historien op'}
+          </button>
+          <SlowToggle />
+        </div>
+      )}
 
       <div className="story" lang={lang}>
         {photosAfter(0)}
         {paragraphs.map((pieces, pi) => (
           <Fragment key={pi}>
-            <p>
+            <p className={speech.key === partKey(pi) ? 'speaking' : undefined}>
               {pieces.map((piece, i) =>
                 piece.gloss ? (
                   <button
                     key={i}
                     className={`w ${piece.gloss.key ? 'key' : ''} ${selected?.text === piece.text ? 'sel' : ''}`}
-                    onClick={() => setSelected({ text: piece.text, gloss: piece.gloss! })}
+                    onClick={() => setSelected({ text: piece.text, gloss: piece.gloss!, sentence: sentenceAt(chapter.paragraphs[pi], piece.at) })}
                   >
                     {piece.text}
                   </button>
@@ -174,7 +194,8 @@ export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read,
               )}{' '}
               <button className="link small tr-btn" onClick={() => setTranslateFrom(pi)} aria-label={`Oversæt afsnit ${pi + 1}`}>
                 Oversæt
-              </button>
+              </button>{' '}
+              <Say id={partKey(pi)} text={chapter.paragraphs[pi]} lang={lang} label="Læs op" />
             </p>
             {below?.(chapter.paragraphs[pi])}
             {photosAfter(pi + 1)}
@@ -200,6 +221,10 @@ export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read,
             <span className="gloss-lemma">Grundform: <strong lang={lang}>{selected.gloss.lemma}</strong></span>
           )}
           <span className="muted small"> Tryk for at lukke</span>
+          <div className="gloss-say" onClick={(e) => e.stopPropagation()}>
+            <Say text={selected.text} lang={lang} label="Hør ordet" />
+            <Say text={selected.sentence} lang={lang} label="Hør sætningen" />
+          </div>
         </div>
       )}
 
@@ -233,7 +258,7 @@ export function Reader({ chapter, heading, lang, lemmaFor, photoOf, below, read,
           <tbody>
             {chapter.keys.map((k) => (
               <tr key={k.lemma}>
-                <td lang={lang}><strong>{k.lemma}</strong></td>
+                <td><Say text={k.lemma} lang={lang}><strong>{k.lemma}</strong></Say></td>
                 <td>{k.da}</td>
               </tr>
             ))}

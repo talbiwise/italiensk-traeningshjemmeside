@@ -3,6 +3,7 @@ import type { Store } from '../lib/store'
 import { ERROR_LABELS, type CheckResult } from '../lib/check'
 import { useRound } from '../lib/useRound'
 import { Accents, RoundEnd, RoundHead } from '../components/Round'
+import { Say } from '../components/Say'
 import { HintBox } from '../components/HintBox'
 import { checkSr, partsOf, solvedCyrillic, solvedText, srHint, yours } from './check'
 import { toCyrillic } from './script'
@@ -93,6 +94,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
 
       {result && (
         <div className={`feedback ${result.correct ? 'ok' : 'bad'}`}>
+          <div className="feedback-say"><Say text={solvedText(item)} lang="sr" label={item.read || !item.task.includes('___') ? 'Hør ordet' : 'Hør sætningen'} /></div>
           {result.correct
             ? <p className="verdict">✓ Rigtigt!</p>
             : (
@@ -113,7 +115,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
           {item.more && (
             <div className="prep-more prep-use">
               <p><strong>Flere eksempler:</strong></p>
-              <ul>{item.more.map(([s, da]) => <li key={s}><span lang="sr">{s}</span><span className="muted">{da}</span><span className="muted" lang="sr-Cyrl">{toCyrillic(s)}</span></li>)}</ul>
+              <ul>{item.more.map(([s, da]) => <li key={s}><Say text={s} lang="sr">{s}</Say><span className="muted">{da}</span><span className="muted" lang="sr-Cyrl">{toCyrillic(s)}</span></li>)}</ul>
             </div>
           )}
           {!result.correct && <p><button className="link" onClick={() => onExplain(item)}>Se «{area.label}» på hjælpesiden</button></p>}

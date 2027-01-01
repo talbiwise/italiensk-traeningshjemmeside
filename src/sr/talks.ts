@@ -148,6 +148,7 @@ export const srTalkKey = (id: string) => `sr:talk:${id}`
 
 export const SR_TALK_RULES = [
   'Læs, hvad den anden siger, og tryk på «Dansk», hvis du ikke forstår det.',
+  'Tryk på højttaleren for at høre replikkerne. Har din telefon ingen serbisk stemme, og det har en iPhone ikke, læser en kroatisk stemme op. Lydene er næsten de samme, men tonefaldet kan være lidt anderledes.',
   'Skriv hele dit svar. Du må skrive med latinske eller kyrilliske bogstaver.',
   'Der er tit flere rigtige svar. Kender appen ikke dit, viser den et forslag, du kan sammenligne med.',
   'Bagefter øver du ét ord fra hvert svar, og de kommer igen i den daglige repetition.',

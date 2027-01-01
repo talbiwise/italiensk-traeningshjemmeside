@@ -1,3 +1,4 @@
+import { SpeechNotice } from './Say'
 import type { ReactNode } from 'react'
 import type { CefrLevel, Lang } from '../lib/levels'
 import type { Progress, ProgressMap } from '../lib/srs'
@@ -44,6 +45,7 @@ export function Frame({ lang, home, notices, onHome, onHelp, onStats, children }
       {!home && lang && <FlagLine lang={lang} />}
       {notices}
       {children}
+      <SpeechNotice />
     </div>
   )
 }

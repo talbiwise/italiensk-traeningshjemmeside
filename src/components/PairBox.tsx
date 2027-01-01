@@ -1,3 +1,4 @@
+import { Say } from './Say'
 import type { VerbPair } from '../data/verbPairs'
 
 /** To verber eller præpositioner, der er lette at forveksle, stillet op under hinanden. */
@@ -9,7 +10,7 @@ export function PairBox({ pair }: { pair: VerbPair }) {
         <div key={s.verb}>
           <p><strong lang="it">{s.verb}</strong>: {s.takes}</p>
           <ul>
-            {s.examples.map(([it, da]) => <li key={it}><span lang="it">{it}</span> <span className="muted">{da}</span></li>)}
+            {s.examples.map(([it, da]) => <li key={it}><Say text={it}>{it}</Say> <span className="muted">{da}</span></li>)}
           </ul>
         </div>
       ))}
