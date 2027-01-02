@@ -72,13 +72,16 @@ Kør test og build før hvert push.
   Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
 - **Italiensk skal dække det, en lærebog har på hvert niveau** (brugerens ønske 1/1-2027: alt på niveauet, mange samtaler per emne og rigtig hjælp til øvelserne). Emnerne er Claudes udvalg, ikke et officielt pensum:
-  - **Grammatik** (`src/data/grammar/<niveau>.ts`, 77 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
-  - **Ordforråd** (`src/data/words/`, 53 temaer med 12 ord, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
-  - Et emne eller tema er en lektion. Den vises, første gang man åbner den (`Lesson.tsx`), og på kortet «Næste lektion» (`src/lib/lessons.ts`), og står altid på hjælpesiden. Den er begyndt, når én øvelse er besvaret; der gemmes ingen markør.
+  - **Grammatik** (`src/data/grammar/<niveau>.ts`, ca. 80 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
+  - **Ordforråd** (`src/data/words/`, mindst 12 ord per tema, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
+  - **Lukkede rækker skal være fuldstændige, også i øvelserne** (brugerens ønske 2/1-2027; et udvalg på 12 tal er «slet ikke nok»): tal, ordenstal, ugedage, måneder, personer og alle celler i en bøjningstabel.
+    Rækken står i naturlig rækkefølge, og så har hver linje sit eget id foran (`#numeri:3 otto|…`), så status følger ordet. Testet for tal, dage og måneder.
+  - Et emne eller tema er en lektion. Den vises, første gang man åbner den (`Lesson.tsx`), og på kortet «Næste lektion» (`src/lib/lessons.ts`), og står altid på hjælpesiden. Den er begyndt, når én øvelse er besvaret; der gemmes ingen markør. Kortet bliver ved lektionen («Fortsæt lektionen»), til alle dens øvelser er prøvet, og nye øvelser tages i rækkefølge (`inOrder`), for en runde tager højst 12 nye.
   - Id'er og rækkefølgen af øvelser må ikke ændres. Nye øvelser tilføjes sidst i emnet.
-  - **A0** har også køn, endelser, de fire former (en bog, bogen, bøger, bøgerne) og i, gli, le (brugerens ønske 2/1-2027). Rækkefølgen af lektionerne på A0 står i `A0_ORDER` i `grammar/index.ts`.
-  - **Lytning** (`src/data/listening.ts`, område `ascolto`, id `la:<gruppe>:<nr>`; brugerens ønske 2/1-2027): man hører en sætning og skriver den. Tegn og store bogstaver tæller ikke (`typed` i `check.ts`), tal må skrives med cifre.
+  - **A0** har også køn, endelser, de fire former (en bog, bogen, bøger, bøgerne) og i, gli, le (brugerens ønske 2/1-2027). Rækkefølgen af lektionerne på A0 står i `A0_ORDER` i `grammar/index.ts` og `words/index.ts`: intet må kræves, før det er forklaret (tillægsordets endelser før farver, verbernes endelser før de første verber).
+  - **Lytning** (`src/data/listening/<niveau>.ts`, 40 grupper med 10 sætninger fra A0 til C1, område `ascolto`, id `la:<gruppe>:<nr>`; brugerens ønske 2/1-2027: på alle niveauer): man hører en sætning og skriver den. Tegn og store bogstaver tæller ikke (`typed` i `check.ts`), tal må skrives med cifre.
     Teksten vises først efter svaret. Kan man ikke lytte, får man den danske sætning og oversætter den. Lyder to former ens, skal sætningen vise, hvilken det er.
+    Andre svar godtages kun, når de lyder ens (tal med cifre, tv/tivù), ikke en anden endelse end den, der blev sagt.
   - Brugeren vil ikke spørges, før nye tekster og øvelser lægges ind i appen (2/1-2027). Nyt design spørges der stadig om.
   - Områder uden øvelser på det viste niveau vises ikke på forsiden.
 - Hvert sprog har sit eget dagsmål: italiensk 40, serbisk 20 (`goal:repetition:sr`).

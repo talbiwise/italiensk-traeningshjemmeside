@@ -1,28 +1,8 @@
-import type { CefrLevel } from '../lib/levels'
+import { groups } from './types'
 
-// Lytteøvelser: man hører en sætning og skriver den. Teksten vises først efter svaret.
-// Id `la:<gruppe>:<nr>`. Gruppens id og rækkefølgen må ikke ændres; nye sætninger tilføjes sidst i gruppen.
+const group = groups('A0')
 
-export interface Listening {
-  id: string
-  level: CefrLevel
-  title: string
-  /** Det, man skal lægge mærke til, før man svarer. Må ikke afsløre en sætning. */
-  tip: string
-  lines: { it: string; da: string; also: string[]; explain: string }[]
-}
-
-/** italiensk | dansk | forklaring | andre rigtige måder at skrive det på (/) */
-const group = (id: string, title: string, tip: string, text: string): Listening => ({
-  id, level: 'A0', title, tip,
-  lines: text.trim().split('\n').map((l) => {
-    const [it, da, explain, also] = l.split('|').map((c) => c.trim())
-    if (!explain) throw new Error(`Mangler felter: ${l}`)
-    return { it, da, explain, also: also ? also.split(' / ') : [] }
-  }),
-})
-
-export const LISTENING: Listening[] = [
+export const LISTENING_A0 = [
   group('orecchio', 'Ord, der ligner hinanden', 'Hør, om konsonanten er kort eller lang, og om c og g er hårde eller bløde.', `
 Ho sete.|Jeg er tørstig.|Kort t: sete er tørst. Med langt t er det tallet syv.
 Sono le sette.|Klokken er syv.|Langt t: sette er tallet syv.

@@ -110,6 +110,11 @@ describe('srs', () => {
   it('blander nye øvelser på skift mellem grupper', () => {
     expect(roundRobin(['a1', 'a2', 'a3', 'b1', 'b2'], (x) => x[0])).toEqual(['a1', 'b1', 'a2', 'b2', 'a3'])
   })
+  it('tager de næste i rækkefølge i en lektion', () => {
+    const pool = ITEMS.filter((i) => i.sub === 'numeri')
+    const ids = buildSession(pool, {}, now, { maxNew: 12, inOrder: true }).map((i) => i.id).sort()
+    expect(ids).toEqual(pool.slice(0, 12).map((i) => i.id).sort())
+  })
   it('tager forfaldne øvelser før nye', () => {
     const pool = ITEMS.filter((i) => i.area === 'preposizioni')
     const progress = { [pool[5].id]: { itemId: pool[5].id, box: 1, due: now - 1, correct: 1, wrong: 0 } }
