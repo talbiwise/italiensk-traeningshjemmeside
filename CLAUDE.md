@@ -318,6 +318,7 @@ Forskning om historier og ordindlæring (læst december 2026):
 - Først spilles samtalen: den anden taler, og brugeren skriver selv hele svaret ud fra en dansk besked. `src/lib/reply.ts`
   sammenligner med kendte svar. Et ukendt svar kaldes ikke forkert, men vises ved siden af forslaget. Tæller ikke i status.
 - Derefter øves ét hul fra hvert svar (id `dl:<samtale>:<nr>`), også i den daglige repetition. Gennemført samtale gemmes som `talk:<samtale>`.
+- Runden lige efter samtalen har højst 10 svar; resten kommer som nye bagefter (`src/lib/talkItems.ts`, begge sprog). Er en samtale blevet længere, siden den blev gennemført, øves de nye replikker først, når den er gennemført igen.
 - Svarene er skrevet, så de passer uanset brugerens køn. Ruter, priser og tider må ikke stå som fakta uden at være tjekket.
 
 ## Palermo-serien (daglig planlagt opgave)
