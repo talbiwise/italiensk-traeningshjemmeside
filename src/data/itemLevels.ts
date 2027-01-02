@@ -10,7 +10,7 @@ import type { CefrLevel } from '../lib/levels'
 // Hvilket niveau hver italiensk øvelse hører til. Fordelingen er Claudes forslag, ikke et officielt pensum.
 // Niveauet styrer kun, hvad der vises som nyt. Alt, man er begyndt på, bliver i den daglige repetition.
 
-export const TENSE_LEVEL: Record<Tense, CefrLevel> = { presente: 'A1', passato: 'A2', imperfetto: 'A2', futuro: 'B1', condizionale: 'B1' }
+export const TENSE_LEVEL: Record<Tense, CefrLevel> = { presente: 'A1', passato: 'A2', imperfetto: 'A2', futuro: 'A2', condizionale: 'B1' }
 
 export const TALK_LEVEL: Record<string, CefrLevel> = {
   bar: 'A1', strada: 'A1', mercato: 'A2', casa: 'A2', autobus: 'A2', ristorante: 'A2', farmacia: 'A2', vicina: 'A2',
