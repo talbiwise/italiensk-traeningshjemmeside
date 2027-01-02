@@ -7,12 +7,12 @@ import { LETTERS, toCyrillic, type LetterKind } from '../script'
 
 const SOURCE = `
 @ kendte | slova | Dem, du kender
-K Serbisk skrives med to alfabeter: latinsk og kyrillisk. Begge har de samme 30 bogstaver, og man læser dem, som de skrives: ét bogstav, én lyd. Seks kyrilliske bogstaver ser ud og lyder næsten som på dansk.
+K Serbisk skrives med to alfabeter: latinsk og kyrillisk. Begge har de samme 30 bogstaver, og man læser dem, som de skrives: ét bogstav, én lyd. Syv kyrilliske bogstaver ser ud og lyder næsten som på dansk.
 S Læs bogstaverne i tabellen højt.
 S Læs ordet ét bogstav ad gangen.
 S Skriv det med latinske bogstaver.
 X Kako? | Hvordan?
-M Hvorfor lære kyrillisk? | Gadeskilte, bøger og nogle aviser er på kyrillisk, og latinsk bruges mest på nettet og i butikker. Resten af øvelserne her i appen er med latinske bogstaver, og den kyrilliske udgave står under svaret.
+M Hvorfor lære kyrillisk? | Gadeskilte, bøger og nogle aviser er på kyrillisk, og latinsk bruges mest på nettet og i butikker. I de andre øvelser skriver du med latinske bogstaver, og den kyrilliske udgave står under svaret.
 M Lange og korte lyde | Serbisk har kun fem vokaler: a, e, i, o og u. De lyder altid ens, uanset hvor de står i ordet.
 
 @ snyder | slova | Dem, der snyder

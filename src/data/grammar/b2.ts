@@ -24,7 +24,13 @@ Det er muligt, at toget allerede er kørt. (partire)|È possibile che il treno _
 Jeg tror, at jeg har glemt nøglerne. (samme person, dimenticare)|Credo ___ le chiavi.|di aver dimenticato / di avere dimenticato|Det er mig i begge led. Så er det di + grundform: di aver dimenticato.
 Det er den bedste roman, jeg har læst. (leggere)|È il romanzo più bello che io ___.|abbia letto / abbia mai letto|Efter den højeste grad står congiuntivo: abbia letto.
 Det er ærgerligt, at I ikke kunne komme. (potere, med essere)|Peccato che non ___ venire.|siate potuti / abbiate potuto / siate potute|Venire tager essere, så potere gør det også i omhyggeligt sprog: siate potuti. Abbiate potuto høres også.
-Jeg er ked af, at du er blevet syg. (ammalarsi)|Mi dispiace che tu ti ___.|sia ammalato / sia ammalata|Refleksive verber tager essere: ti sia ammalato, eller ammalata til en kvinde.`,
+Jeg er ked af, at du er blevet syg. (ammalarsi)|Mi dispiace che tu ti ___.|sia ammalato / sia ammalata|Refleksive verber tager essere: ti sia ammalato, eller ammalata til en kvinde.
+Jeg er glad for, at du er kommet. (venire)|Sono contento che tu ___.|sia venuto / sia venuta|Venire tager essere: sia venuto.
+Det er muligt, at I har taget fejl. (sbagliarsi)|È possibile che vi ___.|siate sbagliati / siate sbagliate|Refleksive verber tager essere: siate sbagliati.
+Hun tror, at vi er gået. (andare via)|Crede che ___ via.|siamo andati / siamo andate|Andare tager essere: siamo andati.
+Jeg tror, de er faret vild. (perdersi)|Credo che si ___.|siano persi / siano perduti / siano perse|Refleksive verber tager essere: siano persi.
+Læreren tror, at jeg ikke har læst. (studiare)|Il professore pensa che io non ___.|abbia studiato|Io har samme form som tu og lui: abbia studiato.
+Hun er ked af, at vi ikke har ringet. (chiamare)|Le dispiace che non ___.|abbiamo chiamato / l'abbiamo chiamata|Vi-formen er den samme som i passato prossimo: abbiamo chiamato.`,
   },
   {
     id: 'congiuntivo-imperfetto', title: 'Congiuntivo i fortiden: formerne', sub: 'che io parlassi, fosse, avessero',
@@ -58,7 +64,17 @@ Lægen ville have, at jeg holdt op med at ryge. (smettere)|Il medico voleva che 
 De troede, at vi spiste morgenmad på hotellet. (fare)|Pensavano che ___ colazione in albergo.|facessimo|Fare bygger på face-, og vi = facessimo.
 Gid det var sandt! (essere)|Magari ___ vero!|fosse|Magari + congiuntivo i fortiden er et ønske: fosse.
 Hun håbede, at I sagde ja. (dire)|Sperava che voi ___ di sì.|diceste|Dire bygger på dice-: I = diceste.
-Det var umuligt, at de kunne se os. (potere)|Era impossibile che ___ vederci.|potessero|De-formen: pote- + ssero = potessero.`,
+Det var umuligt, at de kunne se os. (potere)|Era impossibile che ___ vederci.|potessero|De-formen: pote- + ssero = potessero.
+Hun troede, at jeg talte spansk. (parlare)|Credeva che io ___ spagnolo.|parlassi|Io og tu har samme form, så pronomenet bliver stående: parlassi.
+Jeg ville have, at du skrev til hende. (scrivere)|Volevo che tu le ___.|scrivessi|Verber på -ere: -essi. Altså scrivessi.
+Jeg troede, at I boede i Milano. (abitare)|Pensavo che ___ a Milano.|abitaste|I-formen ender på -ste: abitaste.
+De ville have, at jeg blev. (restare)|Volevano che io ___.|restassi / rimanessi|Verber på -are: -assi. Altså restassi.
+Hun talte, som om hun havde ret. (avere)|Parlava come se ___ ragione.|avesse|Efter come se står congiuntivo imperfetto eller trapassato: avesse.
+Det var bedre, at du gav ham pengene. (dare)|Era meglio che tu gli ___ i soldi.|dessi|Dare er uregelmæssigt: dessi.
+Jeg håbede, at du havde det bedre. (stare)|Speravo che tu ___ meglio.|stessi|Stare er uregelmæssigt: stessi.
+Jeg troede ikke, at de kom så tidligt. (venire)|Non credevo che ___ così presto.|venissero|De-formen ender på -ssero: venissero.
+Min mor ville have, at vi sov. (dormire)|Mia madre voleva che ___.|dormissimo|Vi-formen ender på -ssimo: dormissimo.
+Gid jeg talte italiensk som dig! (parlare)|Magari ___ l’italiano come te!|parlassi|Magari + congiuntivo imperfetto er et ønske: parlassi.`,
   },
   {
     id: 'congiuntivo-trapassato', title: 'At noget havde været: congiuntivo trapassato', sub: 'che fosse partito, che avesse visto',
@@ -82,7 +98,12 @@ Jeg vidste ikke, om hun var hjemme. Jeg troede, hun var på arbejde. (samtidig, 
 Gid jeg havde vidst det! (sapere)|Magari l’___!|avessi saputo|Et ønske om noget, der er forbi: avessi saputo.
 Han var bleg, som om han havde set et spøgelse. (vedere)|Era pallido come se ___ un fantasma.|avesse visto|Come se + noget, der var sket før: avesse visto.
 Vi var bange for, at pigerne var gået vild. (perdersi)|Avevamo paura che le ragazze si ___.|fossero perse / fossero perdute|Refleksivt verbum tager essere, og pigerne er hunkøn flertal: fossero perse.
-Jeg troede ikke, det var blevet så sent. (diventare)|Non pensavo che ___ così tardi.|fosse diventato / si fosse fatto|Diventare tager essere: fosse diventato. Man siger også si fosse fatto tardi.`,
+Jeg troede ikke, det var blevet så sent. (diventare)|Non pensavo che ___ così tardi.|fosse diventato / si fosse fatto|Diventare tager essere: fosse diventato. Man siger også si fosse fatto tardi.
+Hun troede, at jeg havde glemt det. (dimenticare)|Credeva che io l’___.|avessi dimenticato|Dimenticare tager avere: avessi dimenticato.
+Jeg troede, at du havde læst brevet. (leggere)|Pensavo che tu ___ la lettera.|avessi letto|Tu har samme form som io: avessi letto.
+De troede, at vi var gået. (uscire)|Credevano che ___.|fossimo usciti / fossimo uscite|Uscire tager essere: fossimo usciti.
+Jeg vidste ikke, at I var kommet. Jeg troede, I var blevet hjemme. (restare)|Credevo che ___ a casa.|foste restati / foste rimasti / foste restate / foste rimaste|Restare tager essere: foste restati.
+Gid vi havde købt det! (comprare)|Magari l’___!|avessimo comprato / avessimo comprata|Magari om noget, der ikke skete: avessimo comprato.`,
   },
   {
     id: 'concordanza', title: 'Hvilken tid skal det være?', sub: 'Tiderne følges ad',
@@ -129,7 +150,11 @@ Hvis de kendte hinanden bedre, ville de være venner. (essere)|Se si conoscesser
 Hvis huset var større, kunne I bo her. (essere)|Se la casa ___ più grande, potreste stare qui.|fosse|Efter se: fosse.
 Jeg ville hjælpe dig, hvis jeg kunne. (potere)|Ti aiuterei, se ___.|potessi|Selv om se-leddet står sidst, er det congiuntivo: potessi.
 Hvis hun vidste det, ville hun blive vred. (sapere)|Se lo ___, si arrabbierebbe.|sapesse|Efter se: sapesse.
-Hvis I talte langsommere, ville jeg forstå mere. (parlare)|Se ___ più piano, capirei di più.|parlaste|I-formen efter se: parlaste.`,
+Hvis I talte langsommere, ville jeg forstå mere. (parlare)|Se ___ più piano, capirei di più.|parlaste|I-formen efter se: parlaste.
+Hvis jeg boede her, ville jeg have en båd. (abitare)|Se ___ qui, avrei una barca.|abitassi / vivessi|Efter se står congiuntivo imperfetto: abitassi.
+Hvis du kom, ville jeg blive glad. (venire)|Se ___, sarei contento.|venissi|Efter se står congiuntivo imperfetto: venissi.
+Ville I købe det, hvis I havde pengene? (comprare)|Lo ___, se aveste i soldi?|comprereste|Følgen står i condizionale: comprereste.
+Hvis de sagde sandheden, ville vi vide det. (dire)|Se ___ la verità, lo sapremmo.|dicessero|Dire danner formen af dic-: dicessero.`,
   },
   {
     id: 'ipotetico-3', title: 'Hvis jeg havde vidst det', sub: 'Se l’avessi saputo, sarei venuto',
@@ -152,7 +177,10 @@ Hvis I havde spurgt, havde de hjulpet jer. (chiedere)|Se ___, vi avrebbero aiuta
 Hvad ville du have gjort i mit sted? (fare)|Che cosa ___ al posto mio?|avresti fatto|Hovedleddet kan stå alene: avresti fatto.
 Hvis de havde set skiltet, var de stoppet. (vedere)|Se ___ il cartello, si sarebbero fermati.|avessero visto|Avessero visto: de = avessero, og vedere har participiet visto.
 Hvis jeg var mere tålmodig, havde jeg ventet. (sådan er jeg altid, essere)|Se ___ più paziente, avrei aspettato.|fossi|Det er en egenskab, der stadig gælder: den enkle form fossi.
-Uden din hjælp havde jeg ikke klaret det. (farcela)|Senza il tuo aiuto non ce l’___.|avrei fatta|«Uden» erstatter hele hvis-leddet. Farcela giver participiet fatta: avrei fatta.`,
+Uden din hjælp havde jeg ikke klaret det. (farcela)|Senza il tuo aiuto non ce l’___.|avrei fatta|«Uden» erstatter hele hvis-leddet. Farcela giver participiet fatta: avrei fatta.
+Hvis jeg ikke var gået ud, havde jeg ikke mødt dig. (uscire)|Se non ___, non ti avrei incontrato.|fossi uscito / fossi uscita|Uscire tager essere: fossi uscito.
+Hvis I var kommet før, havde I set hende. (vedere)|Se foste venuti prima, l’___.|avreste vista / avreste visto|Følgen står i condizionale passato: avreste vista.
+Hvis du havde spist noget, var du ikke besvimet. (svenire)|Se avessi mangiato qualcosa, non ___.|saresti svenuto / saresti svenuta|Svenire tager essere: saresti svenuto.`,
   },
   {
     id: 'condizionale-passato', title: 'Jeg skulle have, jeg ville gerne have', sub: 'avrei dovuto, sarei voluto andare',
@@ -176,7 +204,11 @@ De lovede, at de ville skrive. (scrivere)|Hanno promesso che ___.|avrebbero scri
 Jeg ville have købt den røde taske. (comprare)|Io ___ la borsa rossa.|avrei comprato|Avrei comprato: jeg = avrei, og comprare tager avere.
 I burde have ventet. (dovere)|___ aspettare.|avreste dovuto|Aspettare tager avere, og I = avreste dovuto.
 Jeg var sikker på, at du ville vinde. (vincere)|Ero sicuro che ___.|avresti vinto|Fremtid set fra fortiden: avresti vinto.
-Han ville aldrig have gjort det. (fare)|Non l’___ mai fatto.|avrebbe|Hjælpeverbet i condizionale: avrebbe. Mai står før participiet.`,
+Han ville aldrig have gjort det. (fare)|Non l’___ mai fatto.|avrebbe|Hjælpeverbet i condizionale: avrebbe. Mai står før participiet.
+Vi ville være kommet, men vi havde arbejde. (venire)|___, ma dovevamo lavorare.|saremmo venuti / saremmo venute|Venire tager essere: saremmo venuti.
+De kunne have ringet. (potere)|___ telefonare.|avrebbero potuto / potevano|Telefonare tager avere: avrebbero potuto.
+Hvad ville I have sagt? (dire)|Che cosa ___?|avreste detto|Dire tager avere: avreste detto.
+Jeg ville være gået, men det regnede. (andare)|Ci ___, ma pioveva.|sarei andato / sarei andata|Andare tager essere: sarei andato.`,
   },
   {
     id: 'connettivi-congiuntivo', title: 'Selv om, for at, medmindre', sub: 'benché, affinché, purché, prima che …',
@@ -215,21 +247,31 @@ lui, lei|arrivò|credé, credette|partì|prese
 noi|arrivammo|credemmo|partimmo|prendemmo
 voi|arrivaste|credeste|partiste|prendeste
 loro|arrivarono|crederono, credettero|partirono|presero`,
-    table2: `#Uregelmæssige, han og de
-Verbum|lui, lei|loro
-essere|fu|furono
-avere|ebbe|ebbero
-fare|fece|fecero
-dire|disse|dissero
-venire|venne|vennero
-vedere|vide|videro
-nascere|nacque|nacquero
-scrivere|scrisse|scrissero
-vivere|visse|vissero
-sapere|seppe|seppero
-volere|volle|vollero
-stare|stette|stettero
-dare|diede|diedero`,
+    table2: `#Uregelmæssige
+Verbum|io|lui, lei|loro
+essere|fui|fu|furono
+avere|ebbi|ebbe|ebbero
+fare|feci|fece|fecero
+dire|dissi|disse|dissero
+venire|venni|venne|vennero
+vedere|vidi|vide|videro
+mettere|misi|mise|misero
+leggere|lessi|lesse|lessero
+scrivere|scrissi|scrisse|scrissero
+chiedere|chiesi|chiese|chiesero
+rispondere|risposi|rispose|risposero
+chiudere|chiusi|chiuse|chiusero
+decidere|decisi|decise|decisero
+rimanere|rimasi|rimase|rimasero
+conoscere|conobbi|conobbe|conobbero
+tenere|tenni|tenne|tennero
+bere|bevvi|bevve|bevvero
+nascere|nacqui|nacque|nacquero
+vivere|vissi|visse|vissero
+sapere|seppi|seppe|seppero
+volere|volli|volle|vollero
+stare|stetti|stette|stettero
+dare|diedi|diede|diedero`,
     examples: `Dante nacque a Firenze.|Dante blev født i Firenze.
 Aprì la porta e vide il mare.|Hun åbnede døren og så havet.`,
     more: ['I Norditalien bruger man i tale næsten kun passato prossimo. På Sicilien hører du passato remoto om noget, der skete for kort tid siden.', 'Jeg-formen har samme stamme som han og de ved de uregelmæssige: presi, prese, presero. Du, vi og I er regelmæssige: prendesti.', 'I en avis eller en samtale om i går er passato prossimo det sikre valg.'],
@@ -244,7 +286,27 @@ Det var en lang krig. (essere)|___ una guerra lunga.|fu|Essere: fu, uden accent.
 De boede i Palermo hele livet. (vivere)|___ a Palermo tutta la vita.|vissero|Vivere er uregelmæssigt: vissero.
 Mens det regnede, kom en fremmed ind. (entrare)|Mentre pioveva, ___ uno straniero.|entrò|Regnen er baggrund i imperfetto, og begivenheden står i passato remoto: entrò.
 Børnene gjorde intet. (fare)|I bambini non ___ niente.|fecero|Fare er uregelmæssigt: fecero.
-Dronningen ville se haven. (volere)|La regina ___ vedere il giardino.|volle|Volere er uregelmæssigt: volle.`,
+Dronningen ville se haven. (volere)|La regina ___ vedere il giardino.|volle|Volere er uregelmæssigt: volle.
+Jeg blev født på en ø. (nascere)|___ su un’isola.|nacqui|Io-formen af nascere: nacqui.
+Jeg så hende kun én gang. (vedere)|La ___ solo una volta.|vidi|Io-formen af vedere: vidi.
+Jeg gjorde alt, hvad jeg kunne. (fare)|___ tutto quello che potevo.|feci|Io-formen af fare: feci.
+Jeg sagde ja med det samme. (dire)|___ subito di sì.|dissi|Io-formen af dire: dissi.
+Jeg var bange. (avere)|___ paura.|ebbi|Io-formen af avere: ebbi.
+Jeg gik ind og satte mig. (entrare)|___ e mi sedetti.|entrai|Regelmæssige verber på -are får -ai: entrai.
+Hun lagde brevet på bordet. (mettere)|___ la lettera sul tavolo.|mise|Mettere er uregelmæssigt: mise.
+Kongen læste brevet og tav. (leggere)|Il re ___ la lettera e tacque.|lesse|Leggere er uregelmæssigt: lesse.
+Hun spurgte, hvor han var. (chiedere)|___ dove fosse.|chiese|Chiedere er uregelmæssigt: chiese.
+Ingen svarede. (rispondere)|Nessuno ___.|rispose|Rispondere er uregelmæssigt: rispose.
+Hun lukkede døren stille. (chiudere)|___ piano la porta.|chiuse|Chiudere er uregelmæssigt: chiuse.
+Han blev alene i huset. (rimanere)|___ solo in casa.|rimase|Rimanere er uregelmæssigt: rimase.
+De besluttede at rejse. (decidere)|___ di partire.|decisero|De-formen af decidere: decisero.
+I Palermo lærte han sin kone at kende. (conoscere)|A Palermo ___ sua moglie.|conobbe|Conoscere er uregelmæssigt: conobbe.
+Hun holdt fast i hans hånd. (tenere)|Gli ___ la mano.|tenne|Tenere er uregelmæssigt: tenne.
+Han drak vinen i ét drag. (bere)|___ il vino d’un fiato.|bevve|Bere er uregelmæssigt: bevve.
+Dronningen døde ung. (morire)|La regina ___ giovane.|morì|Morire er regelmæssigt her: morì.
+De kom om natten. (venire)|___ di notte.|vennero|De-formen af venire: vennero.
+De skrev til kongen. (scrivere)|___ al re.|scrissero|De-formen af scrivere: scrissero.
+De solgte huset. (vendere)|___ la casa.|vendettero / venderono|Verber på -ere har to former i flertal: vendettero er mest almindelig.`,
   },
   {
     id: 'discorso-passato', title: 'Han sagde, at han ville: gengiv i fortiden', sub: 'ha detto che era, che sarebbe venuto',
@@ -301,7 +363,10 @@ Læreren lader børnene læse en historie. (leggere)|L’insegnante fa leggere u
 Jeg lader ham læse brevet.|___ faccio leggere la lettera.|gli|Brevet er akkusativ, så personen står i dativ: gli.
 Hun lod os vente i en time. (aspettare)|Ci ha ___ un’ora.|fatto aspettare / fatti aspettare|Lade nogen vente er far aspettare: fatto aspettare.
 Lad være! (lad det ligge, til en ven)|Lascia ___!|stare / perdere|Det faste udtryk er lasciar stare eller lasciar perdere.
-De lod ikke nogen komme ind. (entrare)|Non hanno ___ nessuno.|lasciato entrare / fatto entrare|At give lov er lasciare + grundform: lasciato entrare.`,
+De lod ikke nogen komme ind. (entrare)|Non hanno ___ nessuno.|lasciato entrare / fatto entrare|At give lov er lasciare + grundform: lasciato entrare.
+Hun har fået mig til at vente. (fare)|Mi ___ aspettare.|ha fatto|Få nogen til at er fare + grundform: ha fatto.
+Jeg får bygget et hus. (fare)|___ costruire una casa.|faccio / sto facendo|Få noget gjort er fare + grundform: faccio costruire.
+Hans forældre lader ham ikke gå ud. (lasciare)|I genitori non lo ___ uscire.|lasciano / fanno|Lade nogen gøre noget er lasciare + grundform: lasciano.`,
   },
   {
     id: 'passivo-andare', title: 'Skal gøres: va fatto', sub: 'andare og venire i passiv',
@@ -325,7 +390,10 @@ Skraldet skal sættes ud om aftenen. (mettere)|La spazzatura va ___ fuori la ser
 Hvordan skal det gøres? (fare)|Come ___?|va fatto / si deve fare / deve essere fatto|En pligt: va + participium, va fatto.
 Husene bliver solgt ét efter ét. (vendere)|Le case vengono ___ una dopo l’altra.|vendute|Le case er hunkøn flertal: vendute.
 Billetten skal stemples før afgang.|Il biglietto ___ convalidato prima della partenza.|va / deve essere|En regel: va.
-Børn skal hjælpes. (aiutare)|I bambini ___.|vanno aiutati / devono essere aiutati|Pligt + flertal: vanno aiutati.`,
+Børn skal hjælpes. (aiutare)|I bambini ___.|vanno aiutati / devono essere aiutati|Pligt + flertal: vanno aiutati.
+Medicinen skal opbevares køligt. (conservare)|La medicina ___ in frigo.|va conservata / deve essere conservata|Andare + participium er «skal gøres»: va conservata.
+Bøgerne skal leveres tilbage. (restituire)|I libri vanno ___.|restituiti|Participiet retter sig efter libri: restituiti.
+Aftalen blev underskrevet i går. (firmare, venire)|L’accordo ___ firmato ieri.|venne / è stato / fu|Venire kan kun bruges i de enkle tider: venne firmato. Ellers è stato.`,
   },
   {
     id: 'relativi-avanzati', title: 'Hvis søn, hvilket, dem der', sub: 'il cui, il che, chi, il quale',
@@ -350,5 +418,92 @@ Jeg talte med Marcos søster, som (søsteren) bor i Bari.|Ho parlato con la sore
 Et land, hvis love er strenge.|Un paese ___ leggi sono severe.|le cui|Le leggi → le cui leggi.
 Det er til dem, der elsker havet.|È per ___ ama il mare.|chi|Efter per står chi, og verbet er i ental: ama.
 Hvem der end ringer, er jeg ikke hjemme.|___ chiami, non sono in casa.|chiunque|«Hvem der end» er chiunque, og det tager congiuntivo: chiami.`,
+  },
+  {
+    id: 'futuro-anteriore', title: 'Når jeg har gjort det: futuro anteriore', sub: 'quando avrò finito',
+    short: 'Futuro anteriore er noget, der vil være færdigt, før noget andet sker i fremtiden: quando avrò finito, ti chiamerò. Dansk siger bare «når jeg er færdig».',
+    steps: ['Find de to ting i fremtiden. Hvad er færdigt først?', 'Det første: futuro af avere eller essere + participium: avrò mangiato, sarò arrivato.', 'Det næste: almindelig futuro: ti chiamerò.', 'Den står tit efter quando, appena og dopo che.'],
+    table: `Person|mangiare|arrivare
+io|avrò mangiato|sarò arrivato
+tu|avrai mangiato|sarai arrivato
+lui, lei|avrà mangiato|sarà arrivato, arrivata
+noi|avremo mangiato|saremo arrivati
+voi|avrete mangiato|sarete arrivati
+loro|avranno mangiato|saranno arrivati`,
+    examples: `Appena avrò finito, ti chiamerò.|Så snart jeg er færdig, ringer jeg til dig.
+Tra un anno avremo pagato tutto.|Om et år har vi betalt det hele.`,
+    more: ['Den kan også være et gæt om fortiden: avrà perso il treno (han har nok misset toget).', 'I tale bruger mange almindelig futuro eller presente i stedet: quando finisco, ti chiamo.', 'Entro (inden) går godt sammen med den: entro giugno avrò finito.'],
+    ex: `Når jeg har spist, går jeg ud. (mangiare)|Quando ___, uscirò.|avrò mangiato|Spise er færdigt først, og mangiare tager avere: avrò mangiato.
+Så snart du er ankommet, så skriv til mig. (arrivare)|Appena ___, scrivimi.|sarai arrivato / sarai arrivata|Arrivare tager essere: sarai arrivato.
+Inden i morgen har Luca læst bogen. (leggere)|Entro domani Luca ___ il libro.|avrà letto|Det vil være færdigt inden i morgen: avrà letto.
+Om et år har vi lært italiensk. (imparare)|Tra un anno ___ l’italiano.|avremo imparato|Det vil være færdigt om et år: avremo imparato.
+Når I har betalt, får I kvitteringen. (pagare)|Quando ___, avrete la ricevuta.|avrete pagato|I betaler først, og derefter kommer kvitteringen: avrete pagato.
+De rejser, når børnene er færdige med skolen. (finire)|Partiranno quando i bambini ___ la scuola.|avranno finito|Skolen er det, de gør færdig, så det er avere: avranno finito.
+Når Anna er kommet hjem, spiser vi. (tornare)|Quando Anna ___, mangeremo.|sarà tornata|Tornare tager essere, og Anna er hunkøn: sarà tornata.
+Når jeg har gjort rent, hviler jeg mig. (pulire)|Dopo che ___, mi riposerò.|avrò pulito|Dopo che viser, hvad der er færdigt først: avrò pulito.
+Når de er rejst, bliver huset stille. (partire)|Quando ___, la casa sarà silenziosa.|saranno partiti / saranno partite|Partire tager essere: saranno partiti.
+Han er ikke kommet. Han har nok glemt det. (dimenticare)|Non è venuto. L’___.|avrà dimenticato|Et gæt om noget, der er sket: avrà dimenticato.
+Inden klokken ni har vi spist. (cenare)|Entro le nove ___.|avremo cenato|Det vil være færdigt inden klokken ni: avremo cenato.`,
+  },
+  {
+    id: 'gerundio-composto', title: 'Da jeg havde gjort det: avendo mangiato', sub: 'Gerundio i fortiden',
+    short: 'Avendo eller essendo + participium siger, at noget skete først og tit er grunden til det næste: avendo perso il treno, ho preso un taxi.',
+    steps: ['Er det samme person i begge dele? Så kan du bruge gerundio.', 'Skete det første før det andet? Så brug avendo eller essendo + participium.', 'Vælg hjælpeverbum som i passato prossimo: avendo mangiato, essendo arrivato.', 'Med essendo retter participiet sig efter personen: essendo arrivata.'],
+    table: `Samtidig|Først det ene, så det andet
+mangiando|avendo mangiato
+arrivando|essendo arrivato
+alzandosi|essendosi alzato`,
+    examples: `Avendo studiato molto, ha superato l’esame.|Da hun havde læst meget, bestod hun eksamen.
+Essendo nata qui, conosce tutti.|Da hun er født her, kender hun alle.`,
+    more: ['Pronomenet hænges på avendo eller essendo: avendolo visto, essendosi alzato.', 'Formen er mest skriftlig. I tale siger man siccome: siccome avevo perso il treno …', '«Ikke» står foran: non avendo capito.'],
+    ex: `Da jeg havde misset toget, tog jeg en taxa. (perdere)|___ il treno, ho preso un taxi.|avendo perso / avendo perduto|Perdere tager avere, og det skete først: avendo perso.
+Da hun var kommet for sent, fandt Anna ikke en plads. (arrivare)|___ tardi, Anna non ha trovato posto.|essendo arrivata|Arrivare tager essere, og Anna er hunkøn: essendo arrivata.
+Da jeg ikke havde forstået det, spurgte jeg igen. (capire)|Non ___, ho chiesto di nuovo.|avendo capito|Capire tager avere: avendo capito.
+Da de havde spist for meget, sov børnene dårligt. (mangiare)|___ troppo, i bambini hanno dormito male.|avendo mangiato|Mangiare tager avere, så participiet ændrer sig ikke: avendo mangiato.
+Da Marco var gået tidligt i seng, var han frisk. (andare)|___ a letto presto, Marco era riposato.|essendo andato|Andare tager essere: essendo andato.
+Da jeg havde set ham før, genkendte jeg ham. (vedere + ham)|___ già, l’ho riconosciuto.|avendolo visto / avendolo veduto|Pronomenet hænges på avendo: avendolo visto.
+Da de var stået tidligt op, var pigerne trætte. (alzarsi)|___ presto, le ragazze erano stanche.|essendosi alzate|Refleksivt: essendo + si og participiet i hunkøn flertal: essendosi alzate.
+Da vi havde boet der længe, kendte vi alle. (abitare)|___ lì a lungo, conoscevamo tutti.|avendo abitato / avendo vissuto / essendo vissuti|Abitare tager avere: avendo abitato.
+Mens jeg gik hjem, mødte jeg Luca. (tornare, samtidig)|___ a casa, ho incontrato Luca.|tornando|Her sker det samtidig, så det er den enkle form: tornando.
+Da hun ikke havde sovet, drak hun tre kaffer. (dormire)|Non ___, ha bevuto tre caffè.|avendo dormito|Dormire tager avere: avendo dormito.`,
+  },
+  {
+    id: 'formazione-parole', title: 'Byg nye ord: -tore, -ista, -zione, -ità', sub: 'Fra ét ord til en hel familie',
+    short: 'Mange ord er bygget af et andet ord og en endelse. Kender du endelsen, kan du gætte betydning og køn: lavorare → il lavoratore.',
+    steps: ['Den, der gør det: -tore (mand) og -trice (kvinde): scrittore, scrittrice.', 'Den, der arbejder med det: -ista eller -aio: giornalista, fioraio.', 'Handlingen: -zione (hunkøn) eller -mento (hankøn): prenotazione, cambiamento.', 'Egenskaben: -ità, -ezza (begge hunkøn): felicità, bellezza.'],
+    table: `Endelse|Køn|Eksempel
+-tore|han|il lettore (læseren)
+-trice|hun|l’attrice (skuespillerinden)
+-ista|begge|il, la barista
+-aio|han|il macellaio (slagteren)
+-zione|hun|la spiegazione (forklaringen)
+-mento|han|il movimento (bevægelsen)
+-ità|hun|la possibilità (muligheden)
+-ezza|hun|la tristezza (tristheden)`,
+    table2: `#Foran ordet
+Forstavelse|Betyder|Eksempel
+in-, im-, ir-|ikke|inutile, impossibile, irregolare
+s-|det modsatte|scoprire, sfortunato
+dis-|det modsatte|disordine, disoccupato
+ri-|igen|rifare, rileggere
+-bile (sidst)|som kan|mangiabile, credibile`,
+    examples: `È una possibilità.|Det er en mulighed.
+Devo rileggere il contratto.|Jeg skal læse kontrakten igen.
+La strada è impraticabile.|Vejen er ufremkommelig.`,
+    more: ['Ord på -ità har accent og er ens i flertal: la città, le città.', 'In- bliver til im- foran p, b og m og til ir- foran r: impossibile, irreale.', 'Ikke alle ord kan bygges frit. Slå op, hvis du er i tvivl.'],
+    ex: `Den, der skriver bøger (en mand). (scrivere)|È uno ___ siciliano.|scrittore|Den, der gør det, får -tore: scrittore.
+Hun er en kendt skuespillerinde. (attore)|È un’___ famosa.|attrice|Kvinden får -trice: attrice.
+Den, der sælger blomster. (fiore)|Il ___ all’angolo è chiuso.|fioraio / fiorista|Den, der sælger det, får tit -aio: fioraio.
+Muligheden er lille. (possibile)|La ___ è piccola.|possibilità|En egenskab på -ità er hunkøn og har accent: possibilità.
+Forklaringen er klar. (spiegare)|La ___ è chiara.|spiegazione|Handlingen får -zione og er hunkøn: spiegazione.
+Forandringen er synlig. (cambiare)|Il ___ è visibile.|cambiamento|Handlingen får her -mento og er hankøn: cambiamento.
+Det er umuligt! (possibile)|È ___!|impossibile|In- bliver til im- foran p: impossibile.
+Det er nytteløst at vente. (utile)|È ___ aspettare.|inutile|In- betyder «ikke»: inutile.
+Jeg skal lave øvelsen om. (fare, igen)|Devo ___ l’esercizio.|rifare|Ri- betyder «igen»: rifare.
+Vi har været uheldige. (fortunato)|Siamo stati ___.|sfortunati|S- giver det modsatte, og ordet står i flertal: sfortunati.
+Sikke et rod! (ordine)|Che ___!|disordine|Dis- giver det modsatte: disordine.
+Byens skønhed. (bello)|La ___ della città.|bellezza|Egenskaben får her -ezza: bellezza.
+Det er en utrolig historie. (credere, «som ikke kan tros»)|È una storia ___.|incredibile|In- er «ikke», og -bile er «som kan»: incredibile.
+Læseren kender allerede svaret. (leggere)|Il ___ conosce già la risposta.|lettore|Den, der læser, får -tore med stammen let-: lettore.`,
   },
 ])

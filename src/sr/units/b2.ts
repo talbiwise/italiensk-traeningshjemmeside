@@ -527,10 +527,10 @@ M Små og kærlige ord | Kućica (lille hus), mačkica (lille kat), kafica (en l
 = čitalac | læser | Læserne skrev til avisen. | [Čitaoci] su pisali novinama. | Flertal: čitaoci. L bliver til o.
 
 @ strane-imenice | padezi | Fremmede ord: radio, taksi, biro
-K Lånte ord på -o, -i og -u er som regel hankøn på serbisk og får endelser som andre navneord: radio, radija; taksi, taksija. Mellem to vokaler kommer der et j.
+K Lånte ord på -o, -i og -u er som regel hankøn på serbisk og får endelser som andre navneord: radio, radija; taksi, taksija. Ord på -i og -io får et j foran endelsen.
 S Er det en ting, der ender på -o, -i eller -u, så er det hankøn: novi radio.
 S Efter -i og -io kommer der j foran endelsen: u taksiju, na radiju.
-S Job på -ista er mænd, men bøjes som hunkøn: turista, turistu.
+S Personer på -ista er mænd, men bøjes som hunkøn: turista, turistu.
 H grundform | genitiv | lokativ | flertal
 R radio | radija | na radiju | radiji
 R taksi | taksija | u taksiju | taksiji
@@ -673,7 +673,7 @@ M Sige sin mening | Po mom mišljenju («efter min mening»), slažem se («jeg 
 = rat | krig | Krigen er slut. | [Rat] je završen.
 = siromaštvo | fattigdom | Fattigdommen vokser. | [Siromaštvo] raste.
 = glad | sult | Mange børn lider af sult. | Mnoga deca pate od [gladi]. | Glad er hunkøn på en konsonant: od gladi.
-= nejednakost | ulighed | Uligheden er større end før. | [Nejednakost] je veća nego pre. | Ord på -ost er hunkøn.
+= nejednakost | ulighed | Uligheden er større end før. | [Nejednakost] je veća nego pre. | Jednak (lige), nejednakost: ord lavet af et tillægsord med -ost er hunkøn.
 = migracija | migration | Migration er ikke noget nyt. | [Migracija] nije ništa novo.
 = rešenje | løsning | Vi leder efter en løsning. | Tražimo [rešenje].
 = uticati | påvirke | Det påvirker os alle. | To [utiče] na sve nas.

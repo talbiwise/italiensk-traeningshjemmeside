@@ -390,7 +390,7 @@ R børn | deca, decu, dece
 R dage | dani, dane, dana
 X Imam mnogo prijatelja. | Jeg har mange venner.
 X Vidiš li one ljude? | Kan du se de mennesker dér?
-M Et ekstra a | Står der to konsonanter sidst i stammen, kommer der tit et a imellem i genitiv flertal: sestra, sestara og jabuka, men ikke altid: torba, torbi.
+M Et ekstra a | Står der to konsonanter sidst i stammen, kommer der tit et a imellem i genitiv flertal: sestra, sestara og devojka, devojaka. Nogle får -i i stedet: torba, torbi.
 P Se på det, der står foran. Er det et tal fra fem og op eller «mange», er det genitiv. Er det et verbum, er det akkusativ.
 1 Jeg kender de studerende. | Poznajem [studente<student]. | Akkusativ flertal, hankøn: -e.
 2 Der er fem studerende her. | Ovde je pet [studenata<student]. | Efter pet: genitiv flertal, og der kommer et a ind.
