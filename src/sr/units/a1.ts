@@ -369,7 +369,7 @@ P Find kønnet. Kort hankøn får -ovi eller -evi, langt hankøn -i, hunkøn -e 
 13 Husene er hvide. | Kuće su [bele<beo]. | Hunkøn flertal: bele. L’et kommer frem foran endelsen.
 14 Torvene er fulde af mennesker. | [Trgovi<trg] su puni ljudi. | Trg har én stavelse: -ovi.
 
-@ mnozina-padezi | padezi | Flertal efter tal, og når man gør noget ved dem
+@ mnozina-posle-brojeva | padezi | Flertal efter tal, og når man gør noget ved dem
 K I flertal har hunkøn og intetkøn samme form i nominativ og akkusativ: knjige, sela. Hankøn får -e i akkusativ: vidim gradove. Efter fem og op og efter «mange» står genitiv flertal, tit med -a: pet gradova, mnogo knjiga.
 S Gør man noget ved dem? Hankøn -e, hunkøn -e, intetkøn -a.
 S Står der et tal fra fem og op, mnogo, malo eller koliko? Genitiv flertal.

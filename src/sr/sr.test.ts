@@ -117,7 +117,7 @@ describe('hele rækker', () => {
     has(numbers.flatMap(asked), all)
     const days = 'ponedeljak utorak sreda četvrtak petak subota nedelja'
     has(shown(unit('reci', 'dani')), days)
-    has(asked(unit('reci', 'dani')).concat('sredu', 'subotu').map((w) => ({ sredu: 'sreda', subotu: 'subota', nedelju: 'nedelja' })[w] ?? w), days)
+    has(asked(unit('reci', 'dani')).map((w) => ({ sredu: 'sreda', subotu: 'subota', nedelju: 'nedelja' })[w] ?? w), days)
     const months = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'
     has(shown(unit('reci', 'meseci')), months)
     expect(months.split(' ').filter((m) => !asked(unit('reci', 'meseci')).some((w) => w.startsWith(m.slice(0, m.length > 4 ? -2 : undefined))))).toEqual([])
