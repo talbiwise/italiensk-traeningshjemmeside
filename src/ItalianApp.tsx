@@ -12,6 +12,8 @@ import { StatsView } from './components/StatsView'
 import { TenseView } from './components/TenseView'
 import { Reference } from './components/Reference'
 import { Reader } from './components/Reader'
+import { isLessonArea, lessonStarted, type LessonArea } from './lib/lessons'
+import { LessonView } from './components/Lesson'
 import { Conversation } from './components/Conversation'
 import { DIALOGUES, DIALOGUE_BY_ID, talkKey } from './data/dialogues'
 import { chapterLevel, CHAPTERS, CHAPTER_BY_ID, readKey } from './data/stories'
@@ -26,6 +28,7 @@ type View =
   | { name: 'practice'; title: string; items: Item[]; key: number; warmup?: Tense; mixed?: boolean }
   | { name: 'reading'; chapterId: string }
   | { name: 'talk'; dialogueId: string }
+  | { name: 'lesson'; area: LessonArea; id: string }
 
 const introKey = (t: Tense) => `intro:${t}`
 
@@ -34,7 +37,7 @@ const photoOf = (key: string) => ({ photo: STORY_PHOTOS[key], src: storyPhotoSrc
 /** Opgave og svar til «Svære øvelser». */
 function find(id: string) {
   const i = ITEM_BY_ID.get(id)
-  return i && { task: i.kind === 'verb' ? `${i.verb} · ${i.tenseLabel} · ${i.person}` : i.task, answer: i.display }
+  return i && { task: i.kind === 'verb' ? `${i.verb} · ${i.tenseLabel} · ${i.person}` : i.area === 'ascolto' ? `Hør og skriv: ${i.da}` : i.task, answer: i.display }
 }
 
 /** Den italienske del. Sprog, login og lagring ligger i App. */
@@ -53,6 +56,7 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
     // Ved et bøjet verbum i en læseøvelse er det verbesiden med den rigtige tid, der hjælper.
     if (item.kind === 'gap' && item.conj) return setExplain({ area: 'verbi', tense: item.conj.tense })
     // Før svaret åbnes området øverst: afsnittet ville afsløre præpositionen eller kasus.
+    if (isLessonArea(item.area)) return setExplain({ area: item.area, prep: item.sub })
     if (at === 'area' && item.area !== 'verbi') return setExplain({ area: item.area })
     setExplain({ area: item.area, tense: item.area === 'verbi' ? (item.sub as Tense) : undefined, prep: item.area === 'preposizioni' ? prep ?? item.sub : item.area === 'pronomi' ? pronounHelpSub(item) : undefined })
   }
@@ -61,6 +65,7 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
     const c = current.current
     if (view.name === 'practice' && c) return explainItem(c.item, c.answered ? 'answer' : 'area')
     if (view.name === 'talk') return setExplain({ area: 'dialoghi' })
+    if (view.name === 'lesson') return setExplain({ area: view.area, prep: view.id })
     if (view.name === 'reading') return setExplain({ area: 'letture' })
     setExplain({ area: 'verbi', tense: view.name === 'tense' ? view.tense : undefined })
   }
@@ -80,12 +85,14 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
         // Svar fra samtaler øves kun, når samtalen er gennemført.
         (i.area !== 'dialoghi' || doneTalks.includes(i.sub)) &&
         // Ord fra læsning øves kun fra kapitler, der er læst.
-        (i.area !== 'letture' || readChapters.includes(i.sub)),
+        (i.area !== 'letture' || readChapters.includes(i.sub)) &&
+        // «Øv alle» i Grammatik og Ordforråd tager de lektioner, der er begyndt.
+        (!isLessonArea(i.area) || !!sel.sub || lessonStarted(i.area, i.sub, progress)),
     )
     const verbs = sel.area === 'verbi'
     const items = buildSession(pool, progress, Date.now(), {
       size: Math.min(sel.size ?? 20, 20),
-      maxNew: sel.area ? 8 : 0,
+      maxNew: !sel.area ? 0 : isLessonArea(sel.area) && sel.sub ? 12 : 8,
       // Nye øvelser fordeles på skift mellem delene (tider, præpositioner …), så det ikke kun er de første.
       interleaveBy: sel.area && !sel.sub ? (i) => i.sub : undefined,
     })
@@ -132,9 +139,13 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
           onSettings={onSettings}
           onLevel={onLevel}
           onTrip={saveRow}
+          onLesson={(area, id) => setView({ name: 'lesson', area, id })}
           onTalk={(dialogueId) => setView({ name: 'talk', dialogueId })}
           onRead={(chapterId) => setView({ name: 'reading', chapterId })}
         />
+      )}
+      {view.name === 'lesson' && (
+        <LessonView area={view.area} id={view.id} onStart={() => start({ area: view.area, sub: view.id, label: '' })} onBack={() => setView({ name: 'home' })} />
       )}
       {view.name === 'talk' && (
         <Conversation

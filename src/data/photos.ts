@@ -20,21 +20,60 @@ import slutPronomi from '../assets/photos/slut-pronomi.webp'
 import slutRiflessivi from '../assets/photos/slut-riflessivi.webp'
 import slutVerbi from '../assets/photos/slut-verbi.webp'
 import verbi from '../assets/photos/verbi.webp'
+import grammatica from '../assets/photos/grammatica.webp'
+import lessico from '../assets/photos/lessico.webp'
+import slutGrammatica from '../assets/photos/slut-grammatica.webp'
+import slutLessico from '../assets/photos/slut-lessico.webp'
+import aeroporto from '../assets/photos/tema-aeroporto.webp'
+import autobusstop from '../assets/photos/tema-autobusstop.webp'
+import famiglia from '../assets/photos/tema-famiglia.webp'
+import festa from '../assets/photos/tema-festa.webp'
+import gelato from '../assets/photos/tema-gelato.webp'
+import hotel from '../assets/photos/tema-hotel.webp'
+import incontro from '../assets/photos/tema-incontro.webp'
+import koekken from '../assets/photos/tema-koekken.webp'
+import kontor from '../assets/photos/tema-kontor.webp'
+import laege from '../assets/photos/tema-laege.webp'
+import museo from '../assets/photos/tema-museo.webp'
+import panificio from '../assets/photos/tema-panificio.webp'
+import parrucchiere from '../assets/photos/tema-parrucchiere.webp'
+import pizzeria from '../assets/photos/tema-pizzeria.webp'
+import portone from '../assets/photos/tema-portone.webp'
+import posta from '../assets/photos/tema-posta.webp'
+import scooter from '../assets/photos/tema-scooter.webp'
+import stazione from '../assets/photos/tema-stazione.webp'
+import supermercato from '../assets/photos/tema-supermercato.webp'
+import tabaccheria from '../assets/photos/tema-tabaccheria.webp'
+import taxi from '../assets/photos/tema-taxi.webp'
+import telefono from '../assets/photos/tema-telefono.webp'
+import toejbutik from '../assets/photos/tema-toejbutik.webp'
+import { TALKS } from './talks'
 import type { Area, Item } from '../lib/items'
 
 // Rigtige steder: `katedral` og samtalerne `mercato`, `autobus` og `strada` (se PHOTO_CREDITS).
 // Resten er lavet med AI (Recraft, brugerens betalte plan) og er scener inspireret af Palermo, ikke bestemte steder.
 
 export const PHOTO = { katedral }
-export const AREA_PHOTO: Record<Area, string> = { verbi, riflessivi, pronomi, preposizioni, dialoghi, letture }
+export const AREA_PHOTO: Record<Area, string> = { verbi, riflessivi, pronomi, preposizioni, grammatica, lessico, ascolto: telefono, dialoghi, letture }
+
+/** Lageret til samtalerne: en samtale vælger sit billede med `photo`. Mondello er det rigtige foto af stranden. */
+export const TALK_PHOTOS: Record<string, string> = {
+  bar, mercato, farmacia, mondello: autobus,
+  aeroporto, autobusstop, famiglia, festa, gelato, hotel, incontro, koekken,
+  kontor, laege, museo, panificio, parrucchiere, pizzeria, portone, posta,
+  scooter, stazione, supermercato, tabaccheria, taxi, telefono, toejbutik,
+}
 
 /** Et billede per samtale (nøglen er samtalens id). */
-export const TALK_PHOTO: Record<string, string> = { bar, mercato, casa, autobus, ristorante, farmacia, strada, vicina }
+export const TALK_PHOTO: Record<string, string> = {
+  bar, mercato, casa, autobus, ristorante, farmacia, strada, vicina,
+  ...Object.fromEntries(TALKS.map((t) => [t.id, TALK_PHOTOS[t.photo]])),
+}
 
 /** Områdernes billeder i bredt format til slutskærmen. */
 const END_PHOTO: Record<Area, string> = {
   verbi: slutVerbi, riflessivi: slutRiflessivi, pronomi: slutPronomi,
-  preposizioni: slutPreposizioni, dialoghi: slutDialoghi, letture: slutLetture,
+  preposizioni: slutPreposizioni, grammatica: slutGrammatica, lessico: slutLessico, ascolto: telefono, dialoghi: slutDialoghi, letture: slutLetture,
 }
 
 /** Billedet på slutskærmen: samtalens eget, ellers områdets. En blandet runde får rigatonien. */

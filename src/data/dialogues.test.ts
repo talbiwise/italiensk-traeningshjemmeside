@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DIALOGUES } from './dialogues'
+import { TALK_TOPICS } from './talks'
 import { endPhoto, TALK_PHOTO } from './photos'
 import { checkReply } from '../lib/reply'
 import { ITEMS } from '../lib/items'
@@ -33,8 +34,14 @@ describe('samtaler', () => {
     for (const d of DIALOGUES) for (const x of d.turns) for (const a of [x.reply, ...(x.alts ?? [])]) expect(checkReply(x, a), a).toBe('match')
   })
 
+  it('hver samtale står under ét emne på forsiden', () => {
+    const ids = TALK_TOPICS.flatMap(([, x]) => x.split(' '))
+    expect([...ids].sort()).toEqual(DIALOGUES.map((d) => d.id).sort())
+  })
+
   it('har et billede til hver samtale', () => {
     expect(Object.keys(TALK_PHOTO).sort()).toEqual(DIALOGUES.map((d) => d.id).sort())
+    for (const [id, src] of Object.entries(TALK_PHOTO)) expect(src, id).toBeTruthy()
   })
 
   it('slutbilledet passer til runden', () => {

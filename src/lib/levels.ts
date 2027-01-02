@@ -32,11 +32,14 @@ export interface Language {
 
 export const LANGUAGES: Record<Lang, Language> = {
   it: {
-    id: 'it', label: 'Italiensk', name: 'italiensk', sub: 'Øvelser og historier fra Palermo', levels: ['A1', 'A2', 'B1'],
+    id: 'it', label: 'Italiensk', name: 'italiensk', sub: 'Øvelser og historier fra Palermo', levels: ['A0', 'A1', 'A2', 'B1', 'B2', 'C1'],
     content: {
-      A1: ['Presente', 'Min, din og hans, og io over for me', 'De første præpositioner', 'Samtaler på bar og gade'],
-      A2: ['Passato prossimo og imperfetto', 'Pronominer i akkusativ og dativ', 'Samtaler om hverdagen', 'Historier på cirka 300 ord'],
-      B1: ['Futuro og condizionale', 'Ne, ci og to pronominer sammen', 'Tunge præpositioner', 'Historier på cirka 500 ord'],
+      A0: ['Udtale, køn og il, lo, la', 'At være og at have', 'Hilsner, tal, familie og mad', '30 små samtaler og de første historier'],
+      A1: ['Presente, flertal og tillægsord', 'Questo og quello, kan, skal og vil', 'De første præpositioner', 'Samtaler i butikker, på café og i byen'],
+      A2: ['Passato prossimo og imperfetto', 'Pronominer i akkusativ og dativ', 'Bydeform, større og størst', 'Samtaler og historier om hverdagen'],
+      B1: ['Futuro, condizionale og congiuntivo', 'Ne, ci og to pronominer sammen', 'Passiv, si og cui', 'Samtaler om bolig, arbejde og meninger'],
+      B2: ['Congiuntivo i fortiden og passato remoto', 'Hvis jeg var, og hvis jeg havde', 'Samfund, økonomi og formelle mails', 'Samtaler, hvor du skal overbevise'],
+      C1: ['Ordstilling, bindeord og stil', 'Faste vendinger og ordsprog', 'Debat, nuancer og ironi', 'Samtaler hos notaren og på konferencen'],
     },
   },
   sr: {

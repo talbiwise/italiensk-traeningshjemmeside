@@ -7,6 +7,10 @@ import { COMBINED_TABLE, POSSESSIVE_TABLE, PRONOUN_SECTIONS } from '../data/pron
 import { pronounHelpSub } from '../data/pronounUses'
 import { PRONOUN_TABLE } from '../data/reference'
 import { REFL_VERB_BY_INF } from '../data/reflexives'
+import { TOPIC_BY_ID } from '../data/grammar'
+import { THEME_BY_ID } from '../data/words'
+import { LISTENING } from '../data/listening'
+import { lookUp } from './wordHelp'
 
 /** Hjælp til netop det spørgsmål, før man svarer. Den viser, hvad man skal vælge ud fra, men aldrig selve svaret. */
 export interface Hint {
@@ -166,11 +170,78 @@ function reflexiveHint(item: Item): Hint {
   }
 }
 
+const LONG = 5
+
+/** Grammatikkens regel, tabel og eksempler. Et langt svar dækkes, og eksempler, der ligner opgaven, udelades. */
+function grammarHint(item: Item): Hint {
+  const t = TOPIC_BY_ID.get(item.sub)!
+  const task = 'task' in item ? item.task.replace(/[.!?]+$/, '') : '___'
+  const swap = (s: string, find: string, put: string) => {
+    const at = s.toLowerCase().indexOf(find.toLowerCase())
+    return at < 0 ? s : s.slice(0, at) + put + s.slice(at + find.length)
+  }
+  // Står hele opgaven med svaret et sted i lektionen, dækkes svaret dér: «Siete pronti?» bliver «… pronti?».
+  const cover = (s: string) => item.answers.reduce((x, a) => {
+    const y = swap(x, task.replace('___', a), task.replace('___', '…'))
+    return a.length > LONG ? y.replaceAll(a, '…').replaceAll(a[0].toUpperCase() + a.slice(1), '…') : y
+  }, s)
+  const examples = t.examples.filter(([it]) => !resembles(it, item) && cover(it) === it).slice(0, 2)
+  return {
+    title: cover(t.title), short: cover(t.short), steps: t.steps.map(cover),
+    table: t.tables[0] && { head: t.tables[0].head, rows: t.tables[0].rows.map((r) => r.map(cover)) },
+    notes: examples.map(([it, da]) => `${it} (${da})`),
+    letters: firstLetters(item.display),
+  }
+}
+
+function themeHint(item: Item): Hint {
+  const t = THEME_BY_ID.get(item.sub)!
+  const n = item.display.split(/\s+/).length
+  return {
+    title: t.title, short: n === 1 ? 'Der mangler ét ord.' : `Der mangler ${n} ord.`,
+    steps: [
+      'Find det i den danske sætning, der ikke er oversat endnu. Ordene nedenfor viser, hvad resten betyder.',
+      'Se på ordene omkring hullet: artiklen viser køn og tal, og subjektet viser verbets person.',
+      'Kender du ikke ordet, så tryk «Jeg ved det ikke». Så får du det at se, og det kommer igen lidt senere.',
+    ],
+    letters: firstLetters(item.display),
+  }
+}
+
+/** Lytning: betydningen på dansk og det, man skal høre efter. */
+function listenHint(item: Item & { kind: 'gap' }): Hint {
+  const n = item.display.split(/\s+/).length
+  return {
+    title: 'Hør efter', short: LISTENING.find((g) => g.id === item.sub)!.tip,
+    steps: ['Hør hele sætningen én gang uden at skrive.', 'Hør den igen langsomt, og skriv de ord, du kender.', 'Hør den en sidste gang, og ret endelserne.'],
+    notes: [`På dansk: ${item.da}`, `Der er ${n} ord. Store bogstaver, komma og punktum tæller ikke, men det gør accenter og apostroffer.`],
+    letters: firstLetters(item.display),
+  }
+}
+
+/** Ordene omkring hullet med dansk. Selve svaret er aldrig med. */
+function sentenceWords(item: Item): [string, string][] | undefined {
+  if (item.kind === 'verb') return undefined
+  const own = item.kind === 'gap' ? item.words : undefined
+  const answers = item.answers.map((a) => a.toLowerCase())
+  const { words } = lookUp(item.task, own)
+  const safe = words.filter(([w]) => !answers.includes(w))
+  return safe.length > 0 ? safe : undefined
+}
+
+/** Hjælpen til en øvelse: det, man skal vælge ud fra, og ordene i sætningen på dansk. */
 export function hintFor(item: Item): Hint {
+  return { ...ruleHint(item), words: sentenceWords(item) }
+}
+
+function ruleHint(item: Item): Hint {
   if (item.kind !== 'gap') return verbHint(item.sub as Tense, item.verb, item, item.p)
   if (item.area === 'preposizioni') return prepHint(item)!
   if (item.area === 'pronomi') return pronounHint(item)
   if (item.area === 'riflessivi') return reflexiveHint(item)
+  if (item.area === 'grammatica') return grammarHint(item)
+  if (item.area === 'ascolto') return listenHint(item)
+  if (item.area === 'lessico') return themeHint(item)
   const letters = firstLetters(item.display)
   if (item.conj) return { ...verbHint(item.conj.tense, '', item, item.conj.person), letters }
   const theme = prepTheme(item.id) && prepHint(item)

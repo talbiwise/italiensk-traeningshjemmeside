@@ -1,0 +1,239 @@
+import { themes } from './types'
+
+// Flere temaer til A0–B1, så hvert niveau dækker de emner, man møder i hverdagen.
+
+export const WORDS_A0B = themes('A0', [
+  {
+    id: 'farver', title: 'Farver og ting', sub: 'Det, du ser omkring dig',
+    tip: 'De fleste farver retter sig efter tingen: il libro rosso, la borsa rossa. Blu, rosa og viola ændrer sig aldrig.',
+    words: `rosso|rød|Bogen er rød.|Il libro è ___.|rosso
+bianco|hvid|Huset er hvidt.|La casa è ___.|bianca|La casa er hunkøn: bianca.
+nero|sort|En sort kat.|Un gatto ___.|nero
+giallo|gul|Solen er gul.|Il sole è ___.|giallo
+blu|mørkeblå|Bilen er mørkeblå.|La macchina è ___.|blu|Blu ændrer sig aldrig.
+la borsa|tasken|Hvor er tasken?|Dov’è la ___?|borsa
+la chiave|nøglen|Her er nøglen.|Ecco la ___.|chiave|Ch udtales k.
+il telefono|telefonen|Hvor er telefonen?|Dov’è il ___?|telefono|Mobilen hedder også il cellulare.
+il libro|bogen|Bogen er ny.|Il ___ è nuovo.|libro
+la macchina|bilen|Bilen er lille.|La ___ è piccola.|macchina / auto|Man siger også l’auto.
+grande|stor|Byen er stor.|La città è ___.|grande|Ens i hankøn og hunkøn.
+piccolo|lille|Hotellet er lille.|L’albergo è ___.|piccolo|L’albergo er hankøn.`,
+  },
+  {
+    id: 'steder', title: 'Steder i byen', sub: 'Hvor du skal hen',
+    tip: 'Mange steder i Italien er små og har én slags varer: brød i il panificio, medicin i la farmacia og frimærker i la tabaccheria.',
+    words: `la piazza|pladsen|Pladsen er stor.|La ___ è grande.|piazza
+la strada|gaden|Gaden er lang.|La ___ è lunga.|strada|Foran et navn siger man via: via Roma.
+il mare|havet|Havet er smukt.|Il ___ è bello.|mare
+la spiaggia|stranden|Hvor er stranden?|Dov’è la ___?|spiaggia
+il ristorante|restauranten|Restauranten er åben.|Il ___ è aperto.|ristorante
+il supermercato|supermarkedet|Supermarkedet er lukket.|Il ___ è chiuso.|supermercato
+la farmacia|apoteket|Hvor er apoteket?|Dov’è la ___?|farmacia|Trykket ligger på i: farmacìa. Accenten skrives ikke.
+l’albergo|hotellet|Hotellet er smukt.|L’___ è bello.|albergo / hotel
+la casa|huset, hjemmet|Jeg er hjemme.|Sono a ___.|casa|A casa er «hjemme», uden artikel.
+l’autobus|bussen|Hvor er bussen?|Dov’è l’___?|autobus
+aperto|åben|Museet er åbent.|Il museo è ___.|aperto
+chiuso|lukket|Baren er lukket.|Il bar è ___.|chiuso`,
+  },
+  {
+    id: 'foerste-verber', title: 'De første verber', sub: 'Det, du gør hver dag',
+    tip: 'Endelsen viser, hvem der gør det: -o er «jeg», og -i er «du». Derfor siger man sjældent io og tu.',
+    words: `parlare|tale|Jeg taler lidt italiensk.|___ un po’ d’italiano.|parlo
+abitare|bo|Jeg bor i Danmark.|___ in Danimarca.|abito / vivo
+mangiare|spise|Jeg spiser en pizza.|___ una pizza.|mangio
+bere|drikke|Jeg drikker en kaffe.|___ un caffè.|bevo / prendo|Uregelmæssigt: bevo, bevi, beve.
+lavorare|arbejde|Jeg arbejder i dag.|___ oggi.|lavoro
+capire|forstå|Jeg forstår ikke.|Non ___.|capisco|Capire får -isc-: capisco.
+andare|gå, tage hen|Jeg tager hjem.|___ a casa.|vado / torno|Uregelmæssigt: vado, vai, va.
+volere|ville have|Jeg vil gerne have en is.|___ un gelato.|vorrei|Vorrei er den høflige form. Voglio lyder mere som et krav.
+comprare|købe|Jeg køber brød.|___ il pane.|compro
+vedere|se|Jeg ser havet.|___ il mare.|vedo
+studiare|læse, studere|Jeg læser italiensk.|___ italiano.|studio
+dormire|sove|Jeg sover godt.|___ bene.|dormo`,
+  },
+  {
+    id: 'hvordan-er-det', title: 'Hvordan er det?', sub: 'God, dårlig, varm og kold',
+    tip: 'Buono bruges om smag og om mennesker. Bello er om det, man ser eller oplever. Bene er «godt» om, hvordan noget går.',
+    words: `buono|god|Isen er god.|Il gelato è ___.|buono|Il gelato er hankøn: buono.
+bello|smuk, dejlig|Det er en smuk by.|È una ___ città.|bella|Città er hunkøn: bella.
+bene|godt|Jeg har det godt.|Sto ___.|bene|Man siger sto bene, ikke sono bene.
+male|dårligt|Jeg har det dårligt.|Sto ___.|male
+caldo|varm|Kaffen er varm.|Il caffè è ___.|caldo|Det ligner «kold», men betyder varm.
+freddo|kold|Vandet er koldt.|L’acqua è ___.|fredda|L’acqua er hunkøn: fredda.
+nuovo|ny|Telefonen er ny.|Il telefono è ___.|nuovo
+vecchio|gammel|Bilen er gammel.|La macchina è ___.|vecchia
+facile|let|Det er let!|È ___!|facile
+difficile|svær|Det er svært.|È ___.|difficile
+stanco|træt|Marco er træt.|Marco è ___.|stanco|En kvinde er stanca.
+contento|glad|Giulia er glad.|Giulia è ___.|contenta / felice`,
+  },
+])
+
+export const WORDS_A1B = themes('A1', [
+  {
+    id: 'kroppen', title: 'Kroppen', sub: 'Fra hoved til fod',
+    tip: 'Flere kropsdele har en særlig flertalsform: il braccio bliver le braccia, il dito bliver le dita, og la mano bliver le mani.',
+    words: `la testa|hovedet|Jeg har ondt i hovedet.|Ho mal di ___.|testa
+l’occhio|øjet|Hun har grønne øjne.|Ha gli ___ verdi.|occhi|Flertal: gli occhi.
+la bocca|munden|Luk munden op!|Apra la ___!|bocca
+il naso|næsen|Jeg har en rød næse.|Ho il ___ rosso.|naso
+i capelli|håret|Giulia har langt hår.|Giulia ha i ___ lunghi.|capelli|Hår er flertal på italiensk.
+la mano|hånden|Giv mig hånden!|Dammi la ___!|mano|Ender på -o, men er hunkøn: la mano, le mani.
+il braccio|armen|Jeg har ondt i armen.|Mi fa male il ___.|braccio|Flertal: le braccia.
+la gamba|benet|Mine ben gør ondt.|Mi fanno male le ___.|gambe
+il piede|foden|Vi går til fods.|Andiamo a ___.|piedi|A piedi, «til fods», er flertal.
+la schiena|ryggen|Jeg har ondt i ryggen.|Ho mal di ___.|schiena
+il dente|tanden|Jeg børster tænder.|Mi lavo i ___.|denti|Italiensk siger «jeg vasker mig tænderne».
+il cuore|hjertet|Palermo er i mit hjerte.|Palermo è nel mio ___.|cuore`,
+  },
+  {
+    id: 'vejret', title: 'Vejret og årstiderne', sub: 'Sol, regn og vind',
+    tip: 'Om vejret bruger man fare: fa caldo, fa freddo, fa bel tempo. Sol og vind siges med c’è: c’è il sole, c’è vento.',
+    words: `il sole|solen|Solen skinner i dag.|Oggi c’è il ___.|sole
+la pioggia|regnen|Jeg kan ikke lide regnen.|Non mi piace la ___.|pioggia
+piovere|regne|Det regner.|___.|piove
+il vento|vinden|Det blæser.|C’è ___.|vento
+la neve|sneen|Der er sne på Etna.|C’è la ___ sull’Etna.|neve
+la nuvola|skyen|Der er mange skyer.|Ci sono molte ___.|nuvole
+il caldo|varmen|Det er varmt i august.|Ad agosto fa ___.|caldo
+la primavera|foråret|Om foråret er der blomster.|In ___ ci sono i fiori.|primavera
+l’estate|sommeren|Om sommeren går vi til stranden.|In ___ andiamo al mare.|estate|Man siger også d’estate.
+l’autunno|efteråret|Om efteråret regner det.|In ___ piove.|autunno
+l’inverno|vinteren|Om vinteren er der færre turister.|In ___ ci sono meno turisti.|inverno|Man siger også d’inverno.
+la temperatura|temperaturen|Temperaturen er tyve grader.|La ___ è di venti gradi.|temperatura`,
+  },
+  {
+    id: 'hyppighed', title: 'Hvor tit?', sub: 'Altid, nogle gange og aldrig',
+    tip: 'Sempre, spesso og mai står lige efter verbet: vado spesso al mare. Mai kræver non foran verbet: non vado mai.',
+    words: `sempre|altid|Jeg drikker altid kaffe om morgenen.|La mattina bevo ___ il caffè.|sempre
+spesso|ofte|Vi går ofte i byen.|Usciamo ___.|spesso
+qualche volta|nogle gange|Nogle gange laver jeg mad.|___ volta cucino io.|qualche|Qualche står altid med ental.
+di solito|normalt|Normalt spiser vi klokken otte.|Di ___ mangiamo alle otto.|solito
+mai|aldrig|Han kommer aldrig.|Non viene ___.|mai
+quasi|næsten|Jeg kommer næsten altid til fods.|Vengo ___ sempre a piedi.|quasi
+ogni giorno|hver dag|Jeg læser italiensk hver dag.|Studio italiano ___ giorno.|ogni|Ogni står altid med ental.
+una volta|en gang|En gang om ugen svømmer jeg.|Una ___ alla settimana nuoto.|volta
+prima|før, først|Først spiser vi, så går vi.|___ mangiamo, poi usciamo.|prima
+poi|så, bagefter|Og hvad gør du så?|E ___ cosa fai?|poi / dopo
+già|allerede|Er du her allerede?|Sei ___ qui?|già|Accenten skal med.
+ancora|stadig, endnu|Jeg er stadig træt.|Sono ___ stanco.|ancora|En kvinde siger sono ancora stanca.`,
+  },
+  {
+    id: 'mad-ude', title: 'På restaurant', sub: 'Fra menukort til regning',
+    tip: 'Et fuldt italiensk måltid har antipasto, primo (pasta eller ris), secondo (kød eller fisk) med contorno og til sidst dolce. Du må gerne nøjes med én ret.',
+    words: `il menù|menukortet|Kan jeg få menukortet?|Posso avere il ___?|menù / menu
+l’antipasto|forretten|Vi tager en forret til to.|Prendiamo un ___ per due.|antipasto
+il primo|første ret (pasta, ris)|Som første ret tager jeg pasta.|Come ___ prendo la pasta.|primo
+il secondo|hovedretten|Som hovedret vil jeg gerne have fisk.|Come ___ vorrei il pesce.|secondo
+il contorno|tilbehøret|Hvad er der af tilbehør?|Che cosa c’è di ___?|contorno
+il dolce|desserten|Vil du have dessert?|Vuoi il ___?|dolce
+il bicchiere|glasset|Et glas vin, tak.|Un ___ di vino, per favore.|bicchiere
+la forchetta|gaflen|Jeg mangler en gaffel.|Mi manca la ___.|forchetta
+il coltello|kniven|Kan jeg få en kniv?|Posso avere un ___?|coltello
+il cucchiaio|skeen|En ske til isen, tak.|Un ___ per il gelato, per favore.|cucchiaio / cucchiaino|Cucchiaino er en teske.
+prenotare|bestille (bord)|Jeg vil gerne bestille et bord.|Vorrei ___ un tavolo.|prenotare|Man «reserverer» bordet, men ordinare er at bestille mad.
+la mancia|drikkepengene|Jeg lader drikkepengene ligge.|Lascio la ___.|mancia|Drikkepenge er frivillige i Italien.`,
+  },
+])
+
+export const WORDS_A2B = themes('A2', [
+  {
+    id: 'foelelser', title: 'Følelser', sub: 'Glad, bange og sur',
+    tip: 'Mange følelser siges med avere: ho paura, ho voglia. Andre med essere: sono triste. Bliver man det, bruges tit et refleksivt verbum: mi arrabbio.',
+    words: `felice|lykkelig|Jeg er lykkelig for at være her.|Sono ___ di essere qui.|felice / contento / contenta
+triste|trist|Hvorfor er du trist?|Perché sei ___?|triste / giù
+arrabbiarsi|blive sur|Bliv ikke sur!|Non ti ___!|arrabbiare
+avere paura|være bange|Jeg er bange for at flyve.|Ho ___ di volare.|paura|Avere paura di + det, man er bange for.
+preoccupato|bekymret|Min mor er bekymret.|Mia madre è ___.|preoccupata
+sorpreso|overrasket|Luca er overrasket.|Luca è ___.|sorpreso
+annoiarsi|kede sig|Jeg keder mig.|Mi ___.|annoio
+avere voglia|have lyst|Jeg har lyst til en is.|Ho ___ di un gelato.|voglia|Avere voglia di + ting eller verbum.
+sentirsi|føle sig|Hvordan føler du dig?|Come ti ___?|senti
+ridere|grine|Du får mig til at grine.|Mi fai ___.|ridere
+piangere|græde|Barnet græder.|Il bambino ___.|piange
+innamorarsi|blive forelsket|Jeg er blevet forelsket i Palermo.|Mi sono ___ di Palermo.|innamorato / innamorata|Innamorarsi di, hvor dansk siger «i».`,
+  },
+  {
+    id: 'skole-sprog', title: 'At lære sprog', sub: 'Ord til timen',
+    tip: 'Imparare er at lære noget, og insegnare er at lære fra sig. Dansk bruger «lære» om begge dele.',
+    words: `imparare|lære|Jeg vil lære italiensk.|Voglio ___ l’italiano.|imparare
+insegnare|undervise|Hun underviser i matematik.|___ matematica.|insegna
+la parola|ordet|Jeg kender ikke det ord.|Non conosco questa ___.|parola
+la frase|sætningen|Skriv en sætning.|Scrivi una ___.|frase
+l’errore|fejlen|Der er en fejl.|C’è un ___.|errore / sbaglio
+significare|betyde|Hvad betyder det?|Che cosa ___?|significa|Man siger også che cosa vuol dire?
+tradurre|oversætte|Kan du oversætte det?|Puoi ___?|tradurre / tradurlo
+ripetere|gentage|Kan De gentage det?|Può ___?|ripetere
+il compito|opgaven, lektien|Har du lavet lektierne?|Hai fatto i ___?|compiti
+l’esame|eksamenen|Jeg har eksamen i juni.|A giugno ho un ___.|esame
+dimenticare|glemme|Jeg har glemt bogen.|Ho ___ il libro.|dimenticato / scordato
+ricordare|huske|Jeg husker det ikke.|Non mi ___.|ricordo|At huske er tit refleksivt: mi ricordo.`,
+  },
+  {
+    id: 'byliv', title: 'Byliv og penge', sub: 'Banken, posten og prisen',
+    tip: 'Mange små steder tager kort, men det er rart at have lidt kontanter på markedet og i små barer.',
+    words: `i soldi|pengene|Jeg har ikke nok penge.|Non ho abbastanza ___.|soldi|Altid flertal.
+i contanti|kontanterne|Jeg betaler kontant.|Pago in ___.|contanti
+la carta di credito|kreditkortet|Tager I kreditkort?|Accettate la ___ di credito?|carta
+il resto|byttepengene|Behold byttepengene.|Tenga il ___.|resto
+spendere|bruge (penge)|Jeg har brugt for meget.|Ho ___ troppo.|speso|Om tid siger man passare: ho passato un’ora.
+risparmiare|spare|Jeg sparer op til rejsen.|___ per il viaggio.|risparmio
+lo sconto|rabatten|Er der rabat til studerende?|C’è uno ___ per studenti?|sconto
+economico|billig|Hotellet er billigt.|L’albergo è ___.|economico
+caro|dyr|Den er for dyr.|È troppo ___.|caro / cara
+il pacco|pakken|Jeg venter på en pakke.|Aspetto un ___.|pacco
+la firma|underskriften|Der mangler en underskrift.|Manca la ___.|firma
+la fila|køen|Der er en lang kø.|C’è una lunga ___.|fila / coda|At stå i kø er fare la fila.`,
+  },
+])
+
+export const WORDS_B1B = themes('B1', [
+  {
+    id: 'forhold', title: 'Venner og forhold', sub: 'At lære hinanden at kende',
+    tip: 'Ti voglio bene siger man til venner og familie. Ti amo er til den, man er forelsket i.',
+    words: `fidarsi|stole på|Jeg stoler på dig.|Mi ___ di te.|fido|Fidarsi di, hvor dansk siger «på».
+andare d’accordo|komme godt ud af det|Vi kommer godt ud af det med hinanden.|Andiamo d’___.|accordo
+litigare|skændes|De skændtes i går.|Ieri hanno ___.|litigato
+conoscere|kende, møde for første gang|Vi mødte hinanden på en fest.|Ci siamo ___ a una festa.|conosciuti / conosciute|I passato prossimo betyder conoscersi «lære hinanden at kende».
+frequentare|omgås, gå på|Hvem kommer du sammen med?|Chi ___?|frequenti
+il coetaneo|den jævnaldrende|Han har få jævnaldrende venner.|Ha pochi amici ___.|coetanei
+sposarsi|blive gift|De bliver gift i juni.|Si ___ a giugno.|sposano
+volere bene|holde af|Jeg holder meget af dig.|Ti ___ molto bene.|voglio
+la fiducia|tilliden|Jeg har tillid til hende.|Ho ___ in lei.|fiducia
+condividere|dele|Vi deler lejlighed.|___ l’appartamento.|condividiamo / dividiamo
+perdonare|tilgive|Kan du tilgive mig?|Mi puoi ___?|perdonare
+affezionato|knyttet til|Jeg er knyttet til den her by.|Sono ___ a questa città.|affezionato / affezionata / legato / legata`,
+  },
+  {
+    id: 'historie-kultur', title: 'Historie og kultur', sub: 'Når du besøger byen',
+    tip: 'Århundreder siges på to måder: il Settecento er 1700-tallet, og det samme er il diciottesimo secolo. Il Duecento er altså 1200-tallet.',
+    words: `il secolo|århundredet|Kirken er fra det 12. århundrede.|La chiesa è del dodicesimo ___.|secolo
+risalire|gå tilbage til|Bygningen går tilbage til 1600-tallet.|L’edificio ___ al Seicento.|risale
+il re|kongen|Kongen boede i paladset.|Il ___ abitava nel palazzo.|re|Ens i flertal: i re.
+la guerra|krigen|Paladset blev ødelagt under krigen.|Il palazzo fu distrutto durante la ___.|guerra
+il quadro|maleriet|Hvem har malet det maleri?|Chi ha dipinto questo ___?|quadro / dipinto
+lo scultore|billedhuggeren|Billedhuggeren var fra Palermo.|Lo ___ era di Palermo.|scultore
+la mostra|udstillingen|Udstillingen slutter søndag.|La ___ finisce domenica.|mostra
+il patrimonio|kulturarven|Det er en del af UNESCOs kulturarv.|Fa parte del ___ dell’UNESCO.|patrimonio
+restaurare|restaurere|De er ved at restaurere facaden.|Stanno ___ la facciata.|restaurando
+l’opera|værket, operaen|Det er hans vigtigste værk.|È la sua ___ più importante.|opera
+il dominio|herredømmet|Under arabisk herredømme voksede byen.|Sotto il ___ arabo la città crebbe.|dominio
+la leggenda|sagnet|Ifølge sagnet sover der en skat her.|Secondo la ___, qui c’è un tesoro.|leggenda`,
+  },
+  {
+    id: 'rejseproblemer', title: 'Når noget går galt', sub: 'Forsinkelser, skader og klager',
+    tip: 'Ho perso il treno er «jeg nåede ikke toget», og ho perso il passaporto er «jeg har mistet passet». Samme verbum, to danske ord.',
+    words: `il ritardo|forsinkelsen|Toget er en time forsinket.|Il treno ha un’ora di ___.|ritardo
+lo sciopero|strejken|I morgen er der strejke.|Domani c’è ___.|sciopero
+annullare|aflyse|De har aflyst flyet.|Hanno ___ il volo.|annullato / cancellato
+il rimborso|refusionen|Jeg beder om at få pengene tilbage.|Chiedo il ___.|rimborso
+lamentarsi|klage|Kunderne klager.|I clienti si ___.|lamentano
+il guasto|fejlen på en maskine|Der er en fejl på elevatoren.|C’è un ___ all’ascensore.|guasto
+smarrito|bortkommet|Kontoret for hittegods.|L’ufficio oggetti ___.|smarriti
+l’assicurazione|forsikringen|Har du en rejseforsikring?|Hai un’___ di viaggio?|assicurazione
+rubare|stjæle|De har stjålet min pung.|Mi hanno ___ il portafoglio.|rubato
+denunciare|anmelde|Jeg vil anmelde et tyveri.|Vorrei ___ un furto.|denunciare
+il passaporto|passet|Jeg har mistet mit pas.|Ho perso il ___.|passaporto
+rimandare|udskyde|Vi udskyder rejsen.|___ il viaggio.|rimandiamo / rinviamo`,
+  },
+])
