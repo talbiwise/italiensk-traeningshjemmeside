@@ -307,5 +307,109 @@ Jeg sidder på trappen.|Sono seduto sulle ___.|scale|Trappen i et hus er normalt
 Jeg tænker på dig.|___ a te.|penso|Det er mig, altså jeg-formen: penso. Pensare a er «tænke på».|0: penso, pensi, pensa, pensiamo, pensate, pensano
 Folk klapper.|La gente ___.|applaude|La gente er ental, så verbet er det også: applaude.|2: applaudo, applaudi, applaude, applaudiamo, applaudite, applaudono`,
     },
+    {
+      id: 'a1-clara-4', title: 'Il compito di Nino',
+      photos: [{ key: 'ballaro-gade', after: 3 }, { key: 'ballaro', after: 4 }],
+      text: `È lunedì sera. Nino è seduto sulle scale con un quaderno e pensa. «Ho un compito difficile», dice a Clara. «Devo scrivere una pagina: il mio posto preferito a Palermo.»
+> Det er mandag aften. Nino sidder på trappen med et hæfte og tænker. «Jeg har en svær lektie for», siger han til Clara. «Jeg skal skrive en side: mit yndlingssted i Palermo.»
+«E qual è il tuo posto preferito?» «Non lo so! Il mare, il bar, il mio letto …» Clara ride. «Allora facciamo una domanda alla gente. Una domanda, tante risposte!»
+> «Og hvad er dit yndlingssted?» «Det ved jeg ikke! Havet, baren, min seng …» Clara ler. «Så stiller vi folk et spørgsmål. Ét spørgsmål, mange svar!»
+Il giorno dopo vanno al mercato di Ballarò. C’è molta gente e tutti gridano. Nino ha la penna in mano. «Buongiorno! Ho una domanda per Lei», dice al signore della frutta. «Qual è il Suo posto preferito?»
+> Dagen efter går de på markedet Ballarò. Der er mange mennesker, og alle råber. Nino har kuglepennen i hånden. «Goddag! Jeg har et spørgsmål til Dem», siger han til manden med frugten. «Hvad er Deres yndlingssted?»
+«Il mio banco!» risponde il signore. «Qui arriva la prima luce del mattino, e le arance sembrano piccoli soli.» Nino scrive tutto. Il signore gli regala un’arancia.
+> «Min bod!» svarer manden. «Her kommer morgenens første lys, og appelsinerne ligner små sole.» Nino skriver det hele. Manden forærer ham en appelsin.
+La signora del pane dice: «La cucina di mia madre.» Un ragazzo dice: «Lo stadio!» Un vecchio pensa a lungo. «Il mio posto preferito è questa sedia», dice. «Da qui vedo passare tutti.» Nino scrive e scrive. Il quaderno è pieno di risposte.
+> Damen med brødet siger: «Min mors køkken.» En ung fyr siger: «Stadion!» En gammel mand tænker sig længe om. «Mit yndlingssted er den her stol», siger han. «Herfra ser jeg alle gå forbi.» Nino skriver og skriver. Hæftet er fuldt af svar.
+A casa Nino legge tutto a Clara. «Il compito è finito!» dice. «Bello», dice lei, «ma dov’è la tua risposta?» Nino guarda le scale, la luce gialla e la porta di Clara. Poi prende la penna e scrive l’ultima riga.
+> Hjemme læser Nino det hele op for Clara. «Lektien er færdig!» siger han. «Flot», siger hun, «men hvor er dit svar?» Nino ser på trappen, det gule lys og Claras dør. Så tager han kuglepennen og skriver den sidste linje.
+Il giorno dopo la maestra legge il compito in classe. «Il mio posto preferito sono le scale di casa mia. Lì c’è sempre qualcuno.» Tutti applaudono, e Nino mette la penna nella tasca della camicia, come un signore.
+> Dagen efter læser lærerinden lektien op i klassen. «Mit yndlingssted er trappen hjemme hos mig. Dér er der altid nogen.» Alle klapper, og Nino sætter kuglepennen i skjortelommen som en fin herre.`,
+      keys: `il compito = lektien, opgaven = compito, compiti
+la domanda = spørgsmålet = domanda, domande
+la risposta = svaret = risposta, risposte
+scrivere = at skrive = scrivere, scrivo, scrivi, scrive, scriviamo, scrivete, scrivono
+la penna = kuglepennen = penna, penne
+preferito = foretrukken, yndlings- = preferito, preferita, preferiti, preferite`,
+      glosses: `vedo passare=ser jeg gå forbi>vedere; sulle scale=på trappen>la scala; un vecchio=en gammel mand; un’arancia=en appelsin; gli regala=forærer ham>regalare; buongiorno=goddag; applaudono=klapper>applaudire; difficile=svær; sembrano=ligner>sembrare; facciamo=lad os stille / vi laver>fare; qualcuno=nogen; casa mia=mit hjem; risponde=svarer>rispondere; quaderno=hæfte; ragazzo=fyr; gridano=råber>gridare; signore=mand / herre; mercato=marked; maestra=lærerinde; piccoli=små>piccolo; in mano=i hånden; signora=fru / dame; camicia=skjorte; mattino=morgen; a lungo=længe; seduto=siddende; cucina=køkken; prende=tager>prendere; pagina=side; sempre=altid; guarda=ser på / kigger>guardare; classe=klasse; stadio=stadion; arance=appelsiner>l’arancia; a casa=hjem; allora=så / nå; lunedì=mandag; arriva=kommer>arrivare; giorno=dag; gialla=gult>giallo; ultima=sidste>ultimo; questa=denne / sådan>questo; frutta=frugt; finito=færdig; letto=seng; madre=mor; scale=trappe>la scala; molta=mange (folk)>molto; pieno=fuld; tutti=alle>tutto; tante=mange>tanto; della=af / fra>di; banco=bod; porta=dør; tutto=alt / det hele; gente=folk (altid ental); dov’è=hvor er>essere; tasca=lomme; prima=første / før>primo; bello=flot; vanno=går de>andare; mette=lægger>mettere; sedia=stol; nella=i>in; posto=sted; legge=læser>leggere; pensa=tænker>pensare; sera=aften; riga=linje; ride=ler>ridere; sono=er / jeg er>essere; soli=sole>il sole; pane=brød; dice=siger>dire; mare=hav; qual=hvad for et / hvilket>quale; luce=lys; come=som; alla=til / på>a; devo=jeg skal>dovere; dopo=efter; una=en / et>un; del=fra / med>di; qui=her; per=til / for; mia=min>mio; c’è=er der / der er>esserci; non=ikke; con=med; suo=sin / hans / hendes; lei=De / hun; bar=bar; tuo=din; mio=min; tua=din>tuo; poi=så; al=i / på / til>a; lì=dér; le=de (artikel)>il; in=i / på; lo=den / det; so=ved jeg>sapere; ma=men; di=af; la=den / det (artikel)>il; un=en / et; il=den / det (artikel); ha=har>avere; ho=jeg har>avere; da=fra; è=er / det er>essere; a=i / til; e=og`,
+      questions: `Hvad skal Nino skrive om?|Sit yndlingssted i Palermo.
+Hvad svarer den gamle mand?|Hans stol, for derfra ser han alle gå forbi.
+Hvad er Ninos eget svar?|Trappen i huset, for dér er der altid nogen.`,
+      exercises: `Lektien er let.|Il ___ è facile.|compito
+Jeg har et spørgsmål.|Ho una ___.|domanda
+Svaret er rigtigt.|La ___ è giusta.|risposta
+Clara skriver til sin mor.|Clara ___ a sua madre.|scrive|Det er Clara, altså «hun»: scrive.|2: scrivo, scrivi, scrive, scriviamo, scrivete, scrivono
+Har du en kuglepen?|Hai una ___?|penna
+Hvad er din yndlingsfarve?|Qual è il tuo colore ___?|preferito`,
+    },
+    {
+      id: 'a1-clara-5', title: 'Quanto basta',
+      photos: [{ key: 'panelle', after: 1 }, { key: 'familiemiddag', after: 6 }],
+      text: `Domenica la nonna di Nino invita Clara in cucina. Si chiama Lia, è piccola e parla veloce. «Oggi facciamo le panelle», dice. «È la mia ricetta preferita.»
+> Søndag inviterer Ninos bedstemor Clara ind i køkkenet. Hun hedder Lia, er lille og taler hurtigt. «I dag laver vi panelle», siger hun. «Det er min yndlingsopskrift.»
+Clara prende subito la penna. «Quanta farina, signora?» chiede. «Eh, un po’.» «Un chilo?» «No, no! Quanto basta.» Clara scrive: «Farina di ceci: quanto basta.» Nino ride.
+> Clara tager straks kuglepennen. «Hvor meget mel, frue?» spørger hun. «Tja, lidt.» «Et kilo?» «Nej, nej! Så meget, som der skal til.» Clara skriver: «Kikærtemel: så meget, som der skal til.» Nino ler.
+Lia mette la farina in una pentola con l’acqua e il sale. «Adesso devi mescolare sempre», dice. Clara mescola cinque minuti, dieci minuti, quindici minuti. Il braccio fa male. «Ancora?» chiede. «Ancora», risponde Lia. «La ricetta è questa: mescolare e parlare.»
+> Lia kommer melet i en gryde med vandet og saltet. «Nu skal du røre hele tiden», siger hun. Clara rører i fem minutter, ti minutter, femten minutter. Armen gør ondt. «Stadig?» spørger hun. «Stadig», svarer Lia. «Opskriften er sådan her: rør og snak.»
+E così parlano. Lia fa molte domande: «Hai un marito? Hai figli? In Danimarca mangiate bene?» Clara cerca le parole. Ogni risposta è una piccola lezione di italiano.
+> Og så snakker de. Lia stiller mange spørgsmål: «Har du en mand? Har du børn? Spiser I godt i Danmark?» Clara leder efter ordene. Hvert svar er en lille lektion i italiensk.
+Poi Lia mette tutto su un piatto grande e aspetta. Quando è freddo, taglia la pasta in piccoli pezzi. «Tagliare piano!» dice. Anche Nino taglia un pezzo, a forma di pesce. «Questo è per il nonno!»
+> Så lægger Lia det hele på et stort fad og venter. Når det er koldt, skærer hun dejen i små stykker. «Skær langsomt!» siger hun. Nino skærer også et stykke, formet som en fisk. «Det her er til bedstefar!»
+Lia mette l’olio in una padella. «Quando l’olio canta, è caldo», dice Nino. L’olio canta, e le panelle diventano gialle come il sole. Lia mette i pezzi caldi nel pane, con un po’ di limone. «Mangia, mangia!»
+> Lia kommer olien på en pande. «Når olien synger, er den varm», siger Nino. Olien synger, og panellerne bliver gule som solen. Lia lægger de varme stykker i brødet med lidt citron. «Spis, spis!»
+Clara chiude gli occhi. È buonissimo. Poi guarda il suo foglio: c’è scritto solo «quanto basta». «Signora, ma questa non è una ricetta!» Lia sorride. «No. Per questo devi tornare domenica prossima.»
+> Clara lukker øjnene. Det smager vidunderligt. Så ser hun på sit papir: der står kun «så meget, som der skal til». «Frue, men det her er ikke en opskrift!» Lia smiler. «Nej. Derfor skal du komme igen næste søndag.»`,
+      keys: `la ricetta = opskriften = ricetta, ricette
+la farina = melet = farina
+mescolare = at røre, at blande = mescolare, mescolo, mescoli, mescola, mescoliamo, mescolate, mescolano
+tagliare = at skære = tagliare, taglio, tagli, taglia, tagliamo, tagliate, tagliano
+il pezzo = stykket = pezzo, pezzi
+l’olio = olien = olio`,
+      glosses: `domenica prossima=næste søndag; farina di ceci=kikærtemel; quanto basta=så meget, som der skal til; c’è scritto=der står; per questo=derfor; a forma di=formet som; buonissimo=rigtig godt; si chiama=hedder>chiamarsi; diventano=bliver>diventare; preferita=yndlings->preferito; italiano=italiensk; facciamo=lad os stille / vi laver>fare; domenica=søndag; mangiate=spiser I>mangiare; risposta=svar; quindici=femten; risponde=svarer>rispondere; panelle=panelle (friturestegte stykker kikærtedej); piccola=lille>piccolo; padella=pande; tornare=komme igen; pentola=gryde; piccoli=små>piccolo; domande=spørgsmål>la domanda; parlare=tale, snakke; braccio=arm; parlano=taler>parlare; sorride=smiler>sorridere; lezione=lektion; fa male=gør ondt>fare male; aspetta=venter>aspettare; signora=fru / dame; quando=når / hvornår; questo=denne / det her; un po’=lidt; veloce=hurtigt; cucina=køkken; prende=tager>prendere; sempre=altid; guarda=ser på / kigger>guardare; parole=ord>la parola; chiede=spørger>chiedere; limone=citron; cinque=fem; scrive=skriver>scrivere; quanta=hvor meget>quanto; gialle=gule>giallo; chiude=lukker>chiudere; piatto=tallerken; subito=straks; mangia=spis>mangiare; freddo=kold; adesso=nu; invita=inviterer>invitare; marito=mand (ægtemand); grande=stor; minuti=minutter>il minuto; questa=denne / sådan>questo; foglio=ark papir; ancora=stadig / mere; anche=også / selv; parla=taler>parlare; pasta=dej; pesce=fisk; caldi=varme>caldo; caldo=varm; penna=kuglepen; figli=børn>il figlio; chilo=kilo; nonno=bedstefar; dieci=ti; occhi=øjne>l’occhio; acqua=vand; tutto=alt / det hele; canta=synger>cantare; cerca=leder efter>cercare; molte=mange>molto; mette=lægger>mettere; piano=langsomt; nonna=bedstemor; solo=kun; devi=skal du>dovere; ride=ler>ridere; sale=salt; sole=sol; pane=brød; dice=siger>dire; come=som; così=sådan; ogni=hver; oggi=i dag; bene=godt; una=en / et>un; nel=i>in; per=til / for; mia=min>mio; non=ikke; con=med; suo=sin / hans / hendes; hai=har du>avere; gli=ham / de (artikel); poi=så; no=nej; su=på; le=de (artikel)>il; in=i / på; ma=men; di=af; la=den / det (artikel)>il; eh=tja; un=en / et; il=den / det (artikel); fa=stiller / gør>fare; i=de (artikel)>il; è=er / det er>essere; e=og`,
+      questions: `Hvor meget mel skal der i?|«Quanto basta», så meget, som der skal til. Lia siger ikke noget tal.
+Hvad gør de, mens Clara rører?|De snakker, og Lia stiller mange spørgsmål.
+Hvorfor skal Clara komme igen?|Hun har stadig ingen rigtig opskrift.`,
+      exercises: `Opskriften er let.|La ___ è facile.|ricetta
+Jeg køber et kilo mel.|Compro un chilo di ___.|farina
+Vi rører i ti minutter.|___ per dieci minuti.|mescoliamo|Det er «vi», altså -iamo: mescoliamo.|3: mescolo, mescoli, mescola, mescoliamo, mescolate, mescolano
+Jeg skærer brødet.|___ il pane.|taglio|Det er mig, altså jeg-formen: taglio.|0: taglio, tagli, taglia, tagliamo, tagliate, tagliano
+Et stykke brød, tak.|Un ___ di pane, per favore.|pezzo
+Olien er varm.|L’___ è caldo.|olio`,
+    },
+    {
+      id: 'a1-clara-6', title: 'L’ultimo giro',
+      photos: [{ key: 'fontana-pretoria', after: 2 }, { key: 'katedral', after: 3 }],
+      text: `È sabato mattina. La valigia di Clara è aperta sul letto. Domani parte. «Tu non devi partire», dice Nino sulla porta. «Il mio lavoro qui è finito», risponde Clara. «E la mia casa è a Copenaghen.»
+> Det er lørdag morgen. Claras kuffert ligger åben på sengen. I morgen rejser hun. «Du må ikke rejse», siger Nino i døren. «Mit arbejde her er færdigt», svarer Clara. «Og mit hjem er i København.»
+Nino prende il pallone, poi lo mette giù. «Allora oggi facciamo l’ultimo giro», dice. «La guida lavora gratis.» Passano davanti alla fontana di piazza Pretoria, con le statue bianche.
+> Nino tager bolden, og så lægger han den fra sig. «Så går vi den sidste tur i dag», siger han. «Guiden arbejder gratis.» De går forbi springvandet på Piazza Pretoria med de hvide statuer.
+Poi arrivano alla cattedrale. Nino saluta tutti: il signore del bar, la signora con il cane, il ragazzo della frutta. E a tutti dice: «Questa è Clara. Domani parte, ma torna!»
+> Så kommer de til domkirken. Nino hilser på alle: manden fra baren, damen med hunden, fyren med frugten. Og til alle siger han: «Det her er Clara. Hun rejser i morgen, men hun kommer igen!»
+Al porto salutano il nonno. Ha un regalo per Clara: un cappello da pescatore. «Per la pioggia in Danimarca», dice. Poi cerca gli occhiali. Sono sulla sua testa.
+> I havnen siger de farvel til bedstefar. Han har en gave til Clara: en fiskerhat. «Til regnen i Danmark», siger han. Så leder han efter brillerne. De sidder på hans hoved.
+A casa c’è un altro regalo. La nonna Lia ha una bottiglia di olio e un foglio. Clara legge: «Farina: 500 grammi. Acqua: un litro e mezzo. Un pezzo di limone.» È la ricetta vera, con tutti i numeri! «Così anche tu mescoli», dice Lia, «e pensi a noi.»
+> Hjemme er der en gave mere. Bedstemor Lia har en flaske olie og et stykke papir. Clara læser: «Mel: 500 gram. Vand: halvanden liter. Et stykke citron.» Det er den rigtige opskrift med alle tallene! «Så rører du også», siger Lia, «og tænker på os.»
+È l’ultima sera, e la valigia è piena. Clara sente qualcuno sulle scale. È Nino, con la camicia bianca del teatro. Anche lui ha un regalo: una cartina, fatta con la penna. C’è il porto, c’è il teatro, c’è il mercato, e al centro c’è una scala con due piccole persone.
+> Det er den sidste aften, og kufferten er fuld. Clara hører nogen på trappen. Det er Nino i den hvide skjorte fra teatret. Han har også en gave: et kort, tegnet med kuglepen. Havnen er der, teatret er der, markedet er der, og i midten er der en trappe med to små mennesker.
+«A Palermo non serve una cartina, perché la guida sono io», dice Nino. «Ma in Danimarca?» Clara mette la cartina in valigia, sopra i vestiti. È l’ultima cosa. Non parla, perché ha gli occhi bagnati.
+> «I Palermo er der ikke brug for et kort, for guiden er mig», siger Nino. «Men i Danmark?» Clara lægger kortet i kufferten oven på tøjet. Det er den sidste ting. Hun siger ikke noget, for hun har våde øjne.
+Domenica tutti i vicini salutano dal balcone. «Devi tornare!» grida Nino. «Quando torni?» Clara guarda la strada stretta e le scale. «A Natale!» grida. «E la guida deve avere fame!»
+> Søndag vinker alle naboerne farvel fra altanen. «Du skal komme igen!» råber Nino. «Hvornår kommer du igen?» Clara ser på den smalle gade og trappen. «Til jul!» råber hun. «Og guiden skal være sulten!»`,
+      keys: `la valigia = kufferten = valigia, valigie
+partire = at rejse, at tage af sted = partire, parto, parti, parte, partiamo, partite, partono
+ultimo = sidste = ultimo, ultima, ultimi, ultime
+salutare = at hilse på, at sige farvel til = salutare, saluto, saluti, saluta, salutiamo, salutate, salutano
+il regalo = gaven = regalo, regali
+tornare = at komme igen, at vende tilbage = tornare, torno, torni, torna, torniamo, tornate, tornano`,
+      glosses: `cappello da pescatore=fiskerhat; sabato mattina=lørdag morgen; ha gli occhi=har … øjne>avere; davanti alla=forbi / foran; sulle scale=på trappen>la scala; cattedrale=domkirke; al centro=i midten; bottiglia=flaske; lo mette=lægger den>mettere; facciamo=lad os stille / vi laver>fare; qualcuno=nogen; arrivano=kommer frem>arrivare; domenica=søndag; risponde=svarer>rispondere; a natale=til jul; occhiali=briller (altid flertal); anche tu=også du; ragazzo=fyr; pioggia=regn; signore=mand / herre; fontana=springvand; persone=mennesker>la persona; mercato=marked; balcone=altan; passano=går de>passare; signora=fru / dame; mescoli=rører du>mescolare; piccole=små>piccolo; vestiti=tøj>il vestito; bianche=hvide>bianco; bagnati=våde>bagnato; ricetta=opskrift; stretta=smal>stretto; pallone=bold; cartina=bykort; camicia=skjorte; e mezzo=og en halv; perché=for / fordi; domani=i morgen; prende=tager>prendere; bianca=hvid>bianco; lavora=arbejder>lavorare; teatro=teater; limone=citron; farina=mel; numeri=tal>il numero; statue=statuer>la statua; frutta=frugt; foglio=ark papir; strada=gade; lavoro=arbejde; finito=færdig; quando=når / hvornår; piazza=plads; gratis=gratis; guarda=ser på / kigger>guardare; a casa=hjem; allora=så / nå; grammi=gram>il grammo; aperta=åben>aperto; vicini=naboer>il vicino; questa=denne / sådan>questo; guida=guide; sulla=på>su; scale=trappe>la scala; scala=trappe; penna=kuglepen; della=af / fra>di; pezzo=stykke; porta=dør; litro=liter; piena=fuld>pieno; nonno=bedstefar; acqua=vand; pensi=tænker du>pensare; grida=råber>gridare; cerca=leder efter>cercare; mette=lægger>mettere; legge=læser>leggere; nonna=bedstemor; letto=seng; anche=også / selv; parla=taler>parlare; porto=havn; tutti=alle>tutto; serve=er det nødvendigt>servire; altro=anden; fatta=lavet>fatto; sopra=oven på; avere=have; sente=hører>sentire; testa=hoved; sera=aften; cane=hund; devi=skal du>dovere; olio=olie; vera=rigtig>vero; casa=hus / hjem; oggi=i dag; deve=skal>dovere; giro=tur; sono=er / jeg er>essere; dice=siger>dire; cosa=ting; alla=til / på>a; così=sådan; fame=sult; sul=på>su; c’è=er der / der er>esserci; non=ikke; sua=hans / hendes>suo; noi=os; mio=min; una=en / et>un; del=fra / med>di; qui=her; dal=fra>da; per=til / for; lui=ham / han; mia=min>mio; con=med; giù=ned; due=to; bar=bar; gli=ham / de (artikel); poi=så; le=de (artikel)>il; io=jeg / mig; la=den / det (artikel)>il; il=den / det (artikel); al=i / på / til>a; in=i / på; ma=men; di=af; tu=du; un=en / et; ha=har>avere; è=er / det er>essere; e=og; i=de (artikel)>il; a=i / til`,
+      questions: `Hvorfor rejser Clara?|Hendes arbejde er færdigt, og hun bor i København.
+Hvad er der på Lias papir?|Den rigtige opskrift med alle tallene.
+Hvad er der midt på Ninos kort?|En trappe med to små mennesker, altså ham og Clara.`,
+      exercises: `Kufferten er tung.|La ___ è pesante.|valigia
+Jeg rejser i morgen.|___ domani.|parto|Det er mig, altså jeg-formen: parto.|0: parto, parti, parte, partiamo, partite, partono
+Det er den sidste dag.|È l’___ giorno.|ultimo
+Vi siger farvel til naboerne.|___ i vicini.|salutiamo|Det er «vi», altså -iamo: salutiamo. Salutare har ingen præposition efter sig.|3: saluto, saluti, saluta, salutiamo, salutate, salutano
+Det er en gave til dig.|È un ___ per te.|regalo
+Hvornår kommer du igen?|Quando ___?|torni|Det er «du», altså -i: torni.|1: torno, torni, torna, torniamo, tornate, tornano`,
+    },
   ],
 })
