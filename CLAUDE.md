@@ -73,7 +73,7 @@ Kør test og build før hvert push.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
 - **Italiensk skal dække det, en lærebog har på hvert niveau** (brugerens ønske 1/1-2027: alt på niveauet, mange samtaler per emne og rigtig hjælp til øvelserne). Emnerne er Claudes udvalg, ikke et officielt pensum:
   - **Grammatik** (`src/data/grammar/<niveau>.ts`, ca. 90 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
-  - **Ordforråd** (`src/data/words/`, mindst 12 ord per tema, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
+  - **Ordforråd** (`src/data/words/`, ca. 25 ord per tema og 7–13 temaer per niveau fra A2, mindst 12 ord (testet), id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
   - **Lukkede rækker skal være fuldstændige, også i øvelserne** (brugerens ønske 2/1-2027; et udvalg på 12 tal er «slet ikke nok»): tal, ordenstal, ugedage, måneder, personer og alle celler i en bøjningstabel.
     Rækken står i naturlig rækkefølge, og så har hver linje sit eget id foran (`#numeri:3 otto|…`), så status følger ordet. Testet for tal, dage og måneder.
   - Et emne eller tema er en lektion. Den vises, første gang man åbner den (`Lesson.tsx`), og på kortet «Næste lektion» (`src/lib/lessons.ts`), og står altid på hjælpesiden. Den er begyndt, når én øvelse er besvaret; der gemmes ingen markør. Kortet bliver ved lektionen («Fortsæt lektionen»), til alle dens øvelser er prøvet, og nye øvelser tages i rækkefølge (`inOrder`), for en runde tager højst 12 nye.
@@ -263,7 +263,7 @@ Vi siger **bundne** (mi, ti, lo) og **ubundne** (io, me, te) pronominer.
 - Niveau til at starte med: A2–B1 på den europæiske skala (CEFR: A1–A2 begynder, B1–B2 selvstændig, C1–C2 avanceret).
   Der skal kunne vælges mellem flere sværhedsgrader.
 - Bygget efter forslag, som brugeren sagde ja til (december 2026):
-  - Serierne på A0, A1, B2 og C1 står i `src/data/novelle/` i et kort tekstformat (`types.ts`) med grundformen ved hvert ord. På A0 og A1 skal alle ord have en forklaring (testet).
+  - Serierne på A0, A1, B2 og C1 står i `src/data/novelle/` (6 kapitler på hvert af de fire niveauer) i et kort tekstformat (`types.ts`) med grundformen ved hvert ord. På A0 og A1 skal alle ord have en forklaring (testet).
   - `src/data/stories.ts`: én serie per niveau med samme personer. A2 «Una nuova vita a Bologna» (3 kapitler,
     ca. 300 ord), B1 «Il segreto di Villa Rosa» (3 kapitler, ca. 500 ord). Flere kapitler/serier tilføjes sidst.
   - 6 nøgleord per kapitel, mindst 3 gange i kapitlet; mindst halvdelen kommer igen i næste kapitel (testet).
