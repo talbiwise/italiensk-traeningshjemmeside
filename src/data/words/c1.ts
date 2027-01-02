@@ -15,7 +15,19 @@ blando|mild, svag|En svag protest.|Una protesta ___.|blanda / debole
 rincarare|gøre dyrere, blive dyrere|Brødet er blevet dyrere igen.|Il pane è ___ ancora.|rincarato / aumentato
 sbrigativo|lidt for hurtig|Et lidt for hurtigt svar.|Una risposta ___.|sbrigativa / frettolosa
 ambire|stræbe efter|Hun stræber efter den stilling.|___ a quel posto.|ambisce / aspira|Ambire a, med præposition.
-cruciale|afgørende|Det er et afgørende punkt.|È un punto ___.|cruciale / decisivo / fondamentale`,
+cruciale|afgørende|Det er et afgørende punkt.|È un punto ___.|cruciale / decisivo / fondamentale
+ingente|betydelig (om mængder)|De har lidt betydelige tab.|Hanno subito perdite ___.|ingenti
+lampante|soleklar|Det er en soleklar løgn.|È una bugia ___.|lampante
+schivo|tilbageholdende, sky|Forfatteren var en sky mand.|Lo scrittore era un uomo ___.|schivo
+arguto|vittig og skarp|Hun har altid en skarp bemærkning.|Ha sempre una battuta ___.|arguta
+spietato|nådesløs|Konkurrencen er nådesløs.|La concorrenza è ___.|spietata
+tenace|sej, vedholdende|Hun er vedholdende og giver ikke op.|È ___ e non si arrende.|tenace
+effimero|flygtig|Succesen var flygtig.|Il successo fu ___.|effimero
+inesorabile|ubønhørlig|Tiden går ubønhørligt. (tillægsord)|Il passare del tempo è ___.|inesorabile
+sbiadito|falmet|Billederne er falmede.|Le foto sono ___.|sbiadite
+stridente|skrigende (om kontrast)|Der er en skrigende kontrast.|C’è un contrasto ___.|stridente
+attutire|dæmpe|Tæppet dæmper lyden.|Il tappeto ___ il rumore.|attutisce
+arrancare|slæbe sig frem|Den gamle bus slæbte sig op ad bakken.|Il vecchio autobus ___ in salita.|arrancava`,
   },
   {
     id: 'kollokationer', title: 'Ord, der følges ad', sub: 'Det rigtige verbum til navneordet',
@@ -31,7 +43,19 @@ raggiungere un accordo|nå til enighed|De er nået til enighed.|Hanno ___ un acc
 mantenere una promessa|holde et løfte|Du har ikke holdt dit løfte.|Non hai ___ la promessa.|mantenuto
 svolgere un ruolo|spille en rolle|Turismen spiller en vigtig rolle.|Il turismo ___ un ruolo importante.|svolge / gioca / ha
 commettere un errore|begå en fejl|Jeg har begået en fejl.|Ho ___ un errore.|commesso / fatto
-stringere amicizia|slutte venskab|De sluttede venskab med det samme.|Hanno ___ subito amicizia.|stretto / fatto`,
+stringere amicizia|slutte venskab|De sluttede venskab med det samme.|Hanno ___ subito amicizia.|stretto / fatto
+fare leva su|spille på, appellere til|Reklamen spiller på frygt.|La pubblicità fa ___ sulla paura.|leva
+dare luogo a|give anledning til|Loven gav anledning til protester.|La legge ha dato ___ a proteste.|luogo
+mettere in atto|sætte i værk|De har sat planen i værk.|Hanno messo in ___ il piano.|atto
+venire meno a|svigte, bryde (et løfte)|Han brød sit løfte.|È venuto ___ alla promessa.|meno
+tenere conto di|tage hensyn til|Vi skal tage hensyn til prisen.|Dobbiamo tenere ___ del prezzo.|conto
+portare a termine|gennemføre|Hun har gennemført projektet.|Ha portato a ___ il progetto.|termine / compimento
+gettare luce su|kaste lys over|Brevet kaster lys over sagen.|La lettera getta ___ sul caso.|luce
+godere di buona salute|have et godt helbred|Min mormor har et godt helbred.|Mia nonna ___ di buona salute.|gode
+infrangere la legge|bryde loven|De har brudt loven.|Hanno ___ la legge.|infranto / violato
+esprimere un parere|udtale sig|Må jeg sige min mening?|Posso ___ un parere?|esprimere
+rivestire importanza|have betydning|Emnet har stor betydning.|Il tema ___ grande importanza.|riveste / ha
+destare sospetti|vække mistanke|Hans tavshed vakte mistanke.|Il suo silenzio ha ___ sospetti.|destato`,
   },
   {
     id: 'debat', title: 'Debat og argumentation', sub: 'Byg et argument op',
@@ -47,7 +71,19 @@ concordare|være enig|Det er jeg enig med Dem i.|Su questo ___ con Lei.|concordo
 ribadire|gentage med eftertryk|Jeg vil gerne understrege en ting igen.|Vorrei ___ una cosa.|ribadire
 l’obiezione|indvendingen|Er der indvendinger?|Ci sono ___?|obiezioni
 pertinente|relevant|Et relevant spørgsmål.|Una domanda ___.|pertinente / rilevante
-la conseguenza|følgen|Følgerne er alvorlige.|Le ___ sono gravi.|conseguenze`,
+la conseguenza|følgen|Følgerne er alvorlige.|Le ___ sono gravi.|conseguenze
+smentire|dementere, modbevise|Ministeren har dementeret nyheden.|Il ministro ha ___ la notizia.|smentito
+ammettere|indrømme|Jeg må indrømme, at du har ret.|Devo ___ che hai ragione.|ammettere
+obiettare|indvende|Ingen indvendte noget.|Nessuno ha ___ nulla.|obiettato
+la tesi|tesen, påstanden|Hans påstand er svag.|La sua ___ è debole.|tesi
+la prova|beviset|Hvor er beviserne?|Dove sono le ___?|prove
+fuorviante|misvisende|Overskriften er misvisende.|Il titolo è ___.|fuorviante
+fondato|velbegrundet|Kritikken er velbegrundet.|La critica è ___.|fondata
+in altre parole|med andre ord|Med andre ord er vi enige.|In altre ___, siamo d’accordo.|parole
+ritenere|mene, anse for|Jeg mener, at det er nødvendigt.|___ che sia necessario.|ritengo|Bøjes som tenere. Efter ritenere che står congiuntivo.
+schierarsi|tage stilling, stille sig på side|Hun tog parti for de svageste.|Si è ___ con i più deboli.|schierata
+il compromesso|kompromiset|De fandt et kompromis.|Hanno trovato un ___.|compromesso
+a prescindere da|uanset|Uanset prisen er det en god idé.|A ___ dal prezzo, è una buona idea.|prescindere`,
   },
   {
     id: 'ordsprog', title: 'Ordsprog og talemåder', sub: 'Kultur på én linje',
@@ -63,7 +99,19 @@ tutto il mondo è paese|mennesker er ens overalt|Folk er ens overalt.|Tutto il m
 mettere il dito nella piaga|ramme et ømt punkt|Du ramte et ømt punkt.|Hai messo il dito nella ___.|piaga
 piove sul bagnato|en ulykke kommer sjældent alene|Og så oven i købet det.|Piove sul ___.|bagnato|Bruges også om den, der har meget og får mere.
 avere un asso nella manica|have et es i ærmet|Jeg har stadig et es i ærmet.|Ho ancora un asso nella ___.|manica
-prendere due piccioni con una fava|slå to fluer med ét smæk|Sådan slår vi to fluer med ét smæk.|Così prendiamo due ___ con una fava.|piccioni`,
+prendere due piccioni con una fava|slå to fluer med ét smæk|Sådan slår vi to fluer med ét smæk.|Così prendiamo due ___ con una fava.|piccioni
+chi fa da sé fa per tre|selv er den bedste hjælp|Den, der gør det selv, gør for tre.|Chi fa da sé fa per ___.|tre
+l’appetito vien mangiando|appetitten kommer, mens man spiser|Appetitten kommer, mens man spiser.|L’appetito vien ___.|mangiando
+a buon intenditor poche parole|det er nok med få ord til den, der forstår|Få ord er nok til den, der forstår.|A buon intenditor poche ___.|parole
+il mattino ha l’oro in bocca|morgenstund har guld i mund|Morgenstund har guld i mund.|Il mattino ha l’___ in bocca.|oro
+tale padre, tale figlio|æblet falder ikke langt fra stammen|Som faderen, så sønnen.|Tale padre, tale ___.|figlio
+non è tutto oro quel che luccica|det er ikke alt guld, der glimrer|Det er ikke alt guld, der glimrer.|Non è tutto ___ quel che luccica.|oro
+la notte porta consiglio|sov på det|Natten bringer råd.|La notte porta ___.|consiglio
+chi la dura la vince|den, der holder ud, vinder|Den, der holder ud, vinder.|Chi la dura la ___.|vince
+can che abbaia non morde|en hund, der gør, bider ikke|En hund, der gør, bider ikke.|Can che abbaia non ___.|morde
+tra i due litiganti il terzo gode|når to skændes, vinder den tredje|Mens to skændes, nyder den tredje det.|Tra i due litiganti il ___ gode.|terzo
+chi trova un amico trova un tesoro|en ven er guld værd|Den, der finder en ven, finder en skat.|Chi trova un amico trova un ___.|tesoro
+una rondine non fa primavera|én svale gør ingen sommer|Én svale gør ingen sommer.|Una rondine non fa ___.|primavera|På italiensk er det foråret, ikke sommeren.`,
   },
   {
     id: 'videnskab', title: 'Forskning og formidling', sub: 'Ord til tunge tekster',
@@ -79,6 +127,18 @@ approfondire|gå i dybden med|Jeg vil gerne gå i dybden med emnet.|Vorrei ___ l
 la fonte|kilden|Hvad er kilden?|Qual è la ___?|fonte
 il fenomeno|fænomenet|Det er et nyt fænomen.|È un ___ nuovo.|fenomeno
 dimostrare|bevise|Undersøgelsen beviser det modsatte.|Lo studio ___ il contrario.|dimostra / prova
-complessivo|samlet|Det samlede antal vokser.|Il numero ___ cresce.|complessivo / totale`,
+complessivo|samlet|Det samlede antal vokser.|Il numero ___ cresce.|complessivo / totale
+l’esperimento|eksperimentet|Eksperimentet lykkedes.|L’___ è riuscito.|esperimento
+il metodo|metoden|Metoden er ny.|Il ___ è nuovo.|metodo
+il campo|feltet|Hun er ekspert på sit felt.|È un’esperta nel suo ___.|campo / settore
+verificare|efterprøve, tjekke|Resultaterne skal efterprøves.|I risultati vanno ___.|verificati
+la teoria|teorien|Teorien er blevet bekræftet.|La ___ è stata confermata.|teoria
+l’indagine|undersøgelsen|Undersøgelsen omfatter tusind personer.|L’___ riguarda mille persone.|indagine
+il divario|kløften, forskellen|Kløften mellem nord og syd vokser.|Il ___ tra nord e sud cresce.|divario
+attendibile|pålidelig|Kilden er ikke pålidelig.|La fonte non è ___.|attendibile
+la tendenza|tendensen|Tendensen er klar.|La ___ è chiara.|tendenza
+influire|påvirke|Søvnen påvirker hukommelsen.|Il sonno ___ sulla memoria.|influisce|Influire su: indvirke på.
+ricavare|udlede, få ud af|Hvad kan vi udlede af tallene?|Che cosa possiamo ___ dai dati?|ricavare / dedurre
+lo scopo|formålet|Hvad er formålet med undersøgelsen?|Qual è lo ___ della ricerca?|scopo`,
   },
 ])
