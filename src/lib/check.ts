@@ -26,6 +26,9 @@ export function normalize(s: string): string {
     .trim()
 }
 
+/** Det skrevne, klar til sammenligning. I lytteøvelser tæller tegn inde i sætningen ikke med. */
+export const typed = (item: Item, input: string) => normalize(item.area === 'ascolto' ? input.replace(/[.,!?;:«»"–…]/g, ' ') : input)
+
 export function stripAccents(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
 }
@@ -51,7 +54,7 @@ export function prepBase(s: string): string | undefined {
 const AUX_WORDS = new Set(['ho', 'hai', 'ha', 'abbiamo', 'avete', 'hanno', 'sono', 'sei', 'è', 'siamo', 'siete'])
 
 export function checkAnswer(item: Item, input: string): CheckResult {
-  const given = normalize(input)
+  const given = typed(item, input)
   const answers = item.answers.map(normalize)
   if (answers.includes(given)) return { correct: true }
 

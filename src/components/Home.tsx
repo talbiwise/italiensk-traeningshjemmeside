@@ -36,6 +36,7 @@ const AREA_SUB: Record<Area, string> = {
   preposizioni: 'a, in, di, da, su, per, con, tra og de tunge',
   grammatica: 'Lektioner med regel, tabel og øvelser',
   lessico: 'De vigtigste ord, emne for emne',
+  ascolto: 'Hør en sætning, og skriv den',
   dialoghi: 'Hverdagen i Palermo',
   letture: 'Noveller og Storie di Palermo',
 }

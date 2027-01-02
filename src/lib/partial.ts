@@ -1,5 +1,5 @@
 import { VERBS } from '../data/verbs'
-import { normalize, prepBase, stripAccents, type CheckResult } from './check'
+import { normalize, prepBase, stripAccents, typed, type CheckResult } from './check'
 import { conjForms, distance, PERSONS_DA, PERSONS_IT } from './conjugation'
 import { AUX_FORMS, REFLEXIVE, TENSES, TENSE_LABEL, passatoForms, type Item } from './items'
 import { splitArticulated } from './prepFeedback'
@@ -191,7 +191,7 @@ function spelling(answers: string[], given: string): PartlyRight | undefined {
 
 /** Hvad er rigtigt i et forkert svar? Undefined, når svaret er rigtigt, eller når intet kan genkendes. */
 export function partlyRight(item: Item, input: string, result: CheckResult): PartlyRight | undefined {
-  const given = normalize(input)
+  const given = typed(item, input)
   if (result.correct || !given) return undefined
   const answers = item.answers.map(normalize)
   if (result.errorType === 'accent') return accent(answers, given)

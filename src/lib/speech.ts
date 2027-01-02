@@ -78,7 +78,7 @@ export const sentenceAt = (text: string, pos: number) => sentences(text).find((s
 
 /** Hele sætningen med svaret sat ind. Har brugeren svaret rigtigt med en anden form, er det den, der læses. */
 export function spokenAnswer(item: Item, input = '', correct = false): string {
-  const answer = correct && !item.answers.slice(0, 1).concat(item.display).some((a) => normalize(a) === normalize(input)) ? input.trim() : item.display
+  const answer = item.area !== 'ascolto' && correct && !item.answers.slice(0, 1).concat(item.display).some((a) => normalize(a) === normalize(input)) ? input.trim() : item.display
   if (item.kind === 'verb' || !item.task.includes('___')) return answer
   const [before, after] = item.task.split('___')
   return before + (/(^|[.!?]\s+)$/.test(before) ? answer[0].toUpperCase() + answer.slice(1) : answer) + after

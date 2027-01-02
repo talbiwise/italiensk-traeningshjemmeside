@@ -9,6 +9,7 @@ import { PRONOUN_TABLE } from '../data/reference'
 import { REFL_VERB_BY_INF } from '../data/reflexives'
 import { TOPIC_BY_ID } from '../data/grammar'
 import { THEME_BY_ID } from '../data/words'
+import { LISTENING } from '../data/listening'
 import { lookUp } from './wordHelp'
 
 /** Hjælp til netop det spørgsmål, før man svarer. Den viser, hvad man skal vælge ud fra, men aldrig selve svaret. */
@@ -207,6 +208,17 @@ function themeHint(item: Item): Hint {
   }
 }
 
+/** Lytning: betydningen på dansk og det, man skal høre efter. */
+function listenHint(item: Item & { kind: 'gap' }): Hint {
+  const n = item.display.split(/\s+/).length
+  return {
+    title: 'Hør efter', short: LISTENING.find((g) => g.id === item.sub)!.tip,
+    steps: ['Hør hele sætningen én gang uden at skrive.', 'Hør den igen langsomt, og skriv de ord, du kender.', 'Hør den en sidste gang, og ret endelserne.'],
+    notes: [`På dansk: ${item.da}`, `Der er ${n} ord. Store bogstaver, komma og punktum tæller ikke, men det gør accenter og apostroffer.`],
+    letters: firstLetters(item.display),
+  }
+}
+
 /** Ordene omkring hullet med dansk. Selve svaret er aldrig med. */
 function sentenceWords(item: Item): [string, string][] | undefined {
   if (item.kind === 'verb') return undefined
@@ -228,6 +240,7 @@ function ruleHint(item: Item): Hint {
   if (item.area === 'pronomi') return pronounHint(item)
   if (item.area === 'riflessivi') return reflexiveHint(item)
   if (item.area === 'grammatica') return grammarHint(item)
+  if (item.area === 'ascolto') return listenHint(item)
   if (item.area === 'lessico') return themeHint(item)
   const letters = firstLetters(item.display)
   if (item.conj) return { ...verbHint(item.conj.tense, '', item, item.conj.person), letters }

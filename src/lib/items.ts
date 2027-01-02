@@ -8,9 +8,10 @@ import { CHAPTERS, chapterLevel, type Conjugation } from '../data/stories'
 import { DIALOGUES } from '../data/dialogues'
 import { TOPICS } from '../data/grammar'
 import { THEMES } from '../data/words'
+import { LISTENING } from '../data/listening'
 import type { Exercise } from '../data/grammar/types'
 
-export type Area = 'verbi' | 'riflessivi' | 'pronomi' | 'preposizioni' | 'grammatica' | 'lessico' | 'dialoghi' | 'letture'
+export type Area = 'verbi' | 'riflessivi' | 'pronomi' | 'preposizioni' | 'grammatica' | 'lessico' | 'ascolto' | 'dialoghi' | 'letture'
 export type Tense = 'presente' | 'passato' | 'imperfetto' | 'futuro' | 'condizionale'
 
 export const AREAS: { id: Area; label: string; subs: Record<string, string> }[] = [
@@ -30,6 +31,7 @@ export const AREAS: { id: Area; label: string; subs: Record<string, string> }[] 
   { id: 'preposizioni', label: 'Præpositioner', subs: PREP_SUBS },
   { id: 'grammatica', label: 'Grammatik', subs: Object.fromEntries(TOPICS.map((t) => [t.id, t.title])) },
   { id: 'lessico', label: 'Ordforråd', subs: Object.fromEntries(THEMES.map((t) => [t.id, t.title])) },
+  { id: 'ascolto', label: 'Lytning', subs: Object.fromEntries(LISTENING.map((g) => [g.id, g.title])) },
   { id: 'dialoghi', label: 'Samtaler', subs: Object.fromEntries(DIALOGUES.map((d) => [d.id, d.title])) },
   {
     id: 'letture',
@@ -189,6 +191,9 @@ function gapItems(list: GapData[], area: Area, prefix: string): GapItem[] {
   }))
 }
 
+/** Sætningen uden tegn, til sammenligning i lytteøvelserne. */
+export const withoutMarks = (s: string) => s.replace(/[.,!?;:«»"–…]/g, ' ').replace(/\s+/g, ' ').trim()
+
 /** Øvelserne i en lektion: `gr:<emne>:<nr>` og `ls:<tema>:<nr>`. */
 const lessonItems = (area: Area, prefix: string, list: { id: string; title: string; exercises: Exercise[] }[]): GapItem[] =>
   list.flatMap((t) => t.exercises.map((e, i): GapItem => ({
@@ -208,6 +213,11 @@ export const ITEMS: Item[] = [
   })),
   ...lessonItems('grammatica', 'gr', TOPICS),
   ...lessonItems('lessico', 'ls', THEMES.map((t) => ({ ...t, exercises: t.words }))),
+  // Hele sætningen er svaret. Tegn tæller ikke med, for dem kan man ikke høre.
+  ...LISTENING.flatMap((g) => g.lines.map((l, i): GapItem => ({
+    kind: 'gap', id: `la:${g.id}:${i}`, area: 'ascolto', sub: g.id, badge: g.title,
+    da: l.da, task: '___', answers: [withoutMarks(l.it), ...l.also], display: l.it.replace(/\.$/, ''), explain: l.explain,
+  }))),
   ...DIALOGUES.flatMap((d) =>
     d.turns.map((t, i): GapItem => ({
       kind: 'gap', id: `dl:${d.id}:${i}`, area: 'dialoghi', sub: d.id,

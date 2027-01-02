@@ -2,7 +2,7 @@ import { topics } from './types'
 
 export const A1 = topics('A1', [
   {
-    id: 'plurale', title: 'Flere ting: flertal', sub: 'libro → libri, casa → case',
+    id: 'plurale', title: 'Flertal: reglerne og undtagelserne', sub: 'amico → amici, parco → parchi, uovo → uova',
     short: 'Dansk sætter «-er» eller «-e» bagpå. Italiensk skifter den sidste vokal ud. Hvilken det bliver, afhænger af endelsen i ental.',
     steps: ['Ender ordet på -o eller -e, bliver det -i: libro → libri, cane → cani.', 'Ender et hunkønsord på -a, bliver det -e: casa → case.', 'Ender det på -ca eller -ga, skal der et h ind, så lyden holdes: amica → amiche.', 'Har ordet accent til sidst, eller ender det på en konsonant, ændrer det sig ikke: due caffè, due bar.'],
     table: `Ental|Flertal|Eksempel
@@ -33,31 +33,6 @@ Butikkerne er åbne. (negozio)|I ___ sono aperti.|negozi|Ord på -io får kun é
 Vi har store problemer. (problema)|Abbiamo grandi ___.|problemi|Problema er hankøn, selv om det ender på -a. Så bliver det -i: problemi.
 Jeg køber seks æg. (uovo)|Compro sei ___.|uova|Uovo er uregelmæssigt: l’uovo er hankøn i ental, men le uova er hunkøn i flertal.
 Mændene spiller kort. (uomo)|Gli ___ giocano a carte.|uomini|Uomo er uregelmæssigt: l’uomo → gli uomini.`,
-  },
-  {
-    id: 'articoli-plurale', title: 'Bøgerne, husene: i, gli, le', sub: 'Den bestemte artikel i flertal',
-    short: 'I flertal er der kun tre artikler: i og gli til hankøn, le til hunkøn.',
-    steps: ['Find artiklen i ental.', 'Il bliver til i.', 'Lo og l’ (hankøn) bliver til gli.', 'La og l’ (hunkøn) bliver til le, også foran vokal.'],
-    table: `Ental|Flertal|Eksempel
-il|i|il treno → i treni
-lo|gli|lo zio → gli zii
-l’ (hankøn)|gli|l’albero → gli alberi
-la|le|la porta → le porte
-l’ (hunkøn)|le|l’isola → le isole`,
-    examples: `I treni sono in ritardo.|Togene er forsinkede.
-Gli alberi sono alti.|Træerne er høje.
-Le isole sono belle.|Øerne er smukke.`,
-    more: ['Gli bruges altid foran vokal, s + konsonant og z i hankøn flertal.', 'Der er ingen apostrof i flertal: le amiche, gli amici.', 'Ubestemt flertal («bøger») kan stå helt uden artikel, eller med dei, degli, delle: ho dei libri (jeg har nogle bøger).'],
-    ex: `Bøgerne er på bordet.|___ libri sono sul tavolo.|i|Il libro → i libri. Hankøn foran almindelig konsonant.
-Eleverne er i klassen.|___ studenti sono in classe.|gli|Lo studente → gli studenti. Lo bliver altid til gli.
-Husene er dyre.|___ case sono care.|le|La casa → le case. Hunkøn flertal er altid le.
-Vennerne kommer i aften.|___ amici arrivano stasera.|gli|L’amico er hankøn og begynder med en vokal, så flertal er gli.
-Veninderne spiser sammen.|___ amiche mangiano insieme.|le|L’amica er hunkøn. I flertal er det le, også foran vokal, og uden apostrof.
-Børnene leger i parken.|___ bambini giocano nel parco.|i|Il bambino → i bambini.
-Rygsækkene er tunge.|___ zaini sono pesanti.|gli|Lo zaino → gli zaini, fordi ordet begynder med z.
-Nøglerne er i tasken.|___ chiavi sono nella borsa.|le|La chiave er hunkøn → le chiavi.
-Hundene gør.|___ cani abbaiano.|i|Il cane er hankøn → i cani.
-Æggene er friske.|___ uova sono fresche.|le|Uovo skifter køn i flertal: le uova er hunkøn.`,
   },
   {
     id: 'aggettivi', title: 'Tillægsord: rød, stor, glad', sub: 'rosso, rossa, rossi, rosse',

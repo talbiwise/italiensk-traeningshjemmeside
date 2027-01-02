@@ -104,7 +104,7 @@ describe('noveller', () => {
   })
 
   it('på A0 og A1 har hvert ord en forklaring', () => {
-    const NAMES = ['Nora', 'Marco', 'Palermo', 'Mondello', 'Clara', 'Nino', 'Sara', 'Salvatore', 'Rosalia', 'Pellegrino', 'Massimo']
+    const NAMES = ['Nora', 'Pina', 'Cannolo', 'Luca', 'Anna', 'Milano', 'Roma', 'Danimarca', 'Marco', 'Palermo', 'Mondello', 'Clara', 'Nino', 'Sara', 'Salvatore', 'Rosalia', 'Pellegrino', 'Massimo']
     const bad = CHAPTERS.filter((c) => chapterLevel(c) === 'A0' || chapterLevel(c) === 'A1').flatMap((c) => {
       let text = ` ${c.paragraphs.join(' ')} `
       for (const n of NAMES) text = text.replaceAll(n, ' ')

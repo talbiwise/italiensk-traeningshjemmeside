@@ -1,5 +1,5 @@
 import { endPhoto } from '../data/photos'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { AREAS, type Item } from '../lib/items'
 import { checkAnswer, ERROR_LABELS, type CheckResult } from '../lib/check'
 import { partlyRight, type Part } from '../lib/partial'
@@ -21,8 +21,8 @@ import type { Progress, ProgressMap } from '../lib/srs'
 import { useRound } from '../lib/useRound'
 import type { Store } from '../lib/store'
 import { Accents, RoundEnd, RoundHead } from './Round'
-import { Say } from './Say'
-import { spokenAnswer } from '../lib/speech'
+import { Say, SlowToggle } from './Say'
+import { canSpeak, spokenAnswer } from '../lib/speech'
 import { TOPIC_BY_ID } from '../data/grammar'
 import { HintBox } from './HintBox'
 import { hintFor } from '../lib/hint'
@@ -95,6 +95,26 @@ function AreaTag({ item, action }: { item: Item; action?: ReactNode }) {
   )
 }
 
+/** Lytteøvelse: sætningen kan kun høres. Kan man ikke lytte, får man den danske sætning i stedet. */
+function ListenPrompt({ item, given, action }: { item: Item & { kind: 'gap' }; given?: Given; action?: ReactNode }) {
+  const [quiet, setQuiet] = useState(!canSpeak)
+  return (
+    <div className="prompt">
+      <AreaTag item={item} action={action} />
+      {given || quiet ? <div className="da">{item.da}</div> : <div className="da">Skriv det, du hører.</div>}
+      {!given && quiet && <p className="hint">{canSpeak ? 'Skriv sætningen på italiensk.' : 'Denne enhed kan ikke læse op. Skriv sætningen på italiensk i stedet.'}</p>}
+      {!given && !quiet && (
+        <div className="listen">
+          <Say text={item.display} label="Hør sætningen" />
+          <SlowToggle />
+          <button type="button" className="link" onClick={() => setQuiet(true)}>Jeg kan ikke lytte nu</button>
+        </div>
+      )}
+      {given && <div className="task"><Gap given={given} /></div>}
+    </div>
+  )
+}
+
 export function Prompt({ item, given, action }: { item: Item; given?: Given; action?: ReactNode }) {
   if (item.kind === 'verb') {
     const reflexive = item.verb.endsWith('si')
@@ -129,6 +149,7 @@ export function Prompt({ item, given, action }: { item: Item; given?: Given; act
       </div>
     )
   }
+  if (item.area === 'ascolto') return <ListenPrompt key={item.id} item={item} given={given} action={action} />
   const [before, after] = item.task.split('___')
   return (
     <div className="prompt">
@@ -191,7 +212,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
   const partly = item && result && !skipped ? partlyRight(item, input, result) : undefined
   const number = item && item.kind !== 'verb' ? numberNote(`${item.kind === 'gap' ? item.source ?? '' : ''} ${item.task.replace('___', item.display)}`) : undefined
   const showPair = pair && (!pair.onlyWrong || wrongPrepOf(item, result))
-  const other = item && result?.correct ? alsoRight(item, input) : undefined
+  const other = item && item.area !== 'ascolto' && result?.correct ? alsoRight(item, input) : undefined
   const helpPrep = item?.area === 'preposizioni' ? answerPrep(item, input, result?.correct ?? false) : undefined
   const wrongPrep = !skipped && wrongPrepOf(item, result)
   const topic = item?.area === 'grammatica' ? TOPIC_BY_ID.get(item.sub) : undefined
@@ -233,7 +254,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
           autoCorrect="off"
           autoComplete="off"
           spellCheck={false}
-          placeholder={item.area === 'preposizioni' ? 'Præposition, evt. med artikel' : 'Dit svar'}
+          placeholder={item.area === 'ascolto' ? 'Skriv sætningen' : item.area === 'preposizioni' ? 'Præposition, evt. med artikel' : 'Dit svar'}
         />
         <Accents chars={ACCENTS} onChar={addChar} />
         <button ref={checkRef} className="primary wide" type="submit">Tjek</button>
@@ -250,7 +271,7 @@ export function Practice({ title, initial, progress, store, onProgress, onExit, 
             </>
           ) : (
             <>
-              <p className={partly && !wrongPrep ? 'verdict partly' : 'verdict'}>{skipped ? 'Her er svaret' : partly && !wrongPrep ? 'Næsten rigtigt' : wrongPrep ? 'Forkert præposition' : item.area === 'lessico' && result.errorType === 'other' ? 'Ikke rigtigt' : ERROR_LABELS[result.errorType ?? 'other']}</p>
+              <p className={partly && !wrongPrep ? 'verdict partly' : 'verdict'}>{skipped ? 'Her er svaret' : partly && !wrongPrep ? 'Næsten rigtigt' : wrongPrep ? 'Forkert præposition' : (item.area === 'lessico' || item.area === 'ascolto') && result.errorType === 'other' ? 'Ikke rigtigt' : ERROR_LABELS[result.errorType ?? 'other']}</p>
               {partly && (
                 <ul className="partly-list">
                   <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> {partly.right}</span></li>

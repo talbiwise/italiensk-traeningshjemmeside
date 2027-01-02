@@ -54,7 +54,7 @@ import type { Area, Item } from '../lib/items'
 // Resten er lavet med AI (Recraft, brugerens betalte plan) og er scener inspireret af Palermo, ikke bestemte steder.
 
 export const PHOTO = { katedral }
-export const AREA_PHOTO: Record<Area, string> = { verbi, riflessivi, pronomi, preposizioni, grammatica, lessico, dialoghi, letture }
+export const AREA_PHOTO: Record<Area, string> = { verbi, riflessivi, pronomi, preposizioni, grammatica, lessico, ascolto: telefono, dialoghi, letture }
 
 /** Lageret til samtalerne: en samtale vælger sit billede med `photo`. Mondello er det rigtige foto af stranden. */
 export const TALK_PHOTOS: Record<string, string> = {
@@ -73,7 +73,7 @@ export const TALK_PHOTO: Record<string, string> = {
 /** Områdernes billeder i bredt format til slutskærmen. */
 const END_PHOTO: Record<Area, string> = {
   verbi: slutVerbi, riflessivi: slutRiflessivi, pronomi: slutPronomi,
-  preposizioni: slutPreposizioni, grammatica: slutGrammatica, lessico: slutLessico, dialoghi: slutDialoghi, letture: slutLetture,
+  preposizioni: slutPreposizioni, grammatica: slutGrammatica, lessico: slutLessico, ascolto: telefono, dialoghi: slutDialoghi, letture: slutLetture,
 }
 
 /** Billedet på slutskærmen: samtalens eget, ellers områdets. En blandet runde får rigatonien. */

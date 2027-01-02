@@ -72,10 +72,14 @@ Kør test og build før hvert push.
   Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
 - **Italiensk skal dække det, en lærebog har på hvert niveau** (brugerens ønske 1/1-2027: alt på niveauet, mange samtaler per emne og rigtig hjælp til øvelserne). Emnerne er Claudes udvalg, ikke et officielt pensum:
-  - **Grammatik** (`src/data/grammar/<niveau>.ts`, 68 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
-  - **Ordforråd** (`src/data/words/`, 47 temaer med 12 ord, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
+  - **Grammatik** (`src/data/grammar/<niveau>.ts`, 77 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
+  - **Ordforråd** (`src/data/words/`, 53 temaer med 12 ord, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
   - Et emne eller tema er en lektion. Den vises, første gang man åbner den (`Lesson.tsx`), og på kortet «Næste lektion» (`src/lib/lessons.ts`), og står altid på hjælpesiden. Den er begyndt, når én øvelse er besvaret; der gemmes ingen markør.
   - Id'er og rækkefølgen af øvelser må ikke ændres. Nye øvelser tilføjes sidst i emnet.
+  - **A0** har også køn, endelser, de fire former (en bog, bogen, bøger, bøgerne) og i, gli, le (brugerens ønske 2/1-2027). Rækkefølgen af lektionerne på A0 står i `A0_ORDER` i `grammar/index.ts`.
+  - **Lytning** (`src/data/listening.ts`, område `ascolto`, id `la:<gruppe>:<nr>`; brugerens ønske 2/1-2027): man hører en sætning og skriver den. Tegn og store bogstaver tæller ikke (`typed` i `check.ts`), tal må skrives med cifre.
+    Teksten vises først efter svaret. Kan man ikke lytte, får man den danske sætning og oversætter den. Lyder to former ens, skal sætningen vise, hvilken det er.
+  - Brugeren vil ikke spørges, før nye tekster og øvelser lægges ind i appen (2/1-2027). Nyt design spørges der stadig om.
   - Områder uden øvelser på det viste niveau vises ikke på forsiden.
 - Hvert sprog har sit eget dagsmål: italiensk 40, serbisk 20 (`goal:repetition:sr`).
 - **Den daglige Palermo-opgave** skal se bort fra rækker, der begynder med `sr:`, `lang:` og `level:`, og fra `goal:repetition:sr`.

@@ -21,6 +21,9 @@ describe('grammatik og ordforråd', () => {
       expect(THEMES.filter((t) => t.level === id).length, id).toBeGreaterThanOrEqual(5)
     }
   })
+  it('A0 har alle sine emner i rækkefølgen', () => {
+    expect(TOPICS.filter((t) => t.level === 'A0').map((t) => t.id).join(' ')).toMatch(/^suoni alfabeto accento essere .* numeri-regola$/)
+  })
   it('har præcis ét hul, mindst ét svar og ingen dubletter i samme emne', () => {
     expect(all.filter(({ e }) => e.task.split('___').length !== 2 || !e.answers.length || e.answers.some((a) => !a || a !== a.trim())).map((x) => x.at)).toEqual([])
     for (const t of [...TOPICS.map((x) => x.exercises), ...THEMES.map((x) => x.words)]) expect(new Set(t.map((e) => e.task + e.da)).size).toBe(t.length)

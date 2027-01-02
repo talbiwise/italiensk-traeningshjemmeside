@@ -37,7 +37,7 @@ const photoOf = (key: string) => ({ photo: STORY_PHOTOS[key], src: storyPhotoSrc
 /** Opgave og svar til «Svære øvelser». */
 function find(id: string) {
   const i = ITEM_BY_ID.get(id)
-  return i && { task: i.kind === 'verb' ? `${i.verb} · ${i.tenseLabel} · ${i.person}` : i.task, answer: i.display }
+  return i && { task: i.kind === 'verb' ? `${i.verb} · ${i.tenseLabel} · ${i.person}` : i.area === 'ascolto' ? `Hør og skriv: ${i.da}` : i.task, answer: i.display }
 }
 
 /** Den italienske del. Sprog, login og lagring ligger i App. */

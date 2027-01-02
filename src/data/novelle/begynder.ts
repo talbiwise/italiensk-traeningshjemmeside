@@ -4,7 +4,7 @@ import { novella } from './types'
 
 export const NOVELLA_A0 = novella({
   id: 'a0-nora', level: 'A0', title: 'Nora a Palermo',
-  intro: 'Nora er dansk og helt ny i Palermo. Korte sætninger om de første dage.',
+  intro: 'Nora er dansk og helt ny i Palermo. Korte sætninger om de første uger.',
   chapters: [
     {
       id: 'a0-nora-1', title: 'Il primo caffè',
@@ -101,6 +101,102 @@ Vandet er koldt.|L’___ è fredda.|acqua
 Hunden er stor.|Il ___ è grande.|cane
 Jeg er sulten.|Ho ___.|fame|Italiensk siger «jeg har sult»: ho fame.
 En arancina, tak.|Un’___, per favore.|arancina|I Palermo er ordet hunkøn: un’arancina med apostrof.`,
+    },
+    {
+      id: 'a0-nora-4', title: 'Un cane senza nome',
+      photos: [{ key: 'katedral', after: 1 }, { key: 'gade-aften', after: 5 }],
+      text: `È lunedì sera. Nora è in piazza, davanti alla cattedrale. C’è un cane piccolo e bianco. È il cane del mare!
+> Det er mandag aften. Nora er på pladsen foran katedralen. Der er en lille hvid hund. Det er hunden fra havet!
+«Ciao! Hai fame?» chiede Nora. Il cane ha sempre fame. Nora ha un’arancina. Il cane mangia l’arancina ed è contento.
+> «Hej! Er du sulten?» spørger Nora. Hunden er altid sulten. Nora har en arancina. Hunden spiser arancinaen og er glad.
+Arriva una signora. «È il tuo cane?» chiede. «No», dice Nora. «È un cane senza nome.» «Ma un nome è importante! Io mi chiamo Pina. E tu, come ti chiami?» «Mi chiamo Nora.»
+> Der kommer en dame. «Er det din hund?» spørger hun. «Nej», siger Nora. «Det er en hund uden navn.» «Men et navn er vigtigt! Jeg hedder Pina. Og dig, hvad hedder du?» «Jeg hedder Nora.»
+«Che nome va bene per il cane?» chiede Nora. «È piccolo, è bianco ed è dolce», dice la signora. «Cannolo!» Il cane guarda la signora. «Ti chiami Cannolo?» chiede Nora. Sì, il cane è molto contento.
+> «Hvilket navn passer til hunden?» spørger Nora. «Den er lille, den er hvid, og den er sød», siger damen. «Cannolo!» Hunden ser på damen. «Hedder du Cannolo?» spørger Nora. Ja, hunden er meget glad.
+«Io ho una casa grande», dice Pina. «Ma la casa è sempre vuota, e io sono sempre sola. Adesso Cannolo ha una casa!» Nora è contenta.
+> «Jeg har et stort hus», siger Pina. «Men huset er altid tomt, og jeg er altid alene. Nu har Cannolo et hjem!» Nora er glad.
+«Vieni a casa mia domani?» chiede Pina. «C’è l’acqua per Cannolo e il caffè per noi.» «Sì, volentieri!» dice Nora. Adesso Nora ha anche un’amica.
+> «Kommer du hjem til mig i morgen?» spørger Pina. «Der er vand til Cannolo og kaffe til os.» «Ja, meget gerne!» siger Nora. Nu har Nora også en veninde.`,
+      keys: `il nome = navnet = nome, nomi
+la signora = damen, fruen = signora, signore
+la casa = huset, hjemmet = casa, case
+chiamarsi = at hedde = chiamarsi, mi chiamo, ti chiami, si chiama, ci chiamiamo, vi chiamate, si chiamano
+contento = glad = contento, contenta, contenti, contente
+sempre = altid = sempre`,
+      glosses: `è=er / det er>essere; sono=jeg er>essere; lunedì sera=mandag aften; in=på / i; piazza=pladsen; davanti alla=foran; cattedrale=katedral; c’è=der er>esserci; un=en / et; una=en / et>un; cane=hund; piccolo=lille; grande=stor; bianco=hvid; e=og; ed=og; il=den / det (artikel); la=den / det (artikel)>il; del=fra / af>di; mare=hav; ciao=hej; hai fame=er du sulten>avere fame; ha=har>avere; ho=jeg har>avere; fame=sult; arancina=fyldt riskugle; mangia=spiser>mangiare; chiede=spørger>chiedere; arriva=der kommer>arrivare; tuo=din; no=nej; sì=ja; dice=siger>dire; senza=uden; ma=men; importante=vigtig; io=jeg; tu=du; come=hvordan / hvad; che=hvilken; va bene=passer>andare bene; per=til; dolce=sød; guarda=ser på>guardare; molto=meget; vuota=tom>vuoto; sola=alene>solo; adesso=nu; vieni=kommer du>venire; a casa mia=hjem til mig; domani=i morgen; acqua=vand; caffè=kaffe; noi=os; volentieri=meget gerne; anche=også; amica=veninde`,
+      questions: `Hvor har Nora set hunden før?|Ved havet i Mondello.
+Hvorfor hedder hunden Cannolo?|Den er lille, hvid og sød.
+Hvem får hunden nu?|Pina, som har et stort hus og er alene.`,
+      exercises: `Hvad er hendes navn?|Qual è il suo ___?|nome
+Damen er venlig.|La ___ è gentile.|signora
+Huset er stort.|La ___ è grande.|casa
+Jeg hedder Nora.|___ Nora.|mi chiamo|Det er mig, altså jeg-formen: mi chiamo.|0: mi chiamo, ti chiami, si chiama, ci chiamiamo, vi chiamate, si chiamano
+Hunden er glad.|Il cane è ___.|contento|Il cane er hankøn: contento. Om Nora: contenta.
+Baren er altid åben.|Il bar è ___ aperto.|sempre|Sempre betyder «altid» og står lige efter verbet.`,
+    },
+    {
+      id: 'a0-nora-5', title: 'La casa di Pina',
+      photos: [{ key: 'la-cala', after: 2 }, { key: 'cannoli', after: 5 }],
+      text: `È martedì. Nora va a casa di Pina. La casa è vicino al porto, al secondo piano.
+> Det er tirsdag. Nora går hjem til Pina. Huset ligger tæt på havnen, på anden sal.
+«Ciao, Nora!» dice la signora. «Ecco la cucina, ecco il bagno, e qui c’è la finestra sul mare.» «Che bella casa!» dice Nora. Cannolo è contento e corre dalla cucina alla finestra.
+> «Hej, Nora!» siger damen. «Her er køkkenet, her er badeværelset, og her er vinduet ud mod havet.» «Sikke et dejligt hjem!» siger Nora. Cannolo er glad og løber fra køkkenet til vinduet.
+In cucina c’è una foto: un uomo, una donna e due bambini. «È la tua famiglia?» chiede Nora. «Sì. Ho un figlio, Luca, e una figlia, Anna. Mia figlia abita a Milano, e mio figlio abita a Roma.»
+> I køkkenet er der et billede: en mand, en kvinde og to børn. «Er det din familie?» spørger Nora. «Ja. Jeg har en søn, Luca, og en datter, Anna. Min datter bor i Milano, og min søn bor i Rom.»
+«E la tua famiglia, dove abita?» chiede Pina. «La mia famiglia abita in Danimarca: mia madre, mio padre e mio fratello.» «Allora anche tu sei sola qui», dice Pina.
+> «Og din familie, hvor bor den?» spørger Pina. «Min familie bor i Danmark: min mor, min far og min bror.» «Så er du også alene her», siger Pina.
+Pina apre la finestra. In cucina c’è il profumo del caffè. «Io abito sola», dice, «ma oggi non sono sola.» Sul tavolo ci sono due cannoli.
+> Pina åbner vinduet. I køkkenet dufter der af kaffe. «Jeg bor alene», siger hun, «men i dag er jeg ikke alene.» På bordet ligger der to cannoli.
+«Un cannolo per te e un cannolo per me», dice Pina. «E per Cannolo?» chiede Nora. Il cane guarda il tavolo. Pina ride. «Hai ragione. Anche lui è della famiglia! Ho un cane, e ho una figlia nuova.»
+> «En cannolo til dig og en cannolo til mig», siger Pina. «Og til Cannolo?» spørger Nora. Hunden ser på bordet. Pina ler. «Du har ret. Han hører også til familien! Jeg har en hund, og jeg har en ny datter.»`,
+      keys: `la famiglia = familien = famiglia, famiglie
+la cucina = køkkenet = cucina, cucine
+la finestra = vinduet = finestra, finestre
+abitare = at bo = abitare, abito, abiti, abita, abitiamo, abitate, abitano
+la figlia = datteren = figlia, figlie
+solo = alene = solo, sola, soli, sole`,
+      glosses: `è=er / det er>essere; sei=er du>essere; sono=er (jeg er)>essere; martedì=tirsdag; va=går>andare; a casa di=hjem til; casa=hus / hjem; la=den / det (artikel)>il; il=den / det (artikel); vicino al=tæt på; porto=havn; al=på / til>a; secondo piano=anden sal; ciao=hej; dice=siger>dire; signora=dame; ecco=her er; bagno=badeværelse; e=og; qui=her; c’è=der er>esserci; ci sono=der er>esserci; sul=på / mod>su; mare=hav; che bella=sikke en dejlig>bello; contento=glad; corre=løber>correre; dalla=fra>da; alla=til>a; in=i; una=en / et>un; un=en / et; foto=billede; uomo=mand; donna=kvinde; due=to; bambini=børn>il bambino; tua=din>tuo; tu=du; chiede=spørger>chiedere; sì=ja; ho=jeg har>avere; figlio=søn; mia=min>mio; mio=min; a=i / til; dove=hvor; madre=mor; padre=far; fratello=bror; allora=så; anche=også; apre=åbner>aprire; profumo=duft; del=af>di; della=af>di; caffè=kaffe; io=jeg; ma=men; oggi=i dag; non=ikke; tavolo=bord; cannoli=cannoli (kager)>il cannolo; cannolo=kage med ricotta; per=til; te=dig; me=mig; cane=hund; guarda=ser på>guardare; ride=ler>ridere; hai ragione=du har ret>avere ragione; lui=han; nuova=ny>nuovo`,
+      questions: `Hvor bor Pinas børn?|Datteren bor i Milano, og sønnen bor i Rom.
+Hvem er i Noras familie?|Hendes mor, far og bror i Danmark.
+Hvem er «den nye datter»?|Det er Nora.`,
+      exercises: `Familien er stor.|La ___ è grande.|famiglia
+Jeg er i køkkenet.|Sono in ___.|cucina|In cucina er uden artikel.
+Vinduet er åbent.|La ___ è aperta.|finestra
+Hvor bor du?|Dove ___?|abiti|Det er dig, altså du-formen: abiti.|1: abito, abiti, abita, abitiamo, abitate, abitano
+Datteren hedder Anna.|La ___ si chiama Anna.|figlia|Sønnen er il figlio, datteren er la figlia.
+Nora er alene.|Nora è ___.|sola|Nora er hunkøn: sola. Om en mand: solo.`,
+    },
+    {
+      id: 'a0-nora-6', title: 'Buon compleanno!',
+      photos: [{ key: 'kaffe-plads', after: 2 }, { key: 'cassata', after: 4 }],
+      text: `È sabato. Oggi è il compleanno di Nora. Nora ha trent’anni! Ma nessuno dice «auguri».
+> Det er lørdag. I dag er det Noras fødselsdag. Nora bliver tredive år! Men ingen siger «tillykke».
+Nora va al bar. «Ciao, Marco. Che giorno è oggi?» «È sabato», dice Marco. E il compleanno? Niente. Nora beve un caffè e va a casa. È triste.
+> Nora går på baren. «Hej, Marco. Hvilken dag er det i dag?» «Det er lørdag», siger Marco. Og fødselsdagen? Ingenting. Nora drikker en kaffe og går hjem. Hun er ked af det.
+Alle otto c’è un messaggio di Pina: «Vieni subito! Cannolo non mangia!» Nora corre. La porta della casa è aperta. Nora apre la porta della cucina. Non c’è luce.
+> Klokken otte er der en besked fra Pina: «Kom med det samme! Cannolo spiser ikke!» Nora løber. Døren til huset er åben. Nora åbner døren til køkkenet. Der er ikke noget lys.
+«Auguri, Nora!» Ecco la luce, ed ecco Pina, Marco e il cane. «Buon compleanno!» Sul tavolo c’è una torta verde e bianca. È una cassata, la torta della Sicilia!
+> «Tillykke, Nora!» Der er lyset, og der er Pina, Marco og hunden. «Tillykke med fødselsdagen!» På bordet står der en grøn og hvid kage. Det er en cassata, Siciliens kage!
+«Ma Cannolo mangia?» chiede Nora. «Certo! Guarda la torta», dice Marco. Pina ha un regalo piccolo. È una chiave. «È la chiave della mia casa», dice. «La porta è sempre aperta per te. Qui hai una famiglia.»
+> «Men spiser Cannolo?» spørger Nora. «Selvfølgelig! Se på kagen», siger Marco. Pina har en lille gave. Det er en nøgle. «Det er nøglen til mit hus», siger hun. «Døren er altid åben for dig. Her har du en familie.»
+Nora guarda la chiave e non parla. «E questo è il mio regalo», dice Marco. È un cornetto! «Domani il bar è chiuso», dice. Nora ride. «Grazie per i regali. Auguri a me!» Il cane dorme davanti alla finestra.
+> Nora ser på nøglen og siger ikke noget. «Og det her er min gave», siger Marco. Det er en cornetto! «I morgen er baren lukket», siger han. Nora ler. «Tak for gaverne. Tillykke til mig!» Hunden sover foran vinduet.`,
+      keys: `il compleanno = fødselsdagen = compleanno, compleanni
+auguri = tillykke = auguri
+la porta = døren = porta, porte
+la torta = kagen = torta, torte
+il regalo = gaven = regalo, regali
+la chiave = nøglen = chiave, chiavi`,
+      glosses: `è=er / det er>essere; sabato=lørdag; oggi=i dag; il=den / det (artikel); la=den / det (artikel)>il; i=de (artikel)>il; di=af / fra; ha=har>avere; hai=har du>avere; trent’anni=tredive år; ma=men; nessuno=ingen; dice=siger>dire; va=går>andare; al=på / til>a; bar=bar; ciao=hej; che=hvilken; giorno=dag; e=og; ed=og; niente=ingenting; beve=drikker>bere; un=en / et; una=en / et>un; caffè=kaffe; a casa=hjem; casa=hus / hjem; triste=ked af det; alle otto=klokken otte; c’è=der er>esserci; messaggio=besked; vieni=kom>venire; subito=med det samme; non=ikke; mangia=spiser>mangiare; corre=løber>correre; della=til / af>di; aperta=åben>aperto; apre=åbner>aprire; cucina=køkken; luce=lys; ecco=der er / her er; cane=hund; buon=god / til lykke med>buono; sul=på>su; tavolo=bord; verde=grøn; bianca=hvid>bianco; cassata=siciliansk kage med ricotta; sicilia=Sicilien; chiede=spørger>chiedere; certo=selvfølgelig; guarda=ser på / se på>guardare; piccolo=lille; mia=min>mio; mio=min; sempre=altid; per=for; te=dig; qui=her; famiglia=familie; parla=taler>parlare; questo=det her; cornetto=italiensk morgenbrød; domani=i morgen; chiuso=lukket; ride=ler>ridere; grazie=tak; a me=til mig; dorme=sover>dormire; davanti alla=foran; finestra=vindue`,
+      questions: `Hvorfor er Nora ked af det om morgenen?|Hun tror, at alle har glemt hendes fødselsdag.
+Er der noget galt med Cannolo?|Nej. Beskeden var bare for at få Nora til at komme.
+Hvad får Nora af Pina?|Nøglen til Pinas hus.`,
+      exercises: `I dag er det min fødselsdag.|Oggi è il mio ___.|compleanno
+Tillykke, Marco!|___, Marco!|auguri|Auguri er flertal: «gode ønsker». Man siger det til fødselsdage og højtider.
+Døren er lukket.|La ___ è chiusa.|porta
+Kagen er god.|La ___ è buona.|torta
+Jeg har en gave til dig.|Ho un ___ per te.|regalo
+Hvor er nøglen?|Dov’è la ___?|chiave`,
     },
   ],
 })
