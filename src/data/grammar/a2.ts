@@ -27,7 +27,13 @@ Pludselig gik lyset ud. (andare via)|All’improvviso ___ via la luce.|è andata
 Hver sommer tog vi til havet. (andare)|Ogni estate ___ al mare.|andavamo|Hver sommer er en vane: andavamo.
 Jeg boede i Rom i tre år. (vivere, afsluttet)|___ a Roma per tre anni.|ho vissuto / sono vissuto / sono vissuta|En afsluttet periode med per får passato prossimo: ho vissuto.
 Jeg vidste ikke, at du var her. (sapere)|Non ___ che eri qui.|sapevo|At vide noget er en tilstand: sapevo. Ho saputo ville betyde «jeg fik at vide».
-Hvor lærte du Marta at kende? (conoscere)|Dove ___ Marta?|hai conosciuto|Det skete på et bestemt tidspunkt: hai conosciuto. Conoscevi ville betyde «kendte du».`,
+Hvor lærte du Marta at kende? (conoscere)|Dove ___ Marta?|hai conosciuto|Det skete på et bestemt tidspunkt: hai conosciuto. Conoscevi ville betyde «kendte du».
+Som barn boede jeg i Aarhus. (abitare)|Da bambina ___ ad Aarhus.|abitavo / vivevo|En tilstand over længere tid: imperfetto, abitavo.
+I 2019 flyttede vi til København. (trasferirsi)|Nel 2019 ___ a Copenaghen.|ci siamo trasferiti / ci siamo trasferite|Noget, der skete én gang: passato prossimo, ci siamo trasferiti.
+Mens du sov, ringede Anna. (dormire)|Mentre ___, ha chiamato Anna.|dormivi|Det, der var i gang, står i imperfetto: dormivi.
+I plejede at rejse hver sommer. (viaggiare)|___ ogni estate.|viaggiavate|En vane: imperfetto, viaggiavate.
+Det var koldt, og derfor blev vi hjemme. (restare)|Faceva freddo, quindi ___ a casa.|siamo restati / siamo rimasti / siamo restate / siamo rimaste|Det, vi så gjorde: passato prossimo, siamo restati eller siamo rimasti.
+Hvor gammel var du? (avere)|Quanti anni ___?|avevi|Alder i fortiden er altid imperfetto: avevi.`,
   },
   {
     id: 'participio-accordo', title: 'L’ho vista: participiet retter sig', sub: 'Når lo, la, li, le står foran avere',
@@ -51,7 +57,13 @@ Appelsinerne? Dem har jeg vasket. (lavare)|Le arance? Le ho ___.|lavate|Le er hu
 Jeg har set Anna. (vedere)|Ho ___ Anna.|visto|Her står der intet pronomen foran. Så ændrer participiet sig ikke: visto.
 Jeg skrev til hende i går. (scrivere)|Le ho ___ ieri.|scritto|Her er le dativ (til hende), og dativ ændrer ikke participiet: scritto.
 Vindruerne? Dem har vi glemt! (dimenticare)|L’uva? L’abbiamo ___!|dimenticata|L’uva er ental og hunkøn, selv om dansk har flertal: dimenticata.
-Hvor mange æbler har du købt? – Tre. (comprare)|Quante mele hai comprato? – Ne ho ___ tre.|comprate|Ne står for et antal æbler, så participiet retter sig efter dem: comprate.`,
+Hvor mange æbler har du købt? – Tre. (comprare)|Quante mele hai comprato? – Ne ho ___ tre.|comprate|Ne står for et antal æbler, så participiet retter sig efter dem: comprate.
+Skjorten? Den har jeg vasket. (lavare)|La camicia? L’ho ___.|lavata|L’ står for la camicia, hunkøn ental: lavata.
+Filmene? Dem har vi set. (vedere)|I film? Li abbiamo ___.|visti|Li er hankøn flertal: visti.
+Kagen? Den har Nora lavet. (fare)|La torta? L’ha ___ Nora.|fatta|L’ står for la torta, hunkøn ental: fatta.
+Brevene? Dem har jeg skrevet. (scrivere)|Le lettere? Le ho ___.|scritte|Le er hunkøn flertal: scritte.
+Vinduet? Det har jeg åbnet. (aprire)|La finestra? L’ho ___.|aperta|L’ står for la finestra, hunkøn ental: aperta.
+Hunden? Den har vi fundet. (trovare)|Il cane? L’abbiamo ___.|trovato|L’ står for il cane, hankøn ental: trovato.`,
   },
   {
     id: 'stare-gerundio', title: 'Lige nu og lige om lidt', sub: 'sto mangiando, sto per uscire',
@@ -79,7 +91,15 @@ Jeg skulle lige til at gå ud, da du ringede.|___ uscire quando hai chiamato.|st
 Han var ved at læse, da jeg kom. (leggere)|___ quando sono arrivato.|stava leggendo|Noget i gang i fortiden: stava leggendo.
 De er ved at drikke kaffe. (bere)|Stanno ___ un caffè.|bevendo|Bere danner gerundio af bev-: bevendo.
 Hvad siger du? (lige nu, dire)|Che cosa stai ___?|dicendo|Dire danner gerundio af dic-: dicendo.
-Skynd dig, bussen kører om et øjeblik!|Sbrigati, l’autobus ___ partire!|sta per|Den er ikke kørt endnu, men lige ved: sta per.`,
+Skynd dig, bussen kører om et øjeblik!|Sbrigati, l’autobus ___ partire!|sta per|Den er ikke kørt endnu, men lige ved: sta per.
+Du sover! (dormire, lige nu)|___ dormendo!|stai|Du-formen af stare: stai. Gerundio er allerede sat ind.
+Marta er ved at læse. (stare)|Marta ___ leggendo.|sta|Hun-formen af stare: sta.
+Vi er ved at gå. (stare)|___ uscendo.|stiamo|Vi-formen af stare: stiamo.
+Hvad er I ved at lave? (stare)|Che cosa ___ facendo?|state|I-formen af stare: state.
+De er ved at spise. (stare)|___ mangiando.|stanno|De-formen af stare: stanno, med to n’er.
+Jeg er ved at åbne døren. (aprire)|Sto ___ la porta.|aprendo|Verber på -ire får -endo: aprendo.
+Hun er ved at skrive en mail. (scrivere)|Sta ___ una mail.|scrivendo|Verber på -ere får -endo: scrivendo.
+Jeg er lige ved at falde i søvn.|___ addormentarmi.|sto per|Lige om lidt er stare per + grundform: sto per.`,
   },
   {
     id: 'imperativo', title: 'Bydeform til venner', sub: 'Guarda! Non correre! Andiamo!',
@@ -115,7 +135,19 @@ Sig sandheden! (til en ven, dire)|___ la verità!|di'|Dire har den korte form di
 Hav tålmodighed! (til en ven, avere)|___ pazienza!|abbi|Avere er uregelmæssigt: abbi.
 Vær sød! (til en ven, essere)|___ gentile!|sii|Essere er uregelmæssigt: sii.
 Vent på mig! (til en ven, aspettare)|___!|aspettami|Pronomenet hænges bagpå bydeformen: aspetta + mi = aspettami.
-Tag sporvognen! (til en ven, prendere)|___ il tram!|prendi|Verber på -ere får -i: prendi.`,
+Tag sporvognen! (til en ven, prendere)|___ il tram!|prendi|Verber på -ere får -i: prendi.
+Kom her! (til en ven, venire)|___ qui!|vieni|Venire er uregelmæssigt: vieni.
+Gå hjem! (til en ven, andare)|___ a casa!|va' / vai / va|Andare har den korte form va'. Man siger også vai.
+Skynd dig! (til en ven, fare presto)|___ presto!|fa' / fai / fa|At skynde sig er fare presto, og bydeformen er fa' eller fai.
+Giv Anna bogen! (til en ven, dare)|___ il libro ad Anna!|da' / dai / dà|Dare har den korte form da'. Man siger også dai.
+Forhold dig roligt! (til en ven, stare)|___ tranquillo!|sta' / stai / sta|Stare har den korte form sta'. Man siger også stai.
+Spis op! (til en ven, finire)|___ la pasta!|finisci|Finire får -isc- også i bydeform: finisci.
+Vent på os! (til flere, aspettare)|___!|aspettateci|Til flere: aspettate, og ci hænges bagpå: aspettateci.
+Tag billetterne, børn! (prendere)|___ i biglietti, ragazzi!|prendete|Til flere er det samme form som presente: prendete.
+Lad os tage et billede! (fare)|___ una foto!|facciamo|«Lad os» er vi-formen: facciamo.
+Stå op! (til en ven, alzarsi)|___!|alzati|Refleksive verber får pronomenet bagpå: alza + ti = alzati.
+Gå ikke ud! (til en ven, uscire)|Non ___!|uscire|Non til én får grundformen: non uscire.
+Luk ikke døren! (til flere, chiudere)|Non ___ la porta!|chiudete|Non til flere får den almindelige form: non chiudete.`,
   },
   {
     id: 'imperativo-lei', title: 'Bydeform, når du siger De', sub: 'Scusi, senta, venga',
@@ -144,7 +176,17 @@ Hvad skal det være? (ekspedienten: «Sig mig!», dire)|Mi ___!|dica|Jeg-formen 
 Bare rolig, frue! (preoccuparsi)|Non si ___, signora!|preoccupi|Høflig form på -i, og pronomenet si står foran: non si preoccupi.
 Sid ned! (til en fremmed, accomodarsi)|Si ___!|accomodi|Verber på -are får -i. Si står foran i den høflige form: si accomodi.
 Hav det godt! (til en fremmed, stare)|Mi ___ bene!|stia|Stare er uregelmæssigt: stia.
-Luk vinduet, tak. (til en fremmed, chiudere)|___ la finestra, per favore.|chiuda|Verber på -ere får -a: chiuda.`,
+Luk vinduet, tak. (til en fremmed, chiudere)|___ la finestra, per favore.|chiuda|Verber på -ere får -a: chiuda.
+Se, hvor smukt! (til en fremmed, guardare)|___ che bello!|guardi|Verber på -are får -i, når man siger De: guardi.
+Tag et billede af os, tak! (til en fremmed, fare)|Ci ___ una foto, per favore!|faccia|Jeg-formen er faccio, så den høflige form er faccia.
+Giv mig et kilo æbler. (til en fremmed, dare)|Mi ___ un chilo di mele.|dia|Dare er uregelmæssigt: dia.
+Hav tålmodighed, hr. Neri! (avere)|___ pazienza, signor Neri!|abbia|Avere er uregelmæssigt: abbia.
+Vær så venlig at vente! (essere gentile)|___ gentile, aspetti!|sia|Essere er uregelmæssigt: sia.
+Spis bare færdig. (til en fremmed, finire)|___ pure di mangiare.|finisca|Jeg-formen er finisco, så den høflige form er finisca.
+Skriv navnet her. (til en fremmed, scrivere)|___ qui il nome.|scriva|Verber på -ere får -a: scriva.
+Drej til venstre. (til en fremmed, girare)|___ a sinistra.|giri|Verber på -are får -i: giri.
+Åbn munden. (lægen til dig, aprire)|___ la bocca.|apra|Verber på -ire får -a: apra.
+Gå ikke derhen! (til en fremmed, andare)|Non ci ___!|vada|Andare: vado giver vada, og non står bare foran.`,
   },
   {
     id: 'comparativo', title: 'Større end, lige så god som', sub: 'più, meno, così … come',
@@ -177,7 +219,13 @@ Marco er lige så høj som sin far.|Marco è alto ___ suo padre.|come / quanto|�
 Jeg drikker mere te end kaffe.|Bevo più tè ___ caffè.|che|To mængder af noget forskelligt sammenlignes: che.
 Det er mindre koldt end i går.|Fa ___ freddo di ieri.|meno|«Mindre» foran et tillægsord er meno.
 Der er flere turister i Rom end i Palermo.|Ci sono più turisti a Roma ___ a Palermo.|che|To led med præposition sammenlignes: che.
-Min storebror bor i Milano. (grande)|Mio fratello ___ abita a Milano.|maggiore / più grande|Om alder siger man maggiore eller più grande.`,
+Min storebror bor i Milano. (grande)|Mio fratello ___ abita a Milano.|maggiore / più grande|Om alder siger man maggiore eller più grande.
+Kaffen er dårligere her. (cattivo)|Qui il caffè è ___.|peggiore / più cattivo|Værre om en ting er peggiore. Om smag siger man også più cattivo.
+I dag har jeg det dårligere. (male)|Oggi sto ___.|peggio|Det fortæller, hvordan jeg har det, altså til et verbum: peggio, ikke peggiore.
+Min lillesøster læser i Bologna. (piccolo)|Mia sorella ___ studia a Bologna.|minore / più piccola|Om alder siger man minore eller più piccola.
+Hun er mere køn end sympatisk.|È più carina ___ simpatica.|che|To egenskaber ved den samme person sammenlignes: che.
+Du er yngre end mig.|Sei più giovane di ___.|me|Efter di bruges det ubundne pronomen: me, ikke io.
+Filmen er mindre interessant end bogen.|Il film è meno interessante ___ libro.|del|«End» foran en ting er di, og di + il = del.`,
   },
   {
     id: 'superlativo', title: 'Den største, og rigtig stor', sub: 'il più bello, bellissimo',
@@ -202,7 +250,13 @@ Det er den bedste is i byen. (buono)|È il ___ gelato della città.|miglior / mi
 Tusind tak, jeg har det rigtig godt. (bene)|Grazie mille, sto ___.|benissimo|Bene bliver til benissimo.
 Gaden er rigtig lang. (lungo)|La strada è ___.|lunghissima|Strada er hunkøn ental, og h’et holder g hårdt: lunghissima.
 Det er det billigste hotel. (mindst dyrt)|È l’albergo ___ caro.|meno|«Mindst dyrt» er meno caro. Artiklen står allerede foran albergo.
-Det var den værste dag i mit liv. (cattivo)|È stato il giorno ___ della mia vita.|peggiore / più brutto|Den værste er il peggiore. Più brutto er også almindeligt.`,
+Det var den værste dag i mit liv. (cattivo)|È stato il giorno ___ della mia vita.|peggiore / più brutto|Den værste er il peggiore. Più brutto er også almindeligt.
+Byen er rigtig smuk. (bello)|La città è ___.|bellissima|Città er hunkøn ental: bellissima.
+Vinene er rigtig dyre. (caro)|I vini sono ___.|carissimi|Vini er hankøn flertal: carissimi.
+Det er de bedste cannoli på Sicilien. (buono)|Sono i ___ cannoli della Sicilia.|migliori / più buoni|De bedste i flertal er i migliori.
+Det er den ældste kirke i byen. (vecchio, antico)|È la chiesa ___ della città.|più antica / più vecchia|Den mest … er più + tillægsord, og chiesa er hunkøn: più antica.
+Maden var elendig. (cattivo)|Il cibo era ___.|pessimo / cattivissimo|Rigtig dårlig er pessimo.
+Jeg sover rigtig dårligt. (male)|Dormo ___.|malissimo|Male bliver til malissimo.`,
   },
   {
     id: 'avverbi', title: 'Hurtigt, godt, roligt', sub: '-mente, bene og male',
@@ -228,7 +282,12 @@ Det er virkelig smukt. (vero)|È ___ bello.|veramente / davvero|Vera + mente: ve
 Han svarede venligt. (gentile)|Ha risposto ___.|gentilmente|Gentile mister e’et foran -mente: gentilmente.
 Vi fandt let hotellet. (facile)|Abbiamo trovato ___ l’albergo.|facilmente|Facile mister e’et: facilmente.
 Det er en langsom bus. (lento)|È un autobus ___.|lento|Her beskrives bussen, altså et tillægsord: lento.
-Jeg forstår perfekt. (perfetto)|Capisco ___.|perfettamente|Perfetta + mente: perfettamente.`,
+Jeg forstår perfekt. (perfetto)|Capisco ___.|perfettamente|Perfetta + mente: perfettamente.
+Bussen kører regelmæssigt. (regolare)|L’autobus passa ___.|regolarmente|Ord på -re mister e’et: regolarmente.
+Jeg kommer helt sikkert. (sicuro)|Vengo ___.|sicuramente / di sicuro|Sicura + mente: sicuramente.
+Endelig er du her! (finale)|___ sei qui!|finalmente|Finale mister e’et: finalmente.
+Marco kører for stærkt. (veloce)|Marco guida troppo ___.|velocemente / veloce / forte|Veloce + mente: velocemente. Man siger også bare veloce.
+Jeg arbejder særligt om morgenen. (soprattutto)|Lavoro ___ la mattina.|soprattutto / specialmente|«Først og fremmest» er soprattutto, et adverbium uden -mente.`,
   },
   {
     id: 'bello-buono', title: 'Bello og buono foran navneordet', sub: 'bel tempo, buon appetito',
@@ -262,7 +321,14 @@ Huset er smukt. (bello)|La casa è ___.|bella|Ordet står bagefter og har den al
 God weekend!|___ fine settimana!|buon|Il fine settimana er hankøn: un fine settimana → buon.
 Han er en flot mand. (bello)|È un ___uomo.|bell'|L’uomo → bell'uomo, med apostrof foran vokal.
 Isen er god. (buono)|Il gelato è ___.|buono|Ordet står bagefter, så det er den almindelige form: buono.
-Sikke nogle smukke blomster! (bello)|Che ___ fiori!|bei|I fiori → bei fiori. Fiore er hankøn på italiensk.`,
+Sikke nogle smukke blomster! (bello)|Che ___ fiori!|bei|I fiori → bei fiori. Fiore er hankøn på italiensk.
+Det er et flot spejl. (bello)|È un ___ specchio.|bello|Lo specchio → bello specchio.
+Sikke nogle smukke dage! (bello)|Che ___ giornate!|belle|Le giornate → belle giornate.
+Det er et smukt hotel. (bello)|È un ___albergo.|bell'|L’albergo → bell'albergo, med apostrof.
+Jeg har gode venner. (buono)|Ho dei ___ amici.|buoni|I flertal er buono helt almindeligt: buoni amici.
+Hun har en god løn. (buono)|Ha un ___ stipendio.|buono|Uno stipendio → buono stipendio.
+Gode nyheder! (buono)|___ notizie!|buone|Notizie er hunkøn flertal: buone.
+Glædelig jul! (buono)|___ Natale!|buon|Natale tager un, så buono bliver til buon.`,
   },
   {
     id: 'qualche', title: 'Nogle, hver, alle, al', sub: 'qualche, alcuni, ogni, tutto',
@@ -291,7 +357,15 @@ Er der nogen?|C’è ___?|qualcuno / nessuno|Nogen om en person er qualcuno. Kal
 Vil du have noget at drikke?|Vuoi ___ da bere?|qualcosa|Noget = qualcosa. Foran et verbum følger da.
 Alle ved det. (alle mennesker)|Lo sanno ___.|tutti|Alle mennesker er bare tutti, uden artikel, og verbet står i flertal.
 En kaffe til, tak!|Un ___ caffè, per favore!|altro|«En til» er un altro, ordret «en anden».
-Nogle gange spiser vi ude. (volta)|___ volta mangiamo fuori.|qualche|Volta står i ental, så det er qualche volta.`,
+Nogle gange spiser vi ude. (volta)|___ volta mangiamo fuori.|qualche|Volta står i ental, så det er qualche volta.
+Jeg kender nogle italienske sange. (flertal)|Conosco ___ canzoni italiane.|alcune / delle|Canzoni er hunkøn flertal: alcune.
+Jeg har ikke nogen idé.|Non ho ___ idea.|nessuna / alcuna|Idea er hunkøn: nessuna idea.
+Der er intet problem.|Non c’è ___ problema.|nessun / alcun|Problema er hankøn: un problema → nessun problema.
+Alle strandene er smukke.|___ le spiagge sono belle.|tutte|Alle + navneord: tutte le. Spiagge er hunkøn flertal.
+Jeg vil gerne have noget varmt. (caldo)|Vorrei qualcosa ___ caldo.|di|Foran et tillægsord får qualcosa di: qualcosa di caldo.
+Hver person har sin billet. (persona)|___ persona ha il suo biglietto.|ogni|Hver = ogni, og persona står i ental.
+Nogen har ringet.|___ ha telefonato.|qualcuno|Nogen om en person er qualcuno.
+Vi tager begge to med toget. (to mænd)|Prendiamo il treno ___ e due.|tutti|«Begge to» er tutti e due.`,
   },
   {
     id: 'che-relativo', title: 'Manden, som jeg kender', sub: 'che binder to sætninger sammen',
@@ -314,7 +388,11 @@ Alt, hvad jeg ved, har jeg lært her.|___ so, l’ho imparato qui.|tutto quello 
 Dem, der kommer for sent, må vente udenfor.|___ arrivano tardi aspettano fuori.|quelli che|«Dem, der» er quelli che, og verbet står i flertal.
 Jeg ved, at du har ret.|So ___ hai ragione.|che|Che betyder også «at», og det kan heller ikke udelades.
 Den, der leder, finder.|___ cerca trova.|chi|«Den, der» om folk i almindelighed er chi, med verbet i ental.
-Kjolen, Maria har på, er ny.|Il vestito ___ porta Maria è nuovo.|che|Che binder oplysningen til vestito. Subjektet må gerne stå bagefter.`,
+Kjolen, Maria har på, er ny.|Il vestito ___ porta Maria è nuovo.|che|Che binder oplysningen til vestito. Subjektet må gerne stå bagefter.
+Dem, jeg kender, er venlige. (personer)|___ conosco sono gentili.|quelli che|«Dem, (som)» er quelli che. Che kan ikke udelades.
+Huset, vi har lejet, er tæt på havet.|La casa ___ abbiamo affittato è vicino al mare.|che|På dansk kan «som» udelades. På italiensk skal che altid med.
+Det, jeg bedst kan lide, er maden.|___ mi piace di più è il cibo.|quello che / ciò che / quel che|«Det, (som)» er quello che.
+Toget, der kører nu, er til Catania.|Il treno ___ parte adesso va a Catania.|che|Che bruges om ting og personer.`,
   },
   {
     id: 'connettivi', title: 'Bind sætninger sammen', sub: 'perché, quindi, però, mentre, quando',
@@ -342,6 +420,59 @@ Vi går ud, selv om det er koldt.|Usciamo ___ fa freddo.|anche se|«Selv om» er
 Min bror elsker havet. Jeg foretrækker derimod bjergene.|Mio fratello ama il mare. Io ___ preferisco la montagna.|invece|«Derimod» er invece.
 Først spiser vi, og så går vi ud.|Prima mangiamo e ___ usciamo.|poi / dopo|Rækkefølge: prima … poi.
 Til sidst fandt vi hotellet.|___ abbiamo trovato l’albergo.|alla fine / infine / finalmente|«Til sidst» er alla fine. Finalmente har betydningen «endelig».
-I stedet for at tage elevatoren går jeg på trappen.|___ di prendere l’ascensore, faccio le scale.|invece|«I stedet for at» er invece di + grundform.`,
+I stedet for at tage elevatoren går jeg på trappen.|___ di prendere l’ascensore, faccio le scale.|invece|«I stedet for at» er invece di + grundform.
+Jeg var sulten, og derfor spiste jeg en arancina.|Avevo fame, ___ ho mangiato un’arancina.|quindi / così / perciò / allora|Følgen af det første: quindi eller così.
+Før jeg går, drikker jeg kaffe.|___ di uscire, bevo un caffè.|prima|«Før» foran et verbum er prima di + grundform.
+Efter middagen går vi en tur.|___ cena facciamo una passeggiata.|dopo|Foran et navneord er «efter» dopo.
+Jeg kommer, hvis du vil.|Vengo ___ vuoi.|se|«Hvis» er se.`,
+  },
+  {
+    id: 'verbi-go', title: 'Rimango, tengo, scelgo: flere uregelmæssige verber', sub: 'rimanere, tenere, salire, scegliere, sedersi …',
+    short: 'En gruppe verber får et g i jeg- og de-formen: rimango, rimangono. Resten af formerne er næsten regelmæssige.',
+    steps: ['Find jeg-formen i tabellen. Den skal læres: tengo.', 'De-formen er jeg-formen + -no: tengo → tengono.', 'Vi og I er regelmæssige: teniamo, tenete.', 'Flere verber går på samme måde: mantenere som tenere, togliere som scegliere.'],
+    table: `Person|rimanere|tenere|salire
+io|rimango|tengo|salgo
+tu|rimani|tieni|sali
+lui, lei|rimane|tiene|sale
+noi|rimaniamo|teniamo|saliamo
+voi|rimanete|tenete|salite
+loro|rimangono|tengono|salgono`,
+    table2: `Person|scegliere|spegnere|sedersi
+io|scelgo|spengo|mi siedo
+tu|scegli|spegni|ti siedi
+lui, lei|sceglie|spegne|si siede
+noi|scegliamo|spegniamo|ci sediamo
+voi|scegliete|spegnete|vi sedete
+loro|scelgono|spengono|si siedono`,
+    examples: `Rimango a casa.|Jeg bliver hjemme.
+Tieni, è per te.|Værsgo, det er til dig.
+Ci sediamo qui?|Skal vi sætte os her?`,
+    more: ['Togliere (fjerne, tage af) går som scegliere: tolgo, togli, toglie, tolgono.', 'Proporre og porre: propongo, proponi, propone, proponiamo, proponete, propongono.', 'Tradurre og produrre: traduco, traduci, traduce, traduciamo, traducete, traducono.', 'Morire: muoio, muori, muore, moriamo, morite, muoiono.'],
+    ex: `Jeg bliver hjemme i aften. (rimanere)|Stasera ___ a casa.|rimango|Jeg-formen får et g: rimango.
+Hvor længe bliver du? (rimanere)|Quanto tempo ___?|rimani|Du-formen er regelmæssig: rimani.
+Anna bliver i Rom. (rimanere)|Anna ___ a Roma.|rimane|Hun-formen er regelmæssig: rimane.
+Vi bliver her to nætter. (rimanere)|___ qui due notti.|rimaniamo|Vi-formen er uden g: rimaniamo.
+Bliver I til middag? (rimanere)|___ a cena?|rimanete|I-formen er uden g: rimanete.
+Mine venner bliver en uge. (rimanere)|I miei amici ___ una settimana.|rimangono|De-formen får et g: rimangono.
+Jeg har nøglen i tasken. (tenere, «holder»)|___ la chiave nella borsa.|tengo|Jeg-formen får et g: tengo.
+Værsgo, den er til dig! (tenere, «tag»)|___, è per te!|tieni|Du-formen er tieni. Den bruges hele tiden, når man rækker noget.
+Barnet holder sin mor i hånden. (tenere)|Il bambino ___ per mano la mamma.|tiene|Han-formen får ie: tiene.
+De har vinduerne lukkede. (tenere)|___ le finestre chiuse.|tengono|De-formen får et g: tengono.
+Jeg går op på taget. (salire)|___ sul tetto.|salgo|Jeg-formen får et g: salgo.
+Turisterne stiger på bussen. (salire)|I turisti ___ sull’autobus.|salgono|De-formen får et g: salgono.
+Hun går op i lejligheden. (salire)|___ nell’appartamento.|sale|Hun-formen er regelmæssig: sale.
+Jeg vælger fisken. (scegliere)|___ il pesce.|scelgo|Jeg-formen bytter om på lyden: scelgo.
+Hvad vælger du? (scegliere)|Che cosa ___?|scegli|Du-formen er scegli.
+De vælger altid den billigste. (scegliere)|___ sempre il meno caro.|scelgono|De-formen bytter om på lyden: scelgono.
+Vi vælger et andet hotel. (scegliere)|___ un altro albergo.|scegliamo|Vi-formen er regelmæssig: scegliamo.
+Jeg slukker lyset. (spegnere)|___ la luce.|spengo|Jeg-formen bytter om på gn: spengo.
+Slukker du telefonen? (spegnere)|___ il telefono?|spegni|Du-formen er spegni.
+Jeg sætter mig her. (sedersi)|___ qui.|mi siedo|E’et bliver til ie: mi siedo.
+Skal vi sætte os på terrassen? (sedersi)|___ in terrazza?|ci sediamo|Vi-formen har kun e: ci sediamo.
+De gamle sætter sig i skyggen. (sedersi)|Gli anziani ___ all’ombra.|si siedono|De-formen får ie: si siedono.
+Jeg tager jakken af. (togliersi)|Mi ___ la giacca.|tolgo|Togliere går som scegliere: tolgo.
+Jeg foreslår en tur til havet. (proporre)|___ una gita al mare.|propongo|Proporre får et g i jeg-formen: propongo.
+Jeg oversætter et brev. (tradurre)|___ una lettera.|traduco|Tradurre bruger stammen traduc-: traduco.
+Blomsterne dør uden vand. (morire)|I fiori ___ senza acqua.|muoiono|Morire er uregelmæssigt: muoiono.`,
   },
 ])

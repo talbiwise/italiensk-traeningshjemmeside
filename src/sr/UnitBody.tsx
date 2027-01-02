@@ -16,6 +16,16 @@ export function UnitBody({ unit: u }: { unit: SrUnit }) {
           </table>
         </div>
       )}
+      {u.lists.map((l) => (
+        <div key={l.title}>
+          <p><strong>{l.title}:</strong></p>
+          <div className="table-wrap">
+            <table className="forms">
+              <tbody>{l.rows.map((r) => <tr key={r.join('|')}>{r.map((c, i) => <td key={i} className={i === 0 ? 'muted' : ''} lang={i === 0 ? undefined : 'sr'}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      ))}
       {u.examples.length > 0 && (
         <div className="prep-use">
           <p><strong>Eksempler:</strong></p>

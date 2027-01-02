@@ -14,6 +14,11 @@ R sagraditi | sagrađen
 R prevesti | preveden
 R zauzeti | zauzet
 R objaviti | objavljen
+L Kønnet følger det, der bliver gjort noget ved
+R hankøn | pisan, zatvoren, zauzet
+R hunkøn | pisana, zatvorena, zauzeta
+R intetkøn | pisano, zatvoreno, zauzeto
+R flertal | pisani, pisane, pisana
 X Most je sagrađen pre sto godina. | Broen blev bygget for hundrede år siden.
 X Ugovor još nije potpisan. | Kontrakten er ikke underskrevet endnu.
 M Je i datid | Most je sagrađen betyder både «er bygget» og «blev bygget». Vil man understrege, at det var sådan dengang, siger man bio je sagrađen.
@@ -82,7 +87,7 @@ P Begynd med de-formen i nutid. Endelsen er altid den samme.
 5 Man lærer ved at lave fejl. | Čovek uči [grešeći<grešiti]. | Greše + ći.
 6 Hun sad og læste avis. (ordret «læsende avis») | Sedela je [čitajući<čitati] novine. | Čitaju + ći.
 7 Ærligt talt ved jeg det ikke. | Iskreno [govoreći<govoriti], ne znam. | Govore + ći. En fast vending.
-8 Da jeg ikke kendte nogen, gik jeg hjem. (kvinde) | Ne [poznavajući|znajući<poznavati] nikoga, otišla sam kući. | Poznavati laver formen af stammen poznava-: poznavajući.
+8 Da jeg ikke kendte nogen, gik jeg hjem. (kvinde) | Ne [poznavajući|poznajući|znajući<poznavati] nikoga, otišla sam kući. | Poznavati laver formen af stammen poznava-: poznavajući.
 9 De ventede stående. | Čekali su [stojeći<stajati]. | Stoje + ći.
 10 Mens han arbejdede om natten, lærte han om dagen. | [Radeći<raditi] noću, učio je danju. | Rade + ći.
 
@@ -141,7 +146,7 @@ P Er det et råd, en bebrejdelse, en mulighed eller en slutning?
 10 Hun må være træt. | Mora [da] je umorna. | En slutning er mora da + sætningen.
 
 @ prefiksi | glagoli | Små ord foran verbet: po-, za-, na-, iz-
-K Et lille ord foran verbet gør det afsluttet, men det lægger også betydning til: pevati (synge), zapevati (begynde at synge), otpevati (synge en sang til ende), popevati (synge lidt).
+K Et lille ord foran verbet gør det afsluttet, men det lægger også betydning til: pevati (synge), zapevati (begynde at synge), otpevati (synge en sang til ende). Popričati er «snakke lidt».
 S Za-: begynde: zaplakati, zaspati, zasmejati se.
 S Po-: lidt, et stykke tid eller alle efter hinanden: posedeti, popričati.
 S Na- + se: så man har fået nok: naspavati se, najesti se.
@@ -255,7 +260,7 @@ P Retter tillægsordet sig efter nešto, eller kræver mængdeordet genitiv?
 K Nogle verber siger, hvad noget bliver regnet for eller bliver til. Smatrati har akkusativ + instrumentalis: Smatram ga prijateljem. Postati har nominativ: Postala je lekarka.
 S Smatrati nekoga + instrumentalis: «regne nogen for».
 S Postati + nominativ: «blive».
-S Zvati, nazivati + instrumentalis: «kalde».
+S Zvati og nazvati: navnet står mest i nominativ, i skrift også i instrumentalis.
 S Kao + nominativ om rollen: radi kao vodič.
 H verbum | dansk | kasus
 R smatrati | regne for | instrumentalis
@@ -271,7 +276,7 @@ P Regne for og erklære for: instrumentalis. Blive: nominativ.
 1 Jeg regner ham for en ven. | Smatram ga [prijateljem<prijatelj]. | Smatrati har instrumentalis: -em efter lj.
 2 Hun blev læge. | Postala je [lekarka|lekar<lekarka]. | Postati har nominativ. Mange siger også lekar om en kvinde.
 3 Jeg mener, at det er forkert. | [Smatram|Mislim<smatrati] da je to pogrešno. | Smatram da er «jeg mener, at».
-4 De erklærede filmen for årets bedste. (mænd eller blandet) | Proglasili su film [najboljim<najbolji] u godini. | Proglasiti har instrumentalis: -im.
+4 De kårede den til årets bedste film. (mænd eller blandet) | Proglasili su ga [najboljim<najbolji] filmom godine. | Proglasiti har instrumentalis: -im.
 5 Han arbejder som guide. | Radi [kao] vodič. | Rollen: kao + nominativ.
 6 Hun lod, som om hun sov. | Pravila se [da] spava. | Praviti se da er «lade, som om».
 7 Det viste sig at være en fejl. | To se pokazalo [kao] greška. | Pokazati se kao + nominativ.
@@ -287,6 +292,13 @@ S Ordenstal bøjes altid: na trećem spratu.
 H kasus | to (kvinder) | begge (kvinder)
 R genitiv | dveju | obeju
 R dativ, lok., instr. | dvema | obema
+L Alle former
+R 2, hankøn og intetkøn | dva, dvaju, dvama
+R 2, hunkøn | dve, dveju, dvema
+R 3 | tri, triju, trima
+R 4 | četiri, četiriju, četirma
+R begge, hankøn | oba, obaju, obama
+R begge, hunkøn | obe, obeju, obema
 X Živim s dve mačke. | Jeg bor sammen med to katte.
 X Razgovarala je s obema ćerkama. | Hun talte med begge døtre.
 M Verbet efter tal | Dva druga su došla (-a efter 2, 3, 4 i hankøn), dve žene su došle, pet drugova je došlo.
@@ -350,6 +362,9 @@ P Tilføjer, forklarer, modsiger eller konkluderer du?
 8 Når alt kommer til alt, er det dit liv. | Na kraju [krajeva<kraj], to je tvoj život. | En fast vending: «i enden af enderne».
 9 Trods det gav han ikke op. | [Uprkos] tome, nije odustao. | Uprkos har dativ: tome.
 10 Først og fremmest tak. | [Pre] svega, hvala. | «Først og fremmest» er pre svega: «før alt».
+11 Hotellet er dyrt. Det er imidlertid fuldt. | Hotel je skup. [Međutim], pun je. | At modsige det, man venter: međutim. Ipak er «alligevel» og kan også stå inde i sætningen. | Ordet begynder med m og har et đ.
+12 Det regnede, men vi gik alligevel tur. | Padala je kiša, ali smo [ipak] išli u šetnju. | Ipak er «alligevel». | Et kort ord, der begynder med i.
+13 Derfor er mødet udskudt. (formelt) | [Stoga|Zbog toga|Zato] je sastanak odložen. | Stoga er formelt. Zbog toga og zato passer også. | Der er flere muligheder. Den formelle begynder med s.
 
 @ navodno | recenice | Hvad andre siger og påstår
 K Når du gengiver andres ord, vælger du selv, hvor meget du stoler på dem: kaže (siger), tvrdi (påstår), priznaje (indrømmer), navodno (angiveligt).
@@ -487,7 +502,7 @@ P Find personen på endelsen, og skriv den almindelige datid.
 5 «Zaboravih ključ.» Jeg har glemt nøglen. (kvinde, almindelig datid) | [Zaboravila<zaboraviti] sam ključ. | -h er «jeg»: zaboravila sam.
 6 «Videše nas.» De så os. (mænd eller blandet, almindelig datid) | [Videli<videti] su nas. | -še er «de»: videli su.
 7 «Šta reče?» Hvad sagde du? (til en mand, almindelig datid) | Šta si [rekao<reći]? | Reče kan være «du» eller «han»: her du.
-8 «Nestade struja.» Strømmen gik. (almindelig datid) | [Nestala<nestati] je struja. | Nestade er «forsvandt»: strømmen er hunkøn.
+8 «Nestade struje.» Strømmen gik. (almindelig datid) | [Nestalo<nestati] je struje. | Nestade er «forsvandt». Det, der er væk, står i genitiv, struje, og verbet er intetkøn: nestalo.
 9 «Prođe i leto.» Sommeren gik også. (almindelig datid) | [Prošlo<proći] je i leto. | Prođe er «gik»: sommeren er intetkøn.
 
 @ tvorba | reci | Lav nye ord selv
@@ -510,6 +525,33 @@ M Små og kærlige ord | Kućica (lille hus), mačkica (lille kat), kafica (en l
 = prababa | oldemor | Min oldemor var fra Bosnien. | Moja [prababa] je bila iz Bosne.
 = sitnica | småting | Det er en småting! | To je [sitnica]!
 = čitalac | læser | Læserne skrev til avisen. | [Čitaoci] su pisali novinama. | Flertal: čitaoci. L bliver til o.
+
+@ strane-imenice | padezi | Fremmede ord: radio, taksi, biro
+K Lånte ord på -o, -i og -u er som regel hankøn på serbisk og får endelser som andre navneord: radio, radija; taksi, taksija. Mellem to vokaler kommer der et j.
+S Er det en ting, der ender på -o, -i eller -u, så er det hankøn: novi radio.
+S Efter -i og -io kommer der j foran endelsen: u taksiju, na radiju.
+S Job på -ista er mænd, men bøjes som hunkøn: turista, turistu.
+H grundform | genitiv | lokativ | flertal
+R radio | radija | na radiju | radiji
+R taksi | taksija | u taksiju | taksiji
+R biro | biroa | u birou | biroi
+R tabu | tabua | o tabuu | tabui
+R intervju | intervjua | u intervjuu | intervjui
+R turista | turiste | o turisti | turisti
+X Čula sam to na radiju. | Jeg hørte det i radioen. (kvinde)
+X Vozimo se taksijem. | Vi kører i taxa.
+M Navne på byer | Oslo, Osla, u Oslu og Čikago, u Čikagu: o’et falder ud, og endelsen sættes på. Odense bliver til u Odenseu.
+M Skrives, som det lyder | Fremmede navne skrives på serbisk, som de udtales: Šekspir, Džordž, Kopenhagen, Njujork.
+P Ord på -i og -io får et j, før endelsen kommer. Find derefter kasus som ved andre ord i hankøn.
+1 Jeg hørte det i radioen. (mand) | Čuo sam to na [radiju<radio]. | O’et bliver til j + endelsen: radiju.
+2 Vi sidder i taxaen. | Sedimo u [taksiju<taksi]. | Taksi + j + u.
+3 Hun arbejder i et rejsebureau. (ordret «turistbureau») | Radi u turističkom [birou<biro]. | Biro + u, uden j.
+4 I interviewet sagde han sandheden. | U [intervjuu<intervju] je rekao istinu. | Intervju + u.
+5 Byen er fuld af turister. | Grad je pun [turista<turista]. | Pun har genitiv, her flertal: turista.
+6 Vi var i Oslo i fjor. | Prošle godine smo bili u [Oslu<Oslo]. | O’et falder ud, og -u sættes på.
+7 Jeg kender hendes interviews. | Znam njene [intervjue<intervju]. | Akkusativ flertal, hankøn: -e.
+8 Vi tager en taxa. | Idemo [taksijem<taksi]. | Instrumentalis: j er blødt, derfor -em.
+9 Det er et tabu. Man taler ikke om tabuer. | Ne govori se o [tabuima<tabu]. | Lokativ flertal: -ima.
 
 @ drustvo | reci | Samfund og politik
 K Samfund er društvo, lov er zakon, og valg er izbori, altid flertal. Ordene her møder du i nyheder og diskussioner.
@@ -580,7 +622,7 @@ M Prijati | Prija mi er «det gør mig godt»: Prija mi tišina. Den, det gør g
 @ kultura | reci | Bøger, film, musik og kunst
 K Om kultur har du brug for både værket og din mening: radnja (handling), lik (person i en bog), glavna uloga (hovedrolle), ostaviti utisak (gøre indtryk).
 S «Handle om» er govoriti o eller raditi se o + lokativ.
-S «Skuespil i» er glumiti u + lokativ.
+S «Spille med i» er glumiti u + lokativ.
 X Film je ostavio jak utisak na mene. | Filmen gjorde stærkt indtryk på mig.
 X Knjiga govori o odrastanju. | Bogen handler om at vokse op.
 M Ivo Andrić | Ivo Andrić fik Nobelprisen i litteratur i 1961, blandt andet for romanen Na Drini ćuprija, «Broen over Drina».
@@ -598,6 +640,46 @@ M Ivo Andrić | Ivo Andrić fik Nobelprisen i litteratur i 1961, blandt andet fo
 = dosadan | kedelig | Romanen var kedelig. | Roman je bio [dosadan].
 = uzbudljiv | spændende | Slutningen er spændende. | Kraj je [uzbudljiv].
 = nagrada | pris, præmie | Bogen har fået en pris. | Knjiga je dobila [nagradu]. | Akkusativ: -u.
+
+@ obrazovanje | reci | Uddannelse og studier
+K Skolen hedder osnovna škola (grundskole) i otte år og derefter srednja škola (gymnasium eller fagskole). På universitetet består man en eksamen med položiti og dumper med pasti.
+S Bestå: položiti ispit. Dumpe: pasti na ispitu.
+S Studere: studirati + akkusativ: studiram pravo.
+S Blive færdig med uddannelsen: diplomirati.
+X Položila je sve ispite. | Hun har bestået alle sine eksamener.
+X Studirao je istoriju u Novom Sadu. | Han læste historie i Novi Sad.
+M Karakterer | I skolen går karaktererne fra 1 til 5, og 5 er bedst. På universitetet går de fra 5 til 10, og 6 er bestået.
+= položiti | bestå | Jeg bestod eksamen. (kvinde) | [Položila] sam ispit. | En kvinde: -la.
+= pasti na ispitu | dumpe til eksamen | Han dumpede til eksamen. | [Pao je na ispitu]. | Pasti er også «at falde».
+= upisati | indskrive, begynde på | Han er begyndt på medicinstudiet. | [Upisao] je medicinu. | En mand: -o.
+= stipendija | stipendium | Hun fik et stipendium. | Dobila je [stipendiju]. | Akkusativ: -u.
+= ocena | karakter, bedømmelse | Karakteren var god. | [Ocena] je bila dobra.
+= predavanje | forelæsning | Forelæsningen begynder klokken ti. | [Predavanje] počinje u deset.
+= istraživanje | forskning, undersøgelse | Undersøgelsen varede et år. | [Istraživanje] je trajalo godinu dana.
+= fakultet | universitet | Hun er færdig på universitetet. | Završila je [fakultet].
+= znanje | viden | Viden er vigtig. | [Znanje] je važno.
+= veština | færdighed | At lytte er en vigtig færdighed. | Slušanje je važna [veština].
+= diplomirati | tage sin kandidatgrad | Han blev færdig sidste år. | [Diplomirao] je prošle godine.
+
+@ globalna-pitanja | reci | Verdens store spørgsmål
+K Her er ordene til at tale om klima, krig, fattigdom og ulighed. Mange ligner de danske, men får serbiske endelser: globalizacija, migracija, inflacija.
+S Borba protiv + genitiv: kampen mod noget.
+S Uticati na + akkusativ: påvirke noget.
+S Rešiti problem: løse et problem.
+X Klimatske promene utiču na sve nas. | Klimaforandringerne påvirker os alle.
+X Borba protiv siromaštva traje dugo. | Kampen mod fattigdom tager lang tid.
+M Sige sin mening | Po mom mišljenju («efter min mening»), slažem se («jeg er enig») og ne slažem se («jeg er uenig»).
+= klimatske promene | klimaforandringer | Klimaforandringerne er et stort problem. | [Klimatske promene] su veliki problem.
+= rat | krig | Krigen er slut. | [Rat] je završen.
+= siromaštvo | fattigdom | Fattigdommen vokser. | [Siromaštvo] raste.
+= glad | sult | Mange børn lider af sult. | Mnoga deca pate od [gladi]. | Glad er hunkøn på en konsonant: od gladi.
+= nejednakost | ulighed | Uligheden er større end før. | [Nejednakost] je veća nego pre. | Ord på -ost er hunkøn.
+= migracija | migration | Migration er ikke noget nyt. | [Migracija] nije ništa novo.
+= rešenje | løsning | Vi leder efter en løsning. | Tražimo [rešenje].
+= uticati | påvirke | Det påvirker os alle. | To [utiče] na sve nas.
+= borba | kamp | Kampen for retfærdighed fortsætter. | [Borba] za pravdu se nastavlja.
+= ljudska prava | menneskerettigheder | Menneskerettigheder gælder for alle. | [Ljudska prava] važe za sve.
+= obnovljiva energija | vedvarende energi | Vedvarende energi bliver billigere. | [Obnovljiva energija] postaje jeftinija.
 
 @ izrazi-b2 | reci | Billedlige udtryk
 K Mange serbiske udtryk bygger på billeder: kæppe i hjulet, at falde fra Mars, at købe katten i sækken. De fleste kan ikke oversættes ord for ord, men nogle ligner de danske.

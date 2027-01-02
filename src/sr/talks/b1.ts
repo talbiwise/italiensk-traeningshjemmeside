@@ -597,7 +597,7 @@ R Onda joj napiši da ti [nedostaje]. | Så skriv til hende, at du savner hende.
 A Onda joj piši da ti nedostaje. ; Pošalji joj poruku da ti nedostaje. ; Onda napiši da ti nedostaje.
 B «Til hende» er joj. «Du savner hende» siges «hun mangler dig».
 E Nedostaje: søsteren er subjekt, og ti er den, der savner.
-Z Hvala ti. Ti si pravi prijatelj. | Tak. Du er en rigtig ven.
+Z Hvala ti. Na tebe uvek mogu da računam. | Tak. Dig kan jeg altid regne med.
 ! Posvađati se er «blive uvenner», og pomiriti se er «blive gode venner igen».
 
 # b1-zaljubljen | Zaljubljen sam | Jeg er forelsket | Filip | svece | Filip er forelsket i en kollega og vil have et godt råd.

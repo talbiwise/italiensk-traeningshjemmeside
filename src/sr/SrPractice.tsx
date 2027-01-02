@@ -14,7 +14,7 @@ import { FORMS, PERSONS } from './verb'
 import { SR_AREAS } from './items'
 import { srEndPhoto } from './photos'
 import type { SrItem } from './data'
-import { SR_UNIT_BY_ID } from './units'
+import { srLesson } from './units'
 import { formsOf, type Forms } from './verbs'
 
 const ACCENTS = ['č', 'ć', 'đ', 'š', 'ž']
@@ -55,7 +55,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
 
   const area = AREA.get(item.area)!
   const listening = item.area === 'slusanje'
-  const unit = SR_UNIT_BY_ID.get(item.sub)
+  const unit = srLesson(item.area, item.sub)
   const forms = item.verb ? beForms(item.verb) : item.base ? formsOf(item.base, item.display) : undefined
   const examples = item.more ?? unit?.examples.slice(0, 2) ?? []
   const [before, after] = item.task.split('___')

@@ -11,7 +11,7 @@ il sindaco|borgmesteren|Borgmesteren åbnede festen.|Il ___ ha inaugurato la fes
 votare|stemme|Hvem har du stemt på?|Per chi hai ___?|votato|Votare per, hvor dansk siger «på».
 la disoccupazione|arbejdsløsheden|Arbejdsløsheden er faldet.|La ___ è diminuita.|disoccupazione
 la tassa|afgiften, skatten|De har hævet afgiften på affald.|Hanno aumentato la ___ sui rifiuti.|tassa / imposta
-il diritto|retten|Alle har ret til at lære.|Tutti hanno ___ allo studio.|diritto|Avere diritto a + ting.
+il diritto|retten|Alle har ret til uddannelse.|Tutti hanno ___ allo studio.|diritto|Avere diritto a + ting.
 la manifestazione|demonstrationen|Demonstrationen begynder på pladsen.|La ___ parte dalla piazza.|manifestazione
 affrontare|tackle, tage op|Vi må tage problemet op.|Dobbiamo ___ il problema.|affrontare
 la mafia|mafiaen|Dommeren kæmpede mod mafiaen.|Il giudice lottava contro la ___.|mafia
@@ -87,7 +87,7 @@ essere in gamba|være dygtig|Din søster er dygtig.|Tua sorella è in ___.|gamba
     words: `gentile|kære (formelt)|Kære fru Russo|___ signora Russo,|gentile|Cara bruges til venner.
 in merito a|angående|Jeg skriver angående annoncen.|Scrivo in ___ all’annuncio.|merito
 allegare|vedhæfte|Jeg vedhæfter mit CV.|___ il mio curriculum.|allego
-l’allegato|den vedhæftede fil|Se den vedhæftede fil.|Vedi l’___.|allegato
+l’allegato|den vedhæftede fil|Se venligst den vedhæftede fil.|Veda l’___.|allegato
 in attesa di|afventende|I afventning af Deres svar.|In ___ di una Sua risposta.|attesa
 cordiali saluti|med venlig hilsen|Med venlig hilsen|Cordiali ___|saluti
 la richiesta|anmodningen|Jeg har modtaget Deres anmodning.|Ho ricevuto la Sua ___.|richiesta

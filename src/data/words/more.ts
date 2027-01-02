@@ -369,7 +369,21 @@ avere voglia|have lyst|Jeg har lyst til en is.|Ho ___ di un gelato.|voglia|Avere
 sentirsi|føle sig|Hvordan føler du dig?|Come ti ___?|senti
 ridere|grine|Du får mig til at grine.|Mi fai ___.|ridere
 piangere|græde|Barnet græder.|Il bambino ___.|piange
-innamorarsi|blive forelsket|Jeg er blevet forelsket i Palermo.|Mi sono ___ di Palermo.|innamorato / innamorata|Innamorarsi di, hvor dansk siger «i».`,
+innamorarsi|blive forelsket|Jeg er blevet forelsket i Palermo.|Mi sono ___ di Palermo.|innamorato / innamorata|Innamorarsi di, hvor dansk siger «i».
+la tristezza|tristheden|Musikken er fuld af tristhed.|La musica è piena di ___.|tristezza
+l’amore|kærligheden|Det er en sang om kærlighed.|È una canzone d’___.|amore
+amare|elske|Jeg elsker denne by.|___ questa città.|amo|Til sin kæreste siger man ti amo. Til familie og venner siger man ti voglio bene.
+odiare|hade|Han hader at vente.|___ aspettare.|odia|Efter odiare står grundformen uden præposition.
+la noia|kedsomheden|Sikke en kedsomhed!|Che ___!|noia
+noioso|kedelig|Filmen var kedelig.|Il film era ___.|noioso
+emozionato|spændt, bevæget|Hun er spændt på rejsen.|È ___ per il viaggio.|emozionata
+orgoglioso|stolt|Vi er stolte af dig.|Siamo ___ di te.|orgogliosi / orgogliose / fieri / fiere
+deluso|skuffet|De var skuffede over hotellet.|Erano ___ dall’albergo.|delusi / deluse
+solo|alene, ensom|Hun føler sig alene.|Si sente ___.|sola
+tranquillo|rolig|Tag det roligt, det er ikke noget! (til en mand)|Stai ___, non è niente!|tranquillo
+la sorpresa|overraskelsen|Jeg har en overraskelse til dig.|Ho una ___ per te.|sorpresa
+mancare|mangle, blive savnet|Jeg savner dig.|Mi ___.|manchi|Ordret «du mangler mig»: den, man savner, er subjekt.
+vergognarsi|skamme sig|Jeg skammer mig lidt.|Mi ___ un po’.|vergogno`,
   },
   {
     id: 'skole-sprog', title: 'At lære sprog', sub: 'Ord til timen',
@@ -385,7 +399,21 @@ ripetere|gentage|Kan De gentage det?|Può ___?|ripetere
 il compito|opgaven, lektien|Har du lavet lektierne?|Hai fatto i ___?|compiti
 l’esame|eksamenen|Jeg har eksamen i juni.|A giugno ho un ___.|esame
 dimenticare|glemme|Jeg har glemt bogen.|Ho ___ il libro.|dimenticato / scordato
-ricordare|huske|Jeg husker det ikke.|Non mi ___.|ricordo|At huske er tit refleksivt: mi ricordo.`,
+ricordare|huske|Jeg husker det ikke.|Non mi ___.|ricordo|At huske er tit refleksivt: mi ricordo.
+la lezione|timen, lektionen|Timen begynder klokken ni.|La ___ comincia alle nove.|lezione
+il corso|kurset|Jeg går på et italienskkursus.|Frequento un ___ d’italiano.|corso
+capire|forstå|De forstår alt.|___ tutto.|capiscono|Capire får -isc-: capiscono.
+spiegare|forklare|Kan du forklare reglen?|Puoi ___ la regola?|spiegare / spiegarmi
+la regola|reglen|Det er en let regel.|È una ___ facile.|regola
+la pronuncia|udtalen|Din udtale er god.|La tua ___ è buona.|pronuncia
+l’esercizio|øvelsen|Vi laver en øvelse om dagen.|Facciamo un ___ al giorno.|esercizio
+il dizionario|ordbogen|Jeg leder efter ordet i ordbogen.|Cerco la parola nel ___.|dizionario / vocabolario
+la domanda|spørgsmålet|Må jeg stille et spørgsmål?|Posso fare una ___?|domanda|At stille et spørgsmål er fare una domanda.
+la risposta|svaret|Svaret er rigtigt.|La ___ è giusta.|risposta
+giusto|rigtig|Er det rigtigt?|È ___?|giusto
+sbagliato|forkert|Adressen er forkert.|L’indirizzo è ___.|sbagliato
+il voto|karakteren, stemmen|Hun har fået gode karakterer.|Ha preso dei bei ___.|voti|En karakter er un voto. Il carattere er en persons væremåde.
+studiare|studere, læse lektier|Hvad studerer du?|Che cosa ___?|studi`,
   },
   {
     id: 'byliv', title: 'Byliv og penge', sub: 'Banken, posten og prisen',
@@ -401,7 +429,21 @@ economico|billig|Hotellet er billigt.|L’albergo è ___.|economico
 caro|dyr|Den er for dyr.|È troppo ___.|caro / cara
 il pacco|pakken|Jeg venter på en pakke.|Aspetto un ___.|pacco
 la firma|underskriften|Der mangler en underskrift.|Manca la ___.|firma
-la fila|køen|Der er en lang kø.|C’è una lunga ___.|fila / coda|At stå i kø er fare la fila.`,
+la fila|køen|Der er en lang kø.|C’è una lunga ___.|fila / coda|At stå i kø er fare la fila.
+il bancomat|hæveautomaten|Er der en hæveautomat i nærheden?|C’è un ___ qui vicino?|bancomat
+la moneta|mønten|Jeg mangler en mønt til vognen.|Mi manca una ___ per il carrello.|moneta
+la banconota|sedlen|Jeg har kun en seddel på halvtreds.|Ho solo una ___ da cinquanta.|banconota
+il conto|regningen, kontoen|Jeg vil gerne åbne en konto.|Vorrei aprire un ___.|conto|Samme ord som regningen på restauranten.
+il francobollo|frimærket|To frimærker til Danmark, tak.|Due ___ per la Danimarca, per favore.|francobolli
+la busta|kuverten, posen|Har De brug for en pose?|Serve una ___?|busta|Una busta er både en kuvert og en pose i butikken.
+la lettera|brevet|Jeg har fået et brev.|Ho ricevuto una ___.|lettera
+la cartolina|postkortet|Jeg sender et postkort til min mor.|Mando una ___ a mia madre.|cartolina
+il mercatino|loppemarkedet, det lille marked|Om søndagen er der loppemarked.|La domenica c’è il ___.|mercatino
+lo scontrino|kassebonen|Behold kassebonen! (til en ven)|Conserva lo ___!|scontrino
+il traffico|trafikken|Der er altid meget trafik.|C’è sempre molto ___.|traffico
+il marciapiede|fortovet|Der holder en scooter på fortovet.|C’è uno scooter sul ___.|marciapiede
+vietato|forbudt|Det er forbudt at parkere her.|Qui è ___ parcheggiare.|vietato
+chiuso|lukket|Om mandagen er museet lukket.|Il lunedì il museo è ___.|chiuso`,
   },
 ])
 
@@ -420,7 +462,19 @@ volere bene|holde af|Jeg holder meget af dig.|Ti ___ molto bene.|voglio
 la fiducia|tilliden|Jeg har tillid til hende.|Ho ___ in lei.|fiducia
 condividere|dele|Vi deler lejlighed.|___ l’appartamento.|condividiamo / dividiamo
 perdonare|tilgive|Kan du tilgive mig?|Mi puoi ___?|perdonare
-affezionato|knyttet til|Jeg er knyttet til den her by.|Sono ___ a questa città.|affezionato / affezionata / legato / legata`,
+affezionato|knyttet til|Jeg er knyttet til den her by.|Sono ___ a questa città.|affezionato / affezionata / legato / legata
+l’amicizia|venskabet|Vores venskab har varet i tyve år.|La nostra ___ dura da vent’anni.|amicizia|Noget, der stadig varer, står i presente med da.
+il fidanzato|kæresten, den forlovede|Hendes kæreste hedder Dario.|Il suo ___ si chiama Dario.|fidanzato / ragazzo
+lasciarsi|gå fra hinanden|De gik fra hinanden i fjor.|Si sono ___ l’anno scorso.|lasciati
+divorziare|blive skilt|Mine forældre er blevet skilt.|I miei genitori hanno ___.|divorziato|Divorziare tager avere.
+abbracciare|omfavne|Hun omfavnede sin bror.|Ha ___ suo fratello.|abbracciato
+il bacio|kysset|Giv mormor et kys! (til et barn)|Da’ un ___ alla nonna!|bacio
+chiedere scusa|sige undskyld|Han har ikke sagt undskyld.|Non ha chiesto ___.|scusa
+fare pace|blive gode venner igen|De er blevet gode venner igen.|Hanno fatto ___.|pace
+il rispetto|respekten|Uden respekt er der intet venskab.|Senza ___ non c’è amicizia.|rispetto
+sincero|oprigtig|Hun er en oprigtig veninde.|È un’amica ___.|sincera
+la compagnia|selskabet|Tak for selskabet!|Grazie della ___!|compagnia
+trovarsi bene|føle sig godt tilpas|Jeg har det godt sammen med dem.|Mi ___ bene con loro.|trovo`,
   },
   {
     id: 'historie-kultur', title: 'Historie og kultur', sub: 'Når du besøger byen',
@@ -436,7 +490,19 @@ il patrimonio|kulturarven|Det er en del af UNESCOs kulturarv.|Fa parte del ___ d
 restaurare|restaurere|De er ved at restaurere facaden.|Stanno ___ la facciata.|restaurando
 l’opera|værket, operaen|Det er hans vigtigste værk.|È la sua ___ più importante.|opera
 il dominio|herredømmet|Under arabisk herredømme voksede byen.|Sotto il ___ arabo la città crebbe.|dominio
-la leggenda|sagnet|Ifølge sagnet sover der en skat her.|Secondo la ___, qui c’è un tesoro.|leggenda`,
+la leggenda|sagnet|Ifølge sagnet sover der en skat her.|Secondo la ___, qui c’è un tesoro.|leggenda
+il palazzo|palæet, ejendommen|Palæet tilhørte en fyrste.|Il ___ apparteneva a un principe.|palazzo
+il castello|slottet, borgen|Borgen ligger ved havet.|Il ___ è sul mare.|castello
+il mosaico|mosaikken|Mosaikkerne er af guld.|I ___ sono d’oro.|mosaici
+l’architetto|arkitekten|Arkitekten var fra Palermo.|L’___ era di Palermo.|architetto
+dipingere|male (kunst)|Hvem malede dette billede?|Chi ha ___ questo quadro?|dipinto
+la statua|statuen|Statuen er af marmor.|La ___ è di marmo.|statua
+antico|gammel, antik|Det er et meget gammelt tempel.|È un tempio molto ___.|antico
+la scoperta|opdagelsen|Det var en vigtig opdagelse.|È stata una ___ importante.|scoperta
+la regina|dronningen|Dronningen boede her.|La ___ abitava qui.|regina
+conquistare|erobre|Normannerne erobrede Sicilien.|I Normanni hanno ___ la Sicilia.|conquistato
+la tradizione|traditionen|Det er en gammel tradition.|È una vecchia ___.|tradizione
+la festa patronale|byens helgenfest|I Palermo er helgenfesten i juli.|A Palermo la festa ___ è a luglio.|patronale|Il Festino for Santa Rosalia er den 14. juli.`,
   },
   {
     id: 'rejseproblemer', title: 'Når noget går galt', sub: 'Forsinkelser, skader og klager',
@@ -452,6 +518,18 @@ l’assicurazione|forsikringen|Har du en rejseforsikring?|Hai un’___ di viaggi
 rubare|stjæle|De har stjålet min pung.|Mi hanno ___ il portafoglio.|rubato
 denunciare|anmelde|Jeg vil anmelde et tyveri.|Vorrei ___ un furto.|denunciare
 il passaporto|passet|Jeg har mistet mit pas.|Ho perso il ___.|passaporto
-rimandare|udskyde|Vi udskyder rejsen.|___ il viaggio.|rimandiamo / rinviamo`,
+rimandare|udskyde|Vi udskyder rejsen.|___ il viaggio.|rimandiamo / rinviamo
+il ladro|tyven|Tyven er stukket af.|Il ___ è scappato.|ladro
+il portafoglio|pungen|De har stjålet min pung.|Mi hanno rubato il ___.|portafoglio
+la denuncia|anmeldelsen|Jeg vil gerne lave en anmeldelse.|Vorrei fare una ___.|denuncia
+il consolato|konsulatet|Ring til konsulatet! (til en ven)|Chiama il ___!|consolato
+l’oggetto smarrito|den glemte ting|Hvor er hittegodskontoret?|Dov’è l’ufficio oggetti ___?|smarriti
+la gomma a terra|punkteringen|Vi er punkteret.|Abbiamo una ___ a terra.|gomma
+il carro attrezzi|kranbilen|Vi må ringe efter en kranbil.|Dobbiamo chiamare il carro ___.|attrezzi
+l’incidente|ulykken|Der har været en ulykke på motorvejen.|C’è stato un ___ in autostrada.|incidente
+perdersi|fare vild|Vi er faret vild.|Ci siamo ___.|persi / perse
+bloccato|sidde fast, blokeret|Vi sidder fast i trafikken.|Siamo ___ nel traffico.|bloccati / bloccate
+l’emergenza|nødsituationen|I nødstilfælde ring 112.|In caso di ___ chiamate il 112.|emergenza
+il reclamo|klagen|Jeg vil gerne indgive en klage.|Vorrei presentare un ___.|reclamo`,
   },
 ])

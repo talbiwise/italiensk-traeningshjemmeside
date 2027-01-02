@@ -168,7 +168,7 @@ han sagde, at han ville skrive|ha detto che avrebbe scritto`,
 Mi sarebbe piaciuto restare.|Jeg ville gerne være blevet.`,
     more: ['Foran et verbum, der tager essere, bruger omhyggeligt sprog også essere ved dovere, potere og volere: sarei dovuto partire. Avrei dovuto partire høres også.', 'Mi sarebbe piaciuto er en høflig måde at være ked af noget på.', 'I aviser betyder den «angiveligt»: l’uomo sarebbe fuggito. Det kommer på C1.'],
     ex: `Jeg burde have reserveret et bord. (dovere)|___ prenotare un tavolo.|avrei dovuto|Prenotare tager avere: avrei dovuto + grundform.
-Du kunne have sagt det til mig! (potere)|___ dirmelo!|avresti potuto / me lo avresti potuto / potevi|Dire tager avere, og du = avresti potuto. I tale hører man også potevi dirmelo.
+Du kunne have sagt det til mig! (potere)|___ dirmelo!|avresti potuto / potevi|Dire tager avere, og du = avresti potuto. I tale hører man også potevi dirmelo.
 Jeg ville gerne have set koncerten. (volere)|___ vedere il concerto.|avrei voluto|Et ønske, der ikke blev til noget: avrei voluto.
 Hun sagde, at hun ville komme. (venire)|Ha detto che ___.|sarebbe venuta|Fremtid set fra fortiden, og venire tager essere: sarebbe venuta.
 Vi ville gerne være blevet længere. (piacere)|Ci ___ restare di più.|sarebbe piaciuto|Piacere tager essere, og det, vi kunne lide, er verbet restare: sarebbe piaciuto.

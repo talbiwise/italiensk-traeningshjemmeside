@@ -20,6 +20,7 @@ X Deca su pevala. | Børnene sang.
 M Ét ord for to på dansk | Radio sam er både «jeg arbejdede» og «jeg har arbejdet».
 M Høfligt De | Med Vi er formen altid flertal i hankøn, også til en kvinde: Da li ste spavali?
 M Blandet gruppe | Er der bare én mand med, bruger man -li.
+M Intetkøn | Dete je pevalo (barnet sang) har -lo. Deca (børn) får -la: Deca su pevala. Ting i intetkøn flertal har også -la: Sela su bila mala.
 P Er det en mand, en kvinde eller flere? Endelsen er -o, -la eller -li, lige efter stammen.
 1 Jeg arbejdede i går. (mand) | Juče sam [radio<raditi]. | En mand: radi- + -o.
 2 Jeg arbejdede i går. (kvinde) | Juče sam [radila<raditi]. | En kvinde: radi- + -la.
@@ -46,6 +47,20 @@ R naći, finde | našao | našla | našli
 R pomoći, hjælpe | pomogao | pomogla | pomogli
 R reći, sige | rekao | rekla | rekli
 R sresti, møde | sreo | srela | sreli
+L Flere, du får brug for
+R doći, komme | došao, došla, došli
+R ići, gå | išao, išla, išli
+R ući, gå ind | ušao, ušla, ušli
+R izaći, gå ud | izašao, izašla, izašli
+R moći, kunne | mogao, mogla, mogli
+R jesti, spise | jeo, jela, jeli
+R sesti, sætte sig | seo, sela, seli
+R pasti, falde | pao, pala, pali
+R hteti, ville | hteo, htela, hteli
+R voleti, elske | voleo, volela, voleli
+R uzeti, tage | uzeo, uzela, uzeli
+R početi, begynde | počeo, počela, počeli
+R umreti, dø | umro, umrla, umrli
 X Našao sam tvoje ključeve. | Jeg har fundet dine nøgler. (mand)
 X Srela sam Anu na pijaci. | Jeg mødte Ana på markedet. (kvinde)
 M -eti bliver til -eo | Verber på -eti får -eo ved en mand og -ela ved en kvinde: voleo, volela og video, videla (med i).
@@ -119,6 +134,33 @@ P Står verbet først i sætningen? Så hænger endelsen på. Ellers står det l
 11 Vil I hjælpe mig? | Da li [ćete] mi pomoći? | Det lille ord for «I» er ćete og kommer før mi.
 12 Alt bliver godt. | Sve [će] biti dobro. | Sve er ental: će.
 13 I får et svar i morgen. | [Dobićete<dobiti] odgovor sutra. | Verbet står først: dobi- + ćete.
+
+@ kondicional-prvi | glagoli | Jeg vil gerne: bih, bi, bismo
+K Når du beder pænt om noget, siger du želeo bih (mand) eller želela bih (kvinde): «jeg vil gerne». Det er en lille form, bih, + verbets form på -o eller -la.
+S Jeg: bih. Du, han og hun: bi. Vi: bismo. I og De: biste. De: bi.
+S Sæt den på anden plads: Ja bih kafu. Želela bih kafu.
+S Spørg høfligt: Da li biste mogli da …?
+H person | form
+R jeg | želeo bih, želela bih
+R du | želeo bi, želela bi
+R han, hun | želeo bi, želela bi
+R vi | želeli bismo
+R I, De | želeli biste
+R de | želeli bi
+X Želeo bih jednu kafu. | Jeg vil gerne have en kaffe. (mand)
+X Da li biste mi pomogli? | Ville De hjælpe mig?
+M Kort og godt | På café siger mange bare Ja bih kafu. Verbet er underforstået.
+M Mere på B1 | På B1 bruger du formen til «jeg ville, hvis …».
+P Find personen, og vælg formen i tabellen. Verbet har samme form som i datid.
+1 Jeg vil gerne have te. (kvinde) | Želela [bih] čaj. | Jeg: bih. | Formen til «jeg» ender på -h.
+2 Vi vil gerne betale. | Želeli [bismo] da platimo. | Vi: bismo. | Formen til «vi» ender på -smo.
+3 Kunne De gentage det? | Da li [biste] mogli da ponovite? | De: biste. | Den høflige form ender på -ste.
+4 Hvad kunne du tænke dig? (til en mand) | Šta [bi] želeo? | Personen er «du»: bi. | Formen til «du» er kun på to bogstaver.
+5 Jeg vil gerne have en billet til Niš. (mand) | [Želeo|Hteo<želeti] bih kartu za Niš. | En mand: -o.
+6 Ana vil gerne rejse. | Ana bi [želela|htela|volela<želeti] da putuje. | Ana er en kvinde: -la.
+7 Kunne du hjælpe mig? (til en kvinde) | Da li bi [mogla<moći] da mi pomogneš? | En kvinde: mogla.
+8 De vil gerne blive. | Oni [bi] želeli da ostanu. | Personen er «de»: bi. | Den samme form som ved «du» og «han».
+9 Det ville være godt. | To bi [bilo<biti] dobro. | To er «det», og så er formen bilo.
 
 @ imperativ | glagoli | Bydeform: kom, vent, tag
 K Bydeform laves af «de»-formen i nutid. Ender stammen på en vokal, får man -j: čekaju, čekaj! Ellers -i: dođu, dođi! Til flere eller høfligt lægger man -te til.
@@ -194,6 +236,12 @@ R til hende | joj | njoj
 R til os | nam | nama
 R til jer, Dem | vam, Vam | vama, Vama
 R til dem | im | njima
+L Navneordene
+R brat | bratu
+R dete | detetu
+R sestra | sestri
+R prijatelji | prijateljima
+R sestre | sestrama
 X Šaljem poruku Jovani. | Jeg sender en besked til Jovana.
 X Dao sam joj cveće. | Jeg gav hende blomster. (mand)
 M Verber med dativ | Pomoći (hjælpe), verovati (tro på), smetati (genere), javiti se (give lyd fra sig) og zahvaliti (takke) har dativ: Pomažem bratu.
@@ -316,8 +364,8 @@ M Pronominer | O meni, o tebi, o njemu, o njoj, o nama, o vama, o njima.
 M Tillægsord | -om eller -em i hankøn og intetkøn, -oj i hunkøn, -im i flertal: o novom filmu, o mojoj sestri, o dobrim ljudima.
 P Efter præpositionerne o og po. Ental er -u eller -i, flertal -ima eller -ama.
 1 Vi taler om filmen. | Razgovaramo o [filmu<film]. | O + lokativ: -u.
-2 Hun tænker på sin mor. | Ona misli o svojoj [majci<majka]. | Hunkøn -i, og k bliver til c foran i. Man kan også sige misliti na.
-3 Jeg tænker på dig. | Mislim o [tebi]. | «På dig» efter o er den lange form.
+2 Hun taler om sin mor. | Ona priča o svojoj [majci<majka]. | Hunkøn -i, og k bliver til c foran i.
+3 Jeg taler om dig. | Pričam o [tebi]. | «Dig» efter o er den lange form, tebi. «Jeg tænker på dig» er tit mislim na tebe med akkusativ.
 4 Vi gik rundt i byen. (blandet gruppe) | Šetali smo po [gradu<grad]. | Po er «rundt i» og har lokativ: -u.
 5 Bogen handler om kærlighed. | Knjiga je o [ljubavi<ljubav]. | Ljubav er hunkøn på en konsonant: -i.
 6 Hvad ved du om Serbien? | Šta znaš o [Srbiji<Srbija]? | Srbija er hunkøn: -i.
@@ -335,14 +383,17 @@ S Hankøn og intetkøn: genitiv -og, dativ og lokativ -om, instrumentalis -im.
 S Hunkøn: genitiv -e, dativ og lokativ -oj, akkusativ -u, instrumentalis -om.
 S Flertal: -ih i genitiv, -im i dativ, lokativ og instrumentalis.
 H kasus | hankøn, intetkøn | hunkøn | flertal
-R genitiv | lepog | lepe | lepih
-R dativ, lokativ | lepom | lepoj | lepim
-R instrumentalis | lepim | lepom | lepim
+R nominativ | nov, novo | nova | novi, nove, nova
+R genitiv | novog | nove | novih
+R dativ, lokativ | novom | novoj | novim
+R akkusativ | nov, novog, novo | novu | nove, nova
+R instrumentalis | novim | novom | novim
 X Živim blizu lepog parka. | Jeg bor tæt på en smuk park.
 X Pričamo o lepoj Ani. | Vi taler om den smukke Ana.
 M Efter bløde lyde | Efter č, ć, š, ž, đ, lj, nj og j bliver o til e: vrućeg, tuđeg, mojeg (oftest mog), našem.
 M Pronominer bøjes på samme måde | Ovog, tog, mog, ovom, tom, mom, ove, te, moje, ovoj, toj, mojoj.
 P Find navneordets køn og kasus, og slå så endelsen op i tabellen.
+M Akkusativ i hankøn | Ting: nov auto, som i nominativ. Mennesker og dyr: novog prijatelja, som i genitiv.
 1 Jeg bor i en lille by. | Živim u [malom<mali] gradu. | By er hankøn og lokativ efter u: -om.
 2 Hun arbejder på en gammel skole. | Radi u [staroj<star] školi. | Skole er hunkøn og lokativ: -oj.
 3 Vi kommer fra en stor familie. | Mi smo iz [velike<velik] porodice. | Familie er hunkøn og genitiv efter iz: -e.
@@ -355,6 +406,92 @@ P Find navneordets køn og kasus, og slå så endelsen op i tabellen.
 10 Te med frisk mynte | Čaj sa [svežom<svež] nanom | Nana er hunkøn og instrumentalis: -om.
 11 De taler om gamle dage. | Pričaju o [starim<star] vremenima. | Flertal i lokativ: -im.
 12 På den anden side af gaden | Na [drugoj<drugi] strani ulice | Strana er hunkøn og lokativ: -oj.
+
+@ svi-padezi | padezi | Alle kasus samlet
+K Serbisk har syv kasus. Du har mødt dem én ad gangen. Her står de side om side, så du kan slå op. Spørgsmålet viser, hvilken du skal bruge.
+S Spørg til ordets rolle: Hvem gør det? Hvem eller hvad gør man noget ved? Til hvem? Hvor? Med hvad?
+S Er der en præposition, bestemmer den tit selv: iz, do, bez og kod har genitiv, o har lokativ, sa har instrumentalis.
+S Find kønnet, og læs endelsen i tabellen.
+H kasus | hankøn | hunkøn | intetkøn
+R nominativ: hvem, hvad | student | žena | selo
+R genitiv: fra, uden, af | studenta | žene | sela
+R dativ: til hvem | studentu | ženi | selu
+R akkusativ: hvem, hvad gør man noget ved | studenta | ženu | selo
+R vokativ: når man kalder | studente | ženo | selo
+R instrumentalis: med | studentom | ženom | selom
+R lokativ: hvor, om hvad | studentu | ženi | selu
+L Flertal: hankøn, hunkøn, intetkøn
+R nominativ | studenti, žene, sela
+R genitiv | studenata, žena, sela
+R dativ | studentima, ženama, selima
+R akkusativ | studente, žene, sela
+R vokativ | studenti, žene, sela
+R instrumentalis | studentima, ženama, selima
+R lokativ | studentima, ženama, selima
+L Jeg, du, han, hun
+R nominativ | ja, ti, on, ona
+R genitiv, akkusativ | mene, tebe, njega, nje (akkusativ nju)
+R dativ, lokativ | meni, tebi, njemu, njoj
+R instrumentalis | mnom, tobom, njim, njom
+L Vi, I, de
+R nominativ | mi, vi, oni
+R genitiv, akkusativ | nas, vas, njih
+R dativ, lokativ, instrumentalis | nama, vama, njima
+X Dajem studentu knjigu. | Jeg giver studenten en bog.
+X Pričam o ženi sa ženom. | Jeg taler om en kvinde med en kvinde.
+M Genveje | Dativ og lokativ er altid ens. I flertal er dativ, lokativ og instrumentalis ens. Ting i hankøn har samme form i nominativ og akkusativ.
+M Hunkøn på en konsonant | Noć, stvar og ljubav har -i i næsten alle former: noći, stvari, ljubavi. I akkusativ ental er de uændrede.
+P Spørg, hvad ordet laver i sætningen, eller se på præpositionen foran. Find så rækken i tabellen.
+1 Broren er derhjemme. (nominativ) | [Brat<brat] je kod kuće. | Broren er den, sætningen handler om: nominativ, grundformen. | Den, sætningen handler om, står i grundform.
+2 Jeg kommer fra min bror. | Dolazim od [brata<brat]. | Od har genitiv: -a.
+3 Jeg giver bogen til min bror. | Dajem knjigu [bratu<brat]. | Til hvem? Dativ: -u.
+4 Jeg ser min bror. | Vidim [brata<brat]. | Hvem ser jeg? Akkusativ, og en person i hankøn får -a.
+5 Jeg taler med min bror. | Pričam sa [bratom<brat]. | Med hvem? Instrumentalis: -om.
+6 Jeg taler om min bror. | Pričam o [bratu<brat]. | O har lokativ: -u.
+7 Bogen er fra min søster. | Knjiga je od [sestre<sestra]. | Od har genitiv: -e i hunkøn.
+8 Jeg skriver til min søster. | Pišem [sestri<sestra]. | Til hvem? Dativ: -i i hunkøn.
+9 Jeg venter på min søster. | Čekam [sestru<sestra]. | Čekati har akkusativ: -u i hunkøn.
+10 Jeg bor med min søster. | Živim sa [sestrom<sestra]. | Med hvem? Instrumentalis: -om.
+11 Vi taler om søstrene. | Pričamo o [sestrama<sestra]. | Lokativ flertal, hunkøn: -ama.
+12 Jeg er med venner. | Ja sam sa [prijateljima<prijatelj]. | Instrumentalis flertal, hankøn: -ima.
+13 Alle taler om hende. | Svi pričaju o [njoj]. | O + lokativ af ona: njoj. | Se i tabellen ud for lokativ og «hun».
+14 Kom med os! | Dođi sa [nama]! | Sa + instrumentalis af mi: nama. | Se i tabellen ud for instrumentalis og «vi».
+
+@ zenski-i-lac | padezi | Ord, der bøjes på deres egen måde
+K To grupper navneord følger ikke de almindelige mønstre: hunkøn på en konsonant (noć, stvar, ljubav) og mænd på -lac (slušalac, «lytter»). De er hyppige, så lær dem for sig.
+S Hunkøn på konsonant: -i i næsten alle kasus: bez soli, u noći.
+S Akkusativ ental er som grundformen: jednu stvar.
+S -lac: a’et falder ud, og l bliver til o: čitalac, čitaoca.
+H kasus | noć | stvar | čitalac
+R nominativ | noć | stvar | čitalac
+R genitiv | noći | stvari | čitaoca
+R dativ, lokativ | noći | stvari | čitaocu
+R akkusativ | noć | stvar | čitaoca
+R instrumentalis | noći, noću | stvari, stvarju | čitaocem
+R flertal | noći | stvari | čitaoci
+L Almindelige ord i hunkøn på en konsonant
+R nat | noć
+R ting | stvar
+R kærlighed | ljubav
+R ord | reč
+R hjælp | pomoć
+R salt | so, soli
+R efterår | jesen
+R smerte | bol
+R ungdom | mladost
+X Hvala na pomoći. | Tak for hjælpen.
+X To su moje stvari. | Det er mine ting.
+M Alle ord på -ost | Ord på -ost er altid hunkøn og bøjes som stvar: mladost, prošlost (fortid), budućnost (fremtid).
+P Er det et hunkønsord på en konsonant, er endelsen næsten altid -i. Er det et ord på -lac, forsvinder a’et.
+1 Uden kærlighed er livet tomt. | Bez [ljubavi<ljubav] život je prazan. | Bez har genitiv: -i.
+2 Jeg har brug for hjælp. (ordret «jeg beder om») | Tražim [pomoć<pomoć]. | Akkusativ er som grundformen. | Akkusativ ental ændrer sig ikke ved disse ord.
+3 Suppe uden salt, tak. | Supu bez [soli<so], molim. | So bliver til soli i genitiv.
+4 Hvor er mine ting? | Gde su moje [stvari<stvar]? | Flertal: -i.
+5 Vi taler om fortiden. | Pričamo o [prošlosti<prošlost]. | O har lokativ: -i.
+6 Jeg kender ikke de ord. | Ne znam te [reči<reč]. | Flertal: -i.
+7 Lytterne stiller spørgsmål. | [Slušaoci<slušalac] postavljaju pitanja. | Flertal af slušalac: a’et falder ud, og l bliver til o.
+8 Forfatteren skriver til læseren. | Pisac piše [čitaocu<čitalac]. | Dativ: -u. Čitalac bliver til čitaocu.
+9 Midt om natten hørte jeg musik. (kvinde) | Usred [noći<noć] čula sam muziku. | Usred har genitiv: -i.
 
 @ poredjenje | recenice | Større, bedre, smukkest
 K «Mere» laves med endelsen -iji, -ji eller -ši, og «mest» med naj- foran: star, stariji, najstariji. «End» er od + genitiv: stariji od mene.
@@ -403,12 +540,12 @@ X Kupila mi ih je mama. | Mor har købt dem til mig.
 X Hoćeš li mi ga pokazati? | Vil du vise mig den?
 M Hele led eller første ord | Moja sestra mi je rekla og Moja mi je sestra rekla er begge rigtige. Den første er mest almindelig i dag.
 P Hvem eller hvad kommer først? Verbets lille ord, så «til hvem», så «hvad», og je til sidst.
-1 Han gav mig den (bogen). | Dao mi [ju|je] je. | Bogen er hunkøn. Foran je bliver «den» tit til ju, så der ikke står je je. | Bogen er hunkøn, og der står allerede et je bagefter.
+1 Han gav mig den (bogen). | Dao mi [ju] je. | Bogen er hunkøn. Foran je bliver «den» til ju, så der ikke står je je. | Bogen er hunkøn, og der står allerede et je bagefter.
 2 Jeg sagde det til ham. (mand) | Rekao [sam] mu. | Verbets lille ord kommer før «til ham». | Hvilket lille ord hører til «jeg» i datid?
 3 Ana har givet os nøglerne. | Ana [nam] je dala ključeve. | «Til os» kommer før je. | Det er «til os».
 4 Jeg skal vise dig det (billedet: fotografija). | Pokazaću ti [je]. | «Til dig» før «den». Fotografija er hunkøn. | Fotografija er hunkøn.
 5 Har du købt dem til hende? (til en mand) | Da li si joj [ih] kupio? | Rækkefølgen er si, joj, ih. | «Dem» om ting i akkusativ.
-6 Han har vist os det (huset: stan). | Pokazao nam [ga] je. | Stan er hankøn: ga. Je kommer til sidst. | Stan er hankøn.
+6 Han har vist os den (lejligheden: stan). | Pokazao nam [ga] je. | Stan er hankøn: ga. Je kommer til sidst. | Stan er hankøn.
 7 Jeg kan godt lide hende. (hun behager mig) | Sviđa [mi] se. | Dativ før se. | Det er «mig» i dativ.
 8 De har ringet til mig. (mænd eller blandet) | Zvali [su] me. | Verbets lille ord kommer før «mig». | Hvilket lille ord hører til «de» i datid?
 9 Han vil give dig det. | On će [ti] ga dati. | Će, så «til dig», så «det». | «Til dig» i dativ.
@@ -478,9 +615,13 @@ P Er det «ingen», «nogen» eller «alle»? Husk, at ordene på ni- har ne ved
 K «Jeg har ondt i» er boli me + kropsdelen i grundform, og bole me, når det er flere. Hos lægen siger man også imam temperaturu, «jeg har feber».
 S Ental: boli me glava. Flertal: bole me oči.
 S Navnene på øjne, ører og hænder har særlige flertalsformer: oko, oči, uho (uvo), uši og ruka, ruke.
+L Nødnumre i Serbien
+R politi | 192
+R brandvæsen | 193
+R ambulance | 194
 X Bole me uši. | Jeg har ondt i ørerne.
 X Prehlađen sam. | Jeg er forkølet. (mand)
-M Hos lægen | Recept er en recept, apoteka et apotek, og hitna pomoć er akut hjælp. Alarmnummer: 112 eller 194 til ambulance.
+M Hos lægen | Recept er en recept, apoteka et apotek, og hitna pomoć er akut hjælp. Ambulancen har nummer 194.
 = glava | hoved | Jeg har ondt i hovedet. | Boli me [glava]. | Hovedet er subjekt: grundform.
 = oči | øjne | Hun har blå øjne. | Ona ima plave [oči]. | Ét øje er oko, flere er oči i hunkøn, derfor plave.
 = uvo | øre | Mit øre gør ondt. | Boli me [uvo|uho]. | Flertal er uši. Uho bruges også.
@@ -496,11 +637,27 @@ M Hos lægen | Recept er en recept, apoteka et apotek, og hitna pomoć er akut h
 = apoteka | apotek | Er der et apotek i nærheden? | Da li je u blizini neka [apoteka]?
 = prehlada | forkølelse | Det er bare en forkølelse. | To je samo [prehlada].
 = bolnica | hospital | De kørte ham på hospitalet. (mænd eller blandet) | Odvezli su ga u [bolnicu]. | Bevægelse derhen: akkusativ, -u.
+= ruka | hånd, arm | Jeg har brækket hånden. (kvinde) | Slomila sam [ruku]. | Akkusativ: -u.
+= koleno | knæ | Jeg har ondt i knæet. | Boli me [koleno].
+= grlo | hals | Jeg har ondt i halsen. | Boli me [grlo].
+= temperatura | feber, temperatur | Hun har høj feber. | Ima visoku [temperaturu]. | Akkusativ: -u.
+= rana | sår | Såret er lille. | [Rana] je mala.
+= alergija | allergi | Jeg har allergi over for nødder. | Imam [alergiju] na orahe. | Akkusativ: -u. Alergija na + akkusativ.
 
 @ vreme-i-priroda | reci | Vejr, årstider og natur
 K Vreme er både «vejr» og «tid». Om vejret siger man kakvo je vreme? og svarer uden subjekt: hladno je, sunčano je. Regn og sne «falder»: pada kiša, pada sneg.
 S Om årstiden: leti (om sommeren), zimi (om vinteren), u proleće (om foråret), u jesen (om efteråret).
 S Måneder: u + lokativ: u martu, u julu.
+L Årstider og måneder
+R forår | mart, april, maj
+R sommer | jun, jul, avgust
+R efterår | septembar, oktobar, novembar
+R vinter | decembar, januar, februar
+L Verdenshjørner
+R nord | sever
+R syd | jug
+R øst | istok
+R vest | zapad
 X Zimi pada sneg. | Om vinteren sner det.
 X U julu je vruće. | I juli er det varmt.
 M Datoer | Datoen står i genitiv: petog maja, «den femte maj». Året: hiljadu devetsto devedesete.
@@ -542,6 +699,11 @@ M Prijatno! | Velbekomme er prijatno!, og man siger også živeli!, når man sk�
 = ukusan | lækker | Maden var lækker. | Hrana je bila veoma [ukusna]. | Hrana er hunkøn: a’et falder ud, og -a kommer på.
 = ljut | stærk, krydret | Er den stærk? (om suppen) | Da li je [ljuta]? | Om suppen: hunkøn -a. Ljut betyder også «vred».
 = napojnica | drikkepenge | Vi giver drikkepenge. | Ostavljamo [napojnicu|bakšiš]. | Akkusativ: -u. I daglig tale siger man bakšiš.
+= viljuška | gaffel | Jeg mangler en gaffel. | Nedostaje mi [viljuška].
+= račun | regning | Kan vi få regningen? | Možemo li da dobijemo [račun]?
+= rezervisati | reservere | Jeg har reserveret et bord. (mand) | [Rezervisao] sam sto. | En mand: -o.
+= pečen | stegt, bagt | Kyllingen er godt stegt. | Piletina je dobro [pečena]. | Piletina er hunkøn: pečena.
+= piletina | kyllingekød | Jeg vil gerne have kylling med salat. | Želim [piletinu] sa salatom. | Akkusativ: -u.
 
 @ putovanje | reci | På rejse
 K At rejse er putovati, at tage af sted er krenuti, og at ankomme er stići. Man rejser u + akkusativ til byer og lande og na + akkusativ til havet, bjergene og øer.
@@ -609,4 +771,32 @@ M På posthuset | Paket er en pakke, pismo et brev og markica et frimærke. Man 
 = kvalitet | kvalitet | Kvaliteten er god. | [Kvalitet] je dobar. | Kvalitet er hankøn, derfor dobar.
 = cena | pris | Priserne er høje. | [Cene] su visoke. | Flertal i hunkøn: -e.
 = poslati | sende | Jeg sendte brevet i går. (kvinde) | Juče sam [poslala] pismo. | En kvinde: -la. Afsluttet, for brevet er sendt.
+
+@ datum-i-rok | reci | Datoer og aftaler
+K Hvilken dato noget sker, siger man med genitiv og uden præposition: petog maja. Både dagen og måneden får endelse: -og eller -eg på rækketallet og -a på måneden.
+S Dagen: peti bliver til petog, treći til trećeg.
+S Måneden: maj, maja; septembar, septembra.
+S «Fra … til» er od … do: od prvog do petog maja.
+H dato | serbisk
+R den 1. januar | prvog januara
+R den 2. februar | drugog februara
+R den 3. marts | trećeg marta
+R den 4. april | četvrtog aprila
+R den 7. juli | sedmog jula
+R den 15. august | petnaestog avgusta
+R den 20. oktober | dvadesetog oktobra
+R den 31. december | trideset prvog decembra
+X Dolazimo petog maja. | Vi kommer den femte maj.
+X Koji je danas datum? | Hvilken dato er det i dag?
+M I dag er det … | Her står datoen i grundform: Danas je peti maj.
+P Hvornår? Genitiv: -og på dagen (efter bløde lyde -eg) og -a på måneden.
+1 Jeg kommer den første juni. | Dolazim [prvog<prvi] juna. | Genitiv: prvog.
+2 Hun har fødselsdag den tredje maj. | Rođendan joj je [trećeg<treći] maja. | Efter ć bliver -og til -eg.
+3 Vi rejser den tiende august. | Putujemo desetog [avgusta<avgust]. | Måneden i genitiv: -a.
+4 Festen er den femte september. | Žurka je petog [septembra<septembar]. | Septembar mister a’et: septembra.
+5 Vi har åbent fra mandag til fredag. | Radimo od ponedeljka [do] petka. | Od … do er «fra … til». | Et ord på to bogstaver.
+6 I dag er det den femte. | Danas je [peti]. | «I dag er det» har grundform. | Her er datoen i grundform.
+7 Jeg er født den tolvte april. (kvinde) | Rođena sam [dvanaestog<dvanaesti] aprila. | Genitiv: -og.
+8 Hvornår er det? Den syvende juli. | Kada je to? [Sedmog<sedmi] jula. | Genitiv: -og.
+9 Mødet er udskudt til onsdag. | Sastanak je pomeren za [sredu<sreda]. | Za + akkusativ: -u.
 `)
