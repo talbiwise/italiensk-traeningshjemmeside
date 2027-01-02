@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DIALOGUES } from './dialogues'
+import { DIALOGUES, turnNumbers } from './dialogues'
 import { TALK_TOPICS } from './talks'
 import { endPhoto, TALK_PHOTO } from './photos'
 import { checkReply } from '../lib/reply'
@@ -21,7 +21,8 @@ describe('samtaler', () => {
 
   it('har én øvelse per replik med fast id', () => {
     const items = ITEMS.filter((i) => i.area === 'dialoghi')
-    expect(items.map((i) => i.id)).toEqual(DIALOGUES.flatMap((d) => d.turns.map((_, n) => `dl:${d.id}:${n}`)))
+    expect(items.map((i) => i.id)).toEqual(DIALOGUES.flatMap((d) => turnNumbers(d.turns).map((n) => `dl:${d.id}:${n}`)))
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
     for (const i of items) for (const a of i.answers) expect(checkAnswer(i, a).correct, `${i.id} ${a}`).toBe(true)
   })
 
