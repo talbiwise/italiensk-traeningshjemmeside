@@ -1426,13 +1426,55 @@ R Izvolite. Karta je na [telefonu]. | Værsgo. Billetten er på telefonen.
 A Izvolite, karta je na telefonu. ; Izvolite. Karta mi je na telefonu. ; Evo. Karta je na telefonu.
 B Billetten er der allerede: lokativ efter na.
 E Telefon i lokativ: -u.
-T Koliko kofera imate? | Hvor mange kufferter har De?
+T #4 Hvala. Letite li sami? | Tak. Flyver De alene?
+C Sig nej, en ven er på toilettet.
+R Ne, prijatelj je u [toaletu]. | Nej, min ven er på toilettet.
+A Ne, prijatelj odmah dolazi. ; Ne, sa prijateljem.
+B «Min ven er» og så u med lokativ på -u.
+E Toalet bliver til toaletu.
+T #5 Nema problema, sačekaćemo ga. | Det er i orden, vi venter på ham.
+C Sig, at der kommer han!
+R Evo ga, [dolazi]! | Der er han, han kommer!
+A Evo ga! ; Već dolazi!
+B «Her er han» er evo ga. Så verbet om én person.
+E Dolazi er «han kommer».
+T Odlično. Koliko kofera imate? | Fint. Hvor mange kufferter har I?
 C Sig en kuffert og en lille taske.
 R Jedan kofer i jednu malu [torbu]. | En kuffert og en lille taske.
 A Jedan kofer i malu torbu. ; Imam jedan kofer i jednu malu torbu. ; Kofer i jednu malu torbu.
 B Det er det, du har: akkusativ. Kufferten er en ting i hankøn og ændrer sig ikke.
 E Torba er hunkøn: -u i alle tre ord.
-T Želite li mesto do prozora ili do prolaza? | Ønsker De en plads ved vinduet eller ved gangen?
+T #6 Kofer ima dvadeset šest kilograma. To je previše! | Kufferten vejer seksogtyve kilo. Det er for meget!
+C Spørg, hvor mange kilo der er tilladt.
+R Koliko kilograma je [dozvoljeno]? | Hvor mange kilo er tilladt?
+A A koliko sme? ; Koliko može?
+B Koliko har genitiv flertal. Så je og «tilladt» på -o.
+E Dozvoljeno er «tilladt».
+T #7 Dvadeset tri. | Treogtyve.
+C Sig, at I tager ajvaren ud.
+R Onda ćemo [izvaditi] ajvar! | Så tager vi ajvaren ud!
+A Izvadićemo ajvar. ; Ajvar ide napolje!
+B Onda ćemo og grundformen. Ajvaren til sidst.
+E Izvaditi er «at tage ud».
+T #8 Ali ajvar ne sme u kabinu, to je tečnost! | Men ajvar må ikke komme med i kabinen, det er væske!
+C Spørg, om du kan lægge bøgerne i tasken i stedet.
+R Mogu li [knjige] u torbu? | Må bøgerne komme i tasken?
+A A knjige? ; Onda ću staviti knjige u torbu.
+B «Må» er her mogu li. U med akkusativ: ned i tasken.
+E Knjige er flertal af knjiga.
+T #9 Knjige mogu! … Dvadeset dva. Odlično! | Bøgerne må godt! … Toogtyve. Fremragende!
+C Sig tak, for ajvaren er reddet!
+R Hvala! Ajvar je [spasen]! | Tak! Ajvaren er reddet!
+A Uf, hvala! ; Super! Ajvar putuje sa nama!
+B «Ajvaren er» og et ord i hankøn uden endelse.
+E Spasen er «reddet».
+T #10 Ha! To je najvažnije. | Ha! Det er det vigtigste.
+C Sig, at hele familien venter på den.
+R Cela [porodica] ga čeka! | Hele familien venter på den!
+A Porodica ga čeka! ; Svi ga čekaju!
+B «Hele familien» i hunkøn, «den» og verbet.
+E Cela porodica er ental, så verbet er også ental.
+T Verujem! Želite li mesto do prozora ili do prolaza? | Det tror jeg på! Ønsker I en plads ved vinduet eller ved gangen?
 C Bed om en plads ved vinduet.
 R Do [prozora], molim. | Ved vinduet, tak.
 A Do prozora, molim Vas. ; Mesto do prozora, molim. ; Pored prozora, molim. ; Želim mesto do prozora.
@@ -1444,7 +1486,25 @@ R Gde mogu da [popijem] kafu? | Hvor kan jeg drikke en kaffe?
 A A gde mogu da popijem kafu? ; U redu. Gde mogu da popijem kafu? ; Gde ima kafe? ; Gde može da se popije kafa?
 B Efter «kan» kommer da + det afsluttede verbum: én kop kaffe.
 E Popiti er «drikke (op)»: popijem.
-Z Gore, levo od prodavnice. Srećan put! | Ovenpå, til venstre for butikken. God rejse!
+T #11 Gore, levo od prodavnice. | Ovenpå, til venstre for butikken.
+C Spørg, om I skal vise passet igen.
+R Da li opet [pokazujemo] pasoš? | Skal vi vise passet igen?
+A Treba li nam opet pasoš? ; Opet pasoš?
+B «Viser vi igen» og så passet i akkusativ.
+E Pokazujemo er «vi viser».
+T #12 Da, na pasoškoj kontroli. Gužva je, požurite! | Ja, ved paskontrollen. Der er trængsel, skynd jer!
+C Spørg, hvor længe man venter der.
+R Koliko se tamo [čeka]? | Hvor længe venter man dér?
+A Koliko se čeka? ; Da li se dugo čeka?
+B «Hvor meget» + se + «dér» + verbet: man venter.
+E Čeka se er «man venter».
+T #13 Oko dvadeset minuta. Da li ste bili zadovoljni u Srbiji? | Cirka tyve minutter. Var I tilfredse i Serbien?
+C Sig ja, og at I kommer igen til sommer.
+R Da! [Vraćamo] se na leto! | Ja! Vi kommer tilbage til sommer!
+A Mnogo! Dolazimo opet! ; Da, i dolazimo opet na leto!
+B «Vi kommer tilbage» har altid se. Så na med årstiden.
+E Vraćamo se er «vi kommer tilbage».
+Z Bićete dobrodošli! Srećan put! | I er velkomne! God rejse!
 ! Beograds lufthavn hedder Nikola Tesla efter opfinderen, som var af serbisk familie.
 
 # a2-hotel-problem | Problem u sobi | Et problem på værelset | Recepcionerka | soba | Du ringer ned til receptionen. I siger Vi (De).
@@ -1454,13 +1514,43 @@ R U mojoj sobi nema tople [vode]. | Der er ikke varmt vand på mit værelse.
 A Dobro veče. U mojoj sobi nema tople vode. ; Nema tople vode u mojoj sobi. ; Nema tople vode u sobi. ; U sobi nema tople vode.
 B Stedet først i lokativ. Nema kræver genitiv i begge ord.
 E Efter nema står genitiv: topla voda bliver til tople vode.
-T Izvinite! U kojoj ste sobi? | Undskyld! Hvilket værelse bor De på?
+T #4 Izvinite! Da li je voda mlaka ili hladna? | Undskyld! Er vandet lunkent eller koldt?
+C Sig, at det er iskoldt.
+R [Ledena] je! | Det er iskoldt!
+A Potpuno je hladna! ; Hladna kao led!
+B Vand er hunkøn, så ordet ender på -a. Så je.
+E Ledena er «iskold».
+T Joj, žao mi je! U kojoj ste sobi? | Åh, det er jeg ked af! Hvilket værelse bor De på?
 C Sig værelse to hundrede og fire.
 R U sobi [dvesta] četiri. | På værelse to hundrede og fire.
 A Soba dvesta četiri. ; Dvesta četiri. ; U sobi broj dvesta četiri. ; Ja sam u sobi dvesta četiri.
 B «På værelset» er lokativ: u sobi. Tallet bøjes ikke.
 E Dvesta er 200. Man siger også dve stotine.
-T Poslaćemo majstora za deset minuta. | Vi sender en håndværker om ti minutter.
+T #5 Da li je još nešto u kvaru? | Er der mere, der er i stykker?
+C Sig ja, vinduet kan ikke lukkes.
+R Da, prozor ne može da se [zatvori]. | Ja, vinduet kan ikke lukkes.
+A Da, i prozor se ne zatvara.
+B «Kan ikke lukkes» er ne može da se og verbet om «det».
+E Zatvoriti er «at lukke».
+T #6 A grejanje? | Og varmen?
+C Sig, at varmen virker, men at den larmer.
+R Radi, ali je [bučno]. | Det virker, men det er larmende.
+A Grejanje radi, ali je bučno. ; Radi, ali glasno.
+B «Det virker», så «men er» og et ord i intetkøn.
+E Bučno er «larmende», intetkøn som grejanje.
+T #7 Imamo slobodnu sobu na petom spratu. Hoćete li je? | Vi har et ledigt værelse på femte sal. Vil De have det?
+C Spørg, om det værelse har udsigt.
+R Da li ta soba ima [pogled]? | Har det værelse udsigt?
+A A kakva je ta soba? ; Ima li pogled?
+B «Har det værelse» og så ordet i akkusativ.
+E Pogled er «udsigt».
+T #8 Ima, na reku! Ista cena, naravno. | Ja, til floden! Samme pris, selvfølgelig.
+C Sig gerne, og at du pakker med det samme.
+R Rado! Odmah ću se [spakovati]! | Gerne! Jeg pakker med det samme!
+A Može, hvala! ; Odlično! Pakujem se!
+B «Med det samme» først, så ću se og grundformen.
+E Spakovati se er «at pakke (sine ting)».
+T Ne žurite. Poslaćemo kolegu za deset minuta. | De skal ikke skynde Dem. Vi sender en kollega om ti minutter.
 C Sig tak, og spørg, hvornår morgenmaden begynder.
 R Hvala. Od kada je [doručak]? | Tak. Hvornår er der morgenmad fra?
 A Hvala. Kad je doručak? ; Hvala. A kad počinje doručak? ; Hvala Vam. Kada je doručak? ; Hvala. Kada počinje doručak?
@@ -1472,7 +1562,37 @@ R Možete li da me [probudite] u sedam? | Kan De vække mig klokken syv?
 A Da li možete da me probudite u sedam? ; Probudite me u sedam, molim Vas. ; Molim Vas, probudite me u sedam.
 B «Kan De» + da + verbum i De-formen. Me står lige efter da.
 E Probuditi er «vække»: probudite. Det skal ske én gang, så det er det afsluttede verbum.
-Z Naravno. Prijatno veče! | Selvfølgelig. God aften!
+T #9 Naravno. Da li Vam treba još nešto? | Selvfølgelig. Har De brug for mere?
+C Bed om en pude mere.
+R Da, još jedan [jastuk], molim. | Ja, en pude mere, tak.
+A Mogu li da dobijem još jedan jastuk?
+B «En mere» er još jedan. Så ordet i hankøn.
+E Jastuk er «pude».
+T #10 Doneće ga kolega. Volite li mek ili tvrd? | Min kollega tager den med. Kan De lide en blød eller en hård?
+C Sig en blød.
+R [Mek], hvala. | En blød, tak.
+A Meki jastuk, molim. ; Mek, molim.
+B Hankøn uden endelse, det modsatte af tvrd.
+E Mek er «blød» i hankøn, meka i hunkøn.
+T #11 Dobro. Večeras u baru svira pijanista. Dođite! | Godt. I aften spiller en pianist i baren. Kom!
+C Spørg, hvornår han begynder.
+R U koliko sati [počinje]? | Hvad tid begynder han?
+A Kada počinje? ; Super! A kada?
+B Den faste begyndelse «i hvor mange timer» og verbet.
+E Počinje er «begynder».
+T #12 U devet. A prvo piće je od nas, zbog vode! | Klokken ni. Og den første drink er fra os på grund af vandet!
+C Sig tak, og at problemet så er løst!
+R Hvala! Onda je problem [rešen]! | Tak! Så er problemet løst!
+A Hvala! Onda sve oprašteno! ; Super, hvala Vam!
+B Onda je og så «problemet» og et ord i hankøn.
+E Rešen er «løst».
+T #13 Drago mi je! Hvala na razumevanju. | Det glæder mig! Tak for forståelsen.
+C Sig, at De har været meget venlig.
+R Vi ste [bili] veoma ljubazni. | De har været meget venlig.
+A Hvala Vama! ; Baš ste ljubazni!
+B Høflig datid: ste og -li, også om én person.
+E Bili ste ljubazni er formen med Vi.
+Z Prijatno veče! Vidimo se dole! | God aften! Vi ses nedenunder!
 ! Etagerne tælles som i Danmark: prizemlje er stuen, og prvi sprat er første sal.
 
 # a2-vodic | Obilazak tvrđave | Rundvisning på fæstningen | Vodič | zindan | Du er på rundvisning på Kalemegdan. Guiden siger Vi (De).
@@ -1482,13 +1602,49 @@ R Ko ju je [sagradio]? | Hvem byggede den?
 A A ko ju je sagradio? ; Ko ju je izgradio? ; Ko je sagradio kapiju? ; A ko je sagradio kapiju?
 B Porten er hunkøn. Foran je bliver «den» til ju.
 E Sagraditi er «bygge (færdig)»: ko je sagradio.
-T Mađari, da čuvaju grad. Kule su okrugle, vidite? | Ungarerne, for at beskytte byen. Tårnene er runde, ser De?
+T #4 Mađari. Tada je Beograd bio u Ugarskoj. Vidite kule? | Ungarerne. Dengang lå Beograd i kongeriget Ungarn. Kan De se tårnene?
+C Spørg, hvorfor tårnene er runde.
+R A zašto su kule [okrugle]? | Og hvorfor er tårnene runde?
+A Zašto su okrugle? ; Zašto baš okrugle?
+B «Hvorfor er» i flertal: zašto su. Tårne er hunkøn flertal: -e.
+E Okrugle er «runde».
+T Dobro pitanje! Topovi teže ruše okrugle zidove. | Godt spørgsmål! Kanoner har sværere ved at vælte runde mure.
 C Spørg, om man kan gå op i tårnet.
 R Da li može da se [ide] na kulu? | Kan man gå op i tårnet?
 A Može li da se ide na kulu? ; Da li može na kulu? ; Mogu li da idem na kulu? ; Da li može da se ide gore?
 B «Man kan» er može da se + verbet i han-formen. Tårnet er målet: akkusativ.
 E Ići: ide. Da se ide er «at man går».
-T Nažalost, danas ne. Ali pogled odavde je najlepši. | Desværre ikke i dag. Men udsigten herfra er den smukkeste.
+T #5 Nažalost, danas ne. A znate li šta znači «zindan»? | Desværre ikke i dag. Men ved De, hvad «zindan» betyder?
+C Sig nej, det ved du ikke.
+R Ne, šta [znači]? | Nej, hvad betyder det?
+A Ne znam. Recite mi! ; Nemam pojma!
+B «Nej, hvad» og så verbet fra spørgsmålet.
+E Znači er «det betyder».
+T #6 «Tamnica»! To je turska reč. | «Fængsel»! Det er et tyrkisk ord.
+C Sig, at du forstår, og spørg, hvem der sad der.
+R Razumem. Ko je bio [unutra]? | Jeg forstår. Hvem var derinde?
+A A ko je bio u tamnici?
+B «Hvem var» er ko je bio. Så stedsordet.
+E Unutra er «derinde».
+T #7 Zarobljenici. Ispod kula je bilo mračno i vlažno. | Fanger. Under tårnene var der mørkt og fugtigt.
+C Sig, at det er uhyggeligt.
+R To je [strašno]! | Det er frygteligt!
+A Strašno! ; Jadni ljudi!
+B «Det er» og et ord på -o.
+E Strašno er «frygteligt, uhyggeligt».
+T #8 Jeste. Idemo dalje, ovde je lepše! | Ja. Vi går videre, her er det smukkere!
+C Spørg, hvilke floder det er.
+R Koje su ono [reke]? | Hvilke floder er det dér?
+A Šta vidimo tamo? ; Da li je ono Dunav?
+B «Hvilke er de dér» i hunkøn flertal: koje su ono.
+E Reke er flertal af reka.
+T #9 Sava i Dunav! Ovde se sastaju. | Sava og Donau! De mødes her.
+C Sig, at du ser to farver i vandet.
+R Vidim dve [boje] vode! | Jeg ser to farver vand!
+A Voda ima dve boje! ; Kako je lepo!
+B Efter dve står hunkøn med -e. «Vand» i genitiv.
+E Dve boje: 2, 3 og 4 giver -e i hunkøn.
+T Odlično primećeno! Odavde je pogled najlepši. | Godt set! Herfra er udsigten den smukkeste.
 C Spørg, om han vil tage et billede af jer.
 R Možete li da nas [slikate]? | Kan De tage et billede af os?
 A Da li možete da nas slikate? ; Možete li da nas slikate, molim Vas? ; Da li biste nas slikali?
@@ -1500,7 +1656,31 @@ R Hvala! [Obilazak] je bio veoma zanimljiv. | Tak! Rundvisningen var meget inter
 A Hvala! Bilo je veoma zanimljivo. ; Hvala Vam! Obilazak je bio zanimljiv. ; Hvala Vam, bilo je veoma zanimljivo.
 B Rundvisningen er hankøn, så både «var» og tillægsordet passer til den.
 E Obilazak er «rundtur, rundvisning» og hankøn: je bio.
-Z Hvala Vama! Pazite na stepenice. | Selv tak! Pas på trappen.
+T #10 Hvala Vama! Da li imate još pitanja? | Selv tak! Har De flere spørgsmål?
+C Spørg, hvor man kan spise i nærheden.
+R Gde može da se [jede] u blizini? | Hvor kan man spise i nærheden?
+A Znate li neki dobar restoran? ; Gde možemo da ručamo?
+B «Hvor kan man» er gde može da se. Så verbet.
+E Da se jede er «at der bliver spist»: man spiser.
+T #11 Izađite na donju kapiju, pa desno. | Gå ud ad den nederste port og så til højre.
+C Spørg, om man kan gå derned, selv om det er glat.
+R Da li je [staza] klizava? | Er stien glat?
+A Je li opasno? ; Da li je klizavo?
+B «Er stien» og et ord i hunkøn.
+E Staza er «sti».
+T #12 Samo kad pada kiša. Danas nije. | Kun når det regner. Ikke i dag.
+C Sig fint, og spørg, hvor længe fæstningen er åben.
+R Odlično. Do kada je tvrđava [otvorena]? | Fint. Hvor længe er fæstningen åben?
+A A do kada se može ostati?
+B «Til hvornår er» er do kada je. Hunkøn: -a.
+E Otvorena følger tvrđava.
+T #13 Uvek! Noću je posebno lepa. | Altid! Den er særlig smuk om natten.
+C Sig, at I så kommer igen i aften.
+R Onda ćemo doći opet [večeras]! | Så kommer vi igen i aften!
+A Dolazimo opet večeras! ; Super, večeras opet!
+B Onda ćemo, grundformen, «igen» og tiden.
+E Večeras er «i aften».
+Z Uživajte! I pazite na stepenice. | God fornøjelse! Og pas på trappen.
 ! Zindan er også det tyrkiske ord for «fangekælder». Under osmannerne var der fængsel i tårnet.
 
 # a2-benzin | Na putu za Niš | På vej til Niš | Radnik na pumpi | autoput | Du er i bil på vej sydpå og holder ind på en tankstation. I siger Vi (De).
@@ -1510,7 +1690,25 @@ R Da, hvala. Koliko [ima] do Niša? | Ja tak. Hvor langt er der til Niš?
 A Da, molim. Koliko ima do Niša? ; Da. A koliko je daleko Niš? ; Da, molim Vas. Koliko je daleko Niš? ; Da, hvala. Koliko kilometara ima do Niša?
 B «Hvor meget er der til» er koliko ima do + genitiv.
 E Ima er også «der er». Koliko ima do … er «hvor langt er der til».
-T Još sto kilometara. Ima radova na putu. | Hundrede kilometer endnu. Der er vejarbejde.
+T #4 Još sto kilometara. Da li prvi put vozite ovuda? | Hundrede kilometer endnu. Er det første gang, De kører her?
+C Sig ja, og at I er på vej til et bryllup.
+R Da, idemo na [svadbu]. | Ja, vi skal til et bryllup.
+A Da, prvi put. ; Da, na svadbu u Niš!
+B «Vi skal til» er idemo na med akkusativ: -u.
+E Svadba bliver til svadbu.
+T #5 U Niš na svadbu? Onda ponesite energiju! | Til bryllup i Niš? Så tag energi med!
+C Spørg, hvorfor det.
+R Zašto? Da li [traje] dugo? | Hvorfor? Varer det længe?
+A Zašto? ; Zar traje dugo?
+B «Hvorfor» og så spørgsmålet med verbet «vare».
+E Traje er «varer».
+T #6 Do jutra! Ali znajte, ima radova na putu. | Til om morgenen! Men I skal vide, at der er vejarbejde.
+C Spørg, hvor meget I bliver forsinket.
+R Joj! Koliko ćemo [kasniti]? | Åh! Hvor meget bliver vi forsinket?
+A Koliko se čeka? ; Da li je gužva?
+B Koliko ćemo og så grundformen.
+E Kasniti er «at være forsinket».
+T Možda čitav sat! | Måske en hel time!
 C Spørg, om der er en anden vej.
 R Da li postoji [drugi] put? | Findes der en anden vej?
 A Ima li drugi put? ; Da li ima drugi put? ; A postoji li drugi put? ; Da li ima neki drugi put?
@@ -1528,7 +1726,49 @@ R Hvala na [savetu]! | Tak for rådet!
 A Hvala Vam na savetu! ; Hvala za savet! ; Mnogo hvala na savetu! ; Hvala lepo na savetu!
 B «Tak for» er hvala na + lokativ.
 E Savet er «råd» og hankøn: -u efter na.
-Z Nema na čemu. Polako vozite! | Det var så lidt. Kør forsigtigt!
+T #7 Nema na čemu. Da li da proverim i ulje? | Det var så lidt. Skal jeg også tjekke olien?
+C Sig ja tak, for lampen lyser.
+R Da, molim, [lampica] svetli. | Ja tak, lampen lyser.
+A Može, hvala! ; Da, nešto svetli crveno.
+B «Den lille lampe» er subjekt, så verbet er om én ting.
+E Lampica er «(advarsels)lampe» i bilen.
+T #8 Dobro je što ste stali! Fali pola litra. | Det var godt, I stoppede! Der mangler en halv liter.
+C Bed ham om at fylde på.
+R Možete li da [dospete]? | Kan De hælde på?
+A Dospite, molim Vas! ; Molim Vas, dospite ulje.
+B «Kan De» + da + verbet i Vi-form.
+E Dosuti er «hælde på»: dospete.
+T #9 Evo, gotovo. A gume? | Sådan, færdig. Og dækkene?
+C Sig, at dækkene er nye.
+R Gume su [nove]. | Dækkene er nye.
+A Nove su! ; Dobre su, hvala.
+B Dæk er hunkøn flertal: su og -e.
+E Guma er «dæk» og «gummi».
+T #10 Odlično. To je šest hiljada dinara. | Fint. Det bliver seks tusind dinarer.
+C Spørg, om du kan betale indenfor med kort.
+R Mogu li da platim [unutra], karticom? | Kan jeg betale indenfor med kort?
+A Može li karticom? ; Gde mogu da platim?
+B «Kan jeg betale», så stedsordet og «med kort».
+E Unutra er «indenfor».
+T #11 Može. Unutra imamo i kafu i kifle. | Ja. Indenfor har vi også kaffe og kifler.
+C Sig, at det er præcis det, I har brug for.
+R Baš to nam [treba]! | Det er lige det, vi har brug for!
+A Odlično, treba nam kafa! ; Super!
+B «Lige det» + «os» i dativ + verbet.
+E Treba nam er «vi har brug for».
+T #12 A kišobran? Prema Nišu se sprema oluja. | Og en paraply? Der trækker et uvejr op mod Niš.
+C Sig åh nej, brylluppet er udendørs!
+R O ne, svadba je [napolju]! | Åh nej, brylluppet er udenfor!
+A Joj! Svadba je u bašti!
+B Et udbrud, «brylluppet er» og stedsordet.
+E Napolju er «udenfor».
+T #13 Ništa! Kažu da kiša na svadbi donosi sreću! | Pyt! De siger, at regn til et bryllup bringer lykke!
+C Sig, at det skal du sige til bruden!
+R Reći ću to [mladi]! | Det siger jeg til bruden!
+A Ha! Reći ću mladi! ; To je dobra vest!
+B Fremtid: reći ću to. Modtageren står i dativ.
+E Mlada er «brud», i dativ mladi.
+Z Pozdravite je! I polako vozite! | Hils hende! Og kør forsigtigt!
 ! På de serbiske motorveje betaler man vejafgift, putarina, ved bomme.
 `),
   ...parseTalks('A2', 'Hos lægen og på apoteket', `
@@ -1539,25 +1779,79 @@ R Treba mi nešto protiv [kašlja]. | Jeg har brug for noget mod hoste.
 A Treba mi nešto za kašalj. ; Dobar dan. Treba mi nešto protiv kašlja. ; Imate li nešto protiv kašlja? ; Imate li nešto za kašalj?
 B «Jeg har brug for» er treba mi. Protiv (mod) kræver genitiv.
 E Kašalj er hankøn, og i genitiv falder a'et ud: kašlja.
+T #4 Koliko dugo kašljete? | Hvor længe har De hostet?
+C Sig i fem dage.
+R Već [pet] dana. | I fem dage nu.
+A Pet dana. ; Od ponedeljka.
+B «Allerede» + tallet + «dage».
+E Već pet dana: «i fem dage nu».
 T Da li je kašalj suv? | Er det tør hoste?
 C Sig ja, og at den er værst om natten.
 R Da, i [najgori] je noću. | Ja, og den er værst om natten.
 A Da, najgori je noću. ; Jeste, najgori je noću. ; Da, i noću je najgori. ; Jeste, i noću je gori.
 B «Værst» er naj- + «værre». Hosten er hankøn.
 E Loš bliver til gori og najgori.
-T Uzimajte ovaj sirup tri puta dnevno. | Tag den her saft tre gange om dagen.
+T #5 Imate li temperaturu? | Har De feber?
+C Sig nej, du er bare træt hele tiden. Brug «træthed».
+R Ne, osećam samo [umor]. | Nej, jeg føler kun træthed.
+A Nemam. ; Nemam, ali stalno mi se spava.
+B «Nej», så «jeg føler kun» og navneordet.
+E Umor er «træthed».
+T #6 Da li pušite? | Ryger De?
+C Sig nej, men at din nabo ryger!
+R Ne, ali moj [komšija] puši! | Nej, men min nabo ryger!
+A Ne pušim. ; Ne, ali svi oko mene puše!
+B «Nej, men min» og personen. Verbet er om ham.
+E Komšija er «nabo».
+T #7 Razumem! Na balkonu, a dim ide kod Vas. | Det kan jeg forstå! På altanen, og røgen kommer ind til Dem.
+C Sig præcis, hver aften!
+R Tačno, [svako] veče! | Præcis, hver aften!
+A Baš tako! ; Da, svake večeri!
+B «Præcis» og så «hver» i intetkøn og «aften».
+E Veče er intetkøn: svako veče.
+T #8 Zatvorite prozor pre spavanja! | Luk vinduet, før De går i seng!
+C Sig, at det så er varmt.
+R Ali onda je [vruće]! | Men så er det varmt!
+A Onda mi je vruće! ; Da, ali vruće je!
+B «Men så er det» og et ord på -e.
+E Vruće er «varmt, hedt» om vejret og luften.
+T Uf, znam! Uzimajte ovaj sirup tri puta dnevno. | Puh, det kender jeg! Tag den her saft tre gange om dagen.
 C Spørg, om du kan køre bil, når du tager den.
 R Da li mogu da [vozim] ako ga uzimam? | Kan jeg køre bil, hvis jeg tager den?
 A Mogu li da vozim ako ga uzimam? ; Da li smem da vozim? ; Smem li da vozim? ; Da li mogu da vozim?
 B «Kan jeg» + da + nutid. Saften er hankøn: ga.
 E Voziti: vozim. Efter da står verbet også i «jeg».
-T Možete, nema alkohola. Još nešto? | Ja, der er ikke alkohol i. Ellers andet?
+T #9 Možete, nema alkohola. | Ja, der er ikke alkohol i.
+C Spørg, om du skal tage den før eller efter maden.
+R Pre ili posle [jela]? | Før eller efter maden?
+A Da li posle jela? ; Kada, pre jela?
+B Begge små ord har genitiv.
+E Jelo bliver til jela.
+T #10 Posle jela, uz čašu vode. | Efter maden, med et glas vand.
+C Spørg, om den smager dårligt.
+R A kakav je [ukus]? | Og hvordan er smagen?
+A Da li je gorak? ; Je li ukusan?
+B «Og hvordan er» i hankøn: kakav je.
+E Ukus er «smag».
+T #11 Kao višnja! Deca ga vole. Još nešto? | Som kirsebær! Børn elsker den. Ellers andet?
+C Spørg, om hun anbefaler te.
+R Da li [preporučujete] neki čaj? | Kan De anbefale en te?
+A Koji čaj je dobar? ; Ima li neki čaj za kašalj?
+B Høfligt spørgsmål: verbet om Vi, så «en eller anden te».
+E Preporučujete er «De anbefaler».
+T #12 Ovaj, od žalfije, sa kašikom meda. | Den her, af salvie, med en skefuld honning.
+C Sig, at du har honning fra markedet.
+R Imam [med] sa pijace! | Jeg har honning fra markedet!
+A Super, imam domaći med! ; Med već imam!
+B «Jeg har», ordet i hankøn og sa med genitiv.
+E Med er «honning». Sa pijace er «fra markedet».
+T Odlično! Onda Vam treba samo čaj. Još nešto? | Fremragende! Så skal De kun bruge te. Ellers andet?
 C Bed om tabletter mod hovedpine.
 R I [tablete] za glavobolju, molim. | Og tabletter mod hovedpine, tak.
 A Da, tablete za glavobolju, molim. ; I nešto za glavobolju, molim. ; Da, i tablete protiv glavobolje. ; I tablete protiv glavobolje, molim.
 B «Mod» om medicin er tit za + akkusativ: det er «til» hovedpinen.
 E Tableta er hunkøn. Akkusativ flertal er ens med nominativ: tablete.
-Z Izvolite. Ako ne prođe za tri dana, idite kod lekara. | Værsgo. Går det ikke over på tre dage, så gå til lægen.
+Z Izvolite. Ako ne prođe za tri dana, idite kod lekara. I pričajte sa komšijom! | Værsgo. Går det ikke over på tre dage, så gå til lægen. Og tal med naboen!
 ! Glavobolja er sat sammen af glava og boleti: «hoved-ondt».
 
 # a2-zakazivanje | Zakazivanje kod zubara | Tid hos tandlægen | Sestra | cas | Du ringer til tandlægen, fordi du har tandpine. I siger Vi (De).
@@ -1567,13 +1861,43 @@ R Boli me zub i treba mi [termin]. | Jeg har tandpine og har brug for en tid.
 A Dobar dan. Boli me zub i treba mi termin. ; Boli me zub. Treba mi termin. ; Treba mi termin, boli me zub.
 B Tanden er subjekt: boli me. Tiden er også subjekt: treba mi.
 E Termin er en aftalt tid hos lægen, tandlægen eller frisøren.
+T #4 Žao mi je! Koji zub Vas boli? | Det er jeg ked af! Hvilken tand gør ondt?
+C Sig en bagtand, nede til højre.
+R Jedan [zadnji], dole desno. | En bagtand, nede til højre.
+A Dole desno. ; Zadnji, dole.
+B «En» og «bageste» i hankøn, så stedet.
+E Zadnji er «bageste».
 T Da li Vas boli stalno ili samo kad jedete? | Gør den ondt hele tiden, eller kun når De spiser?
 C Sig, at den gør ondt hele tiden.
 R [Stalno] me boli. | Den gør ondt hele tiden.
 A Boli me stalno. ; Stalno. ; Stalno, i noću. ; Boli me stalno, i noću.
 B Tidsordet kan stå først, så me på anden plads.
 E Stalno er «hele tiden».
-T Imamo slobodan termin sutra u osam i trideset. | Vi har en ledig tid i morgen klokken halv ni.
+T #5 Od kada? | Siden hvornår?
+C Sig siden i går aftes, efter et stykke kage.
+R Od [sinoć], posle kolača. | Siden i går aftes, efter kagen.
+A Od sinoć. ; Od juče uveče.
+B «Siden» + «i går aftes» i ét ord. Posle har genitiv.
+E Sinoć er «i går aftes».
+T #6 Da li ste uzeli nešto protiv bolova? | Har De taget noget mod smerterne?
+C Sig ja, men at det ikke hjælper.
+R Jesam, ali ne [pomaže]. | Ja, men det hjælper ikke.
+A Da, ali još me boli. ; Jesam, tabletu.
+B Kort ja i datid om «jeg». Så «men hjælper ikke».
+E Pomaže er «det hjælper».
+T #7 Da li ste već bili kod nas? | Har De været hos os før?
+C Sig nej, en ven anbefalede jer.
+R Ne, [prijatelj] vas je preporučio. | Nej, en ven anbefalede jer.
+A Ne, prvi put dolazim. ; Nisam, prijatelj vas preporučuje.
+B Vennen er subjekt i hankøn: je preporučio.
+E Preporučiti er «at anbefale».
+T #8 Lepo! Kako se prezivate? | Dejligt! Hvad hedder De til efternavn?
+C Sig Jensen, og at du vil stave det.
+R Jensen. Da li da [sričem]? | Jensen. Skal jeg stave det?
+A Jensen, sa «j». ; Prezivam se Jensen.
+B «Skal jeg» er da li da og verbet i jeg-form.
+E Sricati er «at stave»: sričem.
+T Ne treba, hvala. Slobodan termin je sutra u osam i trideset. | Det behøves ikke, tak. Der er en ledig tid i morgen klokken halv ni.
 C Spørg, om de har noget i dag.
 R Da li imate nešto već [danas]? | Har De noget allerede i dag?
 A Imate li nešto danas? ; Da li imate nešto danas? ; A da li ima nešto danas? ; Zar nemate ništa danas?
@@ -1585,7 +1909,43 @@ R Nije problem, [dolazim] u šest. Hvala! | Det er ikke noget problem, jeg komme
 A Nema problema. Dolazim u šest. Hvala! ; Nema problema, doći ću u šest. ; U redu, dolazim u šest. Hvala! ; Nije problem. Hvala Vam, dolazim!
 B Om en aftale kan man bruge nutid, som på dansk.
 E Dolaziti: dolazim. Doći ću betyder det samme.
-Z Ponesite i zdravstvenu knjižicu ili pasoš. | Tag også sygesikringskort eller pas med.
+T #9 Gde se nalazite? | Hvor befinder De Dem?
+C Sig, at du er ved stationen, og spørg om vejen.
+R Kod stanice. Kako da [dođem]? | Ved stationen. Hvordan kommer jeg hen til jer?
+A Blizu stanice. Gde ste vi?
+B Kod har genitiv. «Hvordan skal jeg» er kako da.
+E Dođem er «jeg kommer».
+T #10 Tramvajem, tri stanice. Zgrada je žuta. | Med sporvognen, tre stop. Bygningen er gul.
+C Spørg, hvilken etage det er.
+R Na kom ste [spratu]? | På hvilken etage er I?
+A Koji sprat? ; A koji je sprat?
+B «På hvilken» er na kom i lokativ. Så «I er» og ordet.
+E Sprat bliver til spratu.
+T #11 Na drugom. Bojite li se zubara? | På anden. Er De bange for tandlæger?
+C Sig lidt, og spørg, om han er sød.
+R Malo! Da li je zubar [nežan]? | Lidt! Er tandlægen nænsom?
+A Da, pomalo. ; Malo se bojim.
+B «Er tandlægen» og et ord i hankøn.
+E Nežan er «blid, nænsom».
+T #12 Zubarka, i veoma je nežna! Pušta muziku. | Det er en kvinde, og hun er meget nænsom! Hun sætter musik på.
+C Sig, at det lyder godt.
+R To mi se već [dopada]! | Det kan jeg allerede lide!
+A To zvuči dobro! ; Odlično, hvala bogu!
+B «Det behager mig allerede»: to mi se og verbet.
+E Dopada mi se er «jeg kan lide».
+T #13 Mogu i ja nešto da pitam? Odakle je Vaš naglasak? | Må jeg også spørge om noget? Hvor er Deres accent fra?
+C Sig fra Danmark, og at du lærer serbisk.
+R Iz Danske, [učim] srpski. | Fra Danmark, jeg lærer serbisk.
+A Ja sam iz Danske. ; Iz Danske!
+B Iz har genitiv. Så verbet i jeg-form.
+E Učim er «jeg lærer».
+T #14 Svaka čast! Vidimo se u šest. | Respekt! Vi ses klokken seks.
+C Spørg, om du må spise inden.
+R Da li [smem] da jedem pre toga? | Må jeg spise inden?
+A Mogu li da jedem pre toga?
+B «Må jeg» med verbet smeti. Så da og «spiser».
+E Smem er «jeg må, har lov til».
+Z Samo nešto meko! I ponesite pasoš. | Kun noget blødt! Og tag pas med.
 ! Sestra er «søster» og også «sygeplejerske» (medicinska sestra).
 
 # a2-pregled | Pregled | Undersøgelsen | Doktor | drvored | Lægen har undersøgt dig. I siger Vi (De).
@@ -1595,7 +1955,31 @@ R Od [utorka]. | Siden i tirsdags.
 A Loše mi je od utorka. ; Osećam se loše od utorka. ; Od utorka se osećam loše. ; Od utorka mi je loše.
 B Od (siden) kræver genitiv.
 E Utorak i genitiv: a'et falder ud, utorka.
-T Da li ste alergični na neke lekove? | Er De allergisk over for nogen medicin?
+T #4 A šta Vas najviše muči? | Og hvad plager Dem mest?
+C Sig hoste og træthed.
+R Kašalj i [umor]. | Hoste og træthed.
+A Najviše kašalj. ; Kašalj, i stalno mi se spava.
+B To navneord i hankøn med i imellem.
+E Umor er «træthed».
+T #5 Dobro spavate? | Sover De godt?
+C Sig nej, du vågner ofte.
+R Ne, često se [budim]. | Nej, jeg vågner tit.
+A Ne baš. ; Loše spavam.
+B «Tit» + se + verbet i jeg-form.
+E Budim se er «jeg vågner».
+T #6 A apetit? | Og appetitten?
+C Sig, at du kun har lyst til suppe.
+R Jede mi se samo [supa]. | Jeg har kun lyst til suppe.
+A Samo supa. ; Nemam apetit.
+B «Det spises mig»: jede mi se er «jeg har lyst til at spise».
+E Supa er subjekt her, så den står i grundform.
+T #7 Supa je odlična! Dišite duboko … dobro. | Suppe er fremragende! Træk vejret dybt … godt.
+C Spørg, om der er noget alvorligt.
+R Da li je nešto [ozbiljno]? | Er det noget alvorligt?
+A Je li ozbiljno? ; Da li je opasno?
+B «Er det noget» og et ord på -o.
+E Ozbiljno er «alvorligt».
+T Mislim da nije. Jeste li alergični na neke lekove? | Det tror jeg ikke. Er De allergisk over for nogen medicin?
 C Sig, at du ikke er allergisk over for noget.
 R Nisam, koliko [znam]. | Nej, ikke så vidt jeg ved.
 A Ne, koliko znam. ; Nisam. ; Koliko znam, nisam. ; Ne, ni na šta.
@@ -1607,7 +1991,43 @@ R Koliko dana moram da [ostanem] kod kuće? | Hvor mange dage skal jeg blive hje
 A Koliko dugo moram da ostanem kod kuće? ; Koliko dana treba da ostanem kod kuće? ; A koliko dana moram da budem kod kuće?
 B «Er nødt til» + da + nutid af det afsluttede «blive».
 E Ostati: ostanem. Moram da ostanem.
-T Tri dana. Ako Vam ne bude bolje, javite se. | Tre dage. Giv lyd, hvis De ikke får det bedre.
+T #8 Tri dana. Ne idite na posao! | Tre dage. Gå ikke på arbejde!
+C Sig, at du har et vigtigt møde i morgen.
+R Ali sutra imam važan [sastanak]! | Men i morgen har jeg et vigtigt møde!
+A A sastanak sutra? ; Ali sutra moram na posao!
+B «Men i morgen har jeg» og så «vigtig» i hankøn.
+E Sastanak er «møde».
+T #9 Zdravlje je važnije. Zar ne može preko interneta? | Helbredet er vigtigere. Kan det ikke være over nettet?
+C Sig, at det er en god idé, hjemme fra sengen!
+R Može! Iz [kreveta]! | Jo! Fra sengen!
+A Dobra ideja! ; Može, iz kreveta!
+B «Ja, det kan det» er ét ord. Iz har genitiv.
+E Krevet bliver til kreveta.
+T #10 Tako je! Ali kratko. | Præcis! Men kort.
+C Spørg, om du kan gå ud med hunden.
+R Mogu li da [šetam] psa? | Må jeg gå tur med hunden?
+A A pas? Mora napolje! ; Smem li da izađem sa psom?
+B «Må jeg» + da + verbet. Hunden i akkusativ: psa.
+E Šetati psa er «at gå tur med hunden».
+T #11 Deset minuta, sa šalom! Kako se zove pas? | Ti minutter, med halstørklæde! Hvad hedder hunden?
+C Sig Medo (Bamse), og at den også er doven.
+R Medo. I on je [lenj]! | Medo. Den er også doven!
+A Zove se Medo. ; Medo!
+B Navnet. Så «også han er» og et ord i hankøn.
+E Lenj er «doven».
+T #12 Ha! Onda ćete zajedno ležati. | Ha! Så ligger I ned sammen.
+C Spørg, om du skal tage noget medicin.
+R Da li treba da [pijem] neki lek? | Skal jeg tage noget medicin?
+A A lekovi? ; Da li mi treba neki lek?
+B På serbisk «drikker» man medicin. «Skal jeg» er treba da.
+E Piti lek er «at tage medicin».
+T #13 Samo čaj i vitamin C. | Kun te og C-vitamin.
+C Spørg, om snaps også hjælper, som naboen siger!
+R Komšija kaže da pomaže i [rakija]! | Naboen siger, at rakija også hjælper!
+A A rakija? ; Da li pomaže rakija?
+B «Naboen siger, at» er kaže da. Så verbet og drikken.
+E Rakija er brændevin.
+T Komšija nije lekar! Ako Vam ne bude bolje, javite se. | Naboen er ikke læge! Giv lyd, hvis De ikke får det bedre.
 C Sig, at det gør du, og sig tak.
 R [Hoću]. Hvala, doktore! | Det skal jeg nok. Tak, doktor!
 A Hoću, hvala Vam! ; U redu, hoću. Hvala Vam! ; Javiću se. Hvala, doktore! ; Javiću se. Hvala Vam!
@@ -1623,25 +2043,91 @@ R Bravo! Kako se [osećaš]? | Flot! Hvordan har du det?
 A Svaka čast! Kako se osećaš? ; Bravo! A kako se osećaš? ; Bravo! Kako se sada osećaš? ; Svaka čast! A kako se osećaš?
 B «Føle sig» har se på anden plads efter spørgeordet.
 E Osećati se: osećaš se. Svaka čast er et andet ord for «flot klaret».
-T Kao nov! Spavam bolje i imam više energije. | Som et nyt menneske! Jeg sover bedre og har mere energi.
+T #4 Jutros sam pretrčao pet kilometara! | I morges løb jeg fem kilometer!
+C Spørg, hvordan han begyndte.
+R Pet?! Kako si [počeo]? | Fem?! Hvordan begyndte du?
+A Svaka čast! Kako si počeo?
+B Datid om Vuk, en mand: si og -o.
+E Počeo er datid i hankøn af početi.
+T #5 Polako. Prvo jedan minut, pa dva. | Langsomt. Først ét minut, så to.
+C Spørg, om det er svært ikke at ryge.
+R A da li je teško bez [cigareta]? | Og er det svært uden cigaretter?
+A Da li ti fale cigarete? ; Je li teško ne pušiti?
+B «Er det svært» og bez med genitiv flertal.
+E Cigareta har samme form i genitiv flertal.
+T #6 Prva nedelja je bila strašna! Sada je lakše. | Den første uge var forfærdelig! Nu er det lettere.
+C Sig, at du er imponeret: al respekt!
+R Svaka ti [čast]! | Al respekt!
+A Bravo, Vuče! ; Baš sam ponosna na tebe! ; Baš sam ponosan na tebe!
+B «Hver» i hunkøn, «dig» i dativ og så «ære».
+E Svaka ti čast siger man, når man er imponeret. Čast er «ære».
+T Odlično! Spavam bolje i imam više energije. | Fremragende! Jeg sover bedre og har mere energi.
 C Sig, at du også gerne vil leve sundere.
 R I ja želim da živim [zdravije]. | Jeg vil også gerne leve sundere.
 A Ja isto želim da živim zdravije. ; I ja bih da živim zdravije. ; I ja hoću da živim zdravije. ; Želim i ja da živim zdravije.
 B I ja er «også jeg». «Sundere» som biord ender på -ije.
 E Zdravo som biord bliver til zdravije: «sundere».
+T #7 Šta obično jedeš? | Hvad spiser du normalt?
+C Sig burek om morgenen og pizza om aftenen.
+R [Ujutru] burek, a uveče picu. | Burek om morgenen og pizza om aftenen.
+A Burek i picu! ; Najčešće burek.
+B To tider og to retter med a imellem. Retterne i akkusativ.
+E Ujutru er «om morgenen», uveče «om aftenen».
 T Onda manje burek, više salate! | Så mindre burek og mere salat!
 C Sig, at du kan holde op med hvad som helst, undtagen burek.
 R Mogu sve, [samo] ne bez bureka! | Jeg kan alt, bare ikke uden burek!
 A Mogu sve, ali ne mogu bez bureka! ; Sve može, samo ne bez bureka! ; Ne mogu bez bureka! ; Ali ja ne mogu bez bureka!
 B Bez kræver genitiv. «Bare ikke» er samo ne.
 E Samo er «kun, bare».
+T #8 Ha! A voda? Koliko vode piješ? | Ha! Og vand? Hvor meget vand drikker du?
+C Sig, at der er vand i kaffe!
+R Pa, u [kafi] ima vode! | Tja, der er vand i kaffe!
+A Pijem kafu! ; Malo. Ali kafa je od vode!
+B «Tja» er pa. U med lokativ: -i. «Der er» har genitiv.
+E Kafa bliver til kafi.
+T #9 Ne računa se! Dve čaše vode uz svaku kafu. | Det tæller ikke! To glas vand til hver kaffe.
+C Sig, at du så vil drikke seks glas.
+R Onda ću piti šest [čaša]! | Så kommer jeg til at drikke seks glas!
+A To je šest čaša! ; Važi, šest čaša!
+B Onda ću og grundformen. Efter šest genitiv flertal.
+E Čaša har samme form i genitiv flertal.
+T #10 Odlično! A kako ideš na posao? | Fremragende! Og hvordan kommer du på arbejde?
+C Sig med bus, men at du kan cykle.
+R Autobusom, ali mogu i [biciklom]. | Med bus, men jeg kan også tage cyklen.
+A Autobusom. ; Kolima, ali mogu biciklom.
+B To transportmidler i instrumentalis på -om.
+E Bicikl bliver til biciklom.
+T #11 Eto! Videćeš, za mesec dana bićeš kao nov čovek. | Dér kan du se! Om en måned er du som et nyt menneske.
+C Spørg, om han også hjælper dig.
+R Hoćeš li mi [pomagati]? | Vil du hjælpe mig?
+A Pomoći ćeš mi? ; Ali ti moraš da mi pomažeš!
+B Spørgsmål i fremtid: hoćeš li. «Mig» i dativ. Så grundformen.
+E Pomagati har dativ: pomagati mi.
+T #12 Svako jutro! A burek? | Hver morgen! Og burek?
+C Sig, at burek er tradition!
+R Burek je [tradicija]! | Burek er tradition!
+A Burek ostaje! ; Burek je kultura!
+B «Burek er» og et fremmedord, der ligner dansk.
+E Tradicija er «tradition».
 T Dobro, jedan nedeljno. Sutra u sedam trčimo? | Okay, én om ugen. Løber vi i morgen klokken syv?
 C Foreslå klokken otte, du er ikke morgenmenneske.
 R [Radije] u osam, ne volim rano ustajanje. | Hellere klokken otte, jeg bryder mig ikke om at stå tidligt op.
 A Može u osam? Ne volim rano ustajanje. ; Može li u osam? Ne volim da ustajem rano. ; Bolje u osam, ne volim rano ustajanje. ; Radije u osam. Ne volim da ustajem rano.
 B «Hellere» er ét ord. At stå op er her et navneord på -nje.
 E Radije er «hellere», af rado (gerne).
-Z Važi, osam! I nema «samo još pet minuta»! | Okay, otte! Og ikke noget med «bare fem minutter til»!
+T #13 Važi, osam! I nema «samo još pet minuta»! | Okay, otte! Og ikke noget med «bare fem minutter til»!
+C Sig, at du lover det, og spørg, hvor I mødes.
+R [Obećavam]! Gde se nalazimo? | Det lover jeg! Hvor mødes vi?
+A Važi! Gde se vidimo? ; Obećavam! A gde?
+B Ét ord i jeg-form. Så «hvor» + se + verbet om «vi».
+E Obećavam er «jeg lover».
+T #14 Kod ulaza u park. Obuj patike, ne cipele! | Ved indgangen til parken. Tag løbesko på, ikke sko!
+C Sig, at du skal købe nogle først.
+R Prvo moram da [kupim] patike! | Først skal jeg købe løbesko!
+A Nemam patike! ; Kupiću ih danas!
+B «Først skal jeg» + da + verbet i jeg-form.
+E Kupim er «jeg køber».
+Z Nema izgovora! Vidimo se u osam! | Ingen undskyldninger! Vi ses klokken otte!
 ! Svaka čast er en stor ros, ordret «al ære».
 `),
   ...parseTalks('A2', 'Bolig og hverdag', `
@@ -1658,18 +2144,78 @@ R Sutra [moram] rano da ustanem. | Jeg skal tidligt op i morgen.
 A Sutra ustajem rano. ; Moram rano da ustanem sutra. ; Sutra rano ustajem. ; Moram sutra rano da ustanem.
 B «Er nødt til» + da + nutid af det afsluttede «stå op».
 E Morati: moram. Ustanem kommer af ustati.
-T Izvini, stvarno! Odmah ću utišati. | Undskyld, virkelig! Jeg skruer ned med det samme.
+T #4 Ovi zvučnici su novi, pa … | De her højttalere er nye, så …
+C Sig, at de er gode, men at klokken er elleve.
+R Dobri su, ali već je [jedanaest]. | De er gode, men klokken er allerede elleve.
+A Super su, ali jedanaest je sati! ; Čujem! Ali kasno je.
+B «De er gode, men allerede er» og tallet.
+E Jedanaest er 11.
+T #5 Već jedanaest? Nisam gledao na sat. | Allerede elleve? Jeg så ikke på uret.
+C Sig, at babyen på første sal også vågner.
+R I [beba] na prvom se budi. | Babyen på første vågner også.
+A Probudićeš bebu! ; A beba spava!
+B «Også babyen» + stedet + se + verbet.
+E Beba er «baby».
+T #6 Joj, mala Jasnina beba! Nisam mislio na to. | Åh, Jasnas lille baby! Det tænkte jeg ikke på.
+C Sig, at det ikke gør noget, hun sover igen.
+R Nema veze, opet [spava]. | Det gør ikke noget, den sover igen.
+A U redu je, već spava. ; Ništa strašno.
+B «Det gør ikke noget» er to ord. Så «igen» og verbet.
+E Spava er «sover».
+T Odlično. Ako opet bude glasno, samo pokucaj! | Fint. Hvis det bliver højt igen, så bank bare på!
 C Sig tak, og at det er en god sang.
 R Hvala! Inače, [pesma] je super. | Tak! Sangen er forresten god.
 A Hvala ti! Pesma je inače super. ; Hvala! Pesma je dobra. ; Hvala ti! Inače, pesma je dobra. ; Hvala! Ali pesma je super!
 B Inače er «forresten, ellers». Sangen er subjekt.
 E Pesma er både «sang» og «digt» og er hunkøn.
-T Haha, hvala! Dođi u subotu, pravim žurku! | Haha, tak! Kom på lørdag, jeg holder fest!
+T #7 Izvini, stvarno! Evo … je l' sada bolje? | Undskyld, virkelig! Sådan … er det bedre nu?
+C Sig ja, meget bedre.
+R Da, [mnogo] bolje! | Ja, meget bedre!
+A Jeste, hvala! ; Sada je savršeno!
+B «Ja», så «meget» og «bedre».
+E Mnogo bolje er «meget bedre».
+T Samo svoju jednu pesmu! | Kun din ene sang!
 C Sig, at så er du i det mindste ikke generet af musikken.
 R Dolazim! Onda mi muzika neće [smetati]. | Jeg kommer! Så generer musikken mig ikke.
 A Super, dolazim! Onda mi neće smetati muzika. ; Važi, dolazim! ; Odlično, onda mi muzika neće smetati! ; Dolazim! Tada mi muzika neće smetati.
 B Smetati har dativ: mi. «Vil ikke» om musikken er neće + grundform.
 E Smetati er «genere, forstyrre» og har personen i dativ.
+T #8 Sviđa ti se? To je moj bend! | Kan du lide den? Det er mit band!
+C Bliv overrasket, og spørg, hvad han spiller.
+R Stvarno? Šta [sviraš]? | Virkelig? Hvad spiller du?
+A Ozbiljno? Koji instrument sviraš?
+B «Virkelig?» og så «hvad» og verbet for at spille musik.
+E Svirati om instrumenter, igrati om spil og sport.
+T #9 Bubnjeve! Ali ne u stanu, ne brini! | Trommer! Men ikke i lejligheden, bare rolig!
+C Sig gudskelov!
+R Hvala [bogu]! | Gudskelov!
+A Uf! Hvala bogu! ; Sva sreća!
+B «Tak» og så gud i dativ.
+E Bog bliver til bogu.
+T #10 Vežbamo u garaži. Sviraš li ti nešto? | Vi øver i en garage. Spiller du noget?
+C Sig lidt klaver, men meget dårligt.
+R Malo klavir, ali [loše]. | Lidt klaver, men dårligt.
+A Malo klavir. ; Klavir, ali ne dobro.
+B «Lidt» + instrumentet. Så «men» og et ord på -e.
+E Loše er «dårligt».
+T #11 Klavir! Baš nam treba neko za klavir! | Klaver! Vi mangler lige en til klaveret!
+C Sig, at du kun kan én sang.
+R Ali znam samo jednu [pesmu]! | Men jeg kan kun én sang!
+A Ja? Znam samo jednu pesmu!
+B «Men jeg kan kun» og «en sang» i akkusativ.
+E Pesma bliver til pesmu.
+T #12 I mi smo tako počeli! Ja sam Goran. | Sådan begyndte vi også! Jeg er Goran.
+C Sig dit navn, og at det glæder dig.
+R Ja sam Kim. [Drago] mi je, komšija! | Jeg er Kim. Det glæder mig, nabo!
+A Kim, drago mi je! ; Zovem se Kim.
+B Dit navn, og så den faste vending, når man møder nogen.
+E Drago mi je: «det glæder mig».
+T #13 Dođi u subotu, pravim žurku! Zovem celu zgradu. | Kom på lørdag, jeg holder fest! Jeg inviterer hele bygningen.
+C Spørg, om du skal tage noget med.
+R Super! Da li nešto da [donesem]? | Super! Skal jeg tage noget med?
+A Dolazim! Šta da donesem?
+B «Skal jeg noget» + da + verbet i jeg-form.
+E Donesem er «jeg tager med».
 Z To je rešenje! | Det er løsningen!
 ! I mange boligblokke skal der være ro om natten og midt på eftermiddagen. Det hedder kućni red, husordenen.
 
@@ -1686,19 +2232,79 @@ R Počelo je [pre] tri dana. | Det begyndte for tre dage siden.
 A Pre tri dana. ; Od pre tri dana. ; Već tri dana. ; To je počelo pre tri dana.
 B «For … siden» er pre + tidsrummet. «Det begyndte» er intetkøn.
 E Pre tri dana er «for tre dage siden».
-T Aha. Treba novi ventil. Imam ga u kolima. | Aha. Der skal en ny ventil til. Jeg har den i bilen.
+T #4 Da li curi stalno ili ponekad? | Drypper den hele tiden eller af og til?
+C Sig hele tiden, og at du ikke kan sove.
+R Stalno, ne mogu da [spavam]! | Hele tiden, jeg kan ikke sove!
+A Stalno! Cele noći!
+B «Hele tiden» og så «jeg kan ikke» + da + verbet.
+E Spavam er «jeg sover».
+T #5 Kap po kap, znam! Gde se zatvara voda? | Dråbe for dråbe, det kender jeg! Hvor lukker man for vandet?
+C Sig under vasken, til venstre.
+R Ispod [sudopere], levo. | Under køkkenvasken, til venstre.
+A Tu dole, levo. ; Ispod sudopere.
+B Ispod har genitiv: -e.
+E Sudopera er «køkkenvask».
+T #6 Aha, evo. Ko je ovo ranije popravljao? | Nå, her. Hvem har repareret det her før?
+C Sig, at det var din bror.
+R Moj [brat] … | Min bror …
+A Nažalost, moj brat. ; Brat, pre godinu dana.
+B «Min» i hankøn og så personen.
+E Brat er «bror».
+T #7 Čime, selotejpom?! | Med hvad, tape?!
+C Sig ja, han er ikke håndværker!
+R Da … On nije [majstor]! | Ja … Han er ikke håndværker!
+A Da! Ali radilo je! ; On je profesor!
+B «Han er ikke» er on nije. Så ordet.
+E Majstor er «håndværker».
+T Vidim! Dakle, treba novi ventil. Imam ga u kolima. | Det kan jeg se! Altså, der skal en ny ventil til. Jeg har den i bilen.
 C Spørg, hvad reparationen kommer til at koste.
 R Koliko će [koštati] popravka? | Hvad kommer reparationen til at koste?
 A Koliko će to koštati? ; A koliko će koštati popravka? ; Koliko to košta? ; A koliko će to koštati?
 B Koliko er første led, så će på anden plads og derefter grundformen.
 E Koštati er «koste». Efter će står grundformen.
-T Tri hiljade, sa delom. | Tre tusind med reservedelen.
+T #8 Tri hiljade, sa delom. | Tre tusind med reservedelen.
+C Spørg, hvor længe det tager.
+R A koliko će [trajati]? | Og hvor længe tager det?
+A Koliko traje popravka? ; A koliko dugo?
+B Koliko će og grundformen.
+E Trajati er «at vare».
+T #9 Pola sata, ako nema drugih iznenađenja. | En halv time, hvis der ikke er andre overraskelser.
+C Sig, at du håber, der ikke er flere.
+R [Nadam] se da nema! | Det håber jeg ikke!
+A I ja se nadam!
+B «Jeg håber» har altid se. Så da og «der er ikke».
+E Nadam se er «jeg håber».
+T I ja! Onda, da počnem? | Det gør jeg også! Skal jeg så gå i gang?
 C Sig, at det er i orden, og tilbyd ham en kaffe.
 R Dogovoreno. Hoćete li [kafu]? | Det er en aftale. Vil De have kaffe?
 A U redu. Hoćete li kafu? ; Važi. Da li želite kafu? ; U redu. Da li ste za kafu? ; Dogovoreno. Jeste li za kafu?
 B Kaffen er det, han skal have: akkusativ.
 E Kafa: kafu. Jeste li za kafu? er en anden almindelig måde at tilbyde kaffe på.
-Z Može, ali kad završim! | Ja tak, men når jeg er færdig!
+T #10 Može, ali kad završim! | Ja tak, men når jeg er færdig!
+C Spørg, om du kan hjælpe ham.
+R Mogu li nešto da [pomognem]? | Kan jeg hjælpe med noget?
+A Treba li Vam pomoć?
+B «Kan jeg noget» + da + verbet i jeg-form.
+E Pomognem er «jeg hjælper».
+T #11 Držite lampu. Ovako, malo niže. | Hold lampen. Sådan, lidt lavere.
+C Spørg: er det godt sådan?
+R Da li je sada [dobro]? | Er det godt nu?
+A Ovako? ; Je li dobro?
+B «Er det nu» og et ord på -o.
+E Dobro er «godt».
+T #12 Odlično, imate mirnu ruku! … Gotovo! | Fint, De har en rolig hånd! … Færdig!
+C Sig, at du ikke hører noget mere.
+R Ne [čujem] više ništa! | Jeg kan ikke høre noget mere!
+A Bravo! Ne curi više! ; Konačno tišina!
+B Ne foran verbet, så «mere» og «intet».
+E Čujem er «jeg hører».
+T #13 Večeras ćete spavati kao beba. | I aften sover De som en baby.
+C Sig tak, og at kaffen er klar.
+R Hvala! [Kafa] je gotova! | Tak! Kaffen er klar!
+A Hvala Vam! Evo i kafe!
+B «Kaffen er færdig» i hunkøn.
+E Gotova følger kafa.
+Z Zaslužili smo je! I recite bratu da me zove! | Den har vi fortjent! Og sig til Deres bror, at han skal ringe til mig!
 ! En håndværker, der kommer hjem til en, bliver næsten altid budt på kaffe.
 
 # a2-cimer | Traži se cimer | Bofælle søges | Tamara | soba | Du ringer på en annonce om et værelse. I er begge unge og siger ti (du).
@@ -1708,7 +2314,25 @@ R Da. Da li je soba još [slobodna]? | Ja. Er værelset stadig ledigt?
 A Da, da li je soba još slobodna? ; Da. Je li soba još slobodna? ; Zovem zbog sobe. Da li je još slobodna?
 B Værelset er hunkøn, så «ledig» ender på -a.
 E Slobodan mister a'et i midten: slobodna.
-T Jeste! Velika je i ima balkon. Da li pušiš? | Ja! Det er stort og har altan. Ryger du?
+T #4 Jeste! Velika je i ima balkon. | Ja! Det er stort og har altan.
+C Spørg, hvor meget huslejen er.
+R Super! Kolika je [kirija]? | Super! Hvor høj er huslejen?
+A A kirija? ; Koliko košta soba?
+B «Hvor stor er» i hunkøn: kolika je.
+E Kirija er «husleje».
+T #5 Dvesta pedeset evra, sa internetom. | To hundrede og halvtreds euro med internet.
+C Spørg, hvem der ellers bor der.
+R A ko još [živi] tamo? | Og hvem bor der ellers?
+A Ko su ostali cimeri? ; Da li živiš sama?
+B «Og hvem ellers» og verbet om én. Så stedet.
+E Živi er «bor».
+T #6 Ja i Petar. On stalno kuva! | Mig og Petar. Han laver mad hele tiden!
+C Sig, at det er godt for dig!
+R To je [odlično] za mene! | Det er fremragende for mig!
+A Super! Ja volim da jedem! ; To je dobro!
+B «Det er», et ord på -o og za med «mig».
+E Za mene er «for mig».
+T Ha! A ti, da li pušiš? | Ha! Og dig, ryger du?
 C Sig nej, men at du har en kat.
 R Ne, ali imam [mačku]. | Nej, men jeg har en kat.
 A Ne pušim, ali imam mačku. ; Ne, ali imam jednu mačku. ; Ne pušim. Ali imam mačku.
@@ -1720,7 +2344,49 @@ R Ima tri godine i veoma je [mirna]. | Den er tre år og meget rolig.
 A Tri godine. Veoma je mirna. ; Ima tri godine. Veoma je mirna. ; Ima tri godine i jako je mirna.
 B Man «har» år. Efter tre: godine. Katten er hunkøn.
 E Miran mister a'et i midten: mirna.
-T Onda je primljena! A i ti, naravno. | Så er hun antaget! Og dig også, selvfølgelig.
+T #7 Zvuči kao savršen cimer! Kako se zove? | Det lyder som den perfekte bofælle! Hvad hedder den?
+C Sig, at den hedder Rakija.
+R Zove se [Rakija]! | Den hedder Rakija!
+A Ona se zove Rakija!
+B Verbet, se og så navnet på den kendte snaps.
+E Rakija er brændevin.
+T #8 Ha ha! Petar će je obožavati! Čime se baviš? | Ha ha! Petar kommer til at elske den! Hvad laver du?
+C Sig, at du oversætter bøger.
+R [Prevodim] knjige. | Jeg oversætter bøger.
+A Radim u jednoj firmi. ; Prevodim knjige sa srpskog.
+B Verbet i jeg-form og bøgerne i akkusativ flertal.
+E Prevodim er «jeg oversætter».
+T #9 Znači, radiš od kuće? Ovde je danju tiho. | Så du arbejder hjemmefra? Her er stille om dagen.
+C Sig, at det er meget vigtigt for dig.
+R To mi je veoma [važno]. | Det er meget vigtigt for mig.
+A Odlično, treba mi tišina!
+B «Det er mig meget» og et ord på -o.
+E Važno er «vigtigt».
+T #10 Samo Petar peva dok kuva! | Det er kun Petar, der synger, mens han laver mad!
+C Spørg, om han synger godt.
+R A da li [dobro] peva? | Og synger han godt?
+A Dobro peva? ; A kako peva?
+B «Og gør han» er a da li. Så «godt» og verbet.
+E Dobro er «godt».
+T #11 Kao mačka! Izvini, Rakijo! | Som en kat! Undskyld, Rakija!
+C Spørg, hvornår du kan se værelset.
+R Ha! Kad mogu da [vidim] sobu? | Ha! Hvornår kan jeg se værelset?
+A Mogu li da dođem da vidim sobu?
+B «Hvornår kan jeg» + da + «ser». Værelset i akkusativ.
+E Vidim er «jeg ser».
+T #12 Danas, ako hoćeš. Dođi na večeru, Petar pravi musaku. | I dag, hvis du vil. Kom til middag, Petar laver musaka.
+C Sig gerne, og spørg, om katten må komme med.
+R Rado! Može i [mačka]? | Gerne! Må katten også komme?
+A Super! Da povedem i mačku?
+B «Gerne» og så «kan også» og dyret i grundform.
+E Mačka er «kat».
+T #13 Mora! Ona je glavna na razgovoru. | Det skal den! Den er hovedpersonen til samtalen.
+C Spørg, hvad adressen er.
+R Važi! Koja je [adresa]? | Aftale! Hvad er adressen?
+A A gde ste? ; Dobro! Gde je stan?
+B «Hvilken er» i hunkøn: koja je.
+E Adresa er «adresse».
+T Šaljem ti je. Ali iskreno, već ste primljeni! | Jeg sender den til dig. Men helt ærligt, I er allerede antaget!
 C Spørg, hvornår du kan flytte ind.
 R Super! Kad mogu da se [uselim]? | Super! Hvornår kan jeg flytte ind?
 A Odlično! Kad mogu da se uselim? ; Haha, super! Kada mogu da se uselim? ; Kad možemo da se uselimo? ; Super! Kada mogu da se uselim?
@@ -1736,13 +2402,55 @@ R Da, idem. Da li Vam [treba] nešto? | Ja, det skal jeg. Har De brug for noget?
 A Idem. Treba li Vam nešto? ; Da. Da li Vam nešto treba? ; Da, idem. Treba li Vam nešto? ; Idem. Da li Vam treba nešto?
 B «Er der noget nødvendigt for Dem?»: Vam er dativ på anden plads.
 E Trebati i formen treba: det, man mangler, er subjekt.
+T #4 Treba! Noga me boli, ne mogu niz stepenice. | Ja! Benet gør ondt, jeg kan ikke gå ned ad trappen.
+C Sig, at du gerne hjælper, og spørg hvad.
+R Rado ću [pomoći]. Šta Vam treba? | Jeg hjælper gerne. Hvad har De brug for?
+A Naravno! Šta da kupim?
+B Rado ću og grundformen. Så «hvad Dem mangler».
+E Pomoći er «at hjælpe».
 T Kilo krompira i malo peršuna, molim te. | Et kilo kartofler og lidt persille, vær sød.
 C Sig, at det er i orden, og spørg, om det er det hele.
 R Naravno. Je li to [sve]? | Selvfølgelig. Er det det hele?
 A Naravno. Da li je to sve? ; U redu. Je li to sve? ; Može. Da li je to sve? ; Važi. Još nešto?
 B Je li …? er den korte måde at begynde et spørgsmål på.
 E Sve er «alt»: to je sve.
-T Evo ti novac. Kusur zadrži! | Her er pengene. Behold resten!
+T #5 Može i malo luka. Ali mladog! | Også lidt løg. Men nyt!
+C Spørg, om du skal skrive det ned. Du glemmer alt!
+R Čekajte, da [zapišem]! | Vent, jeg skriver det lige ned!
+A Samo da zapišem! ; Polako, pišem!
+B Høflig bydeform, så da og verbet i jeg-form.
+E Zapišem er «jeg skriver ned».
+T #6 Piši, piši! Kod koga ćeš kupiti? | Skriv, skriv! Hvem vil du købe hos?
+C Sig hos den første sælger.
+R Kod prvog [prodavca]. | Hos den første sælger.
+A Ne znam. Kod koga je dobro?
+B Kod har genitiv: -og og -a.
+E Prodavac bliver til prodavca: a’et forsvinder.
+T #7 Ne! Samo kod Ruže, ona ima najbolji krompir! | Nej! Kun hos Ruža, hun har de bedste kartofler!
+C Spørg, hvordan hun ser ud.
+R A kako [izgleda]? | Og hvordan ser hun ud?
+A Kako da je prepoznam? ; Gde je Ruža?
+B «Og hvordan» og så ét verbum.
+E Izgleda er «ser ud».
+T #8 Crvena marama, glasan smeh. Ne možeš da pogrešiš! | Rødt tørklæde, høj latter. Du kan ikke tage fejl!
+C Spørg, om du skal hilse hende.
+R Da li da je [pozdravim]? | Skal jeg hilse hende?
+A Da je pozdravim? ; Pozdraviću je!
+B «Skal jeg hende» og verbet i jeg-form.
+E Pozdravim er «jeg hilser».
+T #9 Obavezno! Reci: od Vase sa trećeg. | Endelig! Sig: fra Vasa på tredje.
+C Drillende: spørg, om Ruža er en særlig veninde.
+R Aha! Ruža je [posebna]? | Nå! Er Ruža noget særligt?
+A Aha! Sviđa Vam se Ruža? ; Ha! Ko je Ruža?
+B Et udbrud, navnet og «særlig» i hunkøn.
+E Posebna er «særlig».
+T #10 Ma, samo dobar krompir … | Nej, kun gode kartofler …
+C Sig, at du tror det, når du ser det!
+R [Naravno], samo krompir! | Selvfølgelig, kun kartofler!
+A Da, da, verujem! ; Krompir, naravno!
+B «Selvfølgelig», «kun» og grøntsagen.
+E Naravno kan også siges med et smil, når man ikke tror på det.
+T Evo ti novac, i nemoj da se smeješ! Kusur zadrži! | Her er pengene, og lad være med at grine! Behold resten!
 C Sig, at det behøver han slet ikke.
 R Ma ne, nema [potrebe]! | Nej da, det behøves ikke!
 A Nema potrebe! ; Ne treba, stvarno! ; Ne, ne, nema potrebe! ; Ma ne treba, komšija!
@@ -1754,7 +2462,25 @@ R Vraćam se za [sat] vremena! | Jeg er tilbage om en time!
 A Vraćam se za jedan sat! ; Dolazim za sat vremena! ; Za sat vremena sam tu! ; Biću tu za sat vremena!
 B «Om» et stykke tid er za + akkusativ.
 E Za sat vremena er «om en time».
-Z Polako, nije žurba. | Tag det roligt, det haster ikke.
+T #11 Polako! Ponesi i kišobran, oblačno je. | Tag det roligt! Tag også en paraply med, det er overskyet.
+C Sig tak, og at De skal hvile Dem.
+R Hvala! A Vi se [odmarajte]! | Tak! Og De skal hvile Dem!
+A Hoću! Odmarajte nogu!
+B «Og De» + se + høflig bydeform på -jte.
+E Odmarajte se er «hvil Dem!».
+T #12 Važi, šefe! A, još nešto … | Javel, chef! Åh, en ting til …
+C Spørg, hvad det er.
+R Da, šta je [još]? | Ja, hvad er der mere?
+A Recite! ; Šta treba?
+B «Ja, hvad er der» og et lille ord til sidst.
+E Još er «mere, endnu».
+T #13 Pitaj Ružu da li i ona pije kafu! | Spørg Ruža, om hun også drikker kaffe!
+C Sig, at du så inviterer hende med det samme!
+R Odmah ću je [pozvati]! | Jeg inviterer hende med det samme!
+A Ha! Pozvaću je! ; Važi, pitaću je!
+B «Med det samme» + ću + «hende» + grundformen.
+E Pozvati er «at invitere, ringe til».
+Z Polako, nije žurba! … Ali možda ipak požuri! | Tag det roligt, det haster ikke! … Men skynd dig måske alligevel!
 ! Ældre mennesker kalder tit yngre for dete eller sine (søn), også når de er voksne. Sine kan siges til både mænd og kvinder.
 `),
   ...parseTalks('A2', 'Mennesker og meninger', `
@@ -1771,18 +2497,78 @@ R Ne slažem se. [Kraj] je bio odličan! | Det er jeg ikke enig i. Slutningen va
 A Ne slažem se! Kraj je bio super! ; Ja se ne slažem. Kraj je odličan! ; Ne slažem se, kraj je bio odličan.
 B «Være enig» er slagati se. Slutningen er hankøn.
 E Kraj er «slutning, ende» og hankøn: je bio odličan.
-T Dobro, kraj jeste. A glavna glumica? | Okay, slutningen var. Og den kvindelige hovedrolle?
+T #4 A šta ti se nije svidelo? | Og hvad kunne du ikke lide?
+C Sig, at musikken var for høj.
+R Muzika je bila [preglasna]. | Musikken var for høj.
+A Muzika! ; Bilo je previše muzike.
+B Datid i hunkøn: je bila. «For» sættes foran ordet: pre-.
+E Preglasna er «for høj» om lyd.
+T #5 Meni se baš muzika svidela! | Jeg kunne netop godt lide musikken!
+C Sig, at I så altid er uenige!
+R Mi se nikad ne [slažemo]! | Vi er aldrig enige!
+A Ha! Nikad se ne slažemo!
+B «Vi» + se + «aldrig» + ne + verbet.
+E Slagati se er «at være enig».
+T #6 Zato je zabavno! A scena na mostu? | Det er derfor, det er sjovt! Og scenen på broen?
+C Sig, at du fik tårer i øjnene.
+R Suze su mi [krenule]! | Jeg fik tårer i øjnene!
+A To je bilo tužno! ; Skoro sam zaplakala! ; Skoro sam zaplakao!
+B «Tårerne» er hunkøn flertal: su og -le. «Mig» er mi.
+E Krenule er «satte i gang»: tårerne begyndte at løbe.
+T #7 Videla sam! Uzela sam ti maramicu. | Det så jeg! Jeg fandt et lommetørklæde til dig.
+C Sig tak, du er en rigtig ven.
+R Hvala, ti si prava [prijateljica]! | Tak, du er en rigtig ven!
+A Hvala ti! ; Baš si draga!
+B «Du er en rigtig» i hunkøn, fordi det er Teodora.
+E Prijateljica er «veninde».
+T Uvek! A šta kažeš za glavnu glumicu? | Altid! Og hvad siger du til den kvindelige hovedrolle?
 C Sig, at hun spiller bedre end i den forrige film.
 R Glumi [bolje] nego u prošlom filmu. | Hun spiller bedre end i den forrige film.
 A Ona glumi bolje nego u prošlom filmu. ; Bolja je nego u prošlom filmu. ; Igra bolje nego u prošlom filmu.
 B «End» foran en præposition er nego. «Den forrige film» er lokativ.
 E Dobro bliver til bolje: «bedre» om måden, man gør noget på.
-T Tu si u pravu. Gde ćemo sad? | Det har du ret i. Hvor skal vi så hen nu?
+T #8 U kom prošlom? | I hvilken forrige?
+C Sig den om havet og fyrtårnet.
+R U onom o [moru] i svetioniku. | I den om havet og fyrtårnet.
+A O moru! ; Onaj sa svetionikom!
+B «Om» er o med lokativ: -u.
+E More bliver til moru.
+T #9 A, taj! Tu sam zaspala … | Nå, den! Der faldt jeg i søvn …
+C Sig, at du husker det, du snorkede!
+R Znam, [hrkala] si! | Det ved jeg, du snorkede!
+A Ha! Cela sala te je čula!
+B «Det ved jeg» og datid om en kvinde: -la si.
+E Hrkati er «at snorke».
+T #10 Nije istina! … Malo? | Det passer ikke! … Lidt?
+C Sig meget!
+R Ne, [mnogo]! | Nej, meget!
+A Mnogo! ; Veoma glasno!
+B Det modsatte af malo.
+E Mnogo er «meget».
+T Dobro, tu si u pravu. Gde ćemo sad? | Okay, det har du ret i. Hvor skal vi så hen nu?
 C Foreslå, at I går ud at spise noget.
 R Hajde da [pojedemo] nešto! | Lad os spise noget!
 A Hajde da nešto pojedemo! ; Hajde da jedemo nešto! ; Idemo da jedemo nešto? ; Da idemo nešto da pojedemo?
 B «Lad os» er hajde da + nutid i «vi». Det er én gang, så brug det afsluttede verbum.
 E Pojesti: pojedemo. Det er parret til jesti.
+T #11 Može! Ja bih picu. | Ja! Jeg ville gerne have pizza.
+C Sig, at du hellere vil have ćevapi.
+R A ja bih radije [ćevape]. | Og jeg ville hellere have ćevapi.
+A Ja bih ćevape! ; Ne picu, ćevape!
+B «Jeg ville» er ja bih. Så «hellere» og akkusativ flertal.
+E Ćevapi bliver til ćevape.
+T #12 Naravno! Opet se ne slažemo. | Selvfølgelig! Vi er uenige igen.
+C Foreslå et sted, der har begge dele.
+R Znam mesto koje ima [oboje]! | Jeg kender et sted, der har begge dele!
+A Ima jedno mesto i sa picom i sa ćevapima!
+B «Et sted, der har» er mesto koje ima. Så ét ord.
+E Oboje er «begge (dele)».
+T #13 Gde je to? | Hvor er det?
+C Sig lige bag biografen.
+R Odmah [iza] bioskopa. | Lige bag biografen.
+A Tu, iza bioskopa. ; Blizu, pet minuta peške.
+B «Lige» + «bag» med genitiv.
+E Iza er «bag».
 Z Konačno smo se složili! | Endelig blev vi enige!
 ! Slagati se er «være enig», og det afsluttede par er složiti se, «blive enig».
 
@@ -1805,13 +2591,73 @@ R To je baš [romantično]! | Det er virkelig romantisk!
 A Baš romantično! ; Kako romantično! ; Veoma romantično! ; To je veoma romantično!
 B To (det) er intetkøn, så tillægsordet ender på -o.
 E Romantičan er «romantisk», og om «det» romantično.
-T U subotu dolazi na večeru. Šta da kuvam?! | På lørdag kommer hun til middag. Hvad skal jeg lave?!
+T #4 Nemam više sitno, a ona mi je platila palačinku! | Jeg havde ikke flere småpenge, og hun betalte min pandekage!
+C Bliv overrasket: betalte hun for dig?
+R Ona je [platila] za tebe? | Betalte hun for dig?
+A Stvarno? Ona je platila? ; Kako lepo od nje!
+B Datid om en kvinde: je og -la. Så «for dig».
+E Platila er datid i hunkøn.
+T #5 Da! Pa sam je pozvao na kafu, da joj vratim. | Ja! Så jeg inviterede hende på kaffe for at gøre gengæld.
+C Spørg, hvad I talte om (Luka og Sara).
+R O čemu ste [pričali]? | Hvad talte I om?
+A I? O čemu ste pričali?
+B «Om hvad» er o čemu. Så datid om to personer.
+E Pričali er datid flertal af pričati.
+T #6 O svemu! Tri sata su prošla kao tri minuta. | Om alt! Tre timer gik som tre minutter.
+C Spørg, om hun også kan lide ham.
+R A da li se i ti njoj [sviđaš]? | Og kan hun også lide dig?
+A A ona? Sviđaš li joj se?
+B «Og behager du også hende»: «hende» står i dativ: njoj.
+E Sviđaš se er «du behager»: hun kan lide dig.
+T #7 Mislim da da! Juče mi je poslala pesmu. | Det tror jeg! I går sendte hun mig en sang.
+C Spørg, hvilken sang.
+R Koju [pesmu]? | Hvilken sang?
+A Lepo! A koju? ; Koju pesmu ti je poslala?
+B «Hvilken» i akkusativ: koju. Så ordet på -u.
+E Pesma er «sang» og også «digt».
+T #8 O palačinkama! Smislila ju je sama! | En om pandekager! Hun har selv fundet på den!
+C Sig, at hun lyder fantastisk.
+R Ona zvuči [fantastično]! | Hun lyder fantastisk!
+A Baš je zabavna! ; Već mi se sviđa!
+B «Hun lyder» og et ord på -o.
+E Fantastično er «fantastisk».
+T #9 Jeste! Ali imam jedan problem … | Ja! Men jeg har ét problem …
+C Spørg, hvad der er galt.
+R Šta nije u [redu]? | Hvad er der galt?
+A Koji problem? ; Šta je bilo?
+B «Hvad er ikke i» og så lokativ.
+E Red bliver til redu: u redu.
+T U subotu dolazi na večeru. A ja ne umem da kuvam! Šta da radim?! | På lørdag kommer hun til middag. Og jeg kan ikke lave mad! Hvad skal jeg gøre?!
 C Foreslå, at han laver pandekager.
 R [Napravi] palačinke! | Lav pandekager!
 A Pa palačinke! ; Palačinke, naravno! ; Napravi joj palačinke! ; Treba da napraviš palačinke!
 B Bydeform af det afsluttede «lave»: han skal gøre det én gang.
 E Napraviti i bydeform: napravi!
-Z Genije! Ti si genije! | Geni! Du er et geni!
+T #10 Genije! Ali slatke ili slane? | Geni! Men søde eller salte?
+C Foreslå begge: først salte, så søde.
+R Prvo slane, pa [slatke]. | Først salte, så søde.
+A I jedne i druge! ; Obe! Prvo slane.
+B «Først» … «og så». Begge ord i hunkøn flertal: -e.
+E Slatke er «søde».
+T #11 A ako ih spalim? | Og hvis jeg brænder dem på?
+C Sig, at du lærer ham det i morgen.
+R [Naučiću] te sutra! | Jeg lærer dig det i morgen!
+A Sutra vežbamo! ; Ne brini, pomoći ću ti!
+B Fremtid i ét ord på -iću. Så «dig» i akkusativ.
+E Naučiti nekoga er «at lære nogen noget».
+T #12 Ti si zlato! Šta da kupim? | Du er guld værd! Hvad skal jeg købe?
+C Sig mel, æg, mælk og blomster.
+R Brašno, jaja, mleko i [cveće]! | Mel, æg, mælk og blomster!
+A Brašno, mleko i jaja. I cveće za Saru!
+B Fire ting på række. Den sidste er til Sara.
+E Cveće er «blomster» samlet og står i ental.
+T #13 Cveće? Naravno, cveće! Kako sam nervozan! | Blomster? Selvfølgelig, blomster! Hvor er jeg nervøs!
+C Sig, at det går godt, hun kan jo lide pandekager!
+R Ne brini! Ona [voli] palačinke! | Bare rolig! Hun elsker pandekager!
+A Biće dobro! ; Sve će biti u redu!
+B «Bare rolig» og så «hun» og verbet.
+E Voli er «elsker, kan lide».
+Z Tačno! Tako je sve i počelo! | Det er rigtigt! Det var jo sådan, det hele begyndte!
 ! Ma nemoj! er «det siger du ikke!». Ordret er det «lad være!».
 
 # a2-savet | Treba mi savet | Jeg har brug for et råd | Ana | most | Ana har fået tilbudt et job i en anden by.
@@ -1821,13 +2667,55 @@ R Čestitam! Da li je posao [dobar]? | Tillykke! Er det et godt job?
 A Čestitam! Je li posao dobar? ; Čestitam ti! Da li je to dobar posao? ; Čestitam! A da li je posao dobar?
 B Jobbet er hankøn, så tillægsordet har ingen endelse.
 E Posao er hankøn: dobar.
-T Bolji je nego ovaj, ali svi moji prijatelji su ovde. | Det er bedre end det her, men alle mine venner er her.
+T #4 Bolji je nego ovaj, i plata je veća. | Det er bedre end det her, og lønnen er højere.
+C Spørg, hvad der så er problemet.
+R Pa u čemu je [problem]? | Jamen hvad er så problemet?
+A Šta je onda problem? ; A šta te brine?
+B «I hvad er» er u čemu je. Så ordet.
+E U čemu je problem? er «hvad er problemet?».
+T Svi moji prijatelji su ovde. I ti si ovde! | Alle mine venner er her. Og du er her!
 C Sig, at Novi Sad ikke er langt væk.
 R Novi Sad nije [daleko]. | Novi Sad er ikke langt væk.
 A Ali Novi Sad nije daleko. ; Pa Novi Sad nije daleko! ; Novi Sad je blizu. ; To nije daleko!
 B «Er ikke» er ét ord. «Langt væk» bøjes ikke.
 E Daleko er et biord og bøjes ikke.
-T Istina, voz ide brzo. A šta ti misliš? | Det er rigtigt, toget kører hurtigt. Hvad synes du?
+T #5 Istina, voz ide brzo. | Det er rigtigt, toget kører hurtigt.
+C Spørg, hvornår hun skal svare.
+R Do kada moraš da [odgovoriš]? | Hvornår skal du svare?
+A Kad moraš da odlučiš?
+B «Til hvornår skal du» + da + verbet om du.
+E Odgovoriti er «at svare».
+T #6 Do petka. Ne spavam zbog toga. | Inden fredag. Det holder mig vågen.
+C Foreslå, at I skriver en liste.
+R Hajde da napišemo [listu]! | Lad os skrive en liste!
+A Napravi listu! ; Hajde, prvo šta je dobro!
+B «Lad os» er hajde da. Så «vi skriver» og akkusativ.
+E Lista bliver til listu.
+T #7 Dobra ideja! Za: plata, Dunav, mirniji grad. | God idé! For: løn, Donau, en roligere by.
+C Spørg, hvad der er imod.
+R A šta je [protiv]? | Og hvad er imod?
+A A protiv? ; A loše strane?
+B Det modsatte af za.
+E Protiv er «imod».
+T #8 Protiv: nova sam, sama sam, a ovde imam vas. | Imod: jeg er ny, jeg er alene, og her har jeg jer.
+C Sig, at hun hurtigt møder folk.
+R Ti brzo [upoznaješ] ljude! | Du lærer hurtigt folk at kende!
+A Brzo ćeš naći prijatelje!
+B «Du» + «hurtigt» + verbet. Folk i akkusativ.
+E Upoznavati er «at lære at kende».
+T #9 Misliš? Na poslu su delovali dragi. | Tror du? De virkede søde på arbejdet.
+C Spørg, hvordan chefen er.
+R A kakva je [šefica]? | Og hvordan er chefen?
+A Kakav je šef? ; A šef?
+B «Og hvordan er» i hunkøn, og en kvindelig chef på -ica.
+E Šefica er en kvindelig chef.
+T #10 Duhovita! Ima psa u kancelariji. | Morsom! Hun har en hund på kontoret.
+C Sig, at hunden er på listen «for»!
+R Pas [ide] na listu «za»! | Hunden kommer på listen «for»!
+A Onda je sve jasno! ; Pas je veliki plus!
+B Dyret, verbet «gå» om én og så na med akkusativ.
+E Ide na listu: «kommer på listen». Za er «for», protiv er «imod».
+T Ha! Lista «za» je duža … A šta ti stvarno misliš? | Ha! Listen «for» er længere … Og hvad synes du virkelig?
 C Sig, at hun skal prøve det i et år.
 R [Probaj] godinu dana, pa vidi. | Prøv det i et år, og se så.
 A Probaj godinu dana. ; Probaj na godinu dana. ; Treba da probaš godinu dana. ; Po mom mišljenju, probaj godinu dana.
@@ -1839,7 +2727,25 @@ R [Svakog] meseca! | Hver måned!
 A Naravno, svakog meseca! ; Dolaziću svakog meseca! ; Obećavam, svakog meseca! ; Naravno! Svakog meseca!
 B «Hver måned» er genitiv uden præposition.
 E Svaki mesec i genitiv: svakog meseca. Tid kan stå i genitiv alene.
-Z Onda prihvatam! Hvala ti. | Så siger jeg ja! Tak.
+T #11 A ko će sa mnom piti kafu nedeljom? | Og hvem skal drikke kaffe med mig om søndagen?
+C Sig, at I kan ringe sammen med video.
+R Možemo da pijemo kafu preko [videa]! | Vi kan drikke kaffe over video!
+A Zvaćemo se svake nedelje! ; Preko telefona!
+B «Vi kan» + da + «vi drikker». Preko har genitiv.
+E Video bliver til videa.
+T #12 To nije isto … ali može! | Det er ikke det samme … men det går!
+C Sig, at hun altid kan komme tilbage.
+R Uvek možeš da se [vratiš]! | Du kan altid komme tilbage!
+A A ako ne bude dobro, vrati se!
+B «Altid kan du» + da se + verbet om du.
+E Vratiti se er «at komme tilbage».
+T #13 Imaš pravo. Šta gubim? | Du har ret. Hvad har jeg at miste?
+C Sig intet, og bed hende ringe til dem nu.
+R Ništa! [Pozovi] ih odmah! | Intet! Ring til dem med det samme!
+A Ništa! Zovi ih!
+B «Intet». Så bydeform til én, «dem» og «straks».
+E Pozovi er «ring!».
+Z Zovem! … Dobar dan, ovde Ana. Prihvatam! | Jeg ringer! … Goddag, det er Ana. Jeg siger ja!
 ! Ići u goste er «tage på besøg», og imati goste er «have gæster».
 
 # a2-razlike | Danska i Srbija | Danmark og Serbien | Gospodin Petrović | bedem | Din nabo er nysgerrig efter Danmark. I siger Vi (De).
@@ -1855,19 +2761,79 @@ R [Hrana] je bolja u Srbiji! | Maden er bedre i Serbien!
 A U Srbiji je hrana bolja! ; Hrana u Srbiji je bolja! ; Iskreno, hrana je bolja u Srbiji! ; Bolja je u Srbiji!
 B Maden er hunkøn, så «bedre» ender på -a.
 E Hrana er «mad» og hunkøn.
-T Znao sam! A šta Vam ovde najviše nedostaje? | Jeg vidste det! Og hvad savner De mest her?
+T #4 Znao sam! Šta Vam se najviše sviđa? | Jeg vidste det! Hvad kan De bedst lide?
+C Sig sarma og naboens rakija.
+R Sarma i komšijina [rakija]! | Sarma og naboens rakija!
+A Sarma! ; Ajvar i sarma!
+B To ting, man kan lide, i grundform. «Naboens» ender på -ina.
+E Rakija er brændevin.
+T #5 Moja rakija! Drago mi je! A u Danskoj, šta se pije? | Min rakija! Det glæder mig! Og hvad drikker man i Danmark?
+C Sig øl, og snaps til jul.
+R Pivo, a za [Božić] snaps. | Øl, og snaps til jul.
+A Uglavnom pivo. ; Pivo i kafa!
+B «Øl», så «til jul» med za og akkusativ.
+E Božić er «jul» og skrives med stort.
+T #6 Kad ste kod nas za Božić, pijemo rakiju! | Når De er hos os til jul, drikker vi rakija!
+C Spørg, hvornår der er jul i Serbien.
+R A kada je [ovde] Božić? | Og hvornår er det jul her?
+A Kad se ovde slavi Božić?
+B «Og hvornår er» + stedsordet + højtiden.
+E Ovde er «her».
+T #7 Sedmog januara. Znači, imate dva Božića! | Den syvende januar. De har altså to juleaftener!
+C Sig, at det er perfekt: to gange gaver!
+R Savršeno, dva puta [pokloni]! | Perfekt, gaver to gange!
+A Odlično! Dupli pokloni!
+B «Perfekt», «to gange» og gaver i flertal: -i.
+E Pokloni er flertal af poklon.
+T #8 Pametno! A da li komšije u Danskoj piju kafu zajedno? | Klogt! Og drikker naboer i Danmark kaffe sammen?
+C Sig sjældent, man skal aftale det først.
+R [Retko], prvo se dogovaramo. | Sjældent, vi aftaler det først.
+A Ponekad. ; Da, ali prvo zovemo.
+B Et ord på -o. Så «først» + se + verbet om «vi».
+E Retko er «sjældent».
+T #9 Dogovarate se za kafu?! Koliko unapred? | I laver aftaler om kaffe?! Hvor lang tid i forvejen?
+C Sig nogle gange to uger!
+R [Ponekad] dve nedelje! | Nogle gange to uger!
+A Nekad i mesec dana!
+B «Nogle gange» er ét ord. Efter dve står -e.
+E Ponekad er «nogle gange».
+T #10 Dve nedelje?! Ja samo pokucam! | To uger?! Jeg banker bare på!
+C Sig, at det er det, du bedst kan lide her.
+R To mi se ovde najviše [sviđa]! | Det er det, jeg bedst kan lide her!
+A I to je lepo! ; To volim!
+B «Det behager mig her mest»: to mi se først.
+E Sviđa mi se er «jeg kan lide».
+T Lepo od Vas! A šta Vam ovde najviše nedostaje? | Det er pænt sagt! Og hvad savner De mest her?
 C Sig, at du savner din familie og cyklen.
 R Nedostaju mi [porodica] i bicikl. | Jeg savner min familie og cyklen.
 A Porodica i bicikl. ; Porodica i moj bicikl. ; Nedostaju mi porodica i moj bicikl. ; Nedostaje mi porodica, i bicikl.
 B Det, man savner, er subjekt, og personen er mi. To ting: -ju.
 E Nedostajati er «mangle, være savnet»: familien er subjekt og står i grundform.
-T Bicikl! Sa našim brdima? | Cyklen! Med vores bakker?
+T Bicikl! Zar se ovde može voziti, sa našim brdima? | Cyklen! Kan man da cykle her, med vores bakker?
 C Sig, at det er derfor, du har så stærke ben.
 R Zato imam [jake] noge! | Det er derfor, jeg har stærke ben!
 A Zato imam tako jake noge! ; Da, zato imam jake noge! ; Pa zato imam jake noge!
 B Zato er «derfor». Benene er hunkøn flertal i akkusativ.
 E Jak i hunkøn flertal: jake noge.
-Z Haha! Svaka Vam čast! | Haha! Al ære og respekt!
+T #11 Haha! Svaka Vam čast! A kiša u Danskoj? | Haha! Al respekt! Og regnen i Danmark?
+C Sig, at den falder fra alle sider!
+R Pada sa svih [strana]! | Den falder fra alle sider!
+A Stalno pada! ; Pada i sa strane!
+B Sa med genitiv flertal: «af alle».
+E Strana har samme form i genitiv flertal.
+T #12 I po kiši vozite bicikl? | Og cykler I også i regnvejr?
+C Sig selvfølgelig, der findes ikke dårligt vejr, kun dårligt tøj.
+R Nema lošeg vremena, samo loša [odeća]! | Der findes ikke dårligt vejr, kun dårligt tøj!
+A Naravno! Imamo dobre jakne!
+B «Der er ikke» har genitiv: -eg og -a. Så «kun» og hunkøn.
+E Odeća er «tøj» og står i ental.
+T #13 To ću zapamtiti! Hoćete li na kafu? Odmah, bez dogovora! | Det vil jeg huske! Vil De have kaffe? Nu, uden aftale!
+C Sig ja, du har lige tid!
+R [Rado]! Baš imam vremena! | Gerne! Jeg har lige tid!
+A Hoću! ; Naravno, bez dogovora!
+B Ét ord for «gerne». Så «lige» og «jeg har tid» med genitiv.
+E Rado er «gerne».
+Z Evo, već ste pravi Beograđanin ili Beograđanka! Dođite! | Se, De er allerede en rigtig beograder! Kom!
 ! Nedostaješ mi er «jeg savner dig», ordret «du mangler mig».
 `),
 ]
