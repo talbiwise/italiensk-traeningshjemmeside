@@ -166,7 +166,7 @@ disdire|afbestille|Jeg må desværre afbestille reservationen.|Purtroppo devo __
 inoltrare|videresende|Jeg videresender Dem beskeden.|Le ___ il messaggio.|inoltro
 il destinatario|modtageren|Modtageren er flyttet.|Il ___ ha cambiato indirizzo.|destinatario
 l’oggetto|emnet|Skriv navnet i emnefeltet.|Scriva il nome nell’___.|oggetto
-ringraziare anticipatamente|takke på forhånd|Jeg takker Dem på forhånd.|La ringrazio in ___.|anticipo
+ringraziare in anticipo|takke på forhånd|Jeg takker Dem på forhånd.|La ringrazio in ___.|anticipo
 a disposizione|til rådighed|Jeg står til rådighed, hvis De har spørgsmål.|Resto a ___ per eventuali domande.|disposizione`,
   },
 ])

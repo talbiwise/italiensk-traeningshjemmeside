@@ -287,7 +287,7 @@ Bussen kører regelmæssigt. (regolare)|L’autobus passa ___.|regolarmente|Ord 
 Jeg kommer helt sikkert. (sicuro)|Vengo ___.|sicuramente / di sicuro|Sicura + mente: sicuramente.
 Endelig er du her! (finale)|___ sei qui!|finalmente|Finale mister e’et: finalmente.
 Marco kører for stærkt. (veloce)|Marco guida troppo ___.|velocemente / veloce / forte|Veloce + mente: velocemente. Man siger også bare veloce.
-Jeg arbejder særligt om morgenen. (soprattutto)|Lavoro ___ la mattina.|soprattutto / specialmente|«Først og fremmest» er soprattutto, et adverbium uden -mente.`,
+Jeg arbejder særligt om morgenen.|Lavoro ___ la mattina.|soprattutto / specialmente|«Først og fremmest» er soprattutto, et adverbium uden -mente.`,
   },
   {
     id: 'bello-buono', title: 'Bello og buono foran navneordet', sub: 'bel tempo, buon appetito',
@@ -326,7 +326,7 @@ Det er et flot spejl. (bello)|È un ___ specchio.|bello|Lo specchio → bello sp
 Sikke nogle smukke dage! (bello)|Che ___ giornate!|belle|Le giornate → belle giornate.
 Det er et smukt hotel. (bello)|È un ___albergo.|bell'|L’albergo → bell'albergo, med apostrof.
 Jeg har gode venner. (buono)|Ho dei ___ amici.|buoni|I flertal er buono helt almindeligt: buoni amici.
-Hun har en god løn. (buono)|Ha un ___ stipendio.|buono|Uno stipendio → buono stipendio.
+Hun har en god løn. (buono)|Ha un ___ stipendio.|buono / buon|Uno stipendio → buono stipendio. I daglig tale siger mange buon stipendio.
 Gode nyheder! (buono)|___ notizie!|buone|Notizie er hunkøn flertal: buone.
 Glædelig jul! (buono)|___ Natale!|buon|Natale tager un, så buono bliver til buon.`,
   },

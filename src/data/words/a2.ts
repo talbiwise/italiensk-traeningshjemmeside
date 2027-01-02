@@ -148,7 +148,7 @@ maleducato|uhøflig|Det var en uhøflig kunde. (en kvinde)|Era una cliente ___.|
 coraggioso|modig|Du har været modig, Anna.|Sei stata ___, Anna.|coraggiosa
 la gioia|glæden|Hun græder af glæde.|Piange di ___.|gioia|«Af» om følelser er her di: di gioia, di paura.
 sorridere|smile|Hvorfor smiler du?|Perché ___?|sorridi
-il carattere|personligheden|Min søster har en god karakter. (væremåde)|Mia sorella ha un bel ___.|carattere|Carattere er en persons væremåde. Karakterer i skolen hedder i voti.`,
+il carattere|personligheden|Min søster har et godt sind.|Mia sorella ha un bel ___.|carattere|Carattere er en persons væremåde. Karakterer i skolen hedder i voti.`,
   },
   {
     id: 'telefono', title: 'Telefon og internet', sub: 'Wifi, beskeder og problemer',
