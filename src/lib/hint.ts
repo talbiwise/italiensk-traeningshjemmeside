@@ -210,7 +210,7 @@ function themeHint(item: Item): Hint {
 
 /** Lytning: betydningen på dansk og det, man skal høre efter. */
 function listenHint(item: Item & { kind: 'gap' }): Hint {
-  const n = item.display.split(/\s+/).length
+  const n = item.answers[0].split(/\s+/).length
   return {
     title: 'Hør efter', short: LISTENING.find((g) => g.id === item.sub)!.tip,
     steps: ['Hør hele sætningen én gang uden at skrive.', 'Hør den igen langsomt, og skriv de ord, du kender.', 'Hør den en sidste gang, og ret endelserne.'],
