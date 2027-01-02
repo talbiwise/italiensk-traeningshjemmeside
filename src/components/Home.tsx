@@ -3,7 +3,7 @@ import { AREAS, ITEMS, itemsIn, type Area, type Tense } from '../lib/items'
 import { counts, stats, type Progress, type ProgressMap } from '../lib/srs'
 import { lowerLevels, type CefrLevel } from '../lib/levels'
 import { TALK_TOPICS } from '../data/talks'
-import { isLessonArea, lessonsAt, lessonStarted, type LessonArea } from '../lib/lessons'
+import { isLessonArea, lessonCount, lessonsAt, lessonStarted, type LessonArea } from '../lib/lessons'
 import { itemLevel, TALK_LEVEL, TENSE_LEVEL } from '../data/itemLevels'
 import { AreaRow, LangPill, Legend, LevelCard, LevelTabs } from './HomeParts'
 import { StatusTubes } from './Tubes'
@@ -189,7 +189,8 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
   const visible = [...lowerLevels('it', level), level]
   const ownTalks = talksAt(level).flatMap((t) => t.talks)
   const nextTalk = ownTalks.find((d) => !doneTalks.includes(d.id))
-  const nextLesson = lessonsAt(level).find((l) => !lessonStarted(l.area, l.id, progress))
+  // Lange lektioner tager flere runder. Kortet bliver ved lektionen, til alle dens øvelser er prøvet.
+  const nextLesson = lessonsAt(level).map((l) => ({ ...l, ...lessonCount(l.area, l.id, progress) })).find((l) => l.seen < l.total)
 
   /** Folder alle samtalerne ud og ruller derned. */
   function showTalks() {
@@ -241,12 +242,17 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
       {nextLesson && (
         <section className="card">
           <div className="area-head">
-            <h2>Næste lektion</h2>
+            <h2>{nextLesson.seen > 0 ? 'Fortsæt lektionen' : 'Næste lektion'}</h2>
             <span className="muted small">{nextLesson.area === 'lessico' ? 'Ordforråd' : 'Grammatik'}</span>
           </div>
           <p className="next-title">{nextLesson.title}</p>
-          <p className="muted">{nextLesson.sub}</p>
-          <button className="secondary wide" onClick={() => onLesson(nextLesson.area, nextLesson.id)}>Åbn lektionen</button>
+          <p className="muted">{nextLesson.seen > 0 ? `${nextLesson.seen} af ${nextLesson.total} øvelser prøvet` : nextLesson.sub}</p>
+          {nextLesson.seen > 0
+            ? <>
+                <button className="secondary wide" onClick={() => onStart({ area: nextLesson.area, sub: nextLesson.id, level, label: '' })}>Fortsæt øvelserne</button>
+                <button className="link give-up" onClick={() => onLesson(nextLesson.area, nextLesson.id)}>Se lektionen igen</button>
+              </>
+            : <button className="secondary wide" onClick={() => onLesson(nextLesson.area, nextLesson.id)}>Åbn lektionen</button>}
         </section>
       )}
 

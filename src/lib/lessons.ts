@@ -10,6 +10,12 @@ export const isLessonArea = (a?: Area): a is LessonArea => a === 'grammatica' ||
 /** En lektion er begyndt, når mindst én af dens øvelser er besvaret. */
 export const lessonStarted = (area: LessonArea, id: string, progress: ProgressMap) => itemsIn(area, id).some((i) => progress[i.id])
 
+/** Hvor mange af lektionens øvelser der er besvaret mindst én gang. Lektionen er først færdig, når alle er. */
+export function lessonCount(area: LessonArea, id: string, progress: ProgressMap): { seen: number; total: number } {
+  const items = itemsIn(area, id)
+  return { seen: items.filter((i) => progress[i.id]).length, total: items.length }
+}
+
 /** Lektionerne på et niveau på skift: et emne fra grammatikken, så et tema med ord. */
 export function lessonsAt(level: CefrLevel): { area: LessonArea; id: string; title: string; sub: string }[] {
   const g = TOPICS.filter((t) => t.level === level)
