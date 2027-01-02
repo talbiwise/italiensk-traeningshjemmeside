@@ -1,5 +1,6 @@
 import { GRAMMAR_ITEMS, type SrArea, type SrItem } from './data'
 import { glossary } from './lexicon'
+import { SR_LISTENING, SR_LISTENING_ITEMS } from './listening'
 import { SR_CHAPTERS } from './stories'
 import { SR_TALKS } from './talks'
 import { SR_UNITS } from './units'
@@ -16,7 +17,7 @@ const words: SrItem[] = SR_CHAPTERS.flatMap((c) => c.exercises.map((e, i): SrIte
   tip: `Ordet betyder «${c.keys[i].da}» i grundform. Se, om det skal bøjes i sætningen.`,
 })))
 
-export const SR_ITEMS: SrItem[] = [...GRAMMAR_ITEMS, ...SR_UNITS.flatMap((u) => u.items), ...talks, ...words]
+export const SR_ITEMS: SrItem[] = [...GRAMMAR_ITEMS, ...SR_UNITS.flatMap((u) => u.items), ...SR_LISTENING_ITEMS, ...talks, ...words]
 export const SR_ITEM_BY_ID = new Map(SR_ITEMS.map((i) => [i.id, i]))
 
 /** Områderne i den rækkefølge, de står på forsiden. `subs` er lektionerne i området. */
@@ -30,6 +31,7 @@ export const SR_AREAS = [
   area('glagoli', 'Verber', 'Bøjning, tider og brug'),
   area('padezi', 'Kasus', 'Endelserne, og hvornår de bruges'),
   area('recenice', 'Sætninger', 'Pronominer, ordstilling og forbindelser'),
+  area('slusanje', 'Lytning', 'Hør en sætning, og skriv den', Object.fromEntries(SR_LISTENING.map((g) => [g.id, g.title]))),
   area('razgovori', 'Samtaler', 'Café, indkøb, vejen, hotel, familie og aftaler'),
   area('citanje', 'Læsning', 'Historier om Ida og Marko'),
 ]

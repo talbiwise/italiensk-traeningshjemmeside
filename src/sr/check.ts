@@ -57,11 +57,33 @@ export function yours(item: SrItem, input: string): string | undefined {
 
 /** Del af svaret, der er rigtig. Ved manglende tegn er det kun de bogstaver, der er røde. */
 export function partsOf(item: SrItem, input: string, result: CheckResult): Part[] | undefined {
+  if (item.area === 'slusanje' && !result.correct && input.trim()) return wordParts(item.answers, input)
   if (result.errorType !== 'accent') return undefined
   const given = input.trim()
   const answer = item.answers.find((a) => bareD(plain(a)) === bareD(plain(given)))
   if (!answer || [...answer].length !== [...given].length) return undefined
   return [...toLatin(given)].map((c, i) => ({ text: c, ok: c.toLowerCase() === [...answer][i].toLowerCase() }))
+}
+
+/** Lytning: hvert ord for sig, så man kan se, hvad man hørte rigtigt. Et ord er rigtigt, når det også står i den rigtige rækkefølge. */
+function wordParts(answers: string[], input: string): Part[] {
+  const given = input.trim().split(/\s+/)
+  const compare = (answer: string): Part[] => {
+    const a = plain(answer).split(' ')
+    const g = given.map(plain)
+    const len = Array.from({ length: g.length + 1 }, () => Array<number>(a.length + 1).fill(0))
+    for (let i = g.length - 1; i >= 0; i--) for (let j = a.length - 1; j >= 0; j--) len[i][j] = g[i] === a[j] ? len[i + 1][j + 1] + 1 : Math.max(len[i + 1][j], len[i][j + 1])
+    const out: Part[] = []
+    for (let i = 0, j = 0; i < g.length;) {
+      const ok = g[i] === a[j]
+      if (!ok && j < a.length && len[i][j + 1] > len[i + 1][j]) { j++; continue }
+      out.push({ text: given[i], ok })
+      i++
+      if (ok) j++
+    }
+    return out
+  }
+  return answers.map(compare).reduce((best, p) => (p.filter((x) => x.ok).length > best.filter((x) => x.ok).length ? p : best))
 }
 
 /** Alle 30 bogstaver i tre søjler, så svarfeltet ikke skubbes langt ned. Lydene står på hjælpesiden. */
@@ -74,6 +96,9 @@ export function srHint(item: SrItem): Hint {
 }
 
 function wayTo(item: SrItem): Hint {
+  if (item.area === 'slusanje') {
+    return { title: 'Lyt efter', short: item.tip, steps: [`Sætningen betyder: «${item.da}»`, `Den har ${wordsIn(item.display).length} ord. Skriv først dem, du kender.`, 'Lyt igen, langsomt, og skriv resten, som det lyder.'], letters: firstLetters(item.display) }
+  }
   if (item.read) {
     return {
       title: 'Læs ét bogstav ad gangen',
