@@ -1,7 +1,7 @@
 // Lytteøvelser på C1. Formatet er forklaret i ../listening.ts.
 
 export const LISTEN_C1 = `
-@ uho-naglas | Længde og tone | Nogle ord staves ens, men udtales forskelligt. Sammenhængen afgør, hvilket det er. Skriv hele sætningen, og læg mærke til, hvordan stemmen går.
+@ uho-naglas | Længde og tone | Nogle ord staves ens, men har forskellig længde og tone, når en serber siger dem. Enhedens stemme viser ikke altid forskellen, så brug sammenhængen til at afgøre, hvilket ord det er.
 Grad je pao na krov.|Der faldt hagl på taget.|Grad med kort vokal er «hagl», med lang vokal «by».
 Ceo grad je izašao na ulice.|Hele byen gik på gaden.|Her er grad «by», med lang vokal.
 Luk ne volim, ali luk iznad vrata je divan.|Løg kan jeg ikke lide, men buen over døren er skøn.|Luk er både «løg» (kort) og «bue» (lang).

@@ -24,7 +24,7 @@ Knjiga je na stolu.|Bogen ligger på bordet.|Sto bliver til stolu på et sted.
 Kupujem hleb i mleko.|Jeg køber brød og mælk.|Ting i hankøn og intetkøn ændrer sig ikke i akkusativ.
 Ona ide na posao autobusom.|Hun tager bussen på arbejde.|-om er «med» om transport. Na posao er retning.
 @ uho-vreme-i-cena | Klokken, datoer og priser | Skriv tallet med bogstaver eller cifre. Pola osam er halv otte.
-Vidimo se u pola osam.|Vi ses klokken halv otte.|Pola osam er 7.30, som på dansk.
+Vidimo se u pola osam.|Vi ses klokken halv otte.|Pola osam er 7.30, som på dansk.|vidimo se u pola 8
 Autobus polazi u sedam i petnaest.|Bussen kører klokken kvart over syv.|Ordret «i syv og femten».|autobus polazi u 7 i 15 / autobus polazi u 7.15
 Danas je treći maj.|I dag er det den tredje maj.|Treći er «tredje».|danas je 3. maj / danas je 3 maj
 To je osamsto dinara.|Det bliver otte hundrede dinarer.|Osamsto er 800.|to je 800 dinara
