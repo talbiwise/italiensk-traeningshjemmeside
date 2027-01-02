@@ -5,7 +5,7 @@ import type { CefrLevel } from '../lib/levels'
 // Serbisk A0: øvelserne. Skrevet af Claude på ekavisk, som man taler i Beograd.
 // Id'er må ikke ændres: status i databasen er knyttet til dem. Alle begynder med `sr:`.
 
-export type SrArea = 'slova' | 'reci' | 'biti' | 'glagoli' | 'padezi' | 'recenice' | 'razgovori' | 'citanje'
+export type SrArea = 'slova' | 'reci' | 'biti' | 'glagoli' | 'padezi' | 'recenice' | 'slusanje' | 'razgovori' | 'citanje'
 
 export interface SrItem {
   id: string

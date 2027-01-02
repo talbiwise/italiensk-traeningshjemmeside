@@ -71,6 +71,12 @@ describe('serbiske øvelser', () => {
     expect(yours(item('sr:sl:reka'), 'peka')).toContain('Р')
     expect(yours(item('sr:bi:sam:iz-danske'), 'si')).toBe('«si» er formen for «du». Her er det «jeg».')
     expect(yours(item('sr:bi:pitanja:da-jesam'), 'sam')).toContain('korte form')
+    const heard = item('sr:la:uho-mnozina:1') // Knjige su nove.
+    expect(checkSr(heard, 'knjige su nove').correct).toBe(true)
+    expect(checkSr(item('sr:la:uho-brojevi:2'), 'Sada je 7 sati.').correct).toBe(true)
+    expect(partsOf(heard, 'knjige nove', { correct: false })!.map((p) => p.ok)).toEqual([true, true])
+    expect(partsOf(heard, 'knjiga su nova', { correct: false })!.map((p) => p.ok)).toEqual([false, true, false])
+    expect(JSON.stringify({ ...srHint(heard), letters: '' })).not.toMatch(/knjige/i)
     expect(solvedText(item('sr:po:dan'))).toBe('Dobar dan!')
     expect(solvedText(item('sr:ro:grad'))).toBe('jedan grad')
   })

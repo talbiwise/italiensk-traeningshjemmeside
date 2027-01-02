@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import type { Progress, ProgressMap } from '../lib/srs'
 import type { Store } from '../lib/store'
 import { ERROR_LABELS, type CheckResult } from '../lib/check'
 import { useRound } from '../lib/useRound'
 import { Accents, RoundEnd, RoundHead } from '../components/Round'
-import { Say } from '../components/Say'
-import { HintBox } from '../components/HintBox'
+import { Say, SlowToggle } from '../components/Say'
+import { canSpeak } from '../lib/speech'
+import { HintBox, WordList } from '../components/HintBox'
 import { checkSr, partsOf, solvedCyrillic, solvedText, srHint, yours } from './check'
+import { glossary } from './lexicon'
 import { toCyrillic } from './script'
 import { FORMS, PERSONS } from './verb'
 import { SR_AREAS } from './items'
@@ -46,9 +49,12 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
 }) {
   const r = useRound<SrItem, CheckResult>({ initial, progress, store, check: checkSr, onProgress, onCurrent })
   const { item, result } = r
+  // Kan man ikke lytte, oversætter man den danske sætning i stedet.
+  const [quiet, setQuiet] = useState(!canSpeak)
   if (r.done || !item) return <RoundEnd photo={srEndPhoto(initial)} score={r.score} onExit={onExit} />
 
   const area = AREA.get(item.area)!
+  const listening = item.area === 'slusanje'
   const unit = SR_UNIT_BY_ID.get(item.sub)
   const forms = item.verb ? beForms(item.verb) : item.base ? formsOf(item.base, item.display) : undefined
   const examples = item.more ?? unit?.examples.slice(0, 2) ?? []
@@ -57,7 +63,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
   const skipped = result && !result.correct && !r.input.trim()
   const note = result && !result.correct && !skipped ? yours(item, r.input) : undefined
   const given = result && (parts
-    ? <span className="gap filled">{parts.map((p, i) => <span key={i} className={p.ok ? 'part-ok' : 'part-bad'}>{p.text}</span>)}</span>
+    ? <span className="gap filled">{parts.map((p, i) => <span key={i} className={p.ok ? 'part-ok' : 'part-bad'}>{listening && i > 0 ? ' ' : ''}{p.text}</span>)}</span>
     : <span className={result.correct ? 'gap filled ok' : 'gap filled bad'}>{r.input.trim() || '_____'}</span>)
 
   return (
@@ -72,8 +78,22 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
             </span>
           )}
         </div>
-        <div className="da">{item.da}</div>
-        {item.read
+        <div className="da">{listening && !result && !quiet ? 'Skriv det, du hører.' : item.da}</div>
+        {listening
+          ? <>
+            {!result && !quiet && (
+              <div className="listen">
+                <Say text={item.display} lang="sr" label="Hør sætningen" />
+                <SlowToggle />
+                <button type="button" className="link" onClick={() => setQuiet(true)}>Jeg kan ikke lytte nu</button>
+              </div>
+            )}
+            {!result && quiet && (
+              <p className="hint">{canSpeak ? 'Skriv sætningen på serbisk. ' : 'Denne enhed kan ikke læse op. Skriv sætningen på serbisk i stedet.'}{canSpeak && <button type="button" className="link" onClick={() => setQuiet(false)}>Lyt igen</button>}</p>
+            )}
+            {given && <div className="task" lang="sr">{given}</div>}
+          </>
+          : item.read
           ? <><div className="task cyr" lang="sr-Cyrl">{item.task}</div>{given && <div className="task">{given}</div>}</>
           : <div className="task" lang="sr">{before}{given || <span className="gap">_____</span>}{after}</div>}
         {item.base && !result && <p className="muted">{item.choice ? 'Vælg mellem' : 'Grundform'}: <strong lang="sr">{item.choice ?? item.base}</strong></p>}
@@ -110,7 +130,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
                 <p className={result.errorType === 'accent' ? 'verdict partly' : 'verdict'}>{skipped ? 'Her er svaret' : result.errorType === 'accent' ? 'Næsten rigtigt' : item.verb ? ERROR_LABELS.other : 'Ikke rigtigt'}</p>
                 {result.errorType === 'accent' && (
                   <ul className="partly-list">
-                    <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> ordet</span></li>
+                    <li className="part-ok"><span aria-hidden="true">✓</span> <span><strong>Rigtigt:</strong> {listening ? 'ordene' : 'ordet'}</span></li>
                     <li className="part-bad"><span aria-hidden="true">✗</span> <span><strong>Ret:</strong> tegnet på bogstavet (č, ć, đ, š eller ž)</span></li>
                   </ul>
                 )}
@@ -119,6 +139,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
           <p>{!result.correct && 'Rigtigt svar: '}<strong className="right-word" lang="sr">{solvedText(item)}</strong>{!item.read && <span className="cyr-line" lang="sr-Cyrl">{solvedCyrillic(item)}</span>}</p>
           {note && <p>{note}</p>}
           <p className="explain">{item.explain}</p>
+          {listening && <WordList words={glossary(item.display)} lang="sr" />}
           {forms && <FormsBox forms={forms} />}
           {unit && !item.vocabulary && <p className="small"><strong>Reglen:</strong> {unit.short}</p>}
           {examples.length > 0 && (

@@ -9,6 +9,7 @@ import { lowerLevels, type CefrLevel } from '../lib/levels'
 import { UnitBody } from './UnitBody'
 import { SR_UNITS } from './units'
 import type { SrArea } from './data'
+import { SR_LISTENING_RULES } from './listening'
 
 const GROUPS: { kind: LetterKind; title: string; text: string }[] = [
   { kind: 'same', title: 'Dem, du kender', text: 'De ser ud og lyder næsten som på dansk.' },
@@ -175,6 +176,7 @@ export function SrHelp({ area, unit, level, onClose }: { area: SrArea; unit?: st
             ))}
           </section>
         ))}
+        {tab === 'slusanje' && <Rules rules={SR_LISTENING_RULES} />}
         {tab === 'razgovori' && <Rules rules={SR_TALK_RULES} />}
         {tab === 'citanje' && <Rules rules={SR_READING_RULES} />}
       </div>

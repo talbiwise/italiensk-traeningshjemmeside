@@ -283,4 +283,236 @@ P Find personen i den danske sætning. Byg formen efter mønsteret i tabellen.
 10 Jeg arbejder ikke i dag. | Danas ne [radim<raditi]. | Ne står lige foran verbet, og -m er «jeg».
 11 Jeg leder efter et hotel. | [Tražim<tražiti] hotel. | «Efter» ligger i verbet, så der er ingen præposition.
 12 Hvor skal du hen? | Gde [ideš<ići]? | Ići er «at gå» og «at tage hen». Du: ideš.
+
+@ bestemt | reci | Et hus, huset: sådan siger man det på serbisk
+K Serbisk har hverken «en», «et» eller endelsen -en og -et. Kuća betyder både «hus», «et hus» og «huset». Sammenhængen viser, hvad der menes.
+S Sig bare navneordet: kuća.
+S Peger du på noget bestemt, så brug taj (hankøn), ta (hunkøn) eller to (intetkøn): ta kuća, «det hus».
+S Jedan, jedna og jedno bruges kun, når du mener netop én eller «en eller anden».
+H | ubestemt | bestemt | det der
+R hankøn | grad (en by) | grad (byen) | taj grad
+R hunkøn | knjiga (en bog) | knjiga (bogen) | ta knjiga
+R intetkøn | selo (en landsby) | selo (landsbyen) | to selo
+X Ovo je hotel. Hotel je star. | Det her er et hotel. Hotellet er gammelt.
+X Ta žena je moja sestra. | Den kvinde er min søster.
+M Nov og novi | Foran navneordet kan tillægsordet i hankøn vise forskellen: nov auto er «en ny bil», og novi auto er «den nye bil». I daglig tale siger mange novi om begge dele. Ved hunkøn og intetkøn er der ingen forskel i skrift.
+P Der er intet ord for «en» eller «et». Peger sætningen på noget («den der»), så har det lille ord tre former. Navneordets sidste bogstav viser, hvilken du skal bruge.
+1 Det her er en bog. | Ovo je [knjiga]. | «En» siges ikke. Knjiga er både «bog», «en bog» og «bogen». | Bare navneordet, der betyder «bog».
+2 Bogen er ny. | [Knjiga] je nova. | «-en» i bogen siges ikke. Det er det samme ord som i «en bog». | Ordet er det samme, som når du siger «en bog».
+3 Det her er et hotel. | Ovo je [hotel|jedan hotel]. | «Et» siges ikke. Jedan hotel er også rigtigt, men så lægger du vægt på, at det er ét. | Ordet er næsten som på dansk.
+4 Hotellet er dyrt. | [Hotel] je skup. | «-et» siges ikke. Hotel er hankøn, derfor skup. | Det samme ord, som når du siger «et» foran.
+5 Den by er smuk. | [Taj] grad je lep. | Grad ender på en konsonant og er hankøn: taj grad.
+6 Det hus er gammelt. | [Ta] kuća je stara. | Kuća ender på -a og er hunkøn: ta kuća.
+7 Den landsby er lille. | [To] selo je malo. | Selo ender på -o og er intetkøn: to selo.
+8 Den restaurant er god. | [Taj] restoran je dobar. | Restoran ender på en konsonant og er hankøn: taj restoran.
+9 Den gade er stille. | [Ta] ulica je mirna. | Ulica ender på -a og er hunkøn: ta ulica.
+10 Jeg har kun én søster. | Imam samo [jednu<jedna] sestru. | Her er tallet vigtigt, så det skal med. Sestra er det, du har, og derfor får begge ord -u. | Her er det tallet 1, og det får samme endelse som sestru.
+
+@ mnozina-prva | padezi | Flertal: én by, flere byer
+K Endelsen viser, om der er én eller flere. Hankøn får -i, hunkøn skifter -a ud med -e, og intetkøn skifter -o eller -e ud med -a.
+S Find kønnet på det sidste bogstav i ental.
+S Hankøn: hotel, hoteli. Hunkøn: kuća, kuće. Intetkøn: selo, sela.
+S Korte hankønsord får -ovi eller -evi: grad, gradovi; čaj, čajevi.
+S «Er» hedder su, når der er flere.
+H | én | flere
+R hankøn | telefon | telefoni
+R hankøn, kort | most | mostovi
+R hunkøn | torba | torbe
+R intetkøn | pismo | pisma
+X Gradovi su veliki. | Byerne er store.
+X Torbe su teške. | Taskerne er tunge.
+M Ord, der skifter helt | Čovek (menneske) hedder ljudi i flertal, dete (barn) hedder deca, og brat (bror) hedder braća. Dem lærer man udenad.
+M K bliver til c | Ender hankønsordet på -k, bliver det til c foran -i: putnik (passager), putnici.
+P Kønnet står i ental: konsonant, -a eller -o/-e. Hver har sin egen endelse i flertal.
+1 Hotellerne er dyre. | [Hoteli<hotel] su skupi. | Hotel er hankøn: -i i flertal.
+2 Bøgerne er nye. | [Knjige<knjiga] su nove. | Knjiga er hunkøn: -a bliver til -e.
+3 Landsbyerne er små. | [Sela<selo] su mala. | Selo er intetkøn: -o bliver til -a. Her ligner flertal et hunkønsord i ental.
+4 Byerne er gamle. | [Gradovi<grad] su stari. | Grad er et kort hankønsord, og dem gør man længere: gradovi.
+5 Kvinderne er trætte. | [Žene<žena] su umorne. | Žena er hunkøn: -a bliver til -e, og umorne følger med.
+6 Vinduerne er store. | [Prozori<prozor] su veliki. | Prozor er hankøn: -i.
+7 Gaderne er smukke. | [Ulice<ulica] su lepe. | Ulica er hunkøn: -a bliver til -e.
+8 Nøglerne er her. | [Ključevi<ključ] su ovde. | Ključ er kort. Efter č, ć, š, ž og j er det -evi, ikke -ovi: ključevi.
+9 Æblerne er røde. | [Jabuke<jabuka] su crvene. | Jabuka er hunkøn: -a bliver til -e.
+10 Hvor er billetterne? | Gde su [karte<karta]? | Karta er hunkøn: -a bliver til -e. Og «er» hedder su, fordi der er flere.
+11 Menneskene er venlige. | [Ljudi] su ljubazni. | Ljudi er flertal af čovek. Det er et helt andet ord. | Flertal af čovek. Det begynder med lj.
+12 Togene er langsomme. | [Vozovi<voz] su spori. | Voz er et kort hankønsord: vozovi.
+
+@ mnozina-pridevi | padezi | Mine nye bøger: flertal hele vejen
+K Når navneordet står i flertal, følger «min» og tillægsordet med og får samme endelse: moji novi telefoni, moje nove knjige, moja nova pisma.
+S Hankøn flertal: -i. Moji, dobri.
+S Hunkøn flertal: -e. Moje, dobre.
+S Intetkøn flertal: -a. Moja, dobra.
+H | hankøn | hunkøn | intetkøn
+R min | moj | moja | moje
+R mine | moji | moje | moja
+R god | dobar | dobra | dobro
+R gode | dobri | dobre | dobra
+X Moje sestre su visoke. | Mine søstre er høje.
+X Ovo su naši prijatelji. | Det her er vores venner.
+M Moje har to betydninger | Moje dete er «mit barn» (intetkøn ental), og moje sestre er «mine søstre» (hunkøn flertal). Navneordet viser, hvad der er tale om.
+P Se på navneordets endelse i flertal: -i, -e eller -a. De andre ord får den samme.
+1 Mine venner er her. | [Moji<moj] prijatelji su ovde. | Prijatelji er hankøn flertal: moji.
+2 Mine bøger er derhjemme. | [Moje<moj] knjige su kod kuće. | Knjige er hunkøn flertal: moje.
+3 Vores børn er små. | [Naša<naš] deca su mala. | Deca betyder «børn», men opfører sig som et ord på -a: naša deca. Det er en undtagelse.
+4 Bilerne er gode. | Automobili su [dobri<dobar]. | Hankøn flertal: -i, og a’et i dobar falder ud.
+5 Husene er hvide. | Kuće su [bele<beo]. | Hunkøn flertal: bele. L’et kommer frem, når der er en endelse.
+6 Landsbyerne er smukke. | Sela su [lepa<lep]. | Intetkøn flertal: -a.
+7 Taskerne er tunge. | Torbe su [teške<težak]. | Hunkøn flertal: teške. Težak mister a, og ž bliver til š foran k.
+8 De små gader er stille. | [Male<mali] ulice su mirne. | Ulice er hunkøn flertal: male.
+9 De nye hoteller er dyre. | [Novi<nov] hoteli su skupi. | Hoteli er hankøn flertal: novi.
+10 Mine brødre er høje. | Moja braća su [visoka<visok]. | Braća er flertal af brat, men opfører sig som et ord på -a, ligesom deca. I daglig tale hører man også visoki.
+
+@ nastavci | padezi | Endelserne på navneord: de første fire
+K På serbisk skifter navneordet endelse efter, hvad det laver i sætningen. Det kaldes kasus. Det erstatter tit de små ord, vi bruger på dansk.
+S Den, der gør noget, eller det, sætningen handler om: ingen ændring. Kafa je topla.
+S Det, du ser, har, vil have eller køber: -a bliver til -u. Želim kafu. Ting i hankøn og intetkøn ændrer sig ikke.
+S «I» og «på» et sted: u gradu, u kući, u selu.
+S «Fra» og «uden»: iz grada, iz kuće, iz sela.
+H | grundform | det, man ser eller vil have | i, på | fra, uden
+R hankøn | park | park | u parku | iz parka
+R hunkøn | škola | školu | u školi | iz škole
+R intetkøn | selo | selo | u selu | iz sela
+X Park je veliki. Vidim park. Ja sam u parku. | Parken er stor. Jeg ser parken. Jeg er i parken.
+X Kafa bez šećera, molim. | Kaffe uden sukker, tak.
+M Navnene på dem | De fire hedder nominativ (grundformen), akkusativ (det, man ser), lokativ (stedet) og genitiv (fra, uden). Du behøver ikke huske navnene endnu. De kommer igen ét ad gangen på A1.
+M Mennesker og dyr | Er det en mand eller et dyr, du ser eller har, får hankøn -a: Imam brata. Det er lidt ligesom at sige «fra».
+P Spørg, hvad ordet laver: Handler sætningen om det? Er det noget, du ser eller vil have? Er det et sted, du er? Eller kommer noget derfra?
+1 Jeg vil gerne have vand. | Želim [vodu<voda]. | Vand er det, du vil have. Voda er hunkøn: -a bliver til -u.
+2 Jeg ser byen. | Vidim [grad<grad]. | Byen er det, du ser. Grad er en ting i hankøn, og så er der ingen ændring.
+3 Jeg er i byen. | Ja sam u [gradu<grad]. | Byen er stedet, hvor du er. Hankøn får -u efter u.
+4 Jeg kommer fra byen. | Dolazim iz [grada<grad]. | Fra er iz, og så får hankøn -a.
+5 Bogen er i tasken. | Knjiga je u [torbi<torba]. | Tasken er stedet, hvor bogen er. Hunkøn får -i.
+6 Te uden mælk, tak. | Čaj bez [mleka<mleko], molim. | Uden er bez, og så skifter intetkøn -o ud med -a.
+7 Jeg har en søster. | Imam [sestru<sestra]. | Søsteren er den, du har. Hunkøn: -a bliver til -u.
+8 Vi er i restauranten. | Mi smo u [restoranu<restoran]. | Restauranten er stedet. Hankøn får -u.
+9 Hun er i skolen. | Ona je u [školi<škola]. | Skolen er stedet, hvor hun er. Hunkøn får -i.
+10 En burek uden kød, tak. | Jedan burek bez [mesa<meso], molim. | Uden er bez, og intetkøn skifter -o ud med -a.
+11 Jeg køber brød. | Kupujem [hleb<hleb]. | Brødet er det, du køber. Det er en ting i hankøn, og så er der ingen ændring.
+12 Jeg er fra landsbyen. | Ja sam iz [sela<selo]. | Fra er iz, og intetkøn skifter -o ud med -a.
+
+@ koliko-je-sati | reci | Hvad er klokken?
+K Man spørger koliko je sati? og svarer med tallet: pet sati. Ordet for «time» skifter efter tallet: jedan sat, dva sata, pet sati.
+S 1 og 21: sat. 2, 3, 4, 22, 23 og 24: sata. Resten: sati.
+S Halv: i po. Dva i po er halv tre, ordret «to og en halv».
+S Over: i. Pet i deset er ti minutter over fem.
+S «Klokken fem» om et tidspunkt er u pet.
+H klokken | serbisk
+R 1.00 | jedan sat
+R 3.00 | tri sata
+R 6.00 | šest sati
+R 6.30 | šest i po
+R 6.15 | šest i petnaest
+X Sada je jedan sat. | Nu er klokken et.
+X Koncert je u osam. | Koncerten er klokken otte.
+M Halv tre eller to og en halv | Dansk siger «halv tre» og tæller frem mod tre. Serbisk siger «to og en halv». Regn derfor én time tilbage.
+M Podne og ponoć | Podne er «middag», og ponoć er «midnat»: u podne, u ponoć.
+P Endelsen på ordet for «time» afhænger af tallet lige foran: én form efter 1, en anden efter 2, 3 og 4, og en tredje efter resten. Ved «halv» skal du regne én time tilbage.
+1 Hvad er klokken? | Koliko je [sati<sat]? | Efter koliko («hvor mange») bruges den samme form som efter 5.
+2 Klokken er to. | Sada je dva [sata<sat]. | Efter 2, 3 og 4 hedder det sata.
+3 Klokken er syv. | Sada je sedam [sati<sat]. | Fra 5 og op hedder det sati.
+4 Klokken er halv fire. | Sada je [tri] i po. | Halv fire er «tre og en halv»: tri i po. | Regn én time tilbage, og skriv tallet.
+5 Klokken er halv ni. | Sada je osam i [po]. | I po er «og en halv». Halv ni er «otte og en halv». | Et ord på to bogstaver, der betyder «en halv».
+6 Klokken er ti minutter over fem. | Sada je pet i [deset]. | Først timen og så minutterne: «fem og ti». | Skriv minutterne med bogstaver.
+7 Toget kører klokken ni. | Voz ide [u] devet. | «Klokken» om et tidspunkt er u. | Et ord på ét bogstav. Det samme som i «på mandag».
+8 Klokken er tre. | Sada je tri [sata<sat]. | Efter 3 hedder det sata.
+9 Vi ses ved middagstid! | Vidimo se u [podne]! | Podne er «midt på dagen», klokken 12. | Det er lavet af po og dan.
+10 Hvornår starter filmen? | [Kada|Kad|U koliko sati] počinje film? | Kada er «hvornår». U koliko sati er «hvad tid». | Spørgeordet begynder med k.
+
+@ meseci | reci | Måneder, årstider og fødselsdag
+K Månederne ligner de danske og skrives med lille. «I januar» er u januaru: endelsen -u.
+S Sæt u foran, og læg -u til: maj, u maju.
+S De fire på -bar mister a’et: septembar, u septembru.
+S Årstiderne: proleće (forår), leto (sommer), jesen (efterår), zima (vinter).
+H måned | i måneden
+R mart (marts) | u martu
+R jul (juli) | u julu
+R oktobar | u oktobru
+R novembar | u novembru
+X Rođen sam u martu. | Jeg er født i marts. (mand)
+X Leti je toplo. | Om sommeren er det varmt.
+M Om sommeren | Leti er «om sommeren» og zimi «om vinteren». Forår og efterår hedder u proleće og u jesen.
+M Srećan rođendan! | «Tillykke med fødselsdagen» er srećan rođendan.
+P Efter u får måneden -u. Ender den på -bar, falder a’et ud.
+1 Det er januar. | Sada je [januar]. | Januar hedder det samme på serbisk. | Næsten som på dansk.
+2 Min fødselsdag er i april. | Moj rođendan je u [aprilu<april]. | Efter u får april -u: u aprilu.
+3 Min fødselsdag er i september. | Moj rođendan je u [septembru<septembar]. | Septembar mister a’et og får -u: septembru.
+4 Vi kommer i juni. | Dolazimo u [junu<jun]. | Jun er juni: u junu. Juli er jul, så lyt godt efter.
+5 I december er det koldt. | U [decembru<decembar] je hladno. | Decembar mister a’et og får -u.
+6 I august er jeg i Serbien. | U [avgustu<avgust] sam u Srbiji. | August hedder avgust, med v: u avgustu.
+7 Det er sommer. | Sada je [leto]. | Leto er «sommer». | Det ender på -o og begynder med l.
+8 Vinteren er lang. | [Zima] je duga. | Zima er «vinter» og hunkøn, derfor duga. | Det ender på -a og begynder med z.
+9 Foråret er smukt. | [Proleće] je lepo. | Proleće er «forår» og intetkøn, derfor lepo. | Det er lavet af pro og leto.
+10 Efteråret er varmt i år. | [Jesen] je topla ove godine. | Jesen er «efterår». Det ender på en konsonant, men er hunkøn, derfor topla. | Det begynder med j og ender på n.
+11 Tillykke med fødselsdagen! | Srećan [rođendan]! | Rođendan er «fødselsdag», af rođen (født) og dan (dag). | Det sidste led er dan, «dag».
+
+@ vreme-napolju | reci | Vejret
+K Om vejret siger man bare je + ordet: hladno je, «det er koldt». Der er intet ord for «det».
+S Sig toplo je, hladno je, lepo je.
+S Regn og sne «falder»: pada kiša, pada sneg.
+S Vejret hedder vreme. Det betyder også «tid».
+X Kakvo je vreme? | Hvordan er vejret?
+X Danas je toplo. | I dag er det varmt.
+M Ordet først | Je kan ikke stå først. Begynd derfor med hladno: Hladno je. Eller med danas: Danas je hladno.
+= vreme | vejr; tid | Vejret er smukt. | [Vreme] je lepo. | Det er intetkøn, selv om det ender på -e: lepo.
+= kiša | regn | Det regner. (ordret «regnen falder») | Pada [kiša].
+= sneg | sne | Det sner. (ordret «sneen falder») | Pada [sneg].
+= sunce | sol | Solen er varm. | [Sunce] je toplo. | Det er intetkøn. C’et læses ts.
+= vetar | vind | Vinden er kold. | [Vetar] je hladan.
+= oblak | sky | Det er en stor sky. | To je veliki [oblak].
+= nebo | himmel | Himlen er grå. | [Nebo] je sivo.
+= hladno | koldt | I dag er det koldt. | Danas je [hladno].
+= vruće | meget varmt, hedt | Det er hedt i dag. | Danas je [vruće]. | Vruće er varmere end toplo.
+= oblačno | overskyet | Det er overskyet i dag. | Danas je [oblačno]. | Det kommer af oblak, «sky».
+= sunčano | solrigt | I morgen er det solrigt. | Sutra je [sunčano]. | Det kommer af sunce, «sol».
+= kišobran | paraply | Hvor er min paraply? | Gde je moj [kišobran]? | Ordret «regnforsvarer»: kiša + braniti.
+
+@ telo | reci | Kroppen, og hvor det gør ondt
+K «Jeg har ondt i» er boli me + det, der gør ondt: boli me glava, ordret «hovedet smerter mig». Er der flere ting, hedder det bole me.
+S Én ting: boli me glava.
+S Flere ting: bole me noge.
+S Du behøver ikke sige «min» eller «mit».
+H ental | flertal
+R oko (øje) | oči
+R uvo (øre) | uši
+R ruka (hånd, arm) | ruke
+R noga (ben, fod) | noge
+X Boli me stomak. | Jeg har ondt i maven.
+X Bole me leđa. | Jeg har ondt i ryggen.
+M Leđa er flertal | Leđa («ryg») er altid flertal på serbisk, ligesom vrata («dør»).
+M Ruka og noga | Ruka er både «hånd» og «arm», og noga både «ben» og «fod». Skal det være helt præcist, siger man šaka (hånd) og stopalo (fod).
+= glava | hoved | Jeg har ondt i hovedet. | Boli me [glava]. | Hovedet er subjekt: det er det, der gør ondt.
+= oko | øje | Mit øje er rødt. | Moje [oko] je crveno.
+= oči | øjne | Hun har blå øjne. | Ona ima plave [oči]. | Oči er flertal af oko og hunkøn, derfor plave.
+= uvo | øre | Jeg har ondt i øret. | Boli me [uvo|uho]. | Uho hører man også.
+= nos | næse | Min næse er kold. | Moj [nos] je hladan.
+= usta | mund | Åbn munden! (høfligt) | Otvorite [usta]! | Usta er altid flertal.
+= zub | tand | Jeg har ondt i en tand. | Boli me [zub].
+= ruka | hånd, arm | Min hånd er kold. | Moja [ruka] je hladna.
+= noga | ben, fod | Jeg har ondt i benet. | Boli me [noga].
+= stomak | mave | Jeg har ondt i maven i dag. | Danas me boli [stomak].
+= leđa | ryg | Jeg har ondt i ryggen i dag. | Danas me bole [leđa]. | Leđa er flertal, derfor bole.
+= kosa | hår | Hendes hår er langt. | Njena [kosa] je duga. | Kosa er ental og hunkøn.
+= srce | hjerte | Du har et godt hjerte. | Imaš dobro [srce]. | R’et bærer ordet, for der er ingen vokal i den første stavelse.
+
+@ odeca-prva | reci | Tøj
+K Tøj er navneord som alle andre: hankøn, hunkøn eller intetkøn. Farven og «min» retter sig efter det: crna jakna, crn kaput.
+S Lær ordet med en farve, så husker du kønnet.
+S Nogle ting er altid flertal: pantalone (bukser), farmerke (jeans), naočare (briller).
+S «Jeg har på» er nosim: nosim crnu jaknu.
+X Ova jakna je topla. | Den her jakke er varm.
+X Koliko koštaju ove cipele? | Hvad koster de her sko?
+M Altid flertal | Pantalone er flertal som på dansk: Pantalone su nove, «bukserne er nye».
+= majica | T-shirt | T-shirten er hvid. | [Majica] je bela.
+= košulja | skjorte | Min skjorte er blå. | Moja [košulja] je plava.
+= pantalone | bukser | Bukserne er sorte. | [Pantalone] su crne. | Altid flertal, derfor su.
+= haljina | kjole | Kjolen er smuk. | [Haljina] je lepa.
+= suknja | nederdel | Nederdelen er kort. | [Suknja] je kratka.
+= jakna | jakke | Hvor er min jakke? | Gde je moja [jakna]?
+= kaput | frakke | Frakken er varm. | [Kaput] je topao.
+= džemper | sweater | Sweateren er grøn. | [Džemper] je zelen. | Dž læses som i «jeans».
+= cipele | sko | Skoene er nye. | [Cipele] su nove. | Ental er cipela, én sko.
+= čarape | sokker, strømper | Sokkerne er røde. | [Čarape] su crvene.
+= kapa | hue | Huen er lille. | [Kapa] je mala.
+= šal | halstørklæde | Halstørklædet er langt. | [Šal] je dugačak.
+= naočare | briller | Hvor er mine briller? | Gde su moje [naočare|naočale]? | Altid flertal, derfor su.
 `)

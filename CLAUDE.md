@@ -88,7 +88,9 @@ Kør test og build før hvert push.
 
 - **Alle id'er begynder med `sr:`** og må ikke ændres. Ekavisk, som i Beograd. Øvelserne skrives med latinske bogstaver; den kyrilliske udgave regnes ud (`script.ts`) og vises under svaret.
   Begge alfabeter godtages, undtagen når opgaven er at læse kyrillisk. Manglende tegn (č, ć, đ, š, ž) er en fejl, som accenter på italiensk.
-- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 38 samtaler og 8 små historier om Ida og Marko. 
+- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 21 lektioner (også «et hus, huset», flertal, de første fire endelser, klokken, måneder, vejr, krop og tøj; brugerens ønske 2/1-2027), 38 samtaler og 8 små historier om Ida og Marko.
+- **Lytning** (`src/sr/listening.ts`, område `slusanje`, id `sr:la:<gruppe>:<nr>`; brugerens ønske 2/1-2027): som på italiensk. Et forkert svar vises ord for ord med grønt og rødt, og ordene står med dansk under svaret. Kan to sætninger lyde ens, skal sætningen vise, hvilken det er.
+- Nye serbiske tekster og øvelser udgives uden at spørge (brugeren 2/1-2027). Nyt design spørges der stadig om.
 - A1: 24 lektioner (nutid, modalverber, akkusativ, lokativ, genitiv, vokativ, flertal, pronominer, klokken, temaer med ord), 32 samtaler og «Ida i novi stan» i 6 kapitler. Kun nutid; perfekt og futur hører til A2.
 - A2: 22 lektioner (perfekt, futur, bydeform, aspekt, dativ, instrumentalis, lokativ, genitiv flertal, tillægsord i kasus, sammenligning, rækkefølgen af de små ord), 32 samtaler og «Pismo iz lifta» i 6 kapitler. Datid i «jeg»-form røber kønnet, så svarene i samtalerne bruger «vi», nutid eller fremtid.
 - B1: 24 lektioner (aspekt i fortællinger, kondicional, bevægelsesverber, se som «man», svoj/sebe, koji, ako/kad/da, tidssætninger, indirekte tale, rektion, samletal og ordforråd), 32 samtaler og «Knjižara na uglu» i 6 kapitler (ca. 300–370 ord).
