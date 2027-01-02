@@ -18,6 +18,7 @@ fa=gør / laver / for … siden|troppo=for meget|tavola=bord|forno=ovn / bager|d
 `
 
 const MORE = `
+ah=nå / ah (udråb)|oh=åh
 lunghe=lange|fredde=kolde|camicie=skjorter|buone=gode|nato=født|confusione=støj og forvirring|zoo=zoologisk have|parchi=parker|letti=senge / læst|uccelli=fugle|simpatici=flinke|sporche=beskidte|biciclette=cykler|vecchie=gamle|fotografie=billeder|figlie=døtre|scorsa=sidste|gialle=gule|matura=moden|etto=100 gram|melone=melon|fermi=stop (til en, man er De’s med)|lana=uld|paio=par|giraffa=giraf|battuto=slået|sottosopra=på hovedet / i uorden|pericoloso=farlig|bruciato=brændt|misto=blandet|stalla=stald|alte=høje|bottiglie=flasker|data=dato / givet
 prenotazione=reservation|gioca=leger / spiller|patate=kartofler|cappuccino=cappuccino|fiore=blomst|chili=kilo|metri=meter|abitanti=indbyggere|fabbrica=fabrik|libera=fri / ledig
 esse=bogstavet s|u=bogstavet u|vu=bogstavet v|ida=Ida (navn)|punto=punktum|it=it (Italien i webadresser)|bagni=toiletter|specchio=spejl|sonno=søvn|cari=dyre / kære|alberi=træer|sedie=stole|occupate=optagede|zii=onkler (og tanter)|isole=øer|rossi=røde|porte=døre|significa=betyder|signor=hr. (foran et navn)

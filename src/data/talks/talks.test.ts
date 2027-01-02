@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { TALKS } from '.'
 import { DIALOGUES } from '../dialogues'
 
-/** Egennavne behøver ingen forklaring. */
-const NAMES = ['tonny', 'louise', 'mozart', 'giulia', 'jensen', 'odense', 'cefalù', 'roma', 'peter', 'palermo', 'marco', 'sara', 'paolo', 'anna', 'mondello', 'sicilia', 'danimarca', 'marco', 'tonny', 'luca']
+/** Egennavne og udråb behøver ingen forklaring. */
+const NAMES = ['ah', 'oh', 'mm', 'eh', 'tonny', 'louise', 'mozart', 'giulia', 'jensen', 'odense', 'cefalù', 'roma', 'peter', 'palermo', 'marco', 'sara', 'paolo', 'anna', 'mondello', 'sicilia', 'danimarca', 'marco', 'tonny', 'luca']
 const words = (s: string) => s.toLowerCase().replace(/’/g, '’ ').split(/[^a-zàèéìòù’]+/).filter((w) => w.length > 1)
 
 describe('samtalerne i kort skriveform', () => {
