@@ -1,5 +1,5 @@
 import { turnNumbers } from '../data/dialogues'
-import { GRAMMAR_ITEMS, type SrArea, type SrItem } from './data'
+import type { SrArea, SrItem } from './data'
 import { glossary } from './lexicon'
 import { SR_LISTENING, SR_LISTENING_ITEMS } from './listening'
 import { SR_CHAPTERS } from './stories'
@@ -18,7 +18,7 @@ const words: SrItem[] = SR_CHAPTERS.flatMap((c) => c.exercises.map((e, i): SrIte
   tip: `Ordet betyder «${c.keys[i].da}» i grundform. Se, om det skal bøjes i sætningen.`,
 })))
 
-export const SR_ITEMS: SrItem[] = [...GRAMMAR_ITEMS, ...SR_UNITS.flatMap((u) => u.items), ...SR_LISTENING_ITEMS, ...talks, ...words]
+export const SR_ITEMS: SrItem[] = [...SR_UNITS.flatMap((u) => u.items), ...SR_LISTENING_ITEMS, ...talks, ...words]
 export const SR_ITEM_BY_ID = new Map(SR_ITEMS.map((i) => [i.id, i]))
 
 /** Områderne i den rækkefølge, de står på forsiden. `subs` er lektionerne i området. */
@@ -26,9 +26,9 @@ const area = (id: SrArea, label: string, sub: string, subs: Record<string, strin
   ({ id, label, sub, subs: { ...subs, ...Object.fromEntries(SR_UNITS.filter((u) => u.area === id).map((u) => [u.id, u.title])) } as Record<string, string> })
 
 export const SR_AREAS = [
-  area('slova', 'Bogstaver og lyde', 'De 30 bogstaver, kyrillisk og latinsk', { kendte: 'Dem, du kender', snyder: 'Dem, der snyder', nye: 'De nye', lyde: 'Lydene č, ć, š, ž …' }),
-  area('reci', 'Ord', 'Ordforråd i temaer', { pozdravi: 'Hilsner og høflighed', brojevi: 'Tal', rod: 'Hankøn, hunkøn og intetkøn', pitanja: 'Spørgeord' }),
-  area('biti', 'At være', 'sam, si, je, smo, ste, su', { sam: 'Jeg er, du er …', nisam: 'Jeg er ikke …', pitanja: 'Spørgsmål og korte svar' }),
+  area('slova', 'Bogstaver og lyde', 'De 30 bogstaver, kyrillisk og latinsk'),
+  area('reci', 'Ord', 'Ordforråd i temaer'),
+  area('biti', 'At være', 'sam, si, je, smo, ste, su'),
   area('glagoli', 'Verber', 'Bøjning, tider og brug'),
   area('padezi', 'Kasus', 'Endelserne, og hvornår de bruges'),
   area('recenice', 'Sætninger', 'Pronominer, ordstilling og forbindelser'),

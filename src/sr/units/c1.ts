@@ -28,7 +28,7 @@ P Hvad skete først? Det får både en form af «være» og verbets egen datidsf
 9 Jeg havde tænkt mig at ringe, men glemte det. (kvinde) | Bila sam [htela<hteti] da zovem, pa sam zaboravila. | En hensigt, der ikke blev til noget: bila htela.
 
 @ imperfekt | glagoli | Imperfekt og beše: fortællerens tider
-K I romaner og eventyr møder du imperfekt, en gammel datid for det, der varede: beše (var), govoraše (talte), sedjaše (sad). Aoristen driver handlingen frem, imperfekt maler billedet.
+K I romaner og eventyr møder du imperfekt, en gammel datid for det, der varede: beše (var), govoraše (talte), seđaše (sad). Aoristen driver handlingen frem, imperfekt maler billedet.
 S Han, hun: -še: beše, gledaše, pisaše.
 S De: -hu: behu, gledahu.
 S Oversæt til dig selv med perfekt af et uafsluttet verbum.
@@ -485,7 +485,7 @@ M Magarac og konj | Dyrene har roller: magarac (æsel) er dum og stædig, vuk (u
 = biti na iglama | sidde på nåle | Vi har siddet på nåle hele dagen. | Ceo dan smo na [iglama]. | Na + lokativ flertal: -ama.
 = obrati bostan | være på den | Nu er vi på den! (ordret «vi har høstet vandmelonerne», blandet gruppe) | Obrali smo [bostan]!
 = živeti na visokoj nozi | leve på en stor fod | De lever på en stor fod. | Žive na visokoj [nozi]. | G bliver til z foran -i: nozi.
-= gledati kroz prste | se gennem fingre med | Læreren ser gennem fingre med det. | Nastavnik mu gleda kroz [prste]. | Kroz + akkusativ flertal: -e.
+= gledati kroz prste | se gennem fingre med | Læreren ser gennem fingre med ham. | Nastavnik mu gleda kroz [prste]. | Kroz + akkusativ flertal: -e.
 = uhvatiti maglu | stikke af | Tyven stak af. (ordret «fangede tågen») | Lopov je uhvatio [maglu]. | Akkusativ: -u.
 = prevesti žednog preko vode | føre nogen bag lyset | Han førte os bag lyset. (ordret «førte os tørstige over vandet») | Preveo nas je žedne preko [vode]. | Preko har genitiv: -e.
 = prodavati maglu | komme med varm luft | Han kommer kun med varm luft. (ordret «sælger tåge») | Samo prodaje [maglu]. | Akkusativ: -u.
