@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
+import { metItems, talkRound, talkRow } from '../lib/talkItems'
 import { buildSession, shuffle } from '../lib/srs'
 import { countRepetition } from '../lib/goal'
 import { useUpdates } from '../lib/useUpdates'
@@ -66,9 +67,10 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
   }
 
   function start({ area, sub, level: only, size = 20 }: SrSelection) {
+    const met = new Set(SR_TALKS.flatMap((d) => metItems(d, SR_ITEMS.filter((i) => i.area === 'razgovori' && i.sub === d.id), progress, srTalkKey(d.id))).map((i) => i.id))
     const pool = SR_ITEMS.filter((i) =>
       (!area || i.area === area) && (!sub || i.sub === sub) && (!only || i.level === only)
-      && (i.area !== 'razgovori' || talked.includes(i.sub))
+      && (i.area !== 'razgovori' || met.has(i.id))
       && (i.area !== 'citanje' || read.includes(i.sub)))
     // «Øv alle» blander kun lektioner, man har åbnet. Er ingen begyndt, åbnes den første.
     const opened = new Set(pool.filter((i) => progress[i.id]).map((i) => i.sub))
@@ -78,7 +80,14 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
     practice(buildSession(lessons ? pool.filter((i) => opened.has(i.sub)) : pool, progress, Date.now(), { size: Math.min(size, 20), maxNew: !area ? 0 : lesson ? 12 : 8, inOrder: lesson, interleaveBy: area && !sub ? (i) => i.sub : undefined }))
   }
 
-  /** Markerer kapitlet eller samtalen som gennemført, og øver ordene derfra. */
+  /** Markerer samtalen som gennemført, og øver op til ti af svarene. */
+  function finishTalk(id: string) {
+    const key = srTalkKey(id)
+    saveRow(talkRow(key, SR_TALKS.find((d) => d.id === id)!))
+    practice(talkRound(SR_ITEMS.filter((i) => i.area === 'razgovori' && i.sub === id), progress))
+  }
+
+  /** Markerer kapitlet som læst, og øver ordene derfra. */
   function finish(marker: string, area: SrArea, sub: string) {
     saveMarker(marker)
     practice(shuffle(SR_ITEMS.filter((i) => i.area === area && i.sub === sub)))
@@ -123,7 +132,7 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
           lang="sr"
           read={readSr}
           done={talked.includes(view.id)}
-          onDone={() => finish(srTalkKey(view.id), 'razgovori', view.id)}
+          onDone={() => finishTalk(view.id)}
           onBack={home}
         />
       )}
