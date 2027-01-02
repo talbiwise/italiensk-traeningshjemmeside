@@ -23,7 +23,11 @@ Når flasken først er åbnet, skal den opbevares i køleskab. (aprire)|Una volt
 Da de havde hilst på gæsterne, satte de sig. (salutare)|___ gli ospiti, si sedettero.|salutati|Gli ospiti er hankøn flertal: salutati.
 I betragtning af resultaterne fortsætter vi. (vedere)|___ i risultati, andiamo avanti.|visti / considerati|Visto retter sig efter i risultati: visti.
 Da Marco var rejst, blev huset stille. (partire)|___ Marco, la casa diventò silenziosa.|partito|Participiet har sit eget subjekt, Marco: partito.
-Da jeg ikke havde forstået det, spurgte jeg igen. (capire)|Non ___, ho chiesto di nuovo.|avendo capito|Non står foran, og årsagen får avendo: non avendo capito.`,
+Da jeg ikke havde forstået det, spurgte jeg igen. (capire)|Non ___, ho chiesto di nuovo.|avendo capito|Non står foran, og årsagen får avendo: non avendo capito.
+Da vinduerne var lukket, gik de ud. (chiudere)|___ le finestre, uscirono.|chiuse|Participiet retter sig efter le finestre, hunkøn flertal: chiuse.
+Når først kontrakten er underskrevet, kan man ikke fortryde. (firmare)|Una volta ___ il contratto, non si torna indietro.|firmato|Participiet retter sig efter il contratto: firmato.
+I betragtning af situationen er det bedre at vente. (considerare)|___ la situazione, è meglio aspettare.|considerata / vista / data|Participiet retter sig efter la situazione: considerata.
+Da hun havde sat sig, begyndte hun at tale. (sedersi)|___, cominciò a parlare.|sedutasi / essendosi seduta|Si hænges bagpå participiet: sedutasi. Man ser det mest på skrift.`,
   },
   {
     id: 'infinito', title: 'Efter at have, det at: grundformens brug', sub: 'dopo aver visto, il leggere, nel dire',
@@ -48,7 +52,11 @@ At rejse koster penge. (viaggiare, som navneord)|___ costa.|viaggiare / il viagg
 Når sandheden skal siges, kan jeg ikke lide det. (dire)|___ la verità, non mi piace.|a dire / per dire|Det faste udtryk er a dire la verità.
 Hun fik en bøde for at have parkeret forkert. (parcheggiare)|Ha preso una multa per ___ male.|aver parcheggiato / avere parcheggiato|Årsagen ligger før bøden: per + aver parcheggiato.
 Rør ikke! (skilt, toccare)|Non ___!|toccare|På skilte bruges grundformen som ordre: toccare.
-Jeg husker, at jeg har set ham før. (vedere)|Ricordo ___ già visto.|di averlo / d'averlo|Samme person: di + avere + participium, med pronomenet hæftet på: di averlo.`,
+Jeg husker, at jeg har set ham før. (vedere)|Ricordo ___ già visto.|di averlo / d'averlo|Samme person: di + avere + participium, med pronomenet hæftet på: di averlo.
+Efter at have set huset købte de det. (vedere)|Dopo ___ la casa, la comprarono.|aver visto / avere visto / aver veduto|Dopo kræver grundformen af avere + participium: aver visto.
+Efter at have hvilet mig går jeg ud. (riposarsi)|Dopo ___, esco.|essermi riposato / essermi riposata|Refleksivt: essere + mi + participium: essermi riposato.
+Han blev fyret for at være kommet for sent. (arrivare)|È stato licenziato per ___ tardi.|essere arrivato / esser arrivato|Arrivare tager essere: essere arrivato.
+Det at læse højt hjælper med udtalen. (leggere)|Il ___ ad alta voce aiuta la pronuncia.|leggere|Grundformen kan bruges som et navneord i hankøn: il leggere.`,
   },
   {
     id: 'ordine', title: 'Det er ham, der … : fremhæv det vigtige', sub: 'È lui che, il pane lo compro io',
@@ -71,7 +79,11 @@ Om politik taler jeg ikke.|Di politica non ___ parlo.|ne|Di politica gentages me
 Til Rom tager jeg hver måned.|A Roma ___ vado ogni mese.|ci|Et sted med a gentages med ci.
 Det er jer, der tager fejl. (essere)|___ voi che avete torto.|siete|Essere retter sig efter voi: siete voi.
 Har du købt mælken? (mælken sidst)|___ comprato, il latte?|l'hai|Tingen nævnes til sidst og er allerede sat ind som pronomen: l'hai.
-Den her film har jeg set to gange. (vedere)|Questo film ___ due volte.|l'ho visto|Film gentages med lo, der bliver til l': l'ho visto.`,
+Den her film har jeg set to gange. (vedere)|Questo film ___ due volte.|l'ho visto|Film gentages med lo, der bliver til l': l'ho visto.
+Pengene har jeg givet til Marco. (dare)|I soldi ___ a Marco.|li ho dati|Står akkusativ først, gentages den med et pronomen: li ho dati.
+Det er dig, jeg leder efter. (essere)|___ te che cerco.|è|Det, man fremhæver, står efter è: è te che cerco.
+Den kjole køber jeg ikke!|Quel vestito non ___ compro!|lo|Il vestito står først og gentages med lo.
+Min søster skriver jeg til hver dag.|A mia sorella ___ scrivo ogni giorno.|le / ci|Dativ står først og gentages med le.`,
   },
   {
     id: 'congiuntivo-avanzato', title: 'Congiuntivo uden for de faste mønstre', sub: 'Che entri! Cerco qualcuno che sappia …',
@@ -96,7 +108,13 @@ Mon de har glemt det? (dimenticare)|Che l’___?|abbiano dimenticato|Undren om n
 Ikke fordi det er svært, men fordi det er kedeligt. (essere)|Non perché ___ difficile, ma perché è noioso.|sia|En afvist grund får congiuntivo: sia.
 Hvor du end tager hen, følger jeg dig. (andare)|Dovunque tu ___, ti seguirò.|vada|Dovunque tager congiuntivo: vada.
 Der er ingen, der kan hjælpe os. (potere)|Non c’è nessuno che ___ aiutarci.|possa|Efter en nægtelse findes personen ikke: possa.
-At han var rig, vidste alle. (essere)|Che ___ ricco, lo sapevano tutti.|fosse|Et led med che forrest tager congiuntivo: fosse.`,
+At han var rig, vidste alle. (essere)|Che ___ ricco, lo sapevano tutti.|fosse|Et led med che forrest tager congiuntivo: fosse.
+Jeg søger et hus, der ligger ved havet. (ukendt, essere)|Cerco una casa che ___ vicino al mare.|sia|Huset er ikke fundet endnu: congiuntivo, sia.
+Uanset hvem der spørger, så sig nej. (chiedere)|Chiunque lo ___, di’ di no.|chieda|Chiunque kræver congiuntivo: chieda.
+Det er det smukkeste sted, der findes. (esistere)|È il posto più bello che ___.|esista / ci sia|Efter «det mest …» står congiuntivo: esista.
+Hvor svært det end er, prøver jeg. (essere)|Per quanto ___ difficile, ci provo.|sia|Per quanto kræver congiuntivo: sia.
+Måtte de være lykkelige! (essere)|Che ___ felici!|siano|Et ønske med che tager congiuntivo: siano.
+Det var på tide, at du kom! (arrivare)|Era ora che tu ___!|arrivassi|Era ora che kræver congiuntivo imperfetto: arrivassi.`,
   },
   {
     id: 'tempi-narrativi', title: 'Når man fortæller: tidernes finesser', sub: 'presente storico, trapassato remoto, imperfetto',
@@ -120,7 +138,10 @@ To år senere døde han i Paris. (morire, højtideligt)|Due anni dopo ___ a Pari
 Jeg ville spørge Dem om noget. (høfligt, volere)|___ chiederLe una cosa.|volevo / vorrei|Imperfetto gør bønnen mindre direkte: volevo.
 Romanen skulle udkomme først året efter. (uscire, futuro)|Il romanzo ___ solo l’anno dopo.|uscirà / sarebbe uscito|I biografier fortæller futuro om det, der kom senere: uscirà.
 Efter at han havde læst brevet, græd han. (leggere, litterært)|Dopo che ___ la lettera, pianse.|ebbe letto|Dopo che + passato remoto kræver ebbe letto.
-I går købte jeg en bog. (i tale, comprare)|Ieri ___ un libro.|ho comprato / comprai|I almindelig tale er det passato prossimo: ho comprato. På Sicilien hører man også comprai.`,
+I går købte jeg en bog. (i tale, comprare)|Ieri ___ un libro.|ho comprato / comprai|I almindelig tale er det passato prossimo: ho comprato. På Sicilien hører man også comprai.
+Da jeg havde lukket døren, hørte jeg en lyd. (chiudere, litterært)|Dopo che ___ la porta, sentii un rumore.|ebbi chiuso|Trapassato remoto af avere: ebbi chiuso.
+Mens han sov, kom tyvene ind. (entrare)|Mentre dormiva, i ladri ___.|entrarono|Begivenheden står i passato remoto: entrarono.
+Hver aften fortalte bedstefar en historie. (raccontare)|Ogni sera il nonno ___ una storia.|raccontava|En vane står i imperfetto: raccontava.`,
   },
   {
     id: 'condizionale-cronaca', title: 'Angiveligt: avisernes condizionale', sub: 'sarebbe fuggito, avrebbe detto',
@@ -142,7 +163,10 @@ To personer skulle være såret. (rimanere ferito)|Due persone ___ ferite.|sareb
 Projektet skulle koste tre millioner. (costare)|Il progetto ___ tre milioni.|costerebbe|Ubekræftet om nu: costerebbe.
 Ifølge vidnerne skulle de have set en rød bil. (vedere)|Stando ai testimoni, ___ un’auto rossa.|avrebbero visto|Avrebbero visto: de = avrebbero, og vedere har participiet visto.
 Efter alt at dømme er de blevet skilt. (faste ord)|A quanto ___, si sono separati.|pare / sembra|Det faste udtryk er a quanto pare, og det tager almindelig form.
-Det lader til, at virksomheden lukker. (chiudere)|Pare che l’azienda ___.|chiuda / chiuderà|Pare che tager congiuntivo: chiuda.`,
+Det lader til, at virksomheden lukker. (chiudere)|Pare che l’azienda ___.|chiuda / chiuderà|Pare che tager congiuntivo: chiuda.
+Skibet skulle være sunket om natten. (affondare)|La nave ___ durante la notte.|sarebbe affondata|Et rygte om noget, der er sket: condizionale passato, og nave er hunkøn: sarebbe affondata.
+Angiveligt bor skuespilleren i Palermo nu. (vivere)|L’attore ora ___ a Palermo.|vivrebbe / abiterebbe|Et rygte om nu: condizionale, vivrebbe.
+De skulle have betalt en million. (pagare)|___ un milione.|avrebbero pagato|Et rygte om noget, der er sket: avrebbero pagato.`,
   },
   {
     id: 'alterati', title: 'Lille, stor og grim: -ino, -one, -accio', sub: 'librino, librone, libraccio',
@@ -167,7 +191,12 @@ Hoveddøren til opgangen er åben. (porta)|Il ___ è aperto.|portone|Portone er 
 Jeg har lavet en pinlig fejl foran alle. (figura)|Ho fatto una ___ davanti a tutti.|figuraccia|Fare una brutta figura eller una figuraccia er at gøre sig selv til grin.
 Et lille træ foran huset. (albero)|Un ___ davanti alla casa.|alberello / alberino|Albero får -ello: alberello.
 Et lille bord i baren. (tavolo)|Un ___ al bar.|tavolino|Tavolino er det normale ord for et cafébord.
-Hun købte en læbestift. (rosso)|Ha comprato un ___.|rossetto|Rossetto har fået sin egen betydning: «læbestift».`,
+Hun købte en læbestift. (rosso)|Ha comprato un ___.|rossetto|Rossetto har fået sin egen betydning: «læbestift».
+Et stort hus. (casa)|Una ___.|casona|-one gør ordet større, og i hunkøn er det -ona: casona.
+En lille smule. (poco)|Aspetta un ___!|pochino / attimino|-ino gør ordet mindre: pochino.
+Et stort kys. (bacio)|Un ___ a tutti!|bacione|-one gør ordet større: bacione. Bruges sidst i beskeder.
+En slem dreng. (ragazzo)|È un ___.|ragazzaccio|-accio gør ordet negativt: ragazzaccio.
+De bor i en lille bjerglandsby. (paese)|Vivono in un ___ di montagna.|paesino / paesello|-ino gør ordet mindre: paesino.`,
   },
   {
     id: 'connettivi-formali', title: 'Bindeord i gode tekster', sub: 'pertanto, tuttavia, qualora, bensì …',
@@ -194,7 +223,11 @@ Det er ikke grimt, tværtimod!|Non è brutto, ___!|anzi / al contrario|Anzi rett
 Hun sagde ja. Og dog virkede hun i tvivl.|Ha detto di sì, ___ sembrava in dubbio.|eppure|Overraskende modsætning: eppure.
 Eftersom loven er ændret, skal De søge igen. (formelt)|___ la legge è cambiata, deve ripresentare la domanda.|poiché / giacché / siccome / dato che|En grund først i sætningen i formel stil: poiché.
 Forfatteren samt oversætteren var til stede. (formelt)|Era presente l’autore, ___ il traduttore.|nonché|«Samt» er nonché.
-Det sker i weekenden, det vil sige lørdag og søndag.|Avviene nel fine settimana, ___ sabato e domenica.|cioè / ovvero / vale a dire / ossia|En præcisering: cioè, eller mere formelt ovvero.`,
+Det sker i weekenden, det vil sige lørdag og søndag.|Avviene nel fine settimana, ___ sabato e domenica.|cioè / ovvero / vale a dire / ossia|En præcisering: cioè, eller mere formelt ovvero.
+Skønt resultaterne er gode, er der tvivl. (benché)|___ i risultati siano buoni, restano dei dubbi.|benché / sebbene / nonostante / malgrado|Siano er congiuntivo, så det er et ord som benché.
+Hvad angår prisen, er vi enige.|Per ___ riguarda il prezzo, siamo d’accordo.|quanto / quel che|«Hvad angår» er per quanto riguarda.
+Med andre ord: vi må begynde forfra.|In altre ___, dobbiamo ricominciare.|parole|«Med andre ord» er in altre parole.
+På den ene side er det dyrt, på den anden side er det godt.|Da un ___ è caro, dall’altro è buono.|lato / canto|«På den ene side» er da un lato, og «på den anden» er dall’altro.`,
   },
   {
     id: 'nominalizzazione', title: 'Fra verbum til navneord', sub: 'arrivare → l’arrivo, decidere → la decisione',
@@ -221,7 +254,13 @@ Byens skønhed overrasker alle. (bello)|La ___ della città sorprende tutti.|bel
 Opdagelsen af Amerika. (scoprire)|La ___ dell’America.|scoperta|Scoprire → la scoperta.
 Væksten er langsom i år. (crescere)|Quest’anno la ___ è lenta.|crescita|Crescere → la crescita.
 Jeg har ikke til hensigt at give op. (intendere)|Non ho ___ di arrendermi.|intenzione|Intendere → l’intenzione, og udtrykket er avere intenzione di.
-Ytringsfriheden er vigtig. (libero)|La ___ di espressione è importante.|libertà|Libero → la libertà, med accent.`,
+Ytringsfriheden er vigtig. (libero)|La ___ di espressione è importante.|libertà|Libero → la libertà, med accent.
+De afgik klokken syv. → Afgangen er klokken syv. (partire)|La ___ è alle sette.|partenza|Partire giver la partenza.
+Han blev født i maj. → Fødslen var i maj. (nascere)|La ___ avvenne a maggio.|nascita|Nascere giver la nascita.
+Tabet af jobbet var hårdt. (perdere)|La ___ del lavoro è stata dura.|perdita|Perdere giver la perdita.
+Læsningen af romanen tog en uge. (leggere)|La ___ del romanzo è durata una settimana.|lettura|Leggere giver la lettura.
+Hjemkomsten var svær. (tornare)|Il ___ è stato difficile.|ritorno|Tornare giver il ritorno.
+Bygningen af broen (arbejdet) er stoppet. (costruire)|La ___ del ponte è ferma.|costruzione|Costruire giver la costruzione.`,
   },
   {
     id: 'verbi-idiomatici', title: 'Prendersela, cavarsela, smetterla', sub: 'Verber, hvor la ikke betyder noget',
@@ -250,7 +289,12 @@ Hvordan går det med dig? (passarsela)|Come ___?|te la passi|Passarsela er «hav
 Han fører sig frem. (tirarsela)|___ troppo.|se la tira|Tirarsela, og han = se la tira.
 Vi klarede os godt. (cavarsela)|___ bene.|ce la siamo cavata|Ce la siamo cavata: vi = ce la siamo, og participiet følger la: cavata.
 Nyd ferien! (til en ven, godersi)|___ le vacanze!|goditi|Her nævnes det, man nyder, så der er intet la: goditi le vacanze.
-De lader det altid gå ud over mig. (prendersela)|___ sempre con me.|se la prendono|De = se la prendono. Prendersela con qualcuno er at lade det gå ud over nogen.`,
+De lader det altid gå ud over mig. (prendersela)|___ sempre con me.|se la prendono|De = se la prendono. Prendersela con qualcuno er at lade det gå ud over nogen.
+I klarer jer fint! (cavarsela)|___ benissimo!|ve la cavate|I = ve la cavate.
+Hun har ikke mod på at løbe en risiko. (sentirsela)|Non ___ di rischiare.|se la sente|Hun = se la sente.
+Jeg kan ikke klare det længere! (farcela)|Non ___ più!|ce la faccio|Jeg = ce la faccio.
+De holder op med at klage. (smetterla)|___ di lamentarsi.|la smettono|Her er la fast og står foran verbet: la smettono.
+Hun har noget imod mig. (avercela)|___ con me.|ce l'ha|Avercela con qualcuno er at være sur på nogen: ce l'ha con me.`,
   },
   {
     id: 'segnali-discorsivi', title: 'De små ord, der gør det italiensk', sub: 'insomma, magari, mica, anzi, pure',
@@ -311,6 +355,87 @@ Det betyder meget for mig. (tenere a)|___ tengo molto.|ci|Tenere a: det, der fø
 Jeg måtte give afkald på rejsen.|Ho dovuto rinunciare ___ viaggio.|al|Rinunciare a, og a + il = al.
 Lad os lytte til musikken. (ascoltare)|Ascoltiamo ___ musica.|la|Ascoltare har ingen præposition, selv om dansk siger «til»: la musica.
 Hvad synes du om filmen?|Che cosa pensi ___ film?|del|At mene om er pensare di, og di + il = del. Pensare a er at have i tankerne.
-Festivalen tiltrækker mange, og mange deltager i den. (partecipare)|Molti ___ partecipano.|vi / ci|Partecipare a: a-leddet bliver til ci, eller vi i formel stil.`,
+Festivalen tiltrækker mange, og mange deltager i den. (partecipare)|Molti ___ partecipano.|vi / ci|Partecipare a: a-leddet bliver til ci, eller vi i formel stil.
+Hun er god til at synge.|È brava ___ cantare.|a|Bravo a + grundform: brava a cantare.
+Jeg er vant til larmen. (il rumore)|Sono abituato ___ rumore.|al|Abituato a: a + il = al.
+Det hænger sammen med vejret. (il tempo)|È legato ___ tempo.|al|Legato a: a + il = al.
+De klager over maden. (il cibo)|Si lamentano ___ cibo.|del|Lamentarsi di: di + il = del.
+Vi er rige på idéer.|Siamo ricchi ___ idee.|di|Ricco di: rig på.
+Jeg forbereder mig på eksamen. (l’esame)|Mi preparo ___ esame.|all' / per l'|Prepararsi a: a + l’ = all'.
+Hun giftede sig med en italiener.|Si è sposata ___ un italiano.|con|Sposarsi con: gifte sig med.
+Han har forelsket sig i byen. (la città)|Si è innamorato ___ città.|della|Innamorarsi di: di + la = della.
+Det ligner ikke dig. (somigliare)|Non somiglia ___ te.|a|Somigliare a: ligne nogen, dativ.
+Jeg tvivler på hans ord. (le sue parole)|Dubito ___ sue parole.|delle|Dubitare di: di + le = delle.`,
+  },
+  {
+    id: 'registro', title: 'Det rigtige tonefald: fra snak til skrift', sub: 'roba, cosa, questione',
+    short: 'Samme ting kan siges afslappet, neutralt eller formelt. Til en ven siger du «non ho capito un tubo», i en mail «non mi è chiaro».',
+    steps: ['Hvem taler du til? Ven, fremmed eller myndighed?', 'Vælg ét niveau, og hold det hele vejen igennem.', 'På skrift: undgå fare, dire, cosa og roba. Find et mere præcist ord.', 'Til folk, du er De’s med: brug Lei, condizionale og per cortesia.'],
+    table: `I tale|Neutralt|Formelt
+i soldi|il denaro|la somma
+fare casa|costruire|edificare
+dire di sì|accettare|acconsentire
+chiedere|domandare|richiedere
+dopo|in seguito|successivamente
+anche|inoltre|altresì`,
+    examples: `Mi dispiace, non posso.|Jeg er ked af det, jeg kan ikke. (neutralt)
+Sono spiacente di non poter partecipare.|Jeg beklager, at jeg ikke kan deltage. (formelt)`,
+    more: ['Roba er «sager, ting» i daglig tale: che roba è? Skriv det ikke i en formel mail.', 'Korte verber bliver tit til mere præcise: fare una foto → scattare una foto, fare un errore → commettere un errore.', 'For meget kontorsprog gør teksten tung. Klart sprog er også godt sprog.'],
+    ex: `Begå en fejl. (i stedet for fare)|Ho ___ un errore.|commesso|«Fare un errore» bliver mere præcist til commettere: commesso.
+Tage et billede. (i stedet for fare)|Ha ___ una foto.|scattato|«Fare una foto» bliver mere præcist til scattare: scattato.
+Føre en samtale. (i stedet for avere, «holde»)|Il professore ha ___ un discorso.|tenuto / pronunciato|«Fare un discorso» bliver mere præcist til tenere: tenuto.
+Vi beklager ulejligheden. (formelt)|Siamo ___ per il disagio.|spiacenti|Den formelle udgave af «mi dispiace» er sono spiacente, i flertal spiacenti.
+Jeg ville være Dem taknemmelig for et svar. (formelt)|Le ___ grato per una risposta.|sarei|Condizionale gør det høfligt: Le sarei grato.
+Vær så venlig at sætte Dem. (formelt)|Prego, si ___.|accomodi|Høflig bydeform: si accomodi.
+Skrive en roman færdig på et år. (i stedet for finire, «afslutte»)|Ha ___ il romanzo in un anno.|terminato / concluso / ultimato|En mere formel udgave af finire er terminare: terminato.
+Pengene (neutralt i stedet for i soldi)|Il ___ non basta.|denaro|«I soldi» hører til i tale. Neutralt: il denaro.
+Derefter (formelt i stedet for dopo)|La riunione si è svolta ___.|successivamente / in seguito|«Dopo» bliver formelt til successivamente.
+At udfylde en rolle. (i stedet for fare, «spille»)|La scuola ___ un ruolo importante.|svolge / ricopre / riveste / gioca|Det faste udtryk er svolgere un ruolo: svolge.`,
+  },
+  {
+    id: 'siciliano-regionale', title: 'Italiensk på Sicilien', sub: 'Det, du hører i Palermo',
+    short: 'De fleste på Sicilien taler italiensk med egne vendinger. Du behøver ikke selv bruge dem, men det er rart at kende dem, når du hører dem.',
+    steps: ['Forvent passato remoto om noget, der lige er sket: lo vidi stamattina.', 'Verbet står tit sidst: siciliano sono (jeg er sicilianer).', 'Nogle verber får en genstand: scendi la spesa, sali la valigia.', 'Brug selv almindeligt italiensk. Alle forstår det.'],
+    table: `På Sicilien|Almindeligt italiensk|Dansk
+Lo vidi stamattina.|L’ho visto stamattina.|Jeg så ham i morges.
+Scendi la valigia!|Porta giù la valigia!|Tag kufferten ned!
+Siciliano sono.|Sono siciliano.|Jeg er sicilianer.
+Che fa, usciamo?|Allora, usciamo?|Nå, skal vi gå ud?`,
+    examples: `Lo mangiai ora ora.|Jeg har lige spist det. (på Sicilien)
+L’ho appena mangiato.|Jeg har lige spist det. (almindeligt)`,
+    more: ['Siciliansk er et sprog for sig med egen ordskat. Mange ord har rødder i arabisk, græsk, spansk og fransk.', 'Vendinger som «scendi la valigia» regnes for forkerte på skrift.', 'Der er forskel fra by til by. Det, du hører i Palermo, er ikke altid det samme i Catania.'],
+    ex: `Sig det på almindeligt italiensk: «Lo vidi stamattina.» (vedere)|___ stamattina.|l'ho visto|Om noget, der skete i dag, er det almindelige passato prossimo: l'ho visto.
+Sig det på almindeligt italiensk: «Mangiai troppo oggi.» (mangiare)|Oggi ___ troppo.|ho mangiato|Om i dag er det almindelige passato prossimo: ho mangiato.
+Sig det på almindeligt italiensk: «Scendi la valigia!» (portare giù)|___ giù la valigia!|porta|Scendere tager ikke akkusativ om en ting. Brug portare giù: porta.
+Sig det på almindeligt italiensk: «Stanco sono.» (essere)|___ stanco.|sono|I almindeligt italiensk står verbet før tillægsordet: sono stanco.
+Sig det på almindeligt italiensk: «Arrivò ora il treno.» (arrivare)|Il treno ___ adesso.|è arrivato|Om lige nu er det almindelige passato prossimo: è arrivato.
+Sig det på almindeligt italiensk: «Sali la spesa!» (portare su)|___ su la spesa!|porta|Salire tager ikke akkusativ om en ting, man bærer. Brug portare su: porta.
+Sig det på almindeligt italiensk: «Bella è questa città.» (essere)|Questa città ___ bella.|è|I almindeligt italiensk står subjektet først, derefter verbet: è.
+Sig det på almindeligt italiensk: «Ti telefonai un’ora fa.» (telefonare)|___ un’ora fa.|ti ho telefonato|For en time siden er i dag, så det almindelige er passato prossimo: ti ho telefonato.`,
+  },
+  {
+    id: 'paragoni-ipotetici', title: 'Jo mere, desto bedre', sub: 'più … più, tanto … quanto, come se',
+    short: 'Her er de store sammenligninger: più leggo, più capisco (jo mere jeg læser, desto mere forstår jeg).',
+    steps: ['Jo … desto: più … più eller meno … meno, uden «desto».', 'Lige så … som: tanto … quanto eller così … come.', 'Som om: come se + congiuntivo imperfetto eller trapassato.', 'Mere end man tror: più di quanto + congiuntivo.'],
+    table: `Dansk|Italiensk
+jo mere … desto mere|più … più
+jo mindre … desto bedre|meno … meglio
+lige så … som|tanto … quanto
+som om|come se + congiuntivo
+mere … end man tror|più … di quanto si pensi
+hellere … end|piuttosto che`,
+    examples: `Più studio, più mi piace.|Jo mere jeg læser, desto bedre kan jeg lide det.
+È più difficile di quanto pensassi.|Det er sværere, end jeg troede.`,
+    more: ['Tanto quanto bøjes, når det handler om antal: tanti libri quanti film.', 'Piuttosto che betyder «hellere end». Mange bruger det som «eller», men det regnes for forkert.', 'Sempre più er «mere og mere»: sempre più caro.'],
+    ex: `Jo mere jeg øver mig, desto bedre taler jeg.|___ mi esercito, meglio parlo.|più|Jo … desto er più … meglio, uden et ord for «desto»: più.
+Jo mindre man sover, desto mere spiser man.|___ si dorme, più si mangia.|meno|«Jo mindre» er meno.
+Huset er lige så gammelt som smukt.|La casa è tanto antica ___ bella.|quanto|Tanto hører sammen med quanto.
+Det er sværere, end jeg troede. (pensare)|È più difficile di quanto ___.|pensassi / credessi / pensavo|Di quanto tager helst congiuntivo: pensassi.
+Han taler, som om han var chefen. (essere)|Parla come se ___ il capo.|fosse|Come se kræver congiuntivo imperfetto: fosse.
+Hun så på mig, som om hun ikke havde forstået. (capire)|Mi guardò come se non ___.|avesse capito|Det skete før, så det er congiuntivo trapassato: avesse capito.
+Livet bliver dyrere og dyrere.|La vita è ___ più cara.|sempre|«Dyrere og dyrere» er sempre più cara: sempre.
+Hellere end at vente går jeg til fods.|___ che aspettare, vado a piedi.|piuttosto|«Hellere end» er piuttosto che: piuttosto.
+Der er lige så mange kvinder som mænd.|Ci sono tante donne ___ uomini.|quanti|Quanto retter sig efter uomini, hankøn flertal: quanti.
+Det er mindre dyrt, end man tror. (pensare)|È meno caro di quanto si ___.|pensi / creda|Di quanto tager congiuntivo: pensi.`,
   },
 ])
