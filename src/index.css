@@ -87,6 +87,8 @@ button.secondary { background: var(--bg); border: 1px solid var(--line); border-
 .table-wrap { overflow-x: auto; margin-top: 12px; }
 table.forms { border-collapse: collapse; font-size: .9rem; min-width: 100%; }
 table.forms th, table.forms td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+/* På telefon må teksten bryde, så den sidste kolonne ikke bliver skåret af. */
+@media (max-width: 600px) { table.forms { font-size: .86rem; } table.forms th, table.forms td { white-space: normal; padding: 5px 5px; vertical-align: top; } table.forms:has(th:nth-child(5)) { font-size: .78rem; } table.forms:has(th:nth-child(5)) :is(th, td) { padding: 5px 3px; } }
 table.forms .current { background: var(--ok-bg); font-weight: 600; }
 .full { font-style: italic; }
 .note { color: var(--muted); font-size: .9rem; }

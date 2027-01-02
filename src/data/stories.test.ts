@@ -55,7 +55,7 @@ describe('noveller', () => {
   it('et verbum som svar har forklaring og bøjning med seks former', () => {
     for (const c of CHAPTERS) {
       c.exercises.forEach((e, i) => {
-        const verb = /^\S+(?:are|ere|ire|arsi|ersi|irsi)(?: \(\S+\))?$/.test(c.keys[i].lemma)
+        const verb = /^\S+(?:are|ere|ire|orre|urre|arsi|ersi|irsi)(?: \(\S+\))?$/.test(c.keys[i].lemma)
         expect(Boolean(e.conj), `${c.id}: ${c.keys[i].lemma}`).toBe(verb)
         if (e.answers[0] !== c.keys[i].lemma.split(' ').pop() && !/^(?:il|lo|la|i|gli|le|l’|in) ?/.test(c.keys[i].lemma)) expect(e.explain ?? c.keys[i].lemma.includes('improvviso'), `${c.id}: ${c.keys[i].lemma}`).toBeTruthy()
         if (!e.conj) return
@@ -104,7 +104,7 @@ describe('noveller', () => {
   })
 
   it('på A0 og A1 har hvert ord en forklaring', () => {
-    const NAMES = ['Nora', 'Pina', 'Cannolo', 'Luca', 'Anna', 'Milano', 'Roma', 'Danimarca', 'Marco', 'Palermo', 'Mondello', 'Clara', 'Nino', 'Sara', 'Salvatore', 'Rosalia', 'Pellegrino', 'Massimo']
+    const NAMES = ['Nora', 'Pina', 'Cannolo', 'Luca', 'Anna', 'Milano', 'Roma', 'Danimarca', 'Marco', 'Palermo', 'Mondello', 'Clara', 'Nino', 'Sara', 'Salvatore', 'Rosalia', 'Pellegrino', 'Massimo', 'Lia', 'Ballarò', 'Pretoria', 'Copenaghen']
     const bad = CHAPTERS.filter((c) => chapterLevel(c) === 'A0' || chapterLevel(c) === 'A1').flatMap((c) => {
       let text = ` ${c.paragraphs.join(' ')} `
       for (const n of NAMES) text = text.replaceAll(n, ' ')
