@@ -72,7 +72,7 @@ Kør test og build før hvert push.
   Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
 - **Italiensk skal dække det, en lærebog har på hvert niveau** (brugerens ønske 1/1-2027: alt på niveauet, mange samtaler per emne og rigtig hjælp til øvelserne). Emnerne er Claudes udvalg, ikke et officielt pensum:
-  - **Grammatik** (`src/data/grammar/<niveau>.ts`, ca. 80 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
+  - **Grammatik** (`src/data/grammar/<niveau>.ts`, ca. 90 emner, id `gr:<emne>:<nr>`): kort fortalt, højst 4 trin, tabel, eksempler, detaljer og øvelser.
   - **Ordforråd** (`src/data/words/`, mindst 12 ord per tema, id `ls:<tema>:<nr>`): hvert ord i en hel sætning.
   - **Lukkede rækker skal være fuldstændige, også i øvelserne** (brugerens ønske 2/1-2027; et udvalg på 12 tal er «slet ikke nok»): tal, ordenstal, ugedage, måneder, personer og alle celler i en bøjningstabel.
     Rækken står i naturlig rækkefølge, og så har hver linje sit eget id foran (`#numeri:3 otto|…`), så status følger ordet. Testet for tal, dage og måneder.
@@ -334,6 +334,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
 - **Niveau:** start på A2. Gå mod B1, når svarene viser det (fx mindst ca. 80 % rigtige de seneste dage og de forrige
   Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`), og forsiden viser kun kapitler på det viste niveau.
 - **Grammatik:** kun tider, der er introduceret (`intro:<tid>`-rækker); presente er altid tilladt.
+  Skriv aldrig en sætning i en forkert tid af den grund: kræver den imperfetto (era, aveva, c’era), så brug imperfetto med ordforklaring, eller skriv sætningen om.
   Ord og strukturer, brugeren svarede forkert på dagen før, flettes ind i teksten.
 - **Sandt indhold:** virkelige begivenheder, personer og steder i Palermo, tjekket med websøgning. Personerne, der
   oplever det, må gerne være digtede. `facts` siger på dansk, hvad der er sandt og hvad der er digtet; `sources` har links.

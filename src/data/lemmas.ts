@@ -109,6 +109,10 @@ credo > credere
 cugini > il cugino
 curiosa > curioso
 c’era traffico > essere
+c’era > essere
+era > essere
+aveva > avere
+voleva > volere
 da sola > solo
 danesi > danese
 debiti > il debito
@@ -241,7 +245,7 @@ li ha fatti > fare
 li sbaglia > sbagliare
 limoni > il limone
 lo dicono in molti > dire
-lo ha stancato > stancare
+era stanco per > essere stanco per
 lo porto > portare
 lo sapete > sapere
 lunga > lungo
@@ -511,7 +515,7 @@ export const lemmaFor = (form: string, da: string): string | undefined => {
 
 /** Ord og faste udtryk, der ikke skal have en grundform, fordi de allerede står i den eller ikke bøjes. Bruges kun i testen. */
 export const BASE_FORMS = `
-a bassa voce | a casa tua | a che numero sono | a cui | a domani | a luglio | a lungo | a mano | a piedi | a tavola | a voce bassa | abbanniata
+secondo molti | a bassa voce | a casa tua | a che numero sono | a cui | a domani | a luglio | a lungo | a mano | a piedi | a tavola | a voce bassa | abbanniata
 accanto | ad alta voce | adesso | adesso che | aiuto | al telefono | albero | alla fine | allarme | allora | almeno | altare | alto | altro
 ammiraglio | anch’io | ancora | anni cinquanta | antico | anzi | appena | arabo | arancia | architetto | arcivescovo | aria | armatura | ascensore
 attenzione | autunno | azienda | balcone | bambino gesù | banco | bancone | barba | bianco | bicchiere | biglietto | bolletta | borsa | bosco
