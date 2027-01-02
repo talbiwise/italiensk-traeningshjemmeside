@@ -29,7 +29,7 @@ Jeg havde allerede spist. (mangiare)|___ già mangiato.|avevo|Mangiare tager ave
 Du havde sovet dårligt. (dormire)|___ male.|avevi dormito|Dormire tager avere: avevi dormito.
 Ved midnat var filmen ikke begyndt endnu. (cominciare)|A mezzanotte il film non ___ ancora.|era cominciato|Når en film begynder af sig selv, tager cominciare essere: era cominciato.
 Havde I allerede bestilt? (ordinare)|___ già ordinato?|avevate|Ordinare tager avere. I havde = avevate.
-Vi var ankommet om aftenen. (arrivare)|___ la sera.|eravamo arrivati / eravamo arrivate|Arrivare tager essere: eravamo arrivati.
+Vi var ankommet aftenen før. (arrivare)|___ la sera prima.|eravamo arrivati / eravamo arrivate|Arrivare tager essere: eravamo arrivati.
 De havde ikke forstået noget. (capire)|Non ___ niente.|avevano capito|Capire tager avere: avevano capito.
 Jeg var stået tidligt op. (alzarsi)|Mi ___ presto.|ero alzato / ero alzata|Refleksive verber tager essere: mi ero alzato.
 I var kommet med bus. (venire)|___ in autobus.|eravate venuti / eravate venute|Venire tager essere: eravate venuti.`,
@@ -458,6 +458,6 @@ Sig det til mig! (til en ven)|___!|dimmelo|Di' + me + lo skrives sammen, og m fo
 Jeg vil gerne give dig dem. (i fiori)|I fiori? Vorrei ___.|darteli|Efter grundformen hænges begge bagpå: dare + te + li = darteli.
 Nyheden? De har fortalt os den.|La notizia? ___ hanno raccontata.|ce l'|Til os er ci, og det bliver ce. La bliver til l' foran hanno: ce l'.
 Vinen? Jeg kommer straks med den til Dem, hr. Rossi.|Il vino? ___ porto subito, signor Rossi.|glielo|Høfligt Le bliver til glie-: glielo.
-Cyklerne? Jeg har lånt dem ud til dem. (ai ragazzi)|Le biciclette? ___ ho prestate ai ragazzi.|gliele / le|Til dem bliver glie-. Bliver ai ragazzi nævnt, kan dativ udelades: le ho prestate.`,
+Cyklerne? Dem har jeg lånt ud til drengene. (dativ + akkusativ)|Le biciclette? ___ ho prestate.|gliele|«Til drengene» er dativ og bliver glie-, og cyklerne er le: gliele. Siger man ai ragazzi, er dativ allerede nævnt, og så står der kun le: le ho prestate ai ragazzi.`,
   },
 ])

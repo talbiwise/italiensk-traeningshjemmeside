@@ -30,9 +30,9 @@ il piano|etagen|Vi bor på tredje etage.|Abitiamo al terzo ___.|piano
 il muro|muren, væggen|Væggen er hvid.|Il ___ è bianco.|muro
 il tetto|taget|Der er en kat på taget.|C’è un gatto sul ___.|tetto
 il cuscino|puden|Jeg vil gerne have en pude mere.|Vorrei un altro ___.|cuscino
-la coperta|dynen, tæppet|Jeg fryser, jeg vil gerne have et tæppe.|Ho freddo, vorrei una ___.|coperta
+la coperta|tæppet|Jeg fryser, jeg vil gerne have et tæppe.|Ho freddo, vorrei una ___.|coperta|En dyne hedder il piumone.
 l’asciugamano|håndklædet|Der mangler et håndklæde.|Manca un ___.|asciugamano|Ordret «tør-hånd», af asciugare og mano.
-il sapone|sæben|Der er ikke noget sæbe på badeværelset.|In bagno non c’è il ___.|sapone
+il sapone|sæben|Der er ikke nogen sæbe på badeværelset.|In bagno non c’è il ___.|sapone
 il vicino|naboen|Min nabo er meget venlig.|Il mio ___ è molto gentile.|vicino|Samme ord som «tæt på».
 pulire|gøre rent|Om lørdagen gør jeg rent.|Il sabato ___ la casa.|pulisco`,
   },
@@ -159,7 +159,7 @@ riposarsi|hvile sig|Om eftermiddagen hviler vi os.|Il pomeriggio ci ___.|riposia
 presto|tidligt, snart|Jeg står tidligt op.|Mi alzo ___.|presto|Presto er både «tidligt» og «snart»: a presto! (vi ses snart).
 tardi|sent|Det er sent.|È ___.|tardi|Tardi er klokken. Er man forsinket, hedder det in ritardo.
 insieme|sammen|Vi spiser altid sammen.|Mangiamo sempre ___.|insieme
-la doccia|brusebadet|Jeg tager et bad.|Faccio la ___.|doccia|Man «gør» et bad: fare la doccia. La doccia er hunkøn.
+la doccia|brusebadet|Bruseren virker ikke.|La ___ non funziona.|doccia|La doccia er både bruseren og badet. «Jeg tager et bad» er faccio la doccia.
 alzarsi|stå op|Jeg står op klokken syv.|___ alle sette.|mi alzo
 lavarsi|vaske sig|Børnene vasker hænder.|I bambini ___ le mani.|si lavano|Refleksivt: «vasker sig hænderne».
 vestirsi|tage tøj på|Hun tager hurtigt tøj på.|___ in fretta.|si veste

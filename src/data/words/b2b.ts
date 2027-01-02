@@ -9,7 +9,7 @@ l’effetto serra|drivhuseffekten|Drivhuseffekten bliver værre.|L’effetto ___
 le emissioni|udledningerne|Vi skal sænke udledningerne.|Dobbiamo ridurre le ___.|emissioni
 la fonte rinnovabile|den vedvarende kilde|Solen er en vedvarende kilde.|Il sole è una fonte ___.|rinnovabile
 la pala eolica|vindmøllen|Vindmøllerne kan ses fra vejen.|Le pale ___ si vedono dalla strada.|eoliche
-l’alluvione|oversvømmelsen|Oversvømmelsen ødelagde broen.|L’___ ha distrutto il ponte.|alluvione|Hunkøn: una alluvione, un’alluvione.
+l’alluvione|oversvømmelsen|Oversvømmelsen ødelagde broen.|L’___ ha distrutto il ponte.|alluvione / inondazione|Hunkøn: un’alluvione. L’inondazione er også rigtigt og bruges tit, når vandet står ind over land eller huse.
 la biodiversità|biodiversiteten|Parken beskytter biodiversiteten.|Il parco tutela la ___.|biodiversità
 la specie|arten|Arten er truet.|La ___ è a rischio.|specie|Ens i ental og flertal: le specie.
 estinguersi|uddø|Mange arter er uddøde.|Molte specie si sono ___.|estinte
@@ -84,7 +84,7 @@ tramandare|give videre|Man giver opskriften videre i familien.|La ricetta si ___
   {
     id: 'helbred-livsstil', title: 'Sundhed og livsstil', sub: 'Forebyggelse, stress og søvn',
     tip: 'La sanità er sundhedsvæsenet, mens la salute er helbredet. Sano er sund, og santo er hellig.',
-    words: `la sanità|sundhedsvæsenet|Det offentlige sundhedsvæsen er gratis for alle.|La ___ pubblica è per tutti.|sanità
+    words: `la sanità|sundhedsvæsenet|Det offentlige sundhedsvæsen er for alle.|La ___ pubblica è per tutti.|sanità
 la prevenzione|forebyggelsen|Forebyggelse er bedre end behandling.|La ___ è meglio della cura.|prevenzione
 l’intervento|operationen, indgrebet|Operationen gik godt.|L’___ è andato bene.|intervento
 la diagnosi|diagnosen|Lægen har stillet en diagnose.|Il medico ha fatto una ___.|diagnosi

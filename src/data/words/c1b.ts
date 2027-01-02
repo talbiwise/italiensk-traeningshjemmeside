@@ -26,7 +26,7 @@ in allegato|vedhæftet|Vedhæftet finder De kontrakten.|In ___ trova il contratt
     tip: 'Il narratore er fortælleren, og det er ikke det samme som l’autore. Una metafora siger ikke «som», men det gør una similitudine.',
     words: `il narratore|fortælleren|Fortælleren er et barn.|Il ___ è un bambino.|narratore
 il brano|uddraget|Læs uddraget igen. (til en ven)|Rileggi il ___.|brano
-il verso|verslinjen|Første vers er berømt.|Il primo ___ è famoso.|verso
+il verso|verslinjen|Den første verslinje er berømt.|Il primo ___ è famoso.|verso
 la metafora|metaforen|Havet er en metafor for friheden.|Il mare è una ___ della libertà.|metafora
 l’ironia|ironien|Ironien er fin.|L’___ è sottile.|ironia
 la sfumatura|nuancen|I oversættelsen går nuancerne tabt.|Nella traduzione si perdono le ___.|sfumature
@@ -56,7 +56,7 @@ spensierato|sorgløs|Det var sorgløse år.|Erano anni ___.|spensierati
 commuoversi|blive rørt|Jeg bliver altid rørt til bryllupper.|Mi ___ sempre ai matrimoni.|commuovo
 turbare|forstyrre, gøre urolig|Billedet gjorde mig urolig.|L’immagine mi ha ___.|turbato / turbata
 rassegnarsi|affinde sig|Jeg kan ikke affinde mig med det.|Non riesco a ___.|rassegnarmi
-la complicità|fortroligheden, samspillet|Der er en særlig fortrolighed mellem dem.|Tra loro c’è una grande ___.|complicità
+la complicità|fortroligheden, samspillet|Der er en stor fortrolighed mellem dem.|Tra loro c’è una grande ___.|complicità
 suscettibile|nærtagende|Pas på, hun er nærtagende.|Attento, è molto ___.|suscettibile
 covare|ruge over, gemme på|Han gemte på vrede i årevis.|Ha ___ rabbia per anni.|covato
 la sintonia|den fælles bølgelængde|Vi er på bølgelængde.|Siamo in ___.|sintonia`,

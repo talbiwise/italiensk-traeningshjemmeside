@@ -336,6 +336,7 @@ til «Storie di Palermo» i `src/data/palermo.ts` (id `palermo-<ÅÅÅÅ-MM-DD>`
   Palermo-nøgleord mest i kasse 2+). Niveauet står på kapitlet (`level`), og forsiden viser kun kapitler på det viste niveau.
 - **Grammatik:** kun tider, der er introduceret (`intro:<tid>`-rækker); presente er altid tilladt.
   Skriv aldrig en sætning i en forkert tid af den grund: kræver den imperfetto (era, aveva, c’era), så brug imperfetto med ordforklaring, eller skriv sætningen om.
+  Opgavens egen prompt siger kun «tider, der er introduceret»; undtagelsen her går forud.
   Ord og strukturer, brugeren svarede forkert på dagen før, flettes ind i teksten.
 - **Sandt indhold:** virkelige begivenheder, personer og steder i Palermo, tjekket med websøgning. Personerne, der
   oplever det, må gerne være digtede. `facts` siger på dansk, hvad der er sandt og hvad der er digtet; `sources` har links.
