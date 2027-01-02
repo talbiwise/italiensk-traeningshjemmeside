@@ -8,7 +8,7 @@ export const WORDS_B1C = themes('B1', [
 l’ospedale|hospitalet|Hun ligger på hospitalet.|È in ___.|ospedale|In ospedale står uden artikel.
 il paziente|patienten|Patienten sover.|Il ___ dorme.|paziente
 l’esame del sangue|blodprøven|Jeg skal have taget en blodprøve.|Devo fare gli esami del ___.|sangue|Italiensk bruger som regel flertal: gli esami del sangue.
-l’allergia|allergien|Jeg har allergi over for nødder.|Ho un’___ alle noci.|allergia
+l’allergia|allergien|Jeg har allergi over for valnødder.|Ho un’___ alle noci.|allergia|Le noci er kun valnødder. Nødder i almindelighed er la frutta a guscio. Tåler man ikke nødder, er det dét, man skal sige.
 la ferita|såret|Såret er ikke dybt.|La ___ non è profonda.|ferita
 rompersi|brække|Hun har brækket armen.|Si è ___ un braccio.|rotta|Refleksivt på italiensk: si è rotta un braccio. Man kan også sige rotto.
 svenire|besvime|En dame er besvimet.|Una signora è ___.|svenuta

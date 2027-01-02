@@ -225,7 +225,7 @@ nel caso che|i tilfælde af at|nel caso che arrivi`,
     examples: `Esco benché piova.|Jeg går ud, selv om det regner.
 Telefono prima che sia tardi.|Jeg ringer, før det bliver for sent.`,
     more: ['Perché betyder «fordi» med almindelig form og «for at» med congiuntivo.', 'Non efter a meno che er fast og betyder ikke «ikke».', 'Dopo che (efter at) tager den almindelige form: dopo che è partito.', 'Står hovedleddet i fortiden, skifter congiuntivo også til fortid: benché piovesse.'],
-    ex: `Jeg går ud, selv om det er koldt. (sebbene)|Esco ___ faccia freddo.|sebbene / benché / nonostante / malgrado|Faccia er congiuntivo, så det kan ikke være anche se. Sebbene, benché og nonostante passer alle.
+    ex: `Jeg går ud, selv om det er koldt. (ikke anche se)|Esco ___ faccia freddo.|sebbene / benché / nonostante / malgrado|Faccia er congiuntivo, så det kan ikke være anche se. Sebbene, benché og nonostante passer alle.
 Selv om han er ung, ved han meget. (essere)|Benché ___ giovane, sa molte cose.|sia|Benché kræver congiuntivo: sia.
 Jeg taler langsomt, for at du kan forstå. (capire)|Parlo piano perché tu ___.|capisca|Perché med congiuntivo betyder «for at»: capisca.
 Du må gerne tage bilen, forudsat at du er hjemme klokken ti.|Puoi prendere la macchina, ___ torni alle dieci.|purché / a condizione che / a patto che|«Forudsat at» er purché, og torni er congiuntivo.
@@ -491,9 +491,9 @@ ri-|igen|rifare, rileggere
 Devo rileggere il contratto.|Jeg skal læse kontrakten igen.
 La strada è impraticabile.|Vejen er ufremkommelig.`,
     more: ['Ord på -ità har accent og er ens i flertal: la città, le città.', 'In- bliver til im- foran p, b og m og til ir- foran r: impossibile, irreale.', 'Ikke alle ord kan bygges frit. Slå op, hvis du er i tvivl.'],
-    ex: `Den, der skriver bøger (en mand). (scrivere)|È uno ___ siciliano.|scrittore|Den, der gør det, får -tore: scrittore.
+    ex: `Han er en siciliansk forfatter. (scrivere)|È uno ___ siciliano.|scrittore|Den, der gør det, får -tore: scrittore.
 Hun er en kendt skuespillerinde. (attore)|È un’___ famosa.|attrice|Kvinden får -trice: attrice.
-Den, der sælger blomster. (fiore)|Il ___ all’angolo è chiuso.|fioraio / fiorista|Den, der sælger det, får tit -aio: fioraio.
+Blomsterhandleren på hjørnet har lukket. (fiore)|Il ___ all’angolo è chiuso.|fioraio / fiorista|Den, der sælger det, får tit -aio: fioraio.
 Muligheden er lille. (possibile)|La ___ è piccola.|possibilità|En egenskab på -ità er hunkøn og har accent: possibilità.
 Forklaringen er klar. (spiegare)|La ___ è chiara.|spiegazione|Handlingen får -zione og er hunkøn: spiegazione.
 Forandringen er synlig. (cambiare)|Il ___ è visibile.|cambiamento|Handlingen får her -mento og er hankøn: cambiamento.
@@ -502,7 +502,7 @@ Det er nytteløst at vente. (utile)|È ___ aspettare.|inutile|In- betyder «ikke
 Jeg skal lave øvelsen om. (fare, igen)|Devo ___ l’esercizio.|rifare|Ri- betyder «igen»: rifare.
 Vi har været uheldige. (fortunato)|Siamo stati ___.|sfortunati|S- giver det modsatte, og ordet står i flertal: sfortunati.
 Sikke et rod! (ordine)|Che ___!|disordine|Dis- giver det modsatte: disordine.
-Byens skønhed. (bello)|La ___ della città.|bellezza|Egenskaben får her -ezza: bellezza.
+Byens skønhed overrasker alle. (bello)|La ___ della città sorprende tutti.|bellezza|Egenskaben får her -ezza: bellezza.
 Det er en utrolig historie. (credere, «som ikke kan tros»)|È una storia ___.|incredibile|In- er «ikke», og -bile er «som kan»: incredibile.
 Læseren kender allerede svaret. (leggere)|Il ___ conosce già la risposta.|lettore|Den, der læser, får -tore med stammen let-: lettore.`,
   },

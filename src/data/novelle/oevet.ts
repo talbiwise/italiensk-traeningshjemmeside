@@ -349,7 +349,7 @@ Hvorfor sætter Ruggero et tomt skilt op, selv om han kender navnet?|Som en hils
 Det var bare en forglemmelse.|È stata solo una ___.|svista
 Museet har en rig samling.|Il museo ha una ricca ___.|collezione
 Lad os sætte os på bænken.|Sediamoci sulla ___.|panchina
-Der står et skilt ved siden af døren.|Accanto alla porta c’è una ___.|targhetta
+Der står et skilt ved siden af døren.|Accanto alla porta c’è una ___.|targhetta / targa
 Jeg er stadig i tvivl.|Ho ancora un ___.|dubbio`,
     },
     {

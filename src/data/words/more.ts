@@ -164,7 +164,7 @@ la spalla|skulderen|Han har tasken på skulderen.|Ha la borsa sulla ___.|spalla
 il gomito|albuen|Jeg har slået albuen.|Ho battuto il ___.|gomito
 il dito|fingeren|Ringen er på fingeren.|L’anello è al ___.|dito|Flertal: le dita.
 la pancia|maven|Babyen har ondt i maven.|Il bambino ha mal di ___.|pancia / stomaco
-lo stomaco|mavesækken|Jeg har kvalme i maven.|Ho lo ___ sottosopra.|stomaco
+lo stomaco|mavesækken|Min mave er i uorden.|Ho lo ___ sottosopra.|stomaco
 il petto|brystet|Han har ondt i brystet.|Ha un dolore al ___.|petto
 il ginocchio|knæet|Knæet gør ondt.|Mi fa male il ___.|ginocchio|Flertal: le ginocchia.
 la pelle|huden|Solen er farlig for huden.|Il sole è pericoloso per la ___.|pelle
@@ -217,12 +217,12 @@ poi|så, bagefter|Og hvad gør du så?|E ___ cosa fai?|poi / dopo
 già|allerede|Er du her allerede?|Sei ___ qui?|già|Accenten skal med.
 ancora|stadig, endnu|Jeg er stadig træt.|Sono ___ stanco.|ancora|En kvinde siger sono ancora stanca.
 raramente|sjældent|Vi spiser sjældent ude.|Mangiamo ___ fuori.|raramente / di rado
-a volte|somme tider|Somme tider går jeg på arbejde.|___ vado al lavoro a piedi.|a volte / qualche volta / ogni tanto
+a volte|somme tider|Somme tider går jeg til fods på arbejde.|___ vado al lavoro a piedi.|a volte / qualche volta / ogni tanto
 subito|straks|Jeg kommer straks!|Arrivo ___!|subito
 di nuovo|igen|Det regner igen.|Piove ___.|di nuovo / ancora
 tra poco|om lidt|Vi spiser om lidt.|Mangiamo ___.|tra poco / fra poco
 fa|for … siden|Jeg kom for to år siden.|Sono arrivata due anni ___.|fa|Fa står efter tiden: due anni fa.
-scorso|sidste, forrige|Sidste år var jeg i Rom.|L’anno ___ ero a Roma.|scorso
+scorso|sidste, forrige|Sidste år besøgte jeg Rom.|L’anno ___ ho visitato Roma.|scorso
 la prossima settimana|næste uge|Jeg rejser i næste uge.|Parto la settimana ___.|prossima
 durante|under, i løbet af|Jeg sover under filmen.|Dormo ___ il film.|durante
 finalmente|endelig|Endelig er der sol!|___ c’è il sole!|finalmente
@@ -251,10 +251,10 @@ il gambero|rejen|Jeg kan lide rejer.|Mi piacciono i ___.|gamberi
 il tonno|tunen|Tunen er fra Sicilien.|Il ___ è siciliano.|tonno
 la bistecca|bøffen|En bøf med salat.|Una ___ con l’insalata.|bistecca
 la zuppa|suppen|Suppen er varm.|La ___ è calda.|zuppa / minestra
-fritto|stegt i olie|Blandet stegt fisk.|Pesce ___ misto.|fritto
+fritto|stegt i olie|Blandet stegt fisk.|___ misto di pesce.|fritto|Il fritto misto er en blanding af friturestegt fisk og skaldyr.
 alla griglia|grillet|Grillet fisk til mig.|Per me pesce ___.|alla griglia / alla brace
 vegetariano|vegetarisk|Er denne ret vegetarisk?|È ___ questo piatto?|vegetariano
-allergico|allergisk|Min søn er allergisk over for nødder.|Mio figlio è ___ alle noci.|allergico
+allergico|allergisk|Min søn er allergisk over for valnødder.|Mio figlio è ___ alle noci.|allergico|Le noci er kun valnødder. Nødder i almindelighed er la frutta a guscio. Tåler man ikke nødder, er det dét, man skal sige.
 la prenotazione|reservationen|Jeg har en reservation klokken otte.|Ho una ___ per le otto.|prenotazione
 il coperto|kuvertprisen|Kuvertprisen er to euro.|Il ___ costa due euro.|coperto|Mange steder betaler man for brød og dækning per person.
 all’aperto|udendørs|Et bord udendørs, tak.|Un tavolo ___, per favore.|all'aperto / fuori
@@ -296,7 +296,7 @@ il topo|musen|Katten ser en mus.|Il gatto vede un ___.|topo
 la zanzara|myggen|Der er mange myg i aften.|Stasera ci sono molte ___.|zanzare
 l’albero|træet|Et gammelt træ.|Un vecchio ___.|albero
 il fiore|blomsten|En blomst til dig.|Un ___ per te.|fiore
-l’erba|græsset|Vi sidder i græsset.|Siamo seduti sull’___.|erba / prato
+l’erba|græsset|Vi sidder i græsset.|Siamo seduti sull’___.|erba
 la montagna|bjerget|Om vinteren tager vi op i bjergene.|In inverno andiamo in ___.|montagna
 la collina|bakken|Landsbyen er på en bakke.|Il paese è su una ___.|collina
 il fiume|floden|Floden er lang.|Il ___ è lungo.|fiume
@@ -326,7 +326,7 @@ vendere|sælge|De sælger fisk.|___ il pesce.|vendono
 cambiare|skifte, veksle|Vi skifter tog i Messina.|___ treno a Messina.|cambiamo
 entrare|gå ind|De går ind i kirken.|___ in chiesa.|entrano
 restare|blive|Bliver du her?|___ qui?|resti / rimani
-sperare|håbe|Jeg håber, det er sandt.|___ che sia vero.|spero
+sperare|håbe|Jeg håber at komme tilbage.|___ di tornare.|spero|Sperare di + grundform, når det er den samme person.
 credere|tro|Jeg tror på dig.|Ti ___.|credo
 fumare|ryge|Her ryger man ikke.|Qui non si ___.|fuma`,
   },
@@ -359,7 +359,7 @@ export const WORDS_A2B = themes('A2', [
     id: 'foelelser', title: 'Følelser', sub: 'Glad, bange og sur',
     tip: 'Mange følelser siges med avere: ho paura, ho voglia. Andre med essere: sono triste. Bliver man det, bruges tit et refleksivt verbum: mi arrabbio.',
     words: `felice|lykkelig|Jeg er lykkelig for at være her.|Sono ___ di essere qui.|felice / contento / contenta
-triste|trist|Hvorfor er du trist?|Perché sei ___?|triste / giù
+triste|trist|Det er en trist historie.|È una storia ___.|triste
 arrabbiarsi|blive sur|Bliv ikke sur!|Non ti ___!|arrabbiare
 avere paura|være bange|Jeg er bange for at flyve.|Ho ___ di volare.|paura|Avere paura di + det, man er bange for.
 preoccupato|bekymret|Min mor er bekymret.|Mia madre è ___.|preoccupata

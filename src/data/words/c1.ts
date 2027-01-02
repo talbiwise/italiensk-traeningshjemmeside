@@ -99,7 +99,7 @@ tutto il mondo è paese|mennesker er ens overalt|Folk er ens overalt.|Tutto il m
 mettere il dito nella piaga|ramme et ømt punkt|Du ramte et ømt punkt.|Hai messo il dito nella ___.|piaga
 piove sul bagnato|en ulykke kommer sjældent alene|Og så oven i købet det.|Piove sul ___.|bagnato|Bruges også om den, der har meget og får mere.
 avere un asso nella manica|have et es i ærmet|Jeg har stadig et es i ærmet.|Ho ancora un asso nella ___.|manica
-prendere due piccioni con una fava|slå to fluer med ét smæk|Sådan slår vi to fluer med ét smæk.|Così prendiamo due ___ con una fava.|piccioni
+prendere due piccioni con una fava|slå to fluer med ét smæk|Med én rejse slog jeg to fluer med ét smæk.|Con un viaggio solo ho preso due ___ con una fava.|piccioni
 chi fa da sé fa per tre|selv er den bedste hjælp|Den, der gør det selv, gør for tre.|Chi fa da sé fa per ___.|tre
 l’appetito vien mangiando|appetitten kommer, mens man spiser|Appetitten kommer, mens man spiser.|L’appetito vien ___.|mangiando
 a buon intenditor poche parole|det er nok med få ord til den, der forstår|Få ord er nok til den, der forstår.|A buon intenditor poche ___.|parole
