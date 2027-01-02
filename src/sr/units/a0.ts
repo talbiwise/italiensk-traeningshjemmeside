@@ -74,7 +74,7 @@ M Velbekomme | Det hedder prijatno. Man siger det, før man spiser.
 = piletina | kyllingekød | Kyllingen er god. (kødet) | [Piletina] je dobra. | Piletina er kødet. En levende kylling er pile.
 = povrće | grøntsager | Grøntsagerne er friske. | [Povrće] je sveže. | Povrće er ental på serbisk: je, ikke su.
 = voće | frugt | Frugten er sød. | [Voće] je slatko.
-= sladoled | is | Isen er kold. | [Sladoled] je hladan.
+= sladoled | is | Isen er kold. (den, man spiser) | [Sladoled] je hladan.
 = kolač | kage | Kagen er sød. | [Kolač] je sladak.
 = so | salt | Hvor er saltet? | Gde je [so]? | So er hunkøn, selv om det ender på -o: morska so.
 
@@ -343,7 +343,7 @@ P Hvem taler? En mand får ingen endelse, en kvinde får -a, og flere får -i.
 10 Jeg er glad. (siger Marko) | [Srećan<srećan] sam. | Marko er en mand: srećan.
 11 Jeg er tørstig. (kvinde) | [Žedna<žedan] sam. | Kvinde: -a, og a’et før n falder ud.
 12 Hvorfor er du trist, Ana? | Zašto si [tužna<tužan], Ana? | Ana er en kvinde: tužna.
-13 Min far er vred. | Moj tata je [ljut<ljut]. | En far er en mand: ljut, uden endelse.
+13 Min far er vred. | Moj tata je [ljut]. | En far er en mand: ljut, uden endelse.
 14 Vi er glade. | [Srećni<srećan] smo. | Flere: -i, og a’et falder ud.
 
 @ stvari | reci | Ting derhjemme og i tasken
@@ -722,7 +722,7 @@ M Ordet først | Je kan ikke stå først. Begynd derfor med hladno: Hladno je. E
 = toplo | varmt | Det er varmt udenfor. | Napolju je [toplo].
 = magla | tåge | Tågen er tæt. | [Magla] je gusta.
 = oluja | storm | Der er storm i aften. | Večeras je [oluja].
-= led | is (frosset vand) | Isen er kold. | [Led] je hladan. | Led er is på en sø eller i et glas. Is, man spiser, er sladoled.
+= led | is (frosset vand) | Isen er kold. (på søen) | [Led] je hladan. | Led er is på en sø eller i et glas. Is, man spiser, er sladoled.
 
 @ telo | reci | Kroppen, og hvor det gør ondt
 K «Jeg har ondt i» er boli me + det, der gør ondt: boli me glava, ordret «hovedet smerter mig». Er der flere ting, hedder det bole me.
