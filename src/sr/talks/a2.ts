@@ -729,7 +729,7 @@ E Probaćemo kommer af probati.
 T #7 Svaka čast! Vraćam se za pet minuta. | Respekt! Jeg kommer tilbage om fem minutter.
 C Spørg, hvor toilettet er.
 R Izvinite, gde je [toalet]? | Undskyld, hvor er toilettet?
-A A gde je toalet? ; Gde je WC?
+A A gde je toalet? ; A gde je toalet, molim?
 B En høflig begyndelse og så det kendte spørgsmål om sted.
 E Toalet er «toilet».
 T Desno, pored šanka. … Jeste li izabrali? | Til højre ved baren. … Har I valgt?
@@ -1099,10 +1099,10 @@ B Serbisk bruger nutid, når noget begyndte før og stadig er i gang.
 E Učim već godinu dana: «jeg har lært i et år og lærer stadig».
 T #7 Bravo! A zašto baš srpski? | Flot! Og hvorfor lige serbisk?
 C Sig, at I er forelskede i Beograd.
-R Mnogo volimo [Beograd]. | Vi elsker Beograd meget.
+R Mnogo [volimo] Beograd. | Vi elsker Beograd meget.
 A Zato što volimo Beograd! ; Zbog prijatelja.
 B «Meget» foran verbet på -mo. Byen i akkusativ ser ud som grundformen.
-E Beograd er hankøn og en ting: ingen endelse.
+E Volimo er «vi elsker». Beograd er hankøn og en ting: ingen endelse.
 T #8 Kako lepo! Šta ste do sada videli? | Hvor dejligt! Hvad har I set indtil nu?
 C Sig Avala og Zemun.
 R Bili smo na Avali i u [Zemunu]. | Vi har været på Avala og i Zemun.
