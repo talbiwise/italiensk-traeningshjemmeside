@@ -5,7 +5,7 @@ import { PREPOSITIONS, PREP_SUBS } from '../data/prepositions'
 import { SENTENCES } from '../data/sentences'
 import { buildReflexiveItems, REFLEXIVE_SUBS } from '../data/reflexives'
 import { CHAPTERS, chapterLevel, type Conjugation } from '../data/stories'
-import { DIALOGUES } from '../data/dialogues'
+import { DIALOGUES, turnNumbers } from '../data/dialogues'
 import { TOPICS } from '../data/grammar'
 import { THEMES } from '../data/words'
 import { LISTENING } from '../data/listening'
@@ -231,13 +231,14 @@ export const ITEMS: Item[] = [
     kind: 'gap', id: `la:${g.id}:${i}`, area: 'ascolto', sub: g.id, badge: g.title,
     da: l.da, task: '___', answers: [...new Set([withoutMarks(l.it), ...l.also, withDigits(withoutMarks(l.it))])], display: l.it.replace(/\.$/, ''), explain: l.explain,
   }))),
-  ...DIALOGUES.flatMap((d) =>
-    d.turns.map((t, i): GapItem => ({
-      kind: 'gap', id: `dl:${d.id}:${i}`, area: 'dialoghi', sub: d.id,
+  ...DIALOGUES.flatMap((d) => {
+    const nr = turnNumbers(d.turns)
+    return d.turns.map((t, i): GapItem => ({
+      kind: 'gap', id: `dl:${d.id}:${nr[i]}`, area: 'dialoghi', sub: d.id,
       badge: d.title, source: `${t.who ?? d.who}: «${t.them}»`,
       da: t.replyDa, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain, words: t.help?.words,
-    })),
-  ),
+    }))
+  }),
   ...CHAPTERS.flatMap((c) =>
     c.exercises.map((e, i): GapItem => ({
       kind: 'gap', id: `lw:${c.id}:${i}`, area: 'letture', sub: c.id,
