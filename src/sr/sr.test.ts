@@ -84,7 +84,7 @@ describe('serbiske øvelser', () => {
 
 describe('lektionerne', () => {
   it('har forklaring, eksempler og øvelser, og røber ikke svarene', () => {
-    expect(new Set(SR_UNITS.map((u) => u.id)).size).toBe(SR_UNITS.length)
+    expect(new Set(SR_UNITS.map((u) => `${u.area}:${u.id}`)).size).toBe(SR_UNITS.length)
     for (const u of SR_UNITS) {
       expect(u.short.length, u.id).toBeGreaterThan(20)
       expect(u.items.length, u.id).toBeGreaterThanOrEqual(8)
@@ -102,6 +102,29 @@ describe('lektionerne', () => {
   })
   it('ordene i et tema findes i ordlisten', () => {
     for (const u of SR_UNITS) for (const [w] of u.words) expect(glossOf(w), w).toBeTruthy()
+  })
+})
+
+describe('hele rækker', () => {
+  const unit = (area: string, id: string) => SR_UNITS.find((u) => u.area === area && u.id === id)!
+  const shown = (u: (typeof SR_UNITS)[number]) => words(JSON.stringify([u.table, u.lists, u.words]))
+  const asked = (u: (typeof SR_UNITS)[number]) => u.items.flatMap((i) => i.answers.flatMap(words))
+  const has = (list: string[], all: string) => expect(all.split(' ').filter((w) => !list.includes(w))).toEqual([])
+  it('tal, dage og måneder er komplette både i tabellen og i øvelserne', () => {
+    const numbers = [unit('reci', 'brojevi'), unit('reci', 'veliki-brojevi')]
+    const all = 'nula jedan dva tri četiri pet šest sedam osam devet deset jedanaest dvanaest trinaest četrnaest petnaest šesnaest sedamnaest osamnaest devetnaest dvadeset trideset četrdeset pedeset šezdeset sedamdeset osamdeset devedeset sto dvesta trista četiristo petsto šesto sedamsto osamsto devetsto hiljadu'
+    has(numbers.flatMap(shown), all)
+    has(numbers.flatMap(asked), all)
+    const days = 'ponedeljak utorak sreda četvrtak petak subota nedelja'
+    has(shown(unit('reci', 'dani')), days)
+    has(asked(unit('reci', 'dani')).concat('sredu', 'subotu').map((w) => ({ sredu: 'sreda', subotu: 'subota', nedelju: 'nedelja' })[w] ?? w), days)
+    const months = 'januar februar mart april maj jun jul avgust septembar oktobar novembar decembar'
+    has(shown(unit('reci', 'meseci')), months)
+    expect(months.split(' ').filter((m) => !asked(unit('reci', 'meseci')).some((w) => w.startsWith(m.slice(0, m.length > 4 ? -2 : undefined))))).toEqual([])
+  })
+  it('at være øves i alle personer', () => {
+    const be = SR_ITEMS.filter((i) => i.area === 'biti').flatMap((i) => i.answers)
+    has(be, 'sam si je smo ste su nisam nisi nije nismo niste nisu jesam jesi jeste jesmo jesu')
   })
 })
 

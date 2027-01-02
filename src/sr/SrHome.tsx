@@ -28,7 +28,7 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
   onHelp: (a: SrArea) => void
   onTalk: (id: string) => void
   /** Åbner en lektion. De dele, der ikke har en forklaring for sig, begynder med øvelserne. */
-  onUnit: (id: string) => void
+  onUnit: (area: SrArea, id: string) => void
   onRead: (id: string) => void
   onSettings: () => void
   onLevel: (l: CefrLevel) => void
@@ -42,7 +42,8 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
   const goal = goalLeft(progress, all.due, now, SR_GOAL)
   const started = all.fresh < all.total
   const beginner = !started && level === 'A0'
-  const nextUnit = !beginner ? SR_UNITS.find((u) => u.level === level && !u.items.some((i) => progress[i.id])) : undefined
+  const nextUnit = !beginner ? SR_UNITS.find((u) => u.level === level && u.items.some((i) => !progress[i.id])) : undefined
+  const tried = nextUnit ? nextUnit.items.filter((i) => progress[i.id]).length : 0
   const talks = SR_TALKS.filter((d) => d.level === shown)
   const chapters = SR_CHAPTERS.filter((c) => c.level === shown)
   const own = SR_TALKS.filter((d) => d.level === level)
@@ -71,9 +72,9 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
       <HeroGallery photos={SR_HERO} src={srHeroSrc} label="Billeder fra Serbien" more="Læs mere på serbisk" lang="sr" />
       <section className="hero">
         <LangPill lang="sr" level={level} onClick={onSettings} />
-        <h1>{srGreeting(new Date(now).getHours())}, Tonny!</h1>
+        <h1>{srGreeting(new Date(now).getHours())}!</h1>
         <p className="muted">{started ? goalText(goal) : beginner ? 'Begynd med bogstaverne, og tag så de første ord. Lidt hver dag er nok.' : 'Begynd med den første lektion herunder. Lidt hver dag er nok.'}</p>
-        {beginner && <button className="primary wide" onClick={() => onStart({ area: 'slova', sub: 'snyder' })}>Lær de første bogstaver</button>}
+        {beginner && <button className="primary wide" onClick={() => onUnit('slova', 'kendte')}>Lær de første bogstaver</button>}
         {all.due > 0 && (
           <button className={goal.today > 0 ? 'primary wide' : 'secondary wide'} onClick={() => onStart({ size: goal.today || undefined })}>
             {goal.today > 0 ? 'Start dagens repetition' : 'Tag en runde mere'}
@@ -98,12 +99,12 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
       {nextUnit && (
         <section className="card">
           <div className="area-head">
-            <h2>Næste lektion</h2>
+            <h2>{tried > 0 ? 'Fortsæt lektionen' : 'Næste lektion'}</h2>
             <span className="muted small">{SR_AREAS.find((a) => a.id === nextUnit.area)!.label}</span>
           </div>
           <p className="next-title">{nextUnit.title}</p>
-          <p className="muted">{nextUnit.short}</p>
-          <button className="secondary wide" onClick={() => onUnit(nextUnit.id)}>Åbn lektionen</button>
+          <p className="muted">{tried > 0 ? `${tried} af ${nextUnit.items.length} øvelser prøvet` : nextUnit.short}</p>
+          <button className="secondary wide" onClick={() => (tried > 0 ? onStart({ area: nextUnit.area, sub: nextUnit.id, level }) : onUnit(nextUnit.area, nextUnit.id))}>{tried > 0 ? 'Fortsæt øvelserne' : 'Åbn lektionen'}</button>
         </section>
       )}
 
@@ -159,7 +160,7 @@ export function SrHome({ level, progress, read, talked, onStart, onHelp, onTalk,
               ) : (
                 <div className="subs">
                   {subs.map(([id, label]) => (
-                    <button key={id} className="sub" onClick={() => (sub(id).fresh === sub(id).total ? onUnit(id) : onStart({ area: a.id, sub: id, level: shown }))}>
+                    <button key={id} className="sub" onClick={() => (sub(id).fresh === sub(id).total ? onUnit(a.id, id) : onStart({ area: a.id, sub: id, level: shown }))}>
                       <span className="sub-label">{label}{sub(id).due > 0 && <span className="due">{sub(id).due}</span>}</span>
                       <StatusTubes s={sub(id)} n={5} />
                     </button>

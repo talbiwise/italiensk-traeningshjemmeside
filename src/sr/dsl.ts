@@ -72,6 +72,7 @@ export function parseTalks(level: CefrLevel, topic: string, source: string): SrT
 //   H hoved | hoved …            tabel: hoved og rækker. Mønsteret må ikke selv være svaret i en øvelse
 //   R celle | celle …
 //   X serbisk | dansk            eksempel
+//   L titel | overskrift …       en ekstra liste under tabellen; rækkerne skrives med R
 //   M titel | tekst              foldes ud
 //   P hjælp før svaret
 //   1 dansk | sætning med [svar|andet svar<grundform] | forklaring | egen hjælp
@@ -87,6 +88,8 @@ export interface SrUnit {
   short: string
   steps: string[]
   table?: { head: string[]; rows: string[][] }
+  /** Hele rækker, man skal kunne slå op: alle tal, alle måneder, alle personer. */
+  lists: { title: string; rows: string[][] }[]
   examples: [string, string][]
   more: [string, string][]
   tip?: string
@@ -102,7 +105,7 @@ export function parseUnits(level: CefrLevel, source: string): SrUnit[] {
   return source.trim().split(/\n(?=@ )/).map((block) => {
     const lines = block.trim().split('\n').map((l) => l.trim()).filter(Boolean)
     const [id, area, title] = split(lines[0].slice(2))
-    const u: SrUnit = { id, area: area as SrArea, level, title, short: '', steps: [], examples: [], more: [], words: [], items: [] }
+    const u: SrUnit = { id, area: area as SrArea, level, title, short: '', steps: [], lists: [], examples: [], more: [], words: [], items: [] }
     const add = (key: string, da: string, sentence: string, explain: string, tip?: string, vocabulary?: [string, string]) => {
       const g = gap(sentence)
       const last = g.answers[g.answers.length - 1]
@@ -125,7 +128,8 @@ export function parseUnits(level: CefrLevel, source: string): SrUnit[] {
         case 'K': u.short = rest; break
         case 'S': u.steps.push(rest); break
         case 'H': u.table = { head: rest.split('|').map((c) => c.trim()), rows: [] }; break
-        case 'R': u.table!.rows.push(rest.split('|').map((c) => c.trim())); break
+        case 'L': u.lists.push({ title: rest, rows: [] }); break
+        case 'R': (u.lists.at(-1) ?? u.table!).rows.push(rest.split('|').map((c) => c.trim())); break
         case 'X': { const [s, d] = split(rest); u.examples.push([s, d]); break }
         case 'M': { const [t, x] = split(rest); u.more.push([t, x]); break }
         case 'P': u.tip = rest; break

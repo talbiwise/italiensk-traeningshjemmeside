@@ -49,6 +49,7 @@ X Mislim da je dobro. | Jeg synes, det er godt.
 X Oni ne misle tako. | Det synes de ikke.
 M Trčati og držati | Nogle få verber på -ati hører til her, fordi de har č, ž, š eller j før endelsen: trčati, trčim (løbe) og stajati, stojim (stå).
 P Find personen, og byg formen efter misliti i tabellen.
+M Hvordan ved jeg, hvilken gruppe? | Du kan ikke altid se det på grundformen. Lær derfor «jeg»-formen med det samme: gledati, gledam og držati, držim.
 1 Hvor arbejder din bror? | Gde [radi<raditi] tvoj brat? | Din bror er «han»: -i.
 2 Vi lærer serbisk. | [Učimo<učiti] srpski. | (Mi) učimo: -imo er «vi».
 3 De taler engelsk. | Oni [govore<govoriti] engleski. | Oni er «de»: -e.
@@ -105,6 +106,12 @@ R on, ona | može | hoće
 R mi | možemo | hoćemo
 R vi, Vi | možete | hoćete
 R oni | mogu | hoće
+L De andre bøjes regelmæssigt
+R morati, være nødt til | moram, moraš, mora, moramo, morate, moraju
+R smeti, måtte | smem, smeš, sme, smemo, smete, smeju
+R želeti, ønske | želim, želiš, želi, želimo, želite, žele
+R umeti, kunne (have lært) | umem, umeš, ume, umemo, umete, umeju
+R ne hteti, ikke ville | neću, nećeš, neće, nećemo, nećete, neće
 X Možeš da sedneš ovde. | Du kan sætte dig her.
 X Smem li da uđem? | Må jeg komme ind?
 M Vil ikke | «Vil ikke» er ét ord: neću, nećeš, neće, nećemo, nećete, neće. Neću da idem: «jeg vil ikke gå».
@@ -123,6 +130,8 @@ P Først det lille hjælpeverbum, så da, så det andet verbum i samme person.
 11 Du skal hvile dig. | [Moraš<morati] da se odmoriš. | -š er «du».
 12 Jeg vil ikke have kaffe, tak. | [Neću<ne hteti] kafu, hvala. | Nægtelsen af hoću er neću.
 13 Vi kan se floden herfra. | Odavde [možemo<moći] da vidimo reku. | (Mi) možemo.
+14 De må ikke ryge her. (flere personer) | Oni ne [smeju<smeti] da puše ovde. | Oni er «de»: smeju.
+15 Kan du svømme? (har du lært det) | Da li [umeš<umeti] da plivaš? | Umeti er «kunne» om noget, man har lært. -š er «du».
 
 @ povratni | glagoli | Verber med se
 K Nogle verber har se med: zvati se (hedde), vraćati se (vende tilbage). Se er det samme for alle personer, og det står på anden plads i sætningen.
@@ -360,6 +369,152 @@ P Find kønnet. Kort hankøn får -ovi eller -evi, langt hankøn -i, hunkøn -e 
 13 Husene er hvide. | Kuće su [bele<beo]. | Hunkøn flertal: bele. L’et kommer frem foran endelsen.
 14 Torvene er fulde af mennesker. | [Trgovi<trg] su puni ljudi. | Trg har én stavelse: -ovi.
 
+@ mnozina-padezi | padezi | Flertal efter tal, og når man gør noget ved dem
+K I flertal har hunkøn og intetkøn samme form i nominativ og akkusativ: knjige, sela. Hankøn får -e i akkusativ: vidim gradove. Efter fem og op og efter «mange» står genitiv flertal, tit med -a: pet gradova, mnogo knjiga.
+S Gør man noget ved dem? Hankøn -e, hunkøn -e, intetkøn -a.
+S Står der et tal fra fem og op, mnogo, malo eller koliko? Genitiv flertal.
+S Genitiv flertal er mest -a: studenata, knjiga, sela.
+H | nominativ | akkusativ | genitiv
+R hankøn | studenti | studente | studenata
+R hankøn, kort ord | gradovi | gradove | gradova
+R hunkøn | knjige | knjige | knjiga
+R hunkøn, to konsonanter | sestre | sestre | sestara
+R intetkøn | sela | sela | sela
+L Steder i flertal: -ima og -ama
+R i byerne | u gradovima
+R i bøgerne | u knjigama
+R i landsbyerne | u selima
+L Uregelmæssige
+R mennesker | ljudi, ljude, ljudi
+R børn | deca, decu, dece
+R dage | dani, dane, dana
+X Imam mnogo prijatelja. | Jeg har mange venner.
+X Vidiš li one ljude? | Kan du se de mennesker dér?
+M Et ekstra a | Står der to konsonanter sidst i stammen, kommer der tit et a imellem i genitiv flertal: sestra, sestara og jabuka, men ikke altid: torba, torbi.
+P Se på det, der står foran. Er det et tal fra fem og op eller «mange», er det genitiv. Er det et verbum, er det akkusativ.
+1 Jeg kender de studerende. | Poznajem [studente<student]. | Akkusativ flertal, hankøn: -e.
+2 Der er fem studerende her. | Ovde je pet [studenata<student]. | Efter pet: genitiv flertal, og der kommer et a ind.
+3 Hun læser mange bøger. | Ona čita mnogo [knjiga<knjiga]. | Efter mnogo: genitiv flertal. I hunkøn falder -a og -e væk, og der kommer et langt -a.
+4 Jeg køber bøgerne. | Kupujem [knjige<knjiga]. | Akkusativ flertal, hunkøn: -e.
+5 Hvor mange byer er det? | Koliko je to [gradova<grad]? | Efter koliko: genitiv flertal.
+6 Vi elsker gamle byer. | Volimo stare [gradove<grad]. | Akkusativ flertal, hankøn: -ove.
+7 Jeg har seks søstre. | Imam šest [sestara<sestra]. | Genitiv flertal med et ekstra a.
+8 Der er mange mennesker i parken. | U parku ima mnogo [ljudi<ljudi]. | Genitiv flertal af ljudi er ens med nominativ.
+9 Jeg ser børnene. | Vidim [decu<deca]. | Deca bøjes som et hunkønsord i ental: decu.
+10 Vi bliver syv dage. | Ostajemo sedam [dana<dan]. | Efter sedam: genitiv flertal, dana.
+11 Serberne bor ikke kun i byerne. | Srbi ne žive samo u [gradovima<grad]. | Et sted i flertal: -ima.
+
+@ redni-brojevi | reci | Første, anden, tredje
+K «Første» er prvi. Rækketal er tillægsord, så de retter sig efter navneordet: prvi dan, prva ulica, prvo pitanje. Man skriver dem tit som tal med punktum: 5. sprat.
+S De tre første er særlige: prvi, drugi, treći.
+S Resten er tallet + -i: pet, peti; deset, deseti.
+S Ved store tal er det kun det sidste, der ændrer sig: dvadeset prvi.
+H | hankøn | hunkøn | intetkøn
+R 1. | prvi | prva | prvo
+R 2. | drugi | druga | drugo
+R 3. | treći | treća | treće
+R 4. | četvrti | četvrta | četvrto
+R 5. | peti | peta | peto
+R 6. | šesti | šesta | šesto
+R 7. | sedmi | sedma | sedmo
+R 8. | osmi | osma | osmo
+R 9. | deveti | deveta | deveto
+R 10. | deseti | deseta | deseto
+L Videre
+R 11. | jedanaesti
+R 12. | dvanaesti
+R 15. | petnaesti
+R 20. | dvadeseti
+R 21. | dvadeset prvi
+R 30. | trideseti
+R 31. | trideset prvi
+R 100. | stoti
+X Danas je treći maj. | I dag er det den tredje maj.
+X Ovo je moj prvi dan u Beogradu. | Det er min første dag i Beograd.
+M Drugi | Drugi er både «anden» og «en anden»: drugi sprat, «anden sal», og drugi autobus, «en anden bus».
+M Datoer | «Den femte» er peti, når datoen er i grundform: Danas je peti jun. «Den femte juni» om, hvornår noget sker, er petog juna med endelsen -og.
+P De tre første lærer man udenad. Resten bygger på tallet. Endelsen følger navneordet.
+1 Vi bor på første sal. Det er … sal. | To je [prvi] sprat. | Sprat er hankøn: prvi. | Det begynder med p og ligner ikke tallet 1.
+2 Den anden gade til venstre. | [Druga<drugi] ulica levo. | Ulica er hunkøn: druga.
+3 Det er min tredje kaffe i dag. | To je moja [treća<treći] kafa danas. | Kafa er hunkøn: treća.
+4 I dag er det den fjerde april. | Danas je [četvrti|4.] april. | Četiri bliver til četvrti. | Tallet er četiri, men midten ændrer sig.
+5 Bus nummer fem er den femte bus. | Ovo je [peti|5.] autobus. | Pet + -i. | Tallet + -i.
+6 Det er den sjette dag. | Ovo je [šesti|6.] dan. | Šest + -i. | Tallet + -i.
+7 Kapitel syv er det syvende. | Ovo je [sedmo<sedmi] poglavlje. | Sedam mister a’et: sedmi. Poglavlje er intetkøn: sedmo.
+8 I morgen er det den ottende marts. | Sutra je [osmi|8.] mart. | Osam mister a’et: osmi. | Tallet + -i, men a’et falder ud.
+9 Min fødselsdag er den niende maj. Datoen er … maj. | [Deveti|9.] maj. | Devet + -i. | Tallet + -i.
+10 Det er hendes tiende bog. | To je njena [deseta<deseti] knjiga. | Knjiga er hunkøn: deseta.
+11 I dag er det den tolvte juli. | Danas je [dvanaesti|12.] jul. | Dvanaest + -i. | Tallet + -i.
+12 Han bor på tyvende sal. Det er … sal. | To je [dvadeseti|20.] sprat. | Dvadeset + -i. | Tallet + -i.
+13 I dag er det den enogtyvende maj. | Danas je dvadeset [prvi] maj. | Kun det sidste led bliver til et rækketal. | Kun enerne bliver til et rækketal.
+14 Hvad er det første spørgsmål? | Koje je [prvo<prvi] pitanje? | Pitanje er intetkøn: prvo.
+
+@ perfekt-prvi | glagoli | I går: de første sætninger i datid
+K Datid har to dele: sam, si, je, smo, ste eller su + en form af verbet, der viser, om det er en mand eller en kvinde: radio sam (mand), radila sam (kvinde).
+S Fjern -ti fra grundformen: radi-.
+S Mand: -o. Kvinde: -la. Flere: -li.
+S Sæt den lille form af «at være» på anden plads.
+S Nej: nisam, nisi, nije, nismo, niste, nisu foran.
+H person | mand | kvinde
+R jeg | gledao sam | gledala sam
+R du | gledao si | gledala si
+R han, hun | gledao je | gledala je
+R vi | gledali smo | gledale smo
+R I, De | gledali ste | gledale ste
+R de | gledali su | gledale su
+L Nogle få er uregelmæssige
+R ići, gå | išao, išla, išli
+R doći, komme | došao, došla, došli
+R jesti, spise | jeo, jela, jeli
+R moći, kunne | mogao, mogla, mogli
+R biti, være | bio, bila, bili
+X Juče sam gledala film. | I går så jeg en film. (kvinde)
+X Nisam imao vremena. | Jeg havde ikke tid. (mand)
+M Mere på A2 | Her er det nok at kunne sige, hvad du lavede i går. På A2 kommer spørgsmål, nægtelser og flere uregelmæssige verber.
+P Find først ud af, om det er en mand, en kvinde eller flere. Fjern så -ti, og sæt endelsen på.
+1 Jeg arbejdede i går. (mand) | Juče sam [radio<raditi]. | En mand: -o.
+2 Jeg arbejdede i går. (kvinde) | Juče sam [radila<raditi]. | En kvinde: -la.
+3 Ana købte brød. | Ana je [kupila<kupiti] hleb. | Ana er en kvinde: -la.
+4 Marko så en film. | Marko je [gledao<gledati] film. | Marko er en mand: -o.
+5 Vi spiste burek. | [Jeli<jesti] smo burek. | Flere: -li. Jesti mister s og t: jeli.
+6 De var hjemme. | [Bili<biti] su kod kuće. | Flere: -li.
+7 Hun var træt. | Ona [je] bila umorna. | Ona er «hun», og det lille verbum er je. | Den lille form af «at være», der passer til «hun».
+8 Jeg sov ikke. (kvinde) | [Nisam] spavala. | Nisam er «jeg har ikke» i datid. | Den nægtende form af sam.
+9 Jeg drak kaffe i morges. (mand) | Jutros sam [pio<piti] kafu. | En mand: -o.
+10 Ida gik i parken. | Ida je [išla<ići] u park. | Ići er uregelmæssigt: išla om en kvinde.
+
+@ instrumental-prvi | padezi | Med bus, med Ana: de første «med»
+K «Med» om transport har ingen præposition på serbisk, men endelsen -om: autobusom. «Sammen med nogen» er sa + den samme endelse: sa Anom.
+S Transport og redskab: intet «med», bare -om.
+S Sammen med nogen: sa (eller s) + -om.
+S Efter bløde lyde som j, lj, nj, č og ć bliver -om til -em: prijateljem.
+H | grundform | med
+R hankøn | voz | vozom
+R hankøn, blød | prijatelj | sa prijateljem
+R hunkøn | sestra | sa sestrom
+R intetkøn | mleko | s mlekom
+L Personer
+R med mig | sa mnom
+R med dig | s tobom
+R med ham | s njim
+R med hende | s njom
+R med os | s nama
+R med jer, Dem | s vama
+R med dem | s njima
+X Idem na posao biciklom. | Jeg cykler på arbejde.
+X Kafa s mlekom, molim. | Kaffe med mælk, tak.
+M Hele historien | Endelsen hedder instrumentalis. På A2 kommer tillægsord og flertal med.
+P Er det noget, man kører i eller bruger, er der ingen præposition. Er det sammen med nogen, er der sa. Endelsen er -om, og efter bløde lyde -em.
+1 Jeg tager bussen på arbejde. | Idem na posao [autobusom<autobus]. | Transport: bare -om, intet «med».
+2 Vi rejser med tog. | Putujemo [vozom<voz]. | Transport: -om.
+3 Hun er i byen med Marko. | Ona je u gradu sa [Markom<Marko]. | Sammen med nogen: sa + -om. O’et i Marko erstattes.
+4 Jeg bor sammen med min søster. | Živim sa [sestrom<sestra]. | Sestra bliver til sestrom.
+5 Te med citron, tak. | Čaj s [limunom<limun], molim. | S + -om: limunom.
+6 Kom med mig! | Dođi sa [mnom]! | «Med mig» er sa mnom. | Ordet for «mig» her begynder med mn.
+7 Jeg vil snakke med dig. | Želim da pričam s [tobom]. | «Med dig» er s tobom. | Ordet for «dig» her begynder med t og ender på -om.
+8 Ida spiser med sin ven. | Ida ruča s [prijateljem<prijatelj]. | Lj er en blød lyd: -em.
+9 Jeg kører i bil. | Idem [autom|kolima<auto]. | Auto bliver til autom. Man siger også kolima.
+
 @ vokativ | padezi | Vokativ: når du kalder på nogen
 K Når du taler direkte til nogen, får navnet tit en særlig endelse: Marko!, men Petre!, mama!, gospodine! Den hedder vokativ.
 S Mandsnavne og ord på en konsonant: -e, og efter bløde lyde -u.
@@ -369,6 +524,16 @@ H | grundform | når man kalder
 R hr. | gospodin | gospodine!
 R fru | gospođa | gospođo!
 R ven | drug | druže!
+L Dem, du hører tit
+R gospodin, hr. | gospodine
+R gospođa, fru | gospođo
+R gospođica, frøken | gospođice
+R doktor, læge | doktore
+R prijatelj, ven | prijatelju
+R brat, bror | brate
+R sin, søn | sine
+R deca, børn | deco
+R ljudi, folk | ljudi
 X Druže, gde si? | Hej, hvor er du? (til en ven)
 X Gospođo, ovo je Vaše! | Frue, det her er Deres!
 M G bliver til ž | Foran -e bliver g til ž og k til č: drug, druže! čovek, čoveče! Det sidste bruges som «mand dog!».
@@ -381,6 +546,10 @@ P Taler du til en mand, en kvinde eller et barn? Se på det sidste bogstav i gru
 6 Hej, by! Hej, Beograd! | Zdravo, [Beograde<Beograd]! | Beograd ender på en konsonant: -e. Man kan kalde på en by.
 7 Kære Ana! | [Draga<drag] Ana! | Ana er en kvinde, derfor draga. Navnet ændrer sig ikke.
 8 Doktor, det gør ondt her! | [Doktore<doktor], boli me ovde! | Doktor ender på en konsonant: -e. Til en kvindelig læge siger man doktorka.
+9 Goddag, frøken! | Dobar dan, [gospođice<gospođica]! | Ord på -ica får -e.
+10 Hej, bror! | Ćao, [brate<brat]! | Ord på en konsonant får -e.
+11 Børn, kom her! | [Deco<deca], dođite ovamo! | Deca bliver til deco, når man kalder på dem.
+12 Skat, hvor er du? (ordret «sol») | [Sunce] moje, gde si? | Intetkøn ændrer sig ikke. Man kan kalde en, man holder af, for «min sol». | Det, der skinner på himlen.
 
 @ prisvojne | recenice | Min, din, hans, hendes
 K Min og din retter sig efter det, man ejer, ikke efter ejeren: moj auto, moja kuća, moje dete. Det gælder også njegov (hans) og njen (hendes).
@@ -388,10 +557,21 @@ S Find ejeren: moj, tvoj, njegov, njen, naš, vaš, njihov.
 S Find kønnet på det, man ejer.
 S Sæt endelsen på: hankøn intet, hunkøn -a, intetkøn -o eller -e.
 H | hankøn | hunkøn | intetkøn
+R min | moj | moja | moje
+R din | tvoj | tvoja | tvoje
 R hans | njegov | njegova | njegovo
 R hendes | njen | njena | njeno
 R vores | naš | naša | naše
+R jeres, Deres | vaš | vaša | vaše
 R deres | njihov | njihova | njihovo
+L Flertal
+R mine | moji, moje, moja
+R dine | tvoji, tvoje, tvoja
+R hans | njegovi, njegove, njegova
+R hendes | njeni, njene, njena
+R vores | naši, naše, naša
+R jeres, Deres | vaši, vaše, vaša
+R deres | njihovi, njihove, njihova
 X Njegova žena je lekarka. | Hans kone er læge.
 X Naši prijatelji dolaze večeras. | Vores venner kommer i aften.
 M Personens navn | Af navne laver man små tillægsord: Marko, Markov auto (Markos bil) og Ana, Anin auto (Anas bil). De retter sig også efter tingen: Markova kuća, Anina kuća.
@@ -423,6 +603,14 @@ R hende, den | je | nju
 R os | nas | nas
 R jer, Dem | vas, Vas | vas, Vas
 R dem | ih | njih
+L Den, der gør noget
+R jeg | ja
+R du | ti
+R han, den, det | on, ono
+R hun, den | ona
+R vi | mi
+R I, De | vi, Vi
+R de | oni (kun kvinder: one)
 X Čekam te ovde. | Jeg venter på dig her.
 X Da li ga poznaješ? | Kender du ham?
 M Med tryk og efter præposition | De lange former bruges efter præpositioner og med tryk: poklon za tebe, «en gave til dig», og volim samo nju, «jeg elsker kun hende».
@@ -440,6 +628,9 @@ P Hvem eller hvad gør man noget ved? Er det en ting, så find ordets køn.
 10 Gaven er til dig. | Poklon je za [tebe]. | Efter en præposition bruger man den lange form.
 11 Vinen er god. Smag den! | Vino je dobro. Probaj [ga]! | Vino er intetkøn: ga.
 12 Æblerne? Jeg køber dem nu. | Jabuke? Sada [ih] kupujem. | Jabuke er flertal: ih, uanset køn.
+13 Hun hører os ikke. | Ona [nas] ne čuje. | «Os» er nas i både den korte og den lange form. | Ordet for «os» er på tre bogstaver.
+14 Jeg venter på jer. | Čekam [vas]. | «Jer» er vas. Med stort, Vas, er det høfligt «Dem». | Det ligner «os», men begynder med et andet bogstav.
+15 Jeg ser kun hende. | Vidim samo [nju]. | Efter samo («kun») er der tryk på ordet, og så bruges den lange form nju. | Den lange form af «hende».
 
 @ pokazne | recenice | Den her, den der: ovaj, taj, onaj
 K Serbisk har tre ord, hvor dansk har to. Ovaj er tæt på mig, taj er tæt på dig eller noget, vi lige har talt om, og onaj er langt fra os begge.
@@ -450,6 +641,10 @@ H | hankøn | hunkøn | intetkøn
 R tæt på mig | ovaj | ova | ovo
 R tæt på dig | taj | ta | to
 R langt væk | onaj | ona | ono
+L Flertal: de her, de der
+R tæt på mig | ovi, ove, ova
+R tæt på dig | ti, te, ta
+R langt væk | oni, one, ona
 X Ovaj čaj je topao, a onaj je hladan. | Den her te er varm, og den der er kold.
 X Ta ideja je dobra. | Den idé er god.
 M Ovo er også «det her» | Alene, uden navneord, bruger man intetkøn om alt: Ovo je moja sestra. To je moj brat.
@@ -465,6 +660,8 @@ P Hvor er tingen, og hvilket køn har den?
 8 De her sko er nye. | [Ove<ovaj] cipele su nove. | Hunkøn flertal: ove.
 9 Den film kender jeg. (den, du taler om) | Znam [taj] film. | Noget, vi lige har talt om: taj. Film er en ting og ændrer sig ikke i akkusativ. | Den er lige blevet nævnt, og film er hankøn.
 10 De børn er søde. (dem, du taler om) | [Ta<taj] deca su slatka. | Deca bøjes som -a: ta deca.
+11 De her bøger er mine. | [Ove<ovaj] knjige su moje. | Knjige er hunkøn flertal: ove.
+12 De mænd dér er mine venner. (tæt på dig) | [Ti<taj] ljudi su moji prijatelji. | Ljudi er hankøn flertal: ti. Det ligner ordet for «du».
 
 @ red-reci | recenice | Ordstilling: de små ord på anden plads
 K De små ord uden tryk (sam, si, je, se, me, te, ga, mi, ti) kan ikke stå først. De står efter det første led i sætningen, og er der flere, har de en fast rækkefølge.
@@ -534,6 +731,95 @@ M Sprat | Prizemlje er stueetagen, og prvi sprat er første sal. Na trećem spra
 = lift | elevator | Hvor er elevatoren? | Gde je [lift]?
 = stepenice | trappe | Trappen er til højre. | [Stepenice] su desno. | Trappen er flertal på serbisk, ordret «trin», derfor su.
 = komšiluk | nabolag | Det er et roligt nabolag. | Ovo je miran [komšiluk|kraj].
+= kuhinja | køkken | Køkkenet er lille. | [Kuhinja] je mala.
+= krevet | seng | Sengen er blød. | [Krevet] je mekan.
+= ormar | skab | Tøjet er i skabet. | Odeća je u [ormaru]. | Efter u om et sted får hankøn -u.
+= pod | gulv | Gulvet er koldt. | [Pod] je hladan.
+= zid | væg | Væggen er hvid. | [Zid] je beo.
+= ključ | nøgle | Hvor er min nøgle? | Gde je moj [ključ]?
+= terasa | terrasse | Terrassen er stor. | [Terasa] je velika.
+= dvorište | gård, have | Børnene er i gården. | Deca su u [dvorištu]. | Efter u om et sted får intetkøn -u.
+
+@ licni-podaci | reci | Navn, adresse og alder
+K På et kontor eller et hotel bliver du spurgt om ime (fornavn), prezime (efternavn), adresa og broj telefona. Alder siger man med imati: imam trideset godina.
+S Lær svarene som hele sætninger.
+S Alder: imam + tal + godina. Efter 1 godinu, efter 2, 3 og 4 godine, ellers godina.
+S Høfligt spørger man med Vi: Kako se zovete? Koliko imate godina?
+H spørgsmål | dansk
+R Kako se zovete? | Hvad hedder De?
+R Odakle ste? | Hvor kommer De fra?
+R Gde stanujete? | Hvor bor De?
+R Koliko imate godina? | Hvor gammel er De?
+R Koji je Vaš broj telefona? | Hvad er Deres telefonnummer?
+X Imam trideset dve godine. | Jeg er 32 år.
+X Zovem se Ana Petrović. | Jeg hedder Ana Petrović.
+= ime | fornavn, navn | Hvad er Deres navn? (ordret «hvordan er») | Kako je Vaše [ime]? | Ime er intetkøn: Vaše.
+= prezime | efternavn | Mit efternavn er langt. | Moje [prezime] je dugačko.
+= adresa | adresse | Hvad er din adresse? | Koja je tvoja [adresa]?
+= broj | nummer, tal | Jeg bor i nummer fem. | Stanujem na [broju] pet. | Na + lokativ: -u.
+= godina | år | Min søn er fire år. | Moj sin ima četiri [godine]. | Efter 2, 3 og 4: godine.
+= rođen | født | Hun er født i Odense. | Ona je [rođena] u Odenseu. | En kvinde er rođena og en mand rođen.
+= državljanstvo | statsborgerskab | Jeg har dansk statsborgerskab. | Imam dansko [državljanstvo].
+= oženjen | gift (om en mand) | Min bror er gift. | Moj brat je [oženjen]. | En gift kvinde er udata.
+= udata | gift (om en kvinde) | Min søster er gift. | Moja sestra je [udata].
+= potpis | underskrift | Her mangler underskriften. | Ovde nedostaje [potpis].
+= imejl | e-mail | Hvad er Deres e-mail? | Koji je Vaš [imejl|mejl]?
+= pasoš | pas | Her er mit pas. | Evo [mog pasoša|pasoša]. | Evo har genitiv: -a.
+
+@ kolicine | reci | Et kilo, en flaske, et stykke
+K På markedet siger du mængden og derefter varen i genitiv: kilogram paradajza, flaša vode. Genitiv er -a i hankøn og intetkøn og -e i hunkøn.
+S Sig mængden i akkusativ: jednu flašu, pola kile.
+S Varen i genitiv ental: vode, hleba, mleka.
+S Kan varen tælles, så brug genitiv flertal: kilogram jabuka.
+H mængde | vare | dansk
+R čaša | vode | et glas vand
+R parče | hleba | et stykke brød
+R litar | mleka | en liter mælk
+R kilogram | jabuka | et kilo æbler
+R šolja | čaja | en kop te
+X Flašu vina, molim. | En flaske vin, tak.
+X Koliko košta kilogram sira? | Hvad koster et kilo ost?
+M Kilo og deka | I daglig tale siger man kilo eller kila: pola kile, «et halvt kilo». Deset deka er hundrede gram, og det hører man tit ved pålægsdisken.
+= kilogram | kilo | Et kilo tomater, tak. | [Kilogram|Kilo|Kilu] paradajza, molim.
+= litar | liter | En liter mælk, tak. | [Litar] mleka, molim.
+= flaša | flaske | En flaske vand, tak. | [Flašu] vode, molim. | Det, man beder om, står i akkusativ: -u.
+= parče | stykke | Et stykke kage, tak. | [Parče|Komad] kolača, molim.
+= šolja | kop | Jeg vil gerne have en kop te. | Želim [šolju] čaja. | Akkusativ: -u.
+= čaša | glas | Et glas vand, tak. | [Čašu] vode, molim. | Akkusativ: -u.
+= kesa | pose | Jeg har ikke brug for en pose. | Ne treba mi [kesa].
+= kutija | æske, pakke | En æske småkager, tak. | [Kutiju] keksa, molim. | Akkusativ: -u.
+= pola | halv | Et halvt kilo æbler, tak. | [Pola] kile jabuka, molim. | Pola har genitiv: kile.
+= gram | gram | To hundrede gram ost, tak. | Dvesta [grama] sira, molim. | Efter tal: genitiv flertal, grama.
+= dosta | nok | Det er nok, tak. | [Dosta] je, hvala.
+= još | mere, endnu | Lidt mere, tak. | [Još] malo, molim.
+
+@ slobodno-vreme | reci | Fritid
+K «Jeg kan godt lide at» er volim da + verbum i samme person: volim da čitam. Man kan også bruge et navneord: volim muziku.
+S Volim da + «jeg»-form, voliš da + «du»-form.
+S Spille en sport: igrati: igram fudbal.
+S Spille et instrument: svirati: sviram gitaru.
+H dansk | serbisk
+R spille fodbold | igrati fudbal
+R spille guitar | svirati gitaru
+R dyrke sport | baviti se sportom
+R gå i biografen | ići u bioskop
+R se en serie | gledati seriju
+X Šta radiš u slobodno vreme? | Hvad laver du i din fritid?
+X Volim da plivam. | Jeg kan godt lide at svømme.
+M Igrati eller svirati? | På dansk spiller man både fodbold og guitar. På serbisk er det igrati om sport og spil og svirati om instrumenter. Igrati er også «danse».
+= fudbal | fodbold | Børnene spiller fodbold. | Deca igraju [fudbal].
+= svirati | spille (et instrument) | Min bror spiller guitar. | Moj brat [svira] gitaru.
+= muzika | musik | Hvilken musik kan du lide? | Kakvu [muziku] voliš? | Akkusativ: -u.
+= film | film | Filmen er lang. | [Film] je dug.
+= pozorište | teater | Vi går i teatret i aften. | Večeras idemo u [pozorište]. | På vej hen til: akkusativ, og intetkøn ændrer sig ikke.
+= bioskop | biograf | Vi er i biografen. | Mi smo u [bioskopu]. | Et sted: -u.
+= serija | serie | Jeg ser en ny serie. | Gledam novu [seriju]. | Akkusativ: -u.
+= šetnja | gåtur | Skal vi gå en tur? (ordret «i en gåtur») | Idemo u [šetnju]? | På vej til: akkusativ, -u.
+= plivanje | svømning | Svømning er sundt. | [Plivanje] je zdravo.
+= slikati | male; fotografere | Hun maler smukt. | Ona lepo [slika]. | Slikati er både «male» og «tage et billede».
+= igra | spil, leg | Det er en god leg. | To je dobra [igra].
+= utakmica | kamp | Kampen begynder klokken otte. | [Utakmica] počinje u osam.
+= hobi | hobby | Har du en hobby? | Da li imaš neki [hobi]?
 
 @ posao-i-skola | reci | Arbejde og skole
 K «Jeg er læge» er ja sam lekar, uden «en». Mange job har en form til mænd og en til kvinder: lekar og lekarka, student og studentkinja.
@@ -557,6 +843,12 @@ M Đak, učenik, student | Đak og učenik går i skole, student læser på univ
 = plata | løn | Lønnen er god. | [Plata] je dobra.
 = odmor | ferie, pause | Vi er på ferie. | Mi smo na [odmoru]. | Lokativ efter na: -u.
 = godišnji | ferie fra arbejdet | I juli har jeg ferie. | U julu imam [godišnji|godišnji odmor]. | Kort for godišnji odmor, «årlig ferie».
+= lekar | læge | Hendes mand er læge. | Njen muž je [lekar|doktor]. | En kvinde er lekarka.
+= konobar | tjener | Min bror er tjener. | Moj brat je [konobar]. | En kvinde er konobarica.
+= vozač | chauffør | Chaufføren er træt. | [Vozač] je umoran.
+= prodavačica | ekspedient (kvinde) | Ekspedienten er venlig. | [Prodavačica] je ljubazna. | En mand er prodavac.
+= policajac | politimand | Hendes far er politimand. | Njen otac je [policajac].
+= računar | computer | Min computer er gammel. | Moj [računar|kompjuter] je star. | Kompjuter siger man også.
 
 @ sat-i-vreme | reci | Hvad er klokken?
 K Koliko je sati? er «hvad er klokken?». «Klokken fem» er u pet, «halv seks» er pola šest, ligesom på dansk, og «kvart over» er petnaest.
@@ -569,10 +861,17 @@ R 7.10 | sedam i deset
 R 7.15 | sedam i petnaest
 R 7.30 | pola osam
 R 7.50 | deset do osam
+L Dagens dele
+R om morgenen | ujutru
+R om formiddagen | pre podne
+R om eftermiddagen | po podne
+R om aftenen | uveče
+R om natten | noću
 X Vidimo se u pola osam. | Vi ses klokken halv otte.
 X Radim od devet do pet. | Jeg arbejder fra ni til fem.
 M Dele af dagen | Ujutru (om morgenen), pre podne (om formiddagen), po podne (om eftermiddagen), uveče (om aftenen), noću (om natten).
 P «Klokken» er u. Halv siges som på dansk, med den næste time.
+M Flere måder at sige halv på | Pola osam er 7.30. Du kan også høre sedam i trideset, og nogle siger sedam i po. Alle tre betyder det samme.
 1 Klokken er halv fem. | Sada je [pola] pet. | Pola er «halv», og som på dansk nævner man den næste time. | Ordet begynder med p og betyder «halvdelen».
 2 Jeg står op klokken seks. | Ustajem [u] šest. | «Klokken» om et tidspunkt er u. | Ét bogstav.
 3 Klokken er ti minutter i tre. | Sada je deset [do] tri. | Do er «til»: ti til tre. | Ordret «ti til tre».
@@ -591,6 +890,13 @@ K Når du fortæller om din dag, bruger du nutid og små tidsord: prvo (først),
 S Begynd med tidspunktet: Ujutru ustajem u sedam.
 S Bind handlingerne sammen med prvo, onda og posle.
 S Nikad kræver ne foran verbet: nikad ne kasnim.
+L Hvor tit?
+R altid | uvek
+R som regel | obično
+R tit | često
+R nogle gange | ponekad
+R sjældent | retko
+R aldrig | nikad
 X Nikad ne pijem kafu uveče. | Jeg drikker aldrig kaffe om aftenen.
 X Prvo se tuširam, a onda doručkujem. | Først går jeg i bad, og så spiser jeg morgenmad.
 M Dobbelt nægtelse | På serbisk siger man «jeg gør aldrig ikke»: nikad ne …, nikada nisam … Det er helt normalt.
@@ -608,6 +914,10 @@ M Dobbelt nægtelse | På serbisk siger man «jeg gør aldrig ikke»: nikad ne �
 = ponekad | nogle gange | Nogle gange laver jeg mad. | [Ponekad|Nekad] kuvam.
 = nikad | aldrig | Jeg ryger aldrig. | [Nikad|Nikada] ne pušim. | Husk ne foran verbet.
 = svaki dan | hver dag | Jeg øver mig hver dag. | Vežbam [svaki dan|svakog dana]. | Svakog dana betyder det samme.
+= retko | sjældent | Jeg drikker sjældent te. | [Retko] pijem čaj.
+= prvo | først | Først drikker jeg kaffe. | [Prvo] pijem kafu.
+= posle | bagefter | Bagefter går jeg på arbejde. | [Posle|Onda|Zatim] idem na posao. | Onda er «så, derefter».
+= juče | i går | I går var det søndag. | [Juče] je bila nedelja.
 
 @ odeca | reci | Tøj
 K «At have på» er nositi. Det, man har på, står i akkusativ: nosim crvenu haljinu. «Det klæder dig» er to ti lepo stoji.
@@ -653,4 +963,41 @@ M På bussen og i bilen | Man sidder u autobusu, u vozu og u avionu, altså «i�
 = vozač | chauffør | Chaufføren er venlig. | [Vozač] je ljubazan.
 = gužva | trængsel, trafikprop | Der er altid trængsel i byen. | U gradu je uvek [gužva].
 = polazak | afgang | Afgangen er klokken ni. | [Polazak] je u devet. | Ankomst er dolazak.
+= auto | bil | Min bil er rød. | Moj [auto] je crven. | Auto ender på -o, men er hankøn.
+= taksi | taxa | Taxaen er her. | [Taksi] je ovde.
+= tramvaj | sporvogn | Sporvognen kører ikke i dag. | [Tramvaj] ne ide danas.
+= autobus | bus | Bussen er fuld. | [Autobus] je pun.
+= most | bro | Broen er gammel. | [Most] je star.
+
+@ put-i-pravac | reci | Find vej
+K Når nogen forklarer vejen, hører du idite («gå»), skrenite («drej») og tre retninger: levo, desno og pravo. Derefter kommer tit et sted: iza crkve, «bag kirken».
+S Idite pravo: gå ligeud.
+S Skrenite levo eller desno: drej til venstre eller højre.
+S Hvor er det? Pored (ved siden af), ispred (foran), iza (bag ved) og blizu (tæt på) har genitiv: pored banke.
+H serbisk | dansk
+R pored banke | ved siden af banken
+R ispred crkve | foran kirken
+R iza škole | bag skolen
+R blizu parka | tæt på parken
+R preko puta pošte | over for posthuset
+R između banke i pošte | mellem banken og posthuset
+R na uglu | på hjørnet
+R kod semafora | ved trafiklyset
+X Skrenite levo kod semafora. | Drej til venstre ved trafiklyset.
+X Hotel je preko puta stanice. | Hotellet ligger over for stationen.
+M Langt eller tæt på? | Spørg: Da li je daleko? Svaret er tit pet minuta peške, «fem minutter til fods».
+= levo | til venstre | Drej til venstre! | Skrenite [levo]!
+= desno | til højre | Apoteket er til højre. | Apoteka je [desno].
+= pravo | ligeud | Gå ligeud til broen. | Idite [pravo] do mosta.
+= ugao | hjørne | Banken er på hjørnet. | Banka je na [uglu]. | Ugao bliver til uglu efter na.
+= iza | bag ved | Parken er bag kirken. | Park je [iza] crkve. | Iza har genitiv: crkve.
+= ispred | foran | Bussen holder foran hotellet. | Autobus je [ispred] hotela. | Ispred har genitiv: hotela.
+= pored | ved siden af | Caféen er ved siden af banken. | Kafić je [pored|kraj] banke. | Pored har genitiv: banke.
+= između | mellem | Hotellet ligger mellem parken og floden. | Hotel je [između] parka i reke. | Mellem to ting: begge i genitiv.
+= blizu | tæt på | Skolen er tæt på. | Škola je [blizu].
+= daleko | langt væk | Lufthavnen er langt væk. | Aerodrom je [daleko].
+= preko puta | over for | Bageriet er over for stationen. | Pekara je [preko puta] stanice. | Preko puta har genitiv: stanice.
+= skrenuti | dreje | Drej til højre! (høfligt) | [Skrenite] desno!
+= ulaz | indgang | Hvor er indgangen? | Gde je [ulaz]?
+= izlaz | udgang | Udgangen er dér. | [Izlaz] je tamo.
 `)

@@ -6,19 +6,19 @@ export const STORIES_A0 = parseStories('A0', `
 # ida-5 | Porodica | kuca:0, jelo:3
 p Danas je nedelja. Ida je kod Marka. Ovo je njegova porodica: mama Vesna, tata Dragan i baba Mira.
 > I dag er det søndag. Ida er hjemme hos Marko. Det her er hans familie: mor Vesna, far Dragan og bedstemor Mira.
-p – Dobar dan! Ja sam Ida. / – Dobro došla! – kaže mama. – Ručak je spreman. / – Mama je dobra kuvarica – kaže Marko. – Ali i baba!
-> – Goddag! Jeg er Ida. / – Velkommen! siger mor. – Frokosten er klar. / – Mor er en god kok, siger Marko. – Men det er bedstemor også!
+p – Dobar dan! Ja sam Ida. / – Dobro došla! – kaže mama. – Ručak je spreman. / – Mama je dobra kuvarica – kaže Marko. – I baba!
+> – Goddag! Jeg er Ida. / – Velkommen! siger mor. – Frokosten er klar. / – Mor er en god kok, siger Marko. – Bedstemor også!
 p Porodica je velika, a sto je mali. Supa je topla. Hleb je topao. Burek je iz pekare. / – Hoćeš li još supe? – pita baba. / – Ne, hvala. Nisam gladna – kaže Ida.
 > Familien er stor, men bordet er lille. Suppen er varm. Brødet er varmt. Bureken er fra bageriet. / – Vil du have mere suppe? spørger bedstemor. / – Nej tak. Jeg er ikke sulten, siger Ida.
 p – Nije gladna? – kaže baba. – Evo bureka! Evo sira! / Marko kaže tiho: / – Baba ne razume tu reč. Kod nas si uvek gladna.
 > – Ikke sulten? siger bedstemor. – Her er burek! Her er ost! / Marko siger stille: / – Det ord forstår bedstemor ikke. Hjemme hos os er du altid sulten.
-p Ručak je dug. Posle ručka Ida gleda staru sliku. / – Ko je ovo? / – To sam ja – kaže baba. – A ovo je deda. Ovo je moja porodica, i ti si sada tu.
-> Frokosten er lang. Efter frokosten ser Ida på et gammelt billede. / – Hvem er det? / – Det er mig, siger bedstemor. – Og det her er bedstefar. Det her er min familie, og nu er du her også.
+p Ručak traje dugo. Posle ručka Ida gleda staru sliku. / – Ko je ovo? / – To sam ja – kaže baba. – A ovo je deda. Ovo je moja porodica, i ti si sada tu.
+> Frokosten varer længe. Efter frokosten ser Ida på et gammelt billede. / – Hvem er det? / – Det er mig, siger bedstemor. – Og det her er bedstefar. Det her er min familie, og nu er du her også.
 N porodica | familie (hunkøn) | porodica | Min familie er i Danmark. | Moja [porodica] je u Danskoj. | Porodica er «familie». Den er hunkøn, derfor moja.
 N baba | bedstemor (hunkøn) | baba | Min bedstemor er gammel. | Moja [baba|baka] je stara. | Baba er «bedstemor». Baka betyder det samme.
 N gladan | sulten | gladan, gladna | Hun er sulten. | Ona je [gladna]. | Ona er «hun», derfor gladna. En mand er gladan.
 N ručak | frokost, middag (hankøn) | ručak, ručka | Frokosten er klar. | [Ručak] je spreman. | Ručak er hankøn, derfor spreman.
-G dug=lang ; ja=mig, jeg ; tu=det, den<taj ; još=mere
+G ja=mig, jeg ; tu=det, den<taj ; još=mere
 ? Hvem bor der i huset? | Marko, hans mor og far og bedstemor Mira.
 ? Hvorfor giver bedstemor Ida mere mad? | Hun «forstår ikke» ordene «ikke sulten».
 ? Hvem er på det gamle billede? | Bedstemor som ung og bedstefar.
@@ -28,8 +28,8 @@ U Serbisk mad | Cucina_serba
 # ida-6 | Voz za Novi Sad | pruga:0, kuca:2, karlovci:4
 p Ida i Marko su na stanici. Stanica je velika. Voz za Novi Sad je brz i nov. / – Dve karte, molim – kaže Marko. / – Izvolite. Voz ide u devet.
 > Ida og Marko er på stationen. Stationen er stor. Toget til Novi Sad er hurtigt og nyt. / – To billetter, tak, siger Marko. / – Værsgo. Toget kører klokken ni.
-p – Gde je naše mesto? – pita Ida. / – Ovde, kraj prozora. / Ida gleda kroz prozor: kuće, drveće i Dunav. / – Da li si gladna? – pita Marko. – Baba misli na tebe. Imam burek.
-> – Hvor er vores plads? spørger Ida. / – Her, ved vinduet. / Ida ser ud ad vinduet: huse, træer og Donau. / – Er du sulten? spørger Marko. – Bedstemor tænker på dig. Jeg har burek.
+p – Gde su naša mesta? – pita Ida. / – Ovde, kraj prozora. / Ida gleda kroz prozor: kuće, drveće i Dunav. / – Da li si gladna? – pita Marko. – Baba misli na tebe. Imam burek.
+> – Hvor er vores pladser? spørger Ida. / – Her, ved vinduet. / Ida ser ud ad vinduet: huse, træer og Donau. / – Er du sulten? spørger Marko. – Bedstemor tænker på dig. Jeg har burek.
 p Novi Sad je lep grad. Ulice su mirne, a kuće su žute i crvene. / – Ovde stanuje moja sestra – kaže Marko. – Ona je deo porodice, ali nema vremena. Uvek radi!
 > Novi Sad er en smuk by. Gaderne er rolige, og husene er gule og røde. / – Her bor min søster, siger Marko. – Hun er en del af familien, men hun har ikke tid. Hun arbejder altid!
 p Na drugoj strani reke je velika tvrđava. To je Petrovaradin. / – Opet tvrđava! – kaže Ida. / – Srbija ima mnogo tvrđava – kaže Marko.

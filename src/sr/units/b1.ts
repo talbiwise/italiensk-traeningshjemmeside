@@ -61,6 +61,11 @@ S Én gang og færdig: ući, izaći, otići …
 S Vane eller i gang: ulaziti, izlaziti, odlaziti …
 H retning | færdigt | vane, i gang
 R hen til | doći | dolaziti
+R væk | otići | odlaziti
+R ind | ući | ulaziti
+R ud | izaći | izlaziti
+R over | preći | prelaziti
+R forbi, igennem | proći | prolaziti
 R op på | popeti se | penjati se
 R ned | sići | silaziti
 R frem til | stići | stizati
@@ -203,7 +208,7 @@ R sledećeg meseca | næste måned
 R jednog dana | en dag
 R parče hleba | et stykke brød
 R prvog januara | den første januar
-X Sledeće godine učim vožnju. | Næste år tager jeg køretimer.
+X Sledeće godine idemo u Grčku. | Næste år tager vi til Grækenland.
 X Popila sam flašu vode. | Jeg drak en flaske vand. (kvinde)
 M Osobe plave kose | Egenskaber kræver altid et tillægsord: devojka plave kose, «en pige med lyst hår». Man kan også sige sa plavom kosom.
 M Nema i ima | Nema og nije bilo har altid genitiv. Ima har genitiv, når man mener «noget af»: ima hleba.
@@ -281,6 +286,52 @@ P Lær verbet sammen med præposition og kasus. Hvad følger efter netop det ver
 11 Han passer på sin bror. | On brine [o] bratu. | Brinuti o + lokativ: sørge for, passe på.
 12 Jeg venter på svar. | Čekam [odgovor<odgovor]. | Čekati har akkusativ uden præposition.
 
+@ prilozi | recenice | Hvordan, hvor, hvornår: biord
+K Biord fortæller, hvordan, hvor eller hvornår noget sker. De fleste er tillægsordet i intetkøn: brz (hurtig), brzo (hurtigt). Sprog og «på … måde» ender på -ski: govorim danski.
+S Hvordan: tillægsordet på -o eller -e: lepo, tiho, vruće.
+S Hvor og hvorhen: ovde og ovamo, tamo, gore og dole.
+S Mere og mest: brzo, brže, najbrže.
+H spørgsmål | her | der | overalt, ingen steder
+R gde, hvor | ovde | tamo | svuda, nigde
+R kuda, hvorhen | ovamo | onamo, tamo | svuda, nikuda
+R odakle, hvorfra | odavde | odande | odasvud, niotkuda
+L Retning og sted
+R op, oppe | gore
+R ned, nede | dole
+R inde | unutra
+R ude | napolju
+R foran, fremad | napred
+R tilbage | nazad
+L Tid
+R allerede | već
+R endnu | još
+R lige nu, straks | odmah
+R for nylig | nedavno
+R for længst | odavno
+R snart | uskoro
+R nogensinde | ikad
+L Grad
+R meget | veoma, jako
+R for meget | previše
+R ret | prilično
+R næsten | skoro
+R slet ikke | uopšte ne
+X Ona odlično govori srpski. | Hun taler fremragende serbisk.
+X Dođi ovamo! | Kom herhen!
+M Ovde eller ovamo? | Ovde er «her», hvor man er. Ovamo er «herhen». I daglig tale siger mange ovde om begge dele.
+M Skoro | Skoro er både «næsten» og «for nylig, snart». Sammenhængen viser det.
+P Er det «hvordan», så tænk på tillægsordets form i intetkøn. Er det et sted, så se, om man er der eller er på vej.
+1 Han kører hurtigt. | On vozi [brzo]. | Brz er «hurtig», og brzo er «hurtigt». | Tillægsordet er brz.
+2 Tal lavere! | Govori [tiše<tiho]! | Tiho, tiše: «stille, mere stille».
+3 Hun synger smukt. | Ona [lepo] peva. | Lep er «smuk», og lepo er «smukt». | Tillægsordet er lep.
+4 Vent udenfor! | Sačekaj [napolju]! | Napolju er «udenfor». | Ordet kommer af polje, «mark».
+5 Jeg kommer straks. | Dolazim [odmah]. | Odmah er «med det samme». | Det begynder med o og ender på h.
+6 Jeg mødte ham for nylig. (kvinde) | [Nedavno|Skoro] sam ga srela. | Nedavno er ordret «ikke længe siden». | Det er lavet af ne og davno, «for længe siden».
+7 Det er næsten færdigt. | [Skoro|Gotovo] je gotovo. | Skoro er «næsten». Gotovo er både «færdigt» og «næsten». | Det begynder med s.
+8 Det er for meget. | To je [previše|mnogo|suviše]. | Previše er «for meget». Više er «mere». | Det er lavet af pre- og više.
+9 Løb hurtigere! | Trči [brže<brzo]! | Brzo, brže: z bliver til ž.
+10 Elevatoren kører op. | Lift ide [gore]. | Gore er «op» og «oppe». | Et ord på fire bogstaver. Det ligner ordet for «bjerg».
+
 @ koji | recenice | Koji: den, der
 K «Der» og «som» hedder koji. Ordet retter sig efter det, det peger tilbage på (køn og tal), men kasus kommer af dets rolle i ledsætningen: čovek koji radi, čovek kojeg znam.
 S Find ordet, som koji peger på: køn og tal.
@@ -324,12 +375,13 @@ X Da sam znala, ostala bih. | Hvis jeg havde vidst det, var jeg blevet. (kvinde)
 M U slučaju da | «I tilfælde af at» er u slučaju da: U slučaju da zakasnim, počnite bez mene.
 M Osim ako | «Medmindre» er osim ako ne: Dolazim, osim ako ne pada kiša.
 P Kan det ske, er det kun en tanke, eller er det ikke sandt?
+M Budem, budeš, bude | Efter ako hører du også budem, budeš, bude: Ako budeš gladan. Det er en fremtid, der får sin egen lektion på B2. Du kan altid bruge nutid i stedet: Ako si gladan.
 1 Hvis det regner i morgen, bliver vi hjemme. | [Ako] sutra bude padala kiša, ostaćemo kod kuće. | Det kan godt ske: ako.
 2 Hvis jeg var dig, ville jeg sige det. (mand) | [Da] sam na tvom mestu, rekao bih. | Det er ikke sandt: da.
 3 Hvis vi havde tid, ville vi lære at danse. (blandet gruppe) | Kad [bismo] imali vremena, učili bismo da plešemo. | En tanke: kad + bismo.
 4 Hvis du havde ringet, var jeg kommet. (til en mand, mand taler) | Da si zvao, [došao<doći] bih. | Det skete ikke: da og kondicional.
 5 Hvis du ser Ana, så hils hende. | Ako [vidiš<videti] Anu, pozdravi je. | Ako om noget muligt tager nutid.
-6 Hvad ville du gøre, hvis du vandt? (til en kvinde) | Šta bi uradila [kad|ako] bi dobila na lutriji? | En tanke: kad bi. Ako bi høres også.
+6 Hvad ville du gøre, hvis du vandt i lotto? (til en kvinde) | Šta bi uradila [kad|ako] bi dobila na lutriji? | En tanke: kad bi. Ako bi høres også.
 7 Hvis ikke du skynder dig, kommer vi for sent. | Ako ne [požuriš<požuriti], zakasnićemo. | Ako tager nutid af det afsluttede verbum.
 8 Hvis jeg kunne, ville jeg hjælpe dig. (kvinde) | Kad [bih] mogla, pomogla bih ti. | Det lille ord for «jeg» er bih.
 9 Uanset om det regner, går vi tur. | [Bez] obzira da li pada kiša, idemo u šetnju. | «Uanset» er bez obzira: ordret «uden hensyn».
@@ -348,7 +400,7 @@ R dok ne | indtil
 R otkad, od kad | siden
 R čim | så snart
 R svaki put kad | hver gang
-X Operi ruke pre nego što jedeš. | Vask hænder, før du spiser.
+X Operi ruke pre nego što sedneš za sto. | Vask hænder, før du sætter dig til bords.
 X Ostajem dok ne završim. | Jeg bliver, indtil jeg er færdig.
 M Ne i dok ne | Ne efter dok er ikke en rigtig nægtelse. Čekaj dok ne dođem er «vent, indtil jeg kommer».
 M Pošto er to ting | Pošto kan også betyde «eftersom»: Pošto pada kiša, idemo taksijem. Og på markedet er det «hvad koster det?».
@@ -442,7 +494,7 @@ P Er det kun mænd, eller er gruppen blandet eller børn?
 4 Et bord til fire, tak. (blandet gruppe) | Sto za [četvoro], molim. | En blandet gruppe: četvoro.
 5 Hvor mange er I? | Koliko [vas] je? | «I er» ved antal er vas je: genitiv.
 6 Begge søstre er læger. | [Obe<oba] sestre su lekarke. | «Begge» i hunkøn er obe.
-7 Mine tre brødre bor i udlandet. | Moja [trojica] braće žive u inostranstvu. | Kun mænd: trojica + genitiv braće.
+7 Tre af brødrene bor i udlandet. | [Trojica] braće žive u inostranstvu. | Kun mænd: trojica + genitiv braće.
 8 De begge to elsker musik. (en mand og en kvinde) | [Oboje|Oba] vole muziku. | En mand og en kvinde: oboje.
 9 Der kom fem mennesker. | Došlo je [petoro|pet] ljudi. | En blandet gruppe: petoro. Pet er også almindeligt.
 10 De er mange! | [Njih] je mnogo! | «De er» ved antal er njih je: genitiv.
@@ -452,6 +504,14 @@ K Datoer og årstal står i genitiv: petog marta dve hiljade dvadeset sedme. Kun
 S Dagen: ordenstal i genitiv: prvog, drugog, trećeg, dvadesetog.
 S Måneden i genitiv: marta, maja, juna.
 S Året: kun det sidste led er ordenstal: devetsto devedeset osme.
+L Store tal og årstal
+R 1999 | hiljadu devetsto devedeset devet
+R 2027 | dve hiljade dvadeset sedam
+R i 1999 | hiljadu devetsto devedeset devete
+R i 2027 | dve hiljade dvadeset sedme
+R 10 % | deset procenata, deset posto
+R 1,5 | jedan i po
+R 3/4 | tri četvrtine
 X Rođena je dvanaestog juna. | Hun er født den tolvte juni.
 X To se desilo devedesetih godina. | Det skete i halvfemserne.
 M Hvad dato er det? | Koji je danas datum? Danas je treći maj. Her er datoen i grundform.
@@ -466,6 +526,10 @@ M Hvad dato er det? | Koji je danas datum? Danas je treći maj. Her er datoen i 
 = najmanje | mindst | Jeg har brug for mindst tre dage. | Treba mi [najmanje|bar] tri dana.
 = prosek | gennemsnit | I gennemsnit sover jeg syv timer. | U [proseku] spavam sedam sati. | U + lokativ: -u.
 = dvostruko | dobbelt | Det koster dobbelt så meget. | Košta [dvostruko|duplo] više.
+= dve hiljade dvadeset sedme | (i) 2027 | Det var i 2027. | Bilo je [dve hiljade dvadeset sedme|2027]. | Kun det sidste led er et rækketal, og det står i genitiv.
+= trećina | tredjedel | En tredjedel af folk læser ikke. | [Trećina] ljudi ne čita. | Det, den er en del af, står i genitiv.
+= jedan i po | halvanden | Filmen varer halvanden time. | Film traje [sat i po|jedan i po sat]. | Om timer siger man sat i po, ordret «time og halv».
+= minus | minus | Det er minus fem grader. | [Minus] pet stepeni je.
 
 @ posao-b1 | reci | Arbejdsliv
 K På arbejdet får du brug for både navneord og faste vendinger: dati otkaz (sige op), dobiti otkaz (blive fyret), biti na bolovanju (være sygemeldt).
@@ -514,7 +578,7 @@ M Ting, der går i stykker | Pokvarila se veš mašina: «vaskemaskinen er gået
 @ mediji | reci | Nyheder, medier og internet
 K Vesti er «nyheder» og altid flertal. «Det står i avisen» er piše u novinama, og «de sagde i fjernsynet» er rekli su na televiziji.
 S U om det trykte: u novinama. Na om skærme: na televiziji, na internetu.
-S «Ifølge» er prema + lokativ.
+S «Ifølge» er prema + dativ.
 X U novinama piše da stiže zima. | Der står i avisen, at vinteren er på vej.
 X Skinula sam aplikaciju. | Jeg har downloadet appen. (kvinde)
 M Nettet | Lozinka er adgangskode, korisničko ime brugernavn, og «klikke på» er kliknuti na + akkusativ.
@@ -532,6 +596,30 @@ M Nettet | Lozinka er adgangskode, korisničko ime brugernavn, og «klikke på»
 = istinit | sand | Er historien sand? | Da li je priča [istinita]? | Priča er hunkøn: -a.
 = prenositi uživo | sende direkte | De sender kampen direkte. | Utakmicu prenose [uživo]. | Uživo er «live, direkte».
 = isključiti | slukke | Sluk fjernsynet, tak. (til en ven) | [Isključi|Ugasi] televizor, molim te. | Bydeform til én person.
+
+@ telefon-i-posta | reci | Telefon, e-mail og breve
+K Formelt og uformelt lyder forskelligt. Til en fremmed begynder man med Dobar dan, ovde … eller skriftligt med Poštovani. Til en ven er det bare ćao eller zdravo.
+S Præsentér dig i telefonen: Dobar dan, ovde Ana Petrović.
+S Bed om nogen: Da li bih mogla (mand: mogao) da dobijem …?
+S Slut en mail: Srdačan pozdrav (venlig hilsen) eller S poštovanjem (med respekt).
+H situation | formelt | uformelt
+R hilse | Dobar dan | Ćao, zdravo
+R begynde en mail | Poštovani | Dragi, draga
+R bede om noget | Molim Vas da … | Hajde, molim te …
+R slutte en mail | S poštovanjem | Pozdrav, ljubim te
+X Dobar dan, ovde Marko Ilić. | Goddag, det er Marko Ilić.
+X Srdačan pozdrav, Ana | Venlig hilsen Ana
+M I telefonen | Folk svarer halo, molim eller alo. «Et øjeblik» er samo trenutak, og «der er optaget» er zauzeto je.
+= pozvati | ringe til, invitere | Ring til mig i morgen! | [Pozovi] me sutra!
+= javiti se | svare, give lyd fra sig | Hun tager ikke telefonen. | Ne [javlja] se. | Man siger også ne javlja se na telefon.
+= zauzet | optaget | Der er optaget. | [Zauzeto] je. | Uden subjekt: -o.
+= ostaviti poruku | lægge en besked | Vil De lægge en besked? | Želite li da [ostavite poruku]?
+= prilog | vedhæftet fil | Cv’et er vedhæftet. (ordret «i bilaget») | Biografija je u [prilogu]. | U + lokativ: -u.
+= poštovani | kære (formelt, i breve) | Kære hr. Petrović | [Poštovani] gospodine Petroviću | Til en kvinde: Poštovana gospođo.
+= pozdrav | hilsen | Venlig hilsen | Srdačan [pozdrav]
+= odgovoriti | svare | Jeg har svaret på mailen. (mand) | [Odgovorio] sam na mejl. | Odgovoriti na + akkusativ.
+= greška | fejl | Undskyld, det er forkert nummer. (ordret «en fejl») | Izvinite, [greška].
+= spojiti | stille om, forbinde | Jeg stiller Dem om til direktøren. | [Spojiću|Spajam] Vas sa direktorom. | Fremtid: spojiću.
 
 @ priroda-b1 | reci | Natur og miljø
 K Natur er priroda, miljø er životna sredina, og at beskytte er čuvati eller zaštititi. Mange ord om vejr og klima ligner de danske: klima, temperatura, energija.
@@ -563,6 +651,7 @@ S «Savne»: nedostaje mi + nominativ.
 X Zaljubio se u nju na prvi pogled. | Han blev forelsket i hende ved første blik.
 X Oni su se venčali u maju. | De blev gift i maj.
 M Familien rundt om | Svekrva (en kvindes svigermor), tašta (en mands svigermor), zet (svigersøn), snaja (svigerdatter), stric (farbror), ujak (morbror), tetka (moster, faster).
+M Hele familien | Farbror er stric og hans kone strina. Morbror er ujak og hans kone ujna. Tetka er både faster og moster, og hendes mand er teča. Svekar og svekrva er mandens forældre, tast og tašta er konens.
 = poverenje | tillid | Jeg har tillid til dig. | Imam [poverenja] u tebe. | Imati poverenja u + akkusativ: tilliden står i genitiv.
 = ljubomoran | jaloux | Han er jaloux. | On je [ljubomoran].
 = svađa | skænderi | Skænderiet varede hele natten. | [Svađa] je trajala celu noć.
@@ -577,6 +666,11 @@ M Familien rundt om | Svekrva (en kvindes svigermor), tašta (en mands svigermor
 = raskinuti | slå op | De har slået op. (en mand og en kvinde) | Oni su [raskinuli]. | To personer: -li.
 = zagrljaj | kram | Et stort kram! | Veliki [zagrljaj]!
 = tetka | moster, faster | Min moster bor i Niš. | Moja [tetka] živi u Nišu.
+= stric | farbror | Min farbror bor i Niš. | Moj [stric] živi u Nišu.
+= ujak | morbror | Min morbror er læge. | Moj [ujak] je lekar.
+= rođak | slægtning, fætter | Han er min fætter. | On mi je [rođak]. | En kusine er rođaka. Brat od strica er «fætter på fars side».
+= svekrva | svigermor (mandens mor) | Min svigermor laver god mad. (en kvinde siger det) | Moja [svekrva] dobro kuva.
+= tašta | svigermor (konens mor) | Min svigermor kommer i morgen. (en mand siger det) | Moja [tašta] dolazi sutra.
 
 @ izrazi-b1 | reci | Faste vendinger i daglig tale
 K Nogle vendinger kan ikke oversættes ord for ord, men du hører dem hver dag. Lær dem som hele klumper, og læg mærke til, hvornår de bliver brugt.

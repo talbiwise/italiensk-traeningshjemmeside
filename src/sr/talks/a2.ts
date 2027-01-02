@@ -42,7 +42,7 @@ R Izvini! Autobus nije [došao]. | Undskyld! Bussen kom ikke.
 A Izvini, autobus nije došao. ; Izvini! Nije došao autobus. ; Izvini, molim te! Autobus nije došao.
 B «Kom ikke» er nije + datidsformen. Bussen er hankøn.
 E Doći er uregelmæssigt: došao, došla, došli. Bussen er hankøn.
-T Opet? A zašto nisi zvao ili pisao? | Igen? Hvorfor har du ikke ringet eller skrevet?
+T Opet? A zašto nema ni poziva ni poruke? | Igen? Og hvorfor hverken et opkald eller en besked?
 C Sig, at din telefon er løbet tør for strøm.
 R Telefon mi se [ispraznio]. | Min telefon er løbet tør for strøm.
 A Ispraznio mi se telefon. ; Baterija mi se ispraznila. ; Ispraznila mi se baterija. ; Nemam bateriju.
@@ -149,7 +149,7 @@ Z Dogovoreno! | Aftalt!
 ! Blago vama er «hvor er I heldige», og det siges uden misundelse. Til én ven siger man blago tebi.
 
 # a2-selidba | Pomoć oko selidbe | Hjælp til flytning | Stefan | zgrada | Stefan skal flytte på lørdag og ringer til dig.
-T Ej, da li si slobodan u subotu? Selim se. | Hej, har du tid på lørdag? Jeg skal flytte.
+T Ej, imaš li vremena u subotu? Selim se. | Hej, har du tid på lørdag? Jeg skal flytte.
 C Sig, at du hjælper ham.
 R Naravno, [pomoći] ću ti. | Selvfølgelig, jeg hjælper dig.
 A Pomoći ću ti. ; Naravno! Pomoći ću ti. ; Naravno da ću ti pomoći. ; Da, pomoći ću ti.
@@ -217,7 +217,7 @@ R Imam temperaturu i [boli] me grlo. | Jeg har feber og ondt i halsen.
 A Boli me grlo i imam temperaturu. ; Imam temperaturu. Boli me grlo. ; Nije mi dobro. Imam temperaturu i boli me grlo.
 B Feber er det, man har: akkusativ. Halsen er subjekt, og me står på anden plads.
 E Boleti: halsen er ental, derfor boli.
-T Jadan ti! Da li ti nešto treba? | Stakkels dig! Har du brug for noget?
+T Baš mi je žao! Da li ti nešto treba? | Det er jeg ked af! Har du brug for noget?
 C Sig nej tak, du skal bare sove.
 R Ne, hvala. Samo [moram] da spavam. | Nej tak. Jeg skal bare sove.
 A Ne treba, hvala. Samo moram da spavam. ; Ne, hvala. Treba samo da spavam. ; Ništa, hvala. Moram samo da spavam.
@@ -478,7 +478,7 @@ R Do [prozora], molim. | Ved vinduet, tak.
 A Do prozora, molim Vas. ; Mesto do prozora, molim. ; Pored prozora, molim. ; Želim mesto do prozora.
 B Do kræver genitiv og betyder her «ved siden af».
 E Prozor i genitiv: -a.
-T Ulaz B4. Let kasni pola sata. | Gate B4. Flyet er en halv time forsinket.
+T Izlaz B4. Let kasni pola sata. | Gate B4. Flyet er en halv time forsinket.
 C Spørg, hvor du kan drikke en kaffe.
 R Gde mogu da [popijem] kafu? | Hvor kan jeg drikke en kaffe?
 A A gde mogu da popijem kafu? ; U redu. Gde mogu da popijem kafu? ; Gde ima kafe? ; Gde može da se popije kafa?
@@ -867,7 +867,7 @@ R Novi Sad nije [daleko]. | Novi Sad er ikke langt væk.
 A Ali Novi Sad nije daleko. ; Pa Novi Sad nije daleko! ; Novi Sad je blizu. ; To nije daleko!
 B «Er ikke» er ét ord. «Langt væk» bøjes ikke.
 E Daleko er et biord og bøjes ikke.
-T Istina, voz ide brzo. A šta bi ti uradio? | Det er rigtigt, toget kører hurtigt. Hvad ville du gøre?
+T Istina, voz ide brzo. A šta ti misliš? | Det er rigtigt, toget kører hurtigt. Hvad synes du?
 C Sig, at hun skal prøve det i et år.
 R [Probaj] godinu dana, pa vidi. | Prøv det i et år, og se så.
 A Probaj godinu dana. ; Probaj na godinu dana. ; Treba da probaš godinu dana. ; Po mom mišljenju, probaj godinu dana.
