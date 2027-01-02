@@ -481,7 +481,8 @@ R smerte | bol
 R ungdom | mladost
 X Hvala na pomoći. | Tak for hjælpen.
 X To su moje stvari. | Det er mine ting.
-M Alle ord på -ost | Ord på -ost er altid hunkøn og bøjes som stvar: mladost, prošlost (fortid), budućnost (fremtid).
+M Ord på -ost | Ord, der er lavet af et tillægsord med -ost, er hunkøn og bøjes som stvar: mlad, mladost (ungdom). Det samme gælder prošlost (fortid) og budućnost (fremtid). Korte ord som most (bro) og gost (gæst) er hankøn.
+M Genitiv flertal på -lac | Her kommer a’et og l’et igen: pet čitalaca, mnogo slušalaca.
 P Er det et hunkønsord på en konsonant, er endelsen næsten altid -i. Er det et ord på -lac, forsvinder a’et.
 1 Uden kærlighed er livet tomt. | Bez [ljubavi<ljubav] život je prazan. | Bez har genitiv: -i.
 2 Jeg har brug for hjælp. (ordret «jeg beder om») | Tražim [pomoć<pomoć]. | Akkusativ er som grundformen. | Akkusativ ental ændrer sig ikke ved disse ord.

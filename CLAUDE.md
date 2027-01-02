@@ -108,6 +108,7 @@ Kør test og build før hvert push.
 - **Kontrol af nye niveauer:** ordformerne i `src/sr/lex/<niveau>.ts` er lavet ud fra en bøjningsordbog, og kasus efter præposition er slået op samme sted. Værktøjet ligger i projektets filer, `noter/serbisk-vaerktoej/`, ikke i repoet.
 - **Samtaler** (brugerens ønske 1/1-2027: mange, som i en lærebog, ikke 3 eller 12): de står som tekst i `src/sr/talks/<niveau>.ts`, samlet i emner, og formatet er forklaret i `src/sr/dsl.ts`.
   Alle skal kunne ses på forsiden under emnerne, og kortet «Næste samtale» har et link til dem. Brugerens svar skal passe uanset køn.
+  Længden følger samme mål som på italiensk (A0 10, A1 12, A2 14, B1 16, B2 18 og C1 20 svar). Forlænget indtil nu: A0. Den anden skal reagere på det, brugeren lige har sagt.
   Billedet vælges i lageret `src/sr/pool.ts` (filer `lager-<nøgle>.webp`), som også kan bruges i historierne.
 - **Lektioner:** `src/sr/units/<niveau>.ts` er lærebogens lektioner (forklaring, trin, tabel, eksempler, detaljer og øvelser eller et tema med ord). De vises første gang, man åbner dem,
   på kortet «Næste lektion», i hjælpen før svaret (svaret erstattes af «?» i tabellen) og på hjælpesiden. Øvelser med et ord i grundform viser grundformen under opgaven.
