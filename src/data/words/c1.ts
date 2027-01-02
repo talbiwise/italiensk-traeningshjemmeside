@@ -6,7 +6,7 @@ export const WORDS_C1 = themes('C1', [
     tip: 'På C1 handler det mindre om nye ord og mere om at vælge det rigtige. Spørg dig selv: Er ordet stærkt eller svagt, rosende eller kritisk?',
     words: `esiguo|ringe, sparsom|En ringe sum.|Una somma ___.|esigua|Mere formelt end piccolo.
 palese|åbenlys|Det er en åbenlys fejl.|È un errore ___.|palese / evidente
-sfumatura|nuance|Jeg forstår ikke nuancen.|Non colgo la ___.|sfumatura
+la sfumatura|nuancen|Jeg forstår ikke nuancen.|Non colgo la ___.|sfumatura
 ostinarsi|stædigt blive ved|Han bliver stædigt ved med at benægte det.|Si ___ a negarlo.|ostina
 scaltro|snu|En snu forretningsmand.|Un commerciante ___.|scaltro / furbo|Furbo er mere dagligdags og kan være både ros og kritik.
 angusto|snæver|En snæver gyde.|Un vicolo ___.|angusto / stretto
