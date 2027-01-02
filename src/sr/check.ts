@@ -5,7 +5,7 @@ import { firstLetters } from '../lib/letters'
 import type { SrItem } from './data'
 import { glossary, glossOf, wordsIn } from './lexicon'
 import { LETTERS, lettersIn, toCyrillic, toLatin } from './script'
-import { SR_UNIT_BY_ID } from './units'
+import { srLesson } from './units'
 import { formsOf } from './verbs'
 import { FORMS, NEG, PERSONS, SHORT } from './verb'
 
@@ -119,7 +119,7 @@ function wayTo(item: SrItem): Hint {
       table: { head: ['Person', 'Er ikke'], rows: PERSONS.map(([p, da], i) => [`${p} (${da})`, NEG[i]]) },
     }
   }
-  const unit = SR_UNIT_BY_ID.get(item.sub)
+  const unit = srLesson(item.area, item.sub)
   if (item.vocabulary) return { title: 'Find ordet', short: `Der mangler ordet for «${item.vocabulary[1]}». Det skal måske bøjes, så det passer i sætningen.`, letters: firstLetters(item.display) }
   if (unit) {
     return {

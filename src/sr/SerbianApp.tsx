@@ -13,7 +13,7 @@ import { SrHelp } from './SrHelp'
 import { readSr } from './check'
 import type { SrArea, SrItem } from './data'
 import { Lesson } from './Lesson'
-import { SR_UNIT_BY_ID } from './units'
+import { srLesson } from './units'
 import { SR_ITEM_BY_ID, SR_ITEMS } from './items'
 import { srStoryPhoto } from './photos'
 import { toCyrillic } from './script'
@@ -26,7 +26,7 @@ type View =
   | { name: 'practice'; items: SrItem[]; key: number }
   | { name: 'reading'; id: string }
   | { name: 'talk'; id: string }
-  | { name: 'lesson'; id: string }
+  | { name: 'lesson'; area: SrArea; id: string }
 
 function find(id: string) {
   const i = SR_ITEM_BY_ID.get(id)
@@ -44,7 +44,7 @@ const cyrillic = (p: string) => (
 export default function SerbianApp({ progress, store, level, saveRow, saveMarker, updateProgress, onSettings, onLevel, footer, notices }: LangAppProps) {
   const [view, setView] = useState<View>({ name: 'home' })
   const [help, setHelpAt] = useState<{ area: SrArea; unit?: string } | null>(null)
-  const setHelp = (area: SrArea, unit?: string) => setHelpAt({ area, unit: SR_UNIT_BY_ID.has(unit ?? '') ? unit : undefined })
+  const setHelp = (area: SrArea, unit?: string) => setHelpAt({ area, unit: srLesson(area, unit)?.id })
   useUpdates(view.name === 'practice' || view.name === 'talk')
   const home = () => setView({ name: 'home' })
 
@@ -59,12 +59,10 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
     setView({ name: 'practice', items, key: Date.now() })
   }
 
-  /** Første gang vises lektionen. Dele uden en lektion for sig begynder med øvelserne. */
-  function openUnit(id: string) {
-    const unit = SR_UNIT_BY_ID.get(id)
-    if (unit) return setView({ name: 'lesson', id })
-    const item = SR_ITEMS.find((i) => i.sub === id)!
-    start({ area: item.area, sub: id, level: item.level })
+  /** Første gang vises lektionen. Dele uden en lektion for sig (lytning) begynder med øvelserne. */
+  function openUnit(area: SrArea, id: string) {
+    if (srLesson(area, id)) return setView({ name: 'lesson', area, id })
+    start({ area, sub: id, level: SR_ITEMS.find((i) => i.area === area && i.sub === id)!.level })
   }
 
   function start({ area, sub, level: only, size = 20 }: SrSelection) {
@@ -72,7 +70,12 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
       (!area || i.area === area) && (!sub || i.sub === sub) && (!only || i.level === only)
       && (i.area !== 'razgovori' || talked.includes(i.sub))
       && (i.area !== 'citanje' || read.includes(i.sub)))
-    practice(buildSession(pool, progress, Date.now(), { size: Math.min(size, 20), maxNew: area ? 8 : 0, interleaveBy: area && !sub ? (i) => i.sub : undefined }))
+    // «Øv alle» blander kun lektioner, man har åbnet. Er ingen begyndt, åbnes den første.
+    const opened = new Set(pool.filter((i) => progress[i.id]).map((i) => i.sub))
+    const lessons = area && !sub && srLesson(area, pool[0]?.sub)
+    if (lessons && opened.size === 0) return openUnit(area, pool[0].sub)
+    const lesson = area && !!srLesson(area, sub)
+    practice(buildSession(lessons ? pool.filter((i) => opened.has(i.sub)) : pool, progress, Date.now(), { size: Math.min(size, 20), maxNew: !area ? 0 : lesson ? 12 : 8, inOrder: lesson, interleaveBy: area && !sub ? (i) => i.sub : undefined }))
   }
 
   /** Markerer kapitlet eller samtalen som gennemført, og øver ordene derfra. */
@@ -110,7 +113,7 @@ export default function SerbianApp({ progress, store, level, saveRow, saveMarker
         />
       )}
       {view.name === 'lesson' && (() => {
-        const unit = SR_UNIT_BY_ID.get(view.id)!
+        const unit = srLesson(view.area, view.id)!
         return <Lesson unit={unit} onStart={() => start({ area: unit.area, sub: unit.id, level: unit.level })} onBack={home} />
       })()}
       {view.name === 'talk' && (

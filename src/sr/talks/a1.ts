@@ -222,7 +222,7 @@ R Ja [donosim] kafu za tebe. | Jeg henter en kaffe til dig.
 A Donosim ti kafu. ; Ja ti donosim kafu. ; Donosim kafu za tebe.
 B «Komme med» er ét verbum, donositi. «Til dig» er za tebe.
 E Donositi er «at komme med, bringe»: donosim.
-T Ti si pravi prijatelj! | Du er en rigtig ven!
+T Baš ti hvala! | Tusind tak skal du have!
 C Ønsk hende held og lykke i morgen.
 R [Srećno] sutra! | Held og lykke i morgen!
 A Srećno! ; Mnogo sreće sutra! ; Mnogo sreće! ; Srećno na ispitu!
@@ -885,7 +885,7 @@ Z Hvala na strpljenju! | Tak for tålmodigheden!
 T Dobar dan. U čemu je problem? | Goddag. Hvad er problemet?
 C Sig, at din taske er væk.
 R Nema moje [torbe]! | Min taske er væk!
-A Dobar dan. Nema moje torbe. ; Ne mogu da nađem svoju torbu. ; Ne znam gde je moja torba. ; Moje torbe nema!
+A Dobar dan. Nema moje torbe. ; Ne mogu da nađem svoju torbu. ; Ne znam gde je moja torba.
 B Nema er «er her ikke, er væk» og kræver genitiv.
 E Efter nema står genitiv: moja torba bliver til moje torbe.
 T Kakva je torba? | Hvordan ser tasken ud?

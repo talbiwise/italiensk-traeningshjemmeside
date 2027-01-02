@@ -1,5 +1,10 @@
 import type { CefrLevel } from '../lib/levels'
 import type { SrItem } from './data'
+import { LISTEN_A1 } from './listening/a1'
+import { LISTEN_A2 } from './listening/a2'
+import { LISTEN_B1 } from './listening/b1'
+import { LISTEN_B2 } from './listening/b2'
+import { LISTEN_C1 } from './listening/c1'
 
 // Lytteøvelser: man hører en sætning og skriver den. Teksten vises først efter svaret.
 // Id `sr:la:<gruppe>:<nr>`. Gruppens id og rækkefølgen må ikke ændres; nye sætninger tilføjes sidst i gruppen.
@@ -13,19 +18,26 @@ export interface SrListening {
   items: SrItem[]
 }
 
-const withoutMarks = (s: string) => s.replace(/[.,!?]/g, '')
+const withoutMarks = (s: string) => s.replace(/[.,!?:]/g, '')
 
 /** serbisk | dansk | forklaring | andre rigtige måder at skrive det på (/) */
-const group = (id: string, title: string, tip: string, text: string): SrListening => ({
-  id, level: 'A0', title, tip,
+const group = (id: string, title: string, tip: string, text: string, level: CefrLevel = 'A0'): SrListening => ({
+  id, level, title, tip,
   items: text.trim().split('\n').map((line, i): SrItem => {
     const [sr, da, explain, also] = line.split('|').map((c) => c.trim())
     if (!explain) throw new Error(`Mangler felter: ${line}`)
     return {
-      id: `sr:la:${id}:${i}`, area: 'slusanje', sub: id, level: 'A0', da, task: '___', answers: [withoutMarks(sr), ...(also ? also.split(' / ') : [])],
+      id: `sr:la:${id}:${i}`, area: 'slusanje', sub: id, level, da, task: '___', answers: [withoutMarks(sr), ...(also ? also.split(' / ') : [])],
       display: sr, explain, tip,
     }
   }),
+})
+
+/** A1 og op står i hver sin fil: «@ id | titel | hjælp» og derefter sætningerne. */
+const groups = (level: CefrLevel, source: string) => source.trim().split(/\n(?=@ )/).map((block) => {
+  const [head, ...lines] = block.split('\n')
+  const [id, title, tip] = head.slice(2).split('|').map((c) => c.trim())
+  return group(id, title, tip, lines.join('\n'), level)
 })
 
 export const SR_LISTENING: SrListening[] = [
@@ -117,6 +129,7 @@ Ne jedem meso.|Jeg spiser ikke kød.|Jedem er «jeg spiser». Ne skrives for sig
 Račun, molim.|Regningen, tak.|Račun har č, det hårde tj.
 Govorim malo srpski.|Jeg taler lidt serbisk.|Sprog skrives med lille bogstav.
 Danas radim, a sutra ne.|I dag arbejder jeg, men i morgen gør jeg ikke.|Her er a «men»: det stiller de to dage op mod hinanden.`),
+  ...groups('A1', LISTEN_A1), ...groups('A2', LISTEN_A2), ...groups('B1', LISTEN_B1), ...groups('B2', LISTEN_B2), ...groups('C1', LISTEN_C1),
 ]
 export const SR_LISTENING_ITEMS = SR_LISTENING.flatMap((g) => g.items)
 
