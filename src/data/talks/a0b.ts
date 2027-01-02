@@ -67,7 +67,7 @@ Due euro.|To euro.|Giv pengene, og sig: her er to euro.|[Ecco] due euro.|Her er 
     turns: `Ahi!|Av!|Sig: Undskyld!|[Scusi / Mi scusi]!|Undskyld!|Scusi bruges til en, man ikke kender. Til venner: scusa.|scusi=undskyld|Ét ord er nok.|Mi scusi! // Scusi! Mi dispiace!
 Non è niente.|Det gør ikke noget.|Spørg, om alt er godt.|Tutto [bene]?|Er alt godt?|Tutto bene? er «er alt godt?», ordret «alt godt».|tutto=alt; bene=godt|Intet verbum er nødvendigt.|Sta bene? // Tutto a posto?
 Sì, sì, grazie. È in vacanza?|Ja ja, tak. Er De på ferie?|Sig ja, du er turist.|Sì, sono [turista / un turista / una turista].|Ja, jeg er turist.|Turista er ens for mænd og kvinder. Man kan udelade «en»: sono turista.|sono=jeg er; turista=turist|Sono + det, du er.|Sì, sono in vacanza. // Sì!
-Buona vacanza!|God ferie!|Sig mange tak og farvel.|Grazie [mille / tante]! Arrivederci!|Mange tak! Farvel!|«Mange tak» er grazie mille, ordret «tusind tak».|grazie mille=mange tak; arrivederci=farvel|Mille står efter grazie.|Mille grazie! Arrivederci! // Grazie, arrivederci!`,
+Buone vacanze!|God ferie!|Sig mange tak og farvel.|Grazie [mille / tante]! Arrivederci!|Mange tak! Farvel!|«Mange tak» er grazie mille, ordret «tusind tak».|grazie mille=mange tak; arrivederci=farvel|Mille står efter grazie.|Mille grazie! Arrivederci! // Grazie, arrivederci!`,
     end: 'Arrivederci!|Farvel!',
     tip: 'Scusi bruges også, når du vil have nogens opmærksomhed. Permesso siger man, når man skal forbi.',
   },

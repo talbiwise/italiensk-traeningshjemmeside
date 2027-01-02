@@ -194,10 +194,23 @@ function gapItems(list: GapData[], area: Area, prefix: string): GapItem[] {
 /** Sætningen uden tegn, til sammenligning i lytteøvelserne. */
 export const withoutMarks = (s: string) => s.replace(/[.,!?;:«»"–…]/g, ' ').replace(/\s+/g, ' ').trim()
 
+const SMALL = 'zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove'.split(' ')
+const TENS = 'venti trenta quaranta cinquanta sessanta settanta ottanta novanta'.split(' ')
+const DIGITS = new Map([
+  ...SMALL.map((w, i): [string, number] => [w, i]),
+  ...TENS.flatMap((t, i) => SMALL.slice(0, 10).map((w, n): [string, number] => [n === 0 ? t : (n === 1 || n === 8 ? t.slice(0, -1) : t) + (n === 3 ? 'tré' : w), (i + 2) * 10 + n])),
+])
+
+/** Samme sætning med cifre: «alle sette» kan også skrives «alle 7». Uno og sei kan betyde andet og tages kun med efter le og alle. */
+export const withDigits = (s: string) => s.replace(/\p{L}+/gu, (w, at: number) => {
+  const n = DIGITS.get(w.toLowerCase())
+  return n === undefined || ((n === 1 || n === 6) && !/(?:^| )(?:le|alle|dalle) $/i.test(s.slice(0, at))) ? w : String(n)
+})
+
 /** Øvelserne i en lektion: `gr:<emne>:<nr>` og `ls:<tema>:<nr>`. */
-const lessonItems = (area: Area, prefix: string, list: { id: string; title: string; exercises: Exercise[] }[]): GapItem[] =>
+const lessonItems = (area: Area, prefix: string, list: { id: string; title: string; exercises: (Exercise & { id?: string })[] }[]): GapItem[] =>
   list.flatMap((t) => t.exercises.map((e, i): GapItem => ({
-    kind: 'gap', id: `${prefix}:${t.id}:${i}`, area, sub: t.id, badge: t.title,
+    kind: 'gap', id: `${prefix}:${e.id ?? `${t.id}:${i}`}`, area, sub: t.id, badge: t.title,
     da: e.da, task: e.task, answers: e.answers, display: e.answers[0], explain: e.explain,
   })))
 
@@ -216,7 +229,7 @@ export const ITEMS: Item[] = [
   // Hele sætningen er svaret. Tegn tæller ikke med, for dem kan man ikke høre.
   ...LISTENING.flatMap((g) => g.lines.map((l, i): GapItem => ({
     kind: 'gap', id: `la:${g.id}:${i}`, area: 'ascolto', sub: g.id, badge: g.title,
-    da: l.da, task: '___', answers: [withoutMarks(l.it), ...l.also], display: l.it.replace(/\.$/, ''), explain: l.explain,
+    da: l.da, task: '___', answers: [...new Set([withoutMarks(l.it), ...l.also, withDigits(withoutMarks(l.it))])], display: l.it.replace(/\.$/, ''), explain: l.explain,
   }))),
   ...DIALOGUES.flatMap((d) =>
     d.turns.map((t, i): GapItem => ({

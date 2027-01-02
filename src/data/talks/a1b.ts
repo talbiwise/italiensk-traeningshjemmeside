@@ -9,7 +9,7 @@ Così presto! E poi?|Så tidligt! Og så?|Sig, at du spiser morgenmad og går p�
 Dove pranzi?|Hvor spiser du frokost?|Sig, at du normalt spiser i kantinen.|Di solito [mangio / pranzo] in mensa.|Normalt spiser jeg i kantinen.|Mangio er «jeg spiser». Di solito betyder «normalt» og står tit først.|di solito=normalt; mangio=jeg spiser; in mensa=i kantinen|Hyppighed + verbum + sted.|In mensa, di solito. // Di solito pranzo in ufficio.
 E la sera?|Og om aftenen?|Sig, at du laver mad og læser lidt italiensk.|La sera [cucino] e studio un po’ d’italiano.|Om aftenen laver jeg mad og læser lidt italiensk.|Cucino er «jeg laver mad», fra cucinare.|la sera=om aftenen; cucino=jeg laver mad; e=og; studio=jeg læser (studerer); un po’=lidt; d’italiano=italiensk|«Om aftenen» er bare la sera, uden præposition.|La sera preparo la cena e studio italiano.
 Brava persona! A che ora vai a letto?|Flittigt! Hvornår går du i seng?|Sig: aldrig før klokken elleve.|[Non] vado mai a letto prima delle undici.|Jeg går aldrig i seng før klokken elleve.|«Aldrig» er non … mai: non foran verbet og mai bagefter.|non=ikke; vado a letto=jeg går i seng; mai=nogensinde (med non: aldrig); prima delle undici=før klokken elleve|Non + verbum + mai + resten.|Alle undici. // Verso le undici.`,
-    end: 'Anch’io! Buona giornata!|Det gør jeg heller ikke! Hav en god dag!',
+    end: 'Neanch’io! Buona giornata!|Det gør jeg heller ikke! Hav en god dag!',
     tip: 'La mattina, il pomeriggio og la sera betyder «om morgenen», «om eftermiddagen» og «om aftenen».',
   },
   {
@@ -98,7 +98,7 @@ Mangia, mangia! Ci sono ancora il secondo e il dolce.|Spis, spis! Der er stadig 
     id: 'prezzo', photo: 'mercato', title: 'Questo o quello?', da: 'Vælg mellem to tasker', who: 'Venditore',
     setting: 'Du kigger på tasker på et marked. I siger Lei.',
     turns: `Le piace questa borsa?|Kan De lide den her taske?|Sig, at du foretrækker den der.|Preferisco [quella] lì.|Jeg foretrækker den der.|Quella peger på noget, der er længere væk. Borsa er hunkøn.|preferisco=jeg foretrækker; quella lì=den der|Quella kan stå alene, når man ved, hvad det er.|Preferisco quella. // Mi piace di più quella lì.
-Quella rossa o quella nera?|Den røde eller den sorte?|Sig: den sorte.|[Quella] nera.|Den sorte.|«Den sorte» er quella nera, ikke la nera.|quella nera=den sorte|Quella + farve.|Quella nera, per favore.
+Quella rossa o quella nera?|Den røde eller den sorte?|Sig: den sorte.|[Quella / La] nera.|Den sorte.|«Den sorte» er her quella nera, for der peges. Man kan også sige la nera.|quella nera=den sorte|Quella + farve.|Quella nera, per favore.
 È di pelle. Costa quaranta euro.|Den er af læder. Den koster fyrre euro.|Sig, at det er for dyrt.|È [troppo] cara.|Den er for dyr.|Troppo er «for» i betydningen «for meget».|è=den er; troppo=for; cara=dyr|Troppo + tillægsord.|È un po’ cara. // È troppo per me.
 Trentacinque, per Lei.|Femogtredive til Dem.|Sig: Og de små punge der?|E quei [portafogli] piccoli?|Og de små punge der?|Portafoglio er en pung, i flertal portafogli.|e=og; quei=de der; portafogli=punge; piccoli=små|Quei foran almindelig konsonant i hankøn flertal.|E quei portafogli? // Quanto costano quei portafogli?
 Quindici l’uno.|Femten stykket.|Sig, at du tager tasken til 35.|Prendo [la borsa] a trentacinque.|Jeg tager tasken til femogtredive.|Prisen siges med a: a trentacinque. Tasken er la borsa.|prendo=jeg tager; la borsa=tasken; a trentacinque=til femogtredive|Ting + a + pris.|Va bene, prendo la borsa. // Allora prendo la borsa.`,

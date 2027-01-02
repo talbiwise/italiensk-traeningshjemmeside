@@ -17,7 +17,19 @@ il telefono|telefonen|Hvor er telefonen?|Dov’è il ___?|telefono|Mobilen hedde
 il libro|bogen|Bogen er ny.|Il ___ è nuovo.|libro
 la macchina|bilen|Bilen er lille.|La ___ è piccola.|macchina / auto|Man siger også l’auto.
 grande|stor|Byen er stor.|La città è ___.|grande|Ens i hankøn og hunkøn.
-piccolo|lille|Hotellet er lille.|L’albergo è ___.|piccolo|L’albergo er hankøn.`,
+piccolo|lille|Hotellet er lille.|L’albergo è ___.|piccolo|L’albergo er hankøn.
+verde|grøn|Døren er grøn.|La porta è ___.|verde|Farver på -e er ens i hankøn og hunkøn.
+azzurro|lyseblå|Himlen er lyseblå.|Il cielo è ___.|azzurro / celeste|Det italienske landshold kaldes gli azzurri.
+marrone|brun|Hunden er brun.|Il cane è ___.|marrone
+grigio|grå|Himlen er grå i dag.|Il cielo è ___ oggi.|grigio
+arancione|orange|Solen er orange.|Il sole è ___.|arancione / arancio
+rosa|lyserød|En lyserød blomst.|Un fiore ___.|rosa|Rosa ændrer sig aldrig.
+viola|lilla|Min cykel er lilla.|La mia bicicletta è ___.|viola|Viola ændrer sig aldrig.
+il colore|farven|Hvilken farve er den?|Di che ___ è?|colore
+la penna|kuglepennen|Har du en kuglepen?|Hai una ___?|penna
+gli occhiali|brillerne|Hvor er mine briller?|Dove sono i miei ___?|occhiali
+la bicicletta|cyklen|Cyklen er rød.|La ___ è rossa.|bicicletta / bici
+il portafoglio|pungen|Pungen er i tasken.|Il ___ è nella borsa.|portafoglio`,
   },
   {
     id: 'steder', title: 'Steder i byen', sub: 'Hvor du skal hen',
@@ -33,7 +45,25 @@ l’albergo|hotellet|Hotellet er smukt.|L’___ è bello.|albergo / hotel
 la casa|huset, hjemmet|Jeg er hjemme.|Sono a ___.|casa|A casa er «hjemme», uden artikel.
 l’autobus|bussen|Hvor er bussen?|Dov’è l’___?|autobus
 aperto|åben|Museet er åbent.|Il museo è ___.|aperto
-chiuso|lukket|Baren er lukket.|Il bar è ___.|chiuso`,
+chiuso|lukket|Baren er lukket.|Il bar è ___.|chiuso
+la stazione|stationen|Toget er på stationen.|Il treno è in ___.|stazione
+la chiesa|kirken|Kirken er gammel.|La ___ è vecchia.|chiesa / cattedrale
+il mercato|markedet|Markedet er på pladsen.|Il ___ è in piazza.|mercato
+il museo|museet|Museet er åbent i dag.|Il ___ è aperto oggi.|museo
+il bar|baren, caféen|Jeg drikker kaffe i baren.|Bevo un caffè al ___.|bar|Ens i flertal: due bar.
+il negozio|butikken|Butikken er lukket.|Il ___ è chiuso.|negozio
+l’ospedale|hospitalet|Hospitalet er langt væk.|L’___ è lontano.|ospedale
+la banca|banken|Banken er åben.|La ___ è aperta.|banca
+la posta|posthuset|Posthuset er i centrum.|La ___ è in centro.|posta
+l’aeroporto|lufthavnen|Jeg er i lufthavnen.|Sono all’___.|aeroporto
+il centro|centrum|Hotellet er i centrum.|L’albergo è in ___.|centro
+il treno|toget|Toget er i Palermo.|Il ___ è a Palermo.|treno
+il taxi|taxaen|Vi tager en taxa.|Prendiamo un ___.|taxi / tassì
+il biglietto|billetten|En billet til Catania, tak.|Un ___ per Catania, per favore.|biglietto
+il bagno|badeværelset, toilettet|Undskyld, hvor er toilettet?|Scusi, dov’è il ___?|bagno / gabinetto
+la camera|værelset|Værelset er stort.|La ___ è grande.|camera / stanza
+a destra|til højre|Baren er til højre.|Il bar è ___.|a destra / sulla destra
+a sinistra|til venstre|Stationen er til venstre.|La stazione è ___.|a sinistra / sulla sinistra`,
   },
   {
     id: 'foerste-verber', title: 'De første verber', sub: 'Det, du gør hver dag',
@@ -49,7 +79,27 @@ volere|ville have|Jeg vil gerne have en is.|___ un gelato.|vorrei|Vorrei er den 
 comprare|købe|Jeg køber brød.|___ il pane.|compro
 vedere|se|Jeg ser havet.|___ il mare.|vedo
 studiare|læse, studere|Jeg læser italiensk.|___ italiano.|studio
-dormire|sove|Jeg sover godt.|___ bene.|dormo`,
+dormire|sove|Jeg sover godt.|___ bene.|dormo
+fare|lave, gøre|Jeg laver pasta.|___ la pasta.|faccio / preparo / cucino|Uregelmæssigt: faccio, fai, fa.
+leggere|læse|Jeg læser en bog.|___ un libro.|leggo
+scrivere|skrive|Jeg skriver et brev.|___ una lettera.|scrivo
+ascoltare|lytte til|Jeg hører musik.|___ la musica.|ascolto|Ingen præposition: ascolto la musica.
+guardare|se på|Jeg ser fjernsyn.|___ la televisione.|guardo
+aspettare|vente på|Jeg venter på bussen.|___ l’autobus.|aspetto|Ingen præposition: aspetto l’autobus.
+cercare|lede efter|Jeg leder efter stationen.|___ la stazione.|cerco|Ingen præposition: cerco la stazione.
+prendere|tage|Jeg tager toget.|___ il treno.|prendo
+pagare|betale|Jeg betaler regningen.|___ il conto.|pago
+aprire|åbne|Jeg åbner vinduet.|___ la finestra.|apro
+chiudere|lukke|Jeg lukker døren.|___ la porta.|chiudo
+arrivare|ankomme, komme|Jeg ankommer i morgen.|___ domani.|arrivo
+partire|rejse, tage af sted|Jeg rejser på lørdag.|___ sabato.|parto
+venire|komme|Jeg kommer fra Danmark.|___ dalla Danimarca.|vengo|Uregelmæssigt: vengo, vieni, viene.
+sapere|vide|Jeg ved det ikke.|Non lo ___.|so|Uregelmæssigt: so, sai, sa.
+potere|kunne, måtte|Må jeg komme ind?|___ entrare?|posso
+dovere|skulle, være nødt til|Jeg skal gå nu.|Adesso ___ andare.|devo|Uregelmæssigt: devo, devi, deve.
+chiamarsi|hedde|Jeg hedder Ida.|___ Ida.|mi chiamo
+cantare|synge|Jeg synger i bilen.|___ in macchina.|canto
+camminare|gå (til fods)|Jeg går meget.|___ molto.|cammino`,
   },
   {
     id: 'hvordan-er-det', title: 'Hvordan er det?', sub: 'God, dårlig, varm og kold',
@@ -65,7 +115,28 @@ vecchio|gammel|Bilen er gammel.|La macchina è ___.|vecchia
 facile|let|Det er let!|È ___!|facile
 difficile|svær|Det er svært.|È ___.|difficile
 stanco|træt|Marco er træt.|Marco è ___.|stanco|En kvinde er stanca.
-contento|glad|Giulia er glad.|Giulia è ___.|contenta / felice`,
+contento|glad|Giulia er glad.|Giulia è ___.|contenta / felice
+alto|høj|Huset er højt.|La casa è ___.|alta|La casa er hunkøn: alta.
+basso|lav|Bordet er lavt.|Il tavolo è ___.|basso
+lungo|lang|Gaden er lang.|La strada è ___.|lunga
+corto|kort|Filmen er kort.|Il film è ___.|corto / breve
+giovane|ung|Min lærer er ung.|Il mio insegnante è ___.|giovane
+brutto|grim, dårlig|I dag er vejret dårligt.|Oggi il tempo è ___.|brutto / cattivo
+cattivo|dårlig, ond|Denne kaffe smager dårligt.|Questo caffè è ___.|cattivo
+pieno|fuld|Glasset er fuldt.|Il bicchiere è ___.|pieno
+vuoto|tom|Flasken er tom.|La bottiglia è ___.|vuota
+veloce|hurtig|Toget er hurtigt.|Il treno è ___.|veloce / rapido
+lento|langsom|Bussen er langsom.|L’autobus è ___.|lento
+caro|dyr|Hotellet er dyrt.|L’albergo è ___.|caro / costoso|Caro betyder også «kær».
+libero|fri, ledig|Er bordet ledigt?|È ___ il tavolo?|libero
+occupato|optaget|Toilettet er optaget.|Il bagno è ___.|occupato
+pulito|ren|Værelset er rent.|La camera è ___.|pulita
+sporco|beskidt|Glasset er beskidt.|Il bicchiere è ___.|sporco
+simpatico|flink, rar|Nino er flink.|Nino è ___.|simpatico / gentile
+malato|syg|Barnet er sygt.|Il bambino è ___.|malato
+forte|stærk|Kaffen er stærk.|Il caffè è ___.|forte
+giusto|rigtig|Svaret er rigtigt.|La risposta è ___.|giusta / corretta
+sbagliato|forkert|Nummeret er forkert.|Il numero è ___.|sbagliato`,
   },
 ])
 

@@ -6,8 +6,8 @@ import { B1 } from './b1'
 import { B2 } from './b2'
 import { C1 } from './c1'
 
-/** A0 i lærebogens rækkefølge: lyde, hvem du er, køn og artikler, de første verber, flertal og tal. */
-const A0_ORDER = 'suoni alfabeto accento essere frasi-fisse endelser genere articoli primi-verbi avere plurale-facile articoli-plurale quattro-forme non domande verbi-utili numeri-regola'.split(' ')
+/** A0 i lærebogens rækkefølge: lyde og tal, hvem du er, nej og spørgsmål, køn og artikler, de første verber og flertal. */
+const A0_ORDER = 'suoni alfabeto numeri-regola accento essere frasi-fisse non domande avere endelser genere articoli primi-verbi aggettivi-a0 verbi-utili plurale-facile articoli-plurale quattro-forme imperativo-a0'.split(' ')
 const A0_ALL = [...A0, ...A0B].sort((a, b) => A0_ORDER.indexOf(a.id) - A0_ORDER.indexOf(b.id))
 
 /** Alle emner i den rækkefølge, de læres. */

@@ -35,7 +35,7 @@ Ce l’hai con me?|Er du sur på mig?|Avercela con er «at være sur på».
 Acqua in bocca!|Hold det for dig selv!|Ordret «vand i munden».
 Costa un occhio della testa.|Det koster det hvide ud af øjnene.|Ordret «et øje i hovedet».
 Hai voluto la bicicletta? Adesso pedala!|Du har selv villet det. Nu må du også tage følgerne!|Ordret «Ville du have cyklen? Så træd i pedalerne!».
-Meglio tardi che mai.|Bedre sent end aldrig.|Che er «end» mellem to biord.`),
+Meglio tardi che mai.|Bedre sent end aldrig.|Che er «end» mellem to adverbier.`),
   group('discutere', 'Enig og uenig', 'De første ord viser, om personen er enig. Hør dem, før du skriver resten.', `
 Non sono del tutto d’accordo.|Jeg er ikke helt enig.|Del tutto er «helt».
 Hai ragione, non ci avevo pensato.|Du har ret, det havde jeg ikke tænkt på.|Ci er «på det»: pensare a.

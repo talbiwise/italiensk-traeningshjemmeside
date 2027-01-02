@@ -125,7 +125,7 @@ Partono domani.|De rejser i morgen.`,
       'Som partire: dormire, aprire, sentire, offrire, seguire.',
       'Verber på -care og -gare får h foran i: cerchi, cerchiamo, paghi, paghiamo.',
       'Verber på -iare har kun ét i: mangi, mangiamo, studi.',
-      'Trykket i «de»-formen ligger tidligt: LAvorano, PARtono.',
+      'Trykket i «de»-formen ligger tidligt: laVOrano, PARtono.',
     ],
     ex: `Jeg arbejder på et kontor. (lavorare)|___ in un ufficio.|lavoro|Jeg får altid -o: lavorare → lavoro.
 Bor du i Palermo? (abitare)|___ a Palermo?|abiti|Du får altid -i: abitare → abiti.
