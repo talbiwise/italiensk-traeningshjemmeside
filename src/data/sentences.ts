@@ -14,16 +14,21 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ stanco oggi.', 'Jeg er træt i dag.'],
       [3, '___ di Copenaghen.', 'Vi er fra København.'],
       [5, 'I miei genitori ___ in vacanza.', 'Mine forældre er på ferie.'],
+      [2, 'La stazione ___ vicina.', 'Stationen er tæt på.'],
+      [4, '___ stanchi?', 'Er I trætte?'],
     ],
     passato: [
       [0, 'Ieri ___ a casa tutto il giorno.', 'I går var jeg hjemme hele dagen.'],
       [2, "Maria ___ in Italia l'anno scorso.", 'Maria var i Italien sidste år.', 'f'],
       [4, '___ a Roma?', 'Har I været i Rom?'],
+      [1, 'Dove ___ ieri?', 'Hvor var du i går?'],
     ],
     imperfetto: [
       [0, 'Da piccolo ___ molto timido.', 'Som lille var jeg meget genert.'],
       [2, 'La casa ___ piccola ma bella.', 'Huset var lille, men smukt.'],
       [5, 'I negozi ___ chiusi.', 'Butikkerne var lukkede.'],
+      [1, '___ a scuola con mia sorella.', 'Du gik i skole med min søster.'],
+      [4, 'Dove ___ ieri alle otto?', 'Hvor var I i går klokken otte?'],
     ],
     futuro: [
       [0, 'Domani ___ a Milano.', 'I morgen er jeg i Milano.'],
@@ -41,6 +46,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ due fratelli.', 'Jeg har to brødre.'],
       [1, 'Quanti anni ___?', 'Hvor gammel er du?'],
       [5, '___ una casa in campagna.', 'De har et hus på landet.'],
+      [2, 'Giulia ___ gli occhi verdi.', 'Giulia har grønne øjne.'],
+      [4, '___ fame?', 'Er I sultne?'],
     ],
     passato: [
       [3, '___ molta fortuna.', 'Vi har haft meget held.'],
@@ -51,6 +58,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Da piccolo ___ un cane.', 'Da jeg var lille, havde jeg en hund.'],
       [3, 'Non ___ soldi.', 'Vi havde ingen penge.'],
       [5, '___ sempre fame.', 'De var altid sultne.'],
+      [1, 'Da bambino ___ paura del buio.', 'Som barn var du bange for mørke.'],
+      [4, '___ una bella casa.', 'I havde et flot hus.'],
     ],
     futuro: [
       [0, 'Domani ___ più tempo.', 'I morgen har jeg mere tid.'],
@@ -61,6 +70,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ bisogno di aiuto.', 'Jeg ville have brug for hjælp.'],
       [1, '___ un minuto?', 'Har du mon et øjeblik?'],
       [5, 'Con più tempo ___ meno stress.', 'Med mere tid ville de have mindre stress.'],
+      [4, '___ un tavolo libero?', 'Har I mon et ledigt bord?'],
     ],
   },
   fare: {
@@ -68,16 +78,21 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Ogni mattina ___ colazione alle sette.', 'Hver morgen spiser jeg morgenmad klokken syv.'],
       [1, 'Che lavoro ___?', 'Hvad arbejder du med?'],
       [3, '___ una passeggiata nel parco.', 'Vi går en tur i parken.'],
+      [2, 'Oggi ___ molto caldo.', 'I dag er det meget varmt.'],
+      [4, 'Che cosa ___ stasera?', 'Hvad laver I i aften?'],
     ],
     passato: [
       [0, 'Ieri ___ la spesa.', 'I går handlede jeg ind.'],
       [5, '___ un viaggio in Sicilia.', 'De har været på en rejse til Sicilien.'],
       [4, 'Cosa ___ ieri sera?', 'Hvad lavede I i går aftes?'],
+      [1, 'Che cosa ___ ieri sera?', 'Hvad lavede du i går aftes?'],
     ],
     imperfetto: [
       [3, 'Ogni estate ___ il bagno nel lago.', 'Hver sommer badede vi i søen.'],
       [2, '___ freddo.', 'Det var koldt.'],
       [0, 'Da giovane ___ molto sport.', 'Da jeg var ung, dyrkede jeg meget sport.'],
+      [1, 'Che cosa ___ quando ho chiamato?', 'Hvad lavede du, da jeg ringede?'],
+      [4, 'Che lavoro ___ in Danimarca?', 'Hvad arbejdede I med i Danmark?'],
     ],
     futuro: [
       [0, 'Domani ___ una torta.', 'I morgen bager jeg en kage.'],
@@ -88,6 +103,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Al tuo posto non lo ___.', 'I dit sted ville jeg ikke gøre det.'],
       [1, 'Mi ___ un favore?', 'Ville du gøre mig en tjeneste?'],
       [3, '___ volentieri un viaggio in Italia.', 'Vi ville gerne tage på en rejse til Italien.'],
+      [2, 'Una passeggiata ti ___ bene.', 'En gåtur ville gøre dig godt.'],
+      [4, 'Che cosa ___ al mio posto?', 'Hvad ville I gøre i mit sted?'],
     ],
   },
   andare: {
@@ -95,16 +112,21 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Ogni giorno ___ al lavoro in bicicletta.', 'Hver dag cykler jeg på arbejde.'],
       [1, 'Dove ___ in vacanza?', 'Hvor tager du hen på ferie?'],
       [5, 'I bambini ___ a scuola a piedi.', 'Børnene går til fods i skole.'],
+      [2, 'Marco ___ al lavoro in bici.', 'Marco cykler på arbejde.'],
+      [4, 'Dove ___ in vacanza?', 'Hvor tager I hen på ferie?'],
     ],
     passato: [
       [0, 'Ieri ___ al cinema.', 'I går gik jeg i biografen.'],
       [2, 'Marco ___ a Roma in treno.', 'Marco tog til Rom med toget.', 'm'],
       [3, 'Sabato ___ al mare.', 'Lørdag tog vi til havet.'],
+      [1, '___ al mare?', 'Var du ved stranden?'],
     ],
     imperfetto: [
       [0, 'Da piccolo ___ spesso dai nonni.', 'Som lille tog jeg ofte hen til mine bedsteforældre.'],
       [5, 'Ogni domenica ___ in chiesa.', 'Hver søndag gik de i kirke.'],
       [3, 'Mentre ___ a casa, ha cominciato a piovere.', 'Mens vi gik hjem, begyndte det at regne.'],
+      [1, '___ sempre al mare in estate.', 'Du tog altid til havet om sommeren.'],
+      [4, '___ a scuola a piedi?', 'Gik I i skole til fods?'],
     ],
     futuro: [
       [0, "L'anno prossimo ___ in Giappone.", 'Næste år tager jeg til Japan.'],
@@ -115,6 +137,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ volentieri al concerto.', 'Jeg ville gerne tage til koncerten.'],
       [1, "___ a vivere all'estero?", 'Ville du flytte til udlandet?'],
       [5, 'Senza la pioggia ___ in spiaggia.', 'Uden regnen ville de tage på stranden.'],
+      [2, 'Mio figlio ___ al mare tutti i giorni.', 'Min søn ville tage til stranden hver dag.'],
     ],
   },
   venire: {
@@ -122,6 +145,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [1, '___ con noi stasera?', 'Kommer du med os i aften?'],
       [0, '___ dalla Danimarca.', 'Jeg kommer fra Danmark.'],
       [5, 'Gli amici ___ a cena.', 'Vennerne kommer til middag.'],
+      [4, '___ anche voi alla festa?', 'Kommer I også til festen?'],
     ],
     passato: [
       [2, 'Mia sorella ___ a trovarmi.', 'Min søster kom og besøgte mig.', 'f'],
@@ -142,6 +166,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ volentieri, ma devo lavorare.', 'Jeg ville gerne komme, men jeg skal arbejde.'],
       [4, '___ con noi in montagna?', 'Ville I tage med os til bjergene?'],
       [2, 'Marco ___, ma è malato.', 'Marco ville komme, men han er syg.'],
+      [4, '___ con noi domani?', 'Ville I tage med os i morgen?'],
     ],
   },
   stare: {
@@ -149,6 +174,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [1, 'Come ___?', 'Hvordan har du det?'],
       [0, '___ bene, grazie.', 'Jeg har det godt, tak.'],
       [3, '___ a casa stasera.', 'Vi bliver hjemme i aften.'],
+      [4, 'Come ___?', 'Hvordan har I det?'],
     ],
     passato: [
       [0, '___ male tutta la notte.', 'Jeg har haft det dårligt hele natten.'],
@@ -159,6 +185,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ per uscire quando hai telefonato.', 'Jeg var lige ved at gå, da du ringede.'],
       [2, 'Il bambino ___ zitto.', 'Drengen var stille.'],
       [5, '___ in giardino tutto il pomeriggio.', 'De var i haven hele eftermiddagen.'],
+      [4, '___ ancora dormendo?', 'Sov I stadig?'],
     ],
     futuro: [
       [1, '___ meglio domani.', 'Du får det bedre i morgen.'],
@@ -176,6 +203,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ sempre la verità.', 'Jeg siger altid sandheden.'],
       [1, 'Cosa ___?', 'Hvad siger du?'],
       [5, '___ che domani pioverà.', 'De siger, at det regner i morgen.'],
+      [4, 'Che cosa ___?', 'Hvad siger I?'],
     ],
     passato: [
       [2, 'Marco mi ___ che è stanco.', 'Marco har sagt til mig, at han er træt.'],
@@ -230,6 +258,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Non ___ venire stasera.', 'Jeg kan ikke komme i aften.'],
       [1, '___ aiutarmi?', 'Kan du hjælpe mig?'],
       [3, '___ parlare italiano?', 'Kan vi tale italiensk?'],
+      [4, '___ aspettare un momento?', 'Kan I vente et øjeblik?'],
     ],
     passato: [
       [0, 'Non ___ dormire.', 'Jeg kunne ikke sove.'],
@@ -240,6 +269,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Da piccolo non ___ mangiare il pesce.', 'Som lille kunne jeg ikke spise fisk.'],
       [5, 'Non ___ uscire perché pioveva.', 'De kunne ikke gå ud, fordi det regnede.'],
       [1, 'Non ___ chiamarmi?', 'Kunne du ikke ringe til mig?'],
+      [1, 'Non ___ aspettare?', 'Kunne du ikke vente?'],
     ],
     futuro: [
       [1, 'Domani ___ riposarti.', 'I morgen kan du hvile dig.'],
@@ -250,6 +280,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ avere un caffè?', 'Kunne jeg få en kop kaffe?'],
       [1, '___ chiudere la finestra?', 'Kunne du lukke vinduet?'],
       [3, '___ andare al mare domani.', 'Vi kunne tage til havet i morgen.'],
+      [2, 'Il museo ___ essere chiuso.', 'Museet kunne være lukket.'],
+      [4, '___ aiutarmi?', 'Kunne I hjælpe mig?'],
     ],
   },
   volere: {
@@ -257,6 +289,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ un gelato.', 'Jeg vil have en is.'],
       [1, 'Cosa ___ fare stasera?', 'Hvad vil du lave i aften?'],
       [5, '___ comprare una casa.', 'De vil købe et hus.'],
+      [4, '___ un caffè?', 'Vil I have en kaffe?'],
     ],
     passato: [
       [2, 'Marco non ___ mangiare la verdura.', 'Marco ville ikke spise grøntsagerne.'],
@@ -267,6 +300,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Da piccolo ___ fare il pilota.', 'Som lille ville jeg være pilot.'],
       [2, '___ andare via.', 'Hun ville gerne gå.'],
       [3, '___ solo dormire.', 'Vi ville bare sove.'],
+      [1, 'Da piccola che cosa ___ diventare?', 'Hvad ville du være, da du var lille?'],
+      [4, '___ vendere la macchina.', 'I ville sælge bilen.'],
     ],
     futuro: [
       [1, '___ vedere le foto, immagino.', 'Du vil nok gerne se billederne.'],
@@ -277,6 +312,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ un tavolo per due.', 'Jeg vil gerne have et bord til to.'],
       [3, '___ prenotare una camera.', 'Vi vil gerne bestille et værelse.'],
       [1, '___ venire con me?', 'Kunne du tænke dig at komme med mig?'],
+      [2, 'Mia moglie ___ un tè.', 'Min kone vil gerne have en te.'],
+      [4, '___ vedere la camera?', 'Vil I gerne se værelset?'],
     ],
   },
   dovere: {
@@ -284,6 +321,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ lavorare domani.', 'Jeg skal arbejde i morgen.'],
       [1, '___ studiare di più.', 'Du skal læse mere.'],
       [3, '___ partire presto.', 'Vi skal tage tidligt af sted.'],
+      [4, '___ scendere alla prossima fermata.', 'I skal af ved næste stop.'],
     ],
     passato: [
       [0, '___ lavorare tutto il weekend.', 'Jeg måtte arbejde hele weekenden.'],
@@ -304,6 +342,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [1, '___ riposarti di più.', 'Du burde hvile dig mere.'],
       [0, '___ fare più sport.', 'Jeg burde dyrke mere sport.'],
       [4, '___ provare questo ristorante.', 'I burde prøve denne restaurant.'],
+      [2, 'L’autobus ___ arrivare tra poco.', 'Bussen burde komme om lidt.'],
+      [4, '___ riposarvi un po’.', 'I burde hvile jer lidt.'],
     ],
   },
   sapere: {
@@ -321,6 +361,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Non ___ che eri qui.', 'Jeg vidste ikke, at du var her.'],
       [2, '___ parlare tre lingue.', 'Hun kunne tale tre sprog.'],
       [5, '___ già la risposta.', 'De kendte allerede svaret.'],
+      [4, 'Non lo ___?', 'Vidste I det ikke?'],
     ],
     futuro: [
       [1, 'Domani ___ il risultato.', 'I morgen får du resultatet at vide.'],
@@ -331,6 +372,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [1, '___ dirmi che ore sono?', 'Kan du sige mig, hvad klokken er?'],
       [0, 'Non ___ cosa fare.', 'Jeg ville ikke vide, hvad jeg skulle gøre.'],
       [4, '___ consigliarmi un buon ristorante?', 'Kunne I anbefale mig en god restaurant?'],
+      [4, '___ dirmi dov’è la stazione?', 'Kunne I sige mig, hvor stationen er?'],
     ],
   },
   uscire: {
@@ -338,6 +380,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ di casa alle otto.', 'Jeg går hjemmefra klokken otte.'],
       [1, '___ stasera?', 'Går du ud i aften?'],
       [5, 'I ragazzi ___ ogni sabato.', 'Drengene går ud hver lørdag.'],
+      [2, 'Anna ___ di casa alle sette.', 'Anna går hjemmefra klokken syv.'],
     ],
     passato: [
       [0, 'Ieri sera non ___.', 'I går aftes gik jeg ikke ud.'],
@@ -348,6 +391,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [3, 'Da giovani ___ tutte le sere.', 'Da vi var unge, gik vi ud hver aften.'],
       [2, 'Mentre ___, ha squillato il telefono.', 'Mens hun var på vej ud, ringede telefonen.'],
       [0, 'Non ___ mai quando pioveva.', 'Jeg gik aldrig ud, når det regnede.'],
+      [4, '___ ogni sera?', 'Gik I ud hver aften?'],
     ],
     futuro: [
       [0, 'Domani ___ presto.', 'I morgen går jeg tidligt hjemmefra.'],
@@ -358,6 +402,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ volentieri, ma sono stanco.', 'Jeg ville gerne gå ud, men jeg er træt.'],
       [1, '___ con me sabato?', 'Ville du gå ud med mig på lørdag?'],
       [5, 'Con il sole ___ di più.', 'Med sol ville de gå mere ud.'],
+      [2, 'Anna ___ volentieri stasera.', 'Anna ville gerne gå ud i aften.'],
     ],
   },
   parlare: {
@@ -365,6 +410,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, "___ un po' di italiano.", 'Jeg taler lidt italiensk.'],
       [1, '___ inglese?', 'Taler du engelsk?'],
       [3, '___ spesso di politica.', 'Vi taler tit om politik.'],
+      [2, 'La guida ___ tre lingue.', 'Guiden taler tre sprog.'],
     ],
     passato: [
       [0, '___ con il direttore.', 'Jeg har talt med direktøren.'],
@@ -375,6 +421,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [2, 'La nonna ___ solo il dialetto.', 'Bedstemor talte kun dialekt.'],
       [3, 'Mentre ___, è arrivato il treno.', 'Mens vi talte, kom toget.'],
       [0, 'Da piccolo ___ poco.', 'Som lille talte jeg ikke meget.'],
+      [4, 'Di che cosa ___?', 'Hvad talte I om?'],
     ],
     futuro: [
       [0, 'Domani ___ con il capo.', 'I morgen taler jeg med chefen.'],
@@ -392,16 +439,19 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Non ___ la carne.', 'Jeg spiser ikke kød.'],
       [1, 'Cosa ___ a colazione?', 'Hvad spiser du til morgenmad?'],
       [3, 'La domenica ___ dai nonni.', 'Om søndagen spiser vi hos bedsteforældrene.'],
+      [4, '___ carne?', 'Spiser I kød?'],
     ],
     passato: [
       [0, '___ troppo.', 'Jeg har spist for meget.'],
       [2, 'Paolo ___ una pizza enorme.', 'Paolo har spist en kæmpe pizza.'],
       [4, '___ bene in quel ristorante?', 'Fik I god mad på den restaurant?'],
+      [1, 'Che cosa ___ a pranzo?', 'Hvad spiste du til frokost?'],
     ],
     imperfetto: [
       [3, 'Da bambini ___ sempre la pasta.', 'Som børn spiste vi altid pasta.'],
       [2, 'Mentre ___, guardava la TV.', 'Mens han spiste, så han tv.'],
       [5, '___ insieme ogni sera.', 'De spiste sammen hver aften.'],
+      [1, 'Da bambino non ___ la verdura.', 'Som barn spiste du ikke grøntsager.'],
     ],
     futuro: [
       [3, 'Stasera ___ fuori.', 'I aften spiser vi ude.'],
@@ -412,6 +462,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ volentieri un gelato.', 'Jeg ville gerne spise en is.'],
       [1, 'Non ___ mai le lumache?', 'Ville du aldrig spise snegle?'],
       [3, '___ qualcosa, ma non abbiamo tempo.', 'Vi ville gerne spise noget, men vi har ikke tid.'],
+      [2, 'Luca ___ pizza ogni sera.', 'Luca ville spise pizza hver aften.'],
     ],
   },
   cominciare: {
@@ -473,16 +524,19 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ un caffè, grazie.', 'Jeg tager en kaffe, tak.'],
       [1, "___ l'autobus o la metro?", 'Tager du bussen eller metroen?'],
       [5, '___ le ferie in agosto.', 'De holder ferie i august.'],
+      [2, 'Paolo ___ sempre l’autobus.', 'Paolo tager altid bussen.'],
     ],
     passato: [
       [0, '___ il treno delle sette.', 'Jeg tog toget klokken syv.'],
       [2, 'Chi ___ la mia penna?', 'Hvem har taget min kuglepen?'],
       [3, '___ un taxi.', 'Vi tog en taxa.'],
+      [1, '___ l’ombrello?', 'Har du taget paraplyen?'],
     ],
     imperfetto: [
       [0, 'Ogni mattina ___ il tram.', 'Hver morgen tog jeg sporvognen.'],
       [2, '___ sempre il caffè amaro.', 'Han drak altid kaffen uden sukker.'],
       [5, '___ il sole in terrazza.', 'De solede sig på terrassen.'],
+      [1, '___ il treno ogni mattina.', 'Du tog toget hver morgen.'],
     ],
     futuro: [
       [0, "___ l'aereo per Roma.", 'Jeg tager flyet til Rom.'],
@@ -493,6 +547,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ volentieri un altro bicchiere.', 'Jeg ville gerne tage et glas til.'],
       [1, 'Al mio posto ___ quel lavoro?', 'Ville du tage det job i mit sted?'],
       [3, '___ il treno, ma c’è lo sciopero.', 'Vi ville tage toget, men der er strejke.'],
+      [4, 'Quale treno ___?', 'Hvilket tog ville I tage?'],
     ],
   },
   vedere: {
@@ -505,6 +560,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ un bel film ieri.', 'Jeg så en god film i går.'],
       [4, '___ Marco?', 'Har I set Marco?'],
       [5, '___ il mare per la prima volta.', 'De så havet for første gang.'],
+      [1, '___ le mie chiavi?', 'Har du set mine nøgler?'],
     ],
     imperfetto: [
       [2, 'Dalla finestra si ___ il mare.', 'Fra vinduet kunne man se havet.'],
@@ -532,6 +588,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Dove ___ il passaporto?', 'Hvor har jeg lagt passet?'],
       [2, 'Maria ___ il vestito rosso.', 'Maria tog den røde kjole på.'],
       [3, '___ tutto in valigia.', 'Vi har lagt det hele i kufferten.'],
+      [1, 'Dove ___ il biglietto?', 'Hvor har du lagt billetten?'],
     ],
     imperfetto: [
       [2, '___ sempre lo zucchero nel caffè.', 'Han kom altid sukker i kaffen.'],
@@ -559,6 +616,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ un libro bellissimo.', 'Jeg har læst en vidunderlig bog.'],
       [4, '___ la mia email?', 'Har I læst min e-mail?'],
       [2, '___ tutto in un giorno.', 'Hun læste det hele på én dag.'],
+      [1, '___ questo libro?', 'Har du læst den her bog?'],
     ],
     imperfetto: [
       [0, 'Da piccolo ___ i fumetti.', 'Som lille læste jeg tegneserier.'],
@@ -667,11 +725,14 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Non ___ bene stanotte.', 'Jeg har ikke sovet godt i nat.'],
       [3, '___ in un albergo vicino alla stazione.', 'Vi sov på et hotel nær stationen.'],
       [1, '___ abbastanza?', 'Har du fået sovet nok?'],
+      [1, '___ bene?', 'Har du sovet godt?'],
     ],
     imperfetto: [
       [2, 'Quando sono arrivato, lei ___.', 'Da jeg kom, sov hun.'],
       [0, 'Da piccolo ___ con la luce accesa.', 'Som lille sov jeg med lyset tændt.'],
       [5, 'I gatti ___ sul divano.', 'Kattene sov på sofaen.'],
+      [1, '___ quando siamo arrivati.', 'Du sov, da vi kom.'],
+      [4, '___ tutti nella stessa camera.', 'I sov alle i det samme værelse.'],
     ],
     futuro: [
       [0, 'Stanotte ___ da un amico.', 'I nat sover jeg hos en ven.'],
@@ -682,6 +743,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ tutto il giorno.', 'Jeg kunne sove hele dagen.'],
       [1, '___ meglio con meno caffè.', 'Du ville sove bedre med mindre kaffe.'],
       [5, '___ di più, ma cominciano a lavorare presto.', 'De ville sove mere, men de begynder tidligt på arbejde.'],
+      [2, 'Il gatto ___ tutto il giorno.', 'Katten ville sove hele dagen.'],
     ],
   },
   partire: {
@@ -689,6 +751,8 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ domani mattina.', 'Jeg rejser i morgen tidlig.'],
       [2, 'Il treno ___ alle otto.', 'Toget kører klokken otte.'],
       [3, '___ per le vacanze.', 'Vi tager på ferie.'],
+      [2, 'Il treno ___ alle nove.', 'Toget kører klokken ni.'],
+      [4, 'Quando ___?', 'Hvornår rejser I?'],
     ],
     passato: [
       [5, '___ ieri sera.', 'De rejste i går aftes.'],
@@ -716,6 +780,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ di lavorare alle cinque.', 'Jeg får fri klokken fem.'],
       [1, 'Quando ___ gli studi?', 'Hvornår bliver du færdig med studiet?'],
       [5, '___ sempre tardi.', 'De bliver altid færdige sent.'],
+      [2, 'La lezione ___ alle sei.', 'Timen slutter klokken seks.'],
     ],
     passato: [
       [0, '___ il libro.', 'Jeg er færdig med bogen.'],
@@ -743,11 +808,13 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, 'Non ___ la domanda.', 'Jeg forstår ikke spørgsmålet.'],
       [1, "___ l'italiano?", 'Forstår du italiensk?'],
       [5, '___ tutto.', 'De forstår alt.'],
+      [4, '___ l’italiano?', 'Forstår I italiensk?'],
     ],
     passato: [
       [0, 'Non ___.', 'Jeg forstod det ikke.'],
       [4, '___ la spiegazione?', 'Har I forstået forklaringen?'],
       [2, 'Finalmente Marco ___ il problema.', 'Endelig har Marco forstået problemet.'],
+      [4, '___ la domanda?', 'Har I forstået spørgsmålet?'],
     ],
     imperfetto: [
       [0, 'Da piccolo non ___ i grandi.', 'Som lille forstod jeg ikke de voksne.'],
@@ -775,6 +842,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ in ritardo.', 'Jeg kom for sent.'],
       [3, '___ a Roma ieri.', 'Vi ankom til Rom i går.'],
       [2, 'La lettera ___ stamattina.', 'Brevet kom i morges.', 'f'],
+      [1, 'A che ora ___?', 'Hvornår kom du?'],
     ],
     imperfetto: [
       [2, "L'autobus ___ sempre in ritardo.", 'Bussen kom altid for sent.'],
@@ -802,6 +870,7 @@ export const SENTENCES: Record<string, Record<SentenceTense, Sentence[]>> = {
       [0, '___ ieri dalle vacanze.', 'Jeg kom hjem fra ferie i går.'],
       [2, 'Marco ___ a casa tardi.', 'Marco kom sent hjem.', 'm'],
       [3, '___ in treno.', 'Vi tog toget hjem.'],
+      [4, 'Quando ___ dalle vacanze?', 'Hvornår kom I hjem fra ferie?'],
     ],
     imperfetto: [
       [3, 'Da piccoli ___ a casa a piedi.', 'Som små gik vi hjem til fods.'],

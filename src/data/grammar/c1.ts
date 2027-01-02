@@ -43,7 +43,7 @@ Nel salire, è caduto.|Idet han gik op, faldt han.`,
 Efter at være kommet hjem gik hun i seng. (tornare)|Dopo ___ a casa, è andata a letto.|essere tornata / esser tornata|Tornare tager essere, og hun er hunkøn: essere tornata.
 Før vi spiser, skal vi vaske hænder. (mangiare)|Prima di ___, dobbiamo lavarci le mani.|mangiare|Prima di tager den enkle grundform: mangiare.
 Idet han åbnede kufferten, fandt han et brev. (aprire)|___ la valigia, trovò una lettera.|nell'aprire / aprendo|Idet = nel + grundform, og foran vokal nell': nell'aprire.
-Undskyld, at jeg kommer for sent. (arrivare, det er sket)|Scusi per ___ in ritardo.|essere arrivato / essere arrivata / esser arrivato|Det er sket, og arrivare tager essere: essere arrivato.
+Undskyld, at jeg kommer for sent. (arrivare, det er sket)|Mi scusi per ___ in ritardo.|essere arrivato / essere arrivata / esser arrivato|Det er sket, og arrivare tager essere: essere arrivato.
 At rejse koster penge. (viaggiare, som navneord)|___ costa.|viaggiare / il viaggiare|En grundform kan være subjekt: viaggiare, med eller uden il.
 Når sandheden skal siges, kan jeg ikke lide det. (dire)|___ la verità, non mi piace.|a dire / per dire|Det faste udtryk er a dire la verità.
 Hun fik en bøde for at have parkeret forkert. (parcheggiare)|Ha preso una multa per ___ male.|aver parcheggiato / avere parcheggiato|Årsagen ligger før bøden: per + aver parcheggiato.
@@ -250,7 +250,7 @@ Hvordan går det med dig? (passarsela)|Come ___?|te la passi|Passarsela er «hav
 Han fører sig frem. (tirarsela)|___ troppo.|se la tira|Tirarsela, og han = se la tira.
 Vi klarede os godt. (cavarsela)|___ bene.|ce la siamo cavata|Ce la siamo cavata: vi = ce la siamo, og participiet følger la: cavata.
 Nyd ferien! (til en ven, godersi)|___ le vacanze!|goditi|Her nævnes det, man nyder, så der er intet la: goditi le vacanze.
-De har givet mig skylden og er sure. (prendersela)|___ sempre con me.|se la prendono|De = se la prendono. Prendersela con qualcuno er at lade det gå ud over nogen.`,
+De lader det altid gå ud over mig. (prendersela)|___ sempre con me.|se la prendono|De = se la prendono. Prendersela con qualcuno er at lade det gå ud over nogen.`,
   },
   {
     id: 'segnali-discorsivi', title: 'De små ord, der gør det italiensk', sub: 'insomma, magari, mica, anzi, pure',
@@ -299,7 +299,7 @@ fiero di, capace di|stolt af, i stand til
 adatto a, contrario a|egnet til, imod`,
     examples: `Mi fido di te.|Jeg stoler på dig.
 Ci tengo molto.|Det betyder meget for mig.`,
-    more: ['Pensare a er at tænke på, og pensare di er at mene om eller have planer om.', 'Partecipare a (deltage i), assistere a (overvære), appartenere a (tilhøre).', 'Nogle danske præpositioner forsvinder: ascoltare la musica (lytte til), aspettare l’autobus (vente på), cercare casa (lede efter).', 'Tra og fra kommer aldrig efter den slags verber, undtagen scegliere tra (vælge mellem).'],
+    more: ['Pensare a er at tænke på, og pensare di er at mene om eller have planer om.', 'Partecipare a (deltage i), assistere a (overvære), appartenere a (tilhøre).', 'Nogle danske præpositioner forsvinder: ascoltare la musica (lytte til), aspettare l’autobus (vente på), cercare casa (lede efter).', 'Tra og fra kommer sjældent efter den slags verber, fx scegliere tra (vælge mellem) og distinguere tra (skelne mellem).'],
     ex: `Jeg stoler på dig.|Mi fido ___ te.|di|Fidarsi tager di. Dansk siger «på».
 Jeg har vænnet mig til varmen.|Mi sono abituato ___ caldo.|al|Abituarsi a, og a + il = al.
 Vi regner med jeres hjælp.|Contiamo ___ vostro aiuto.|sul|Contare su, og su + il = sul.
