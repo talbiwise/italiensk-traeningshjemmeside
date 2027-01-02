@@ -43,7 +43,7 @@ Da quanto tempo ha la febbre?|Hvor længe har De haft feber?|Da + presente om no
 Ho mal di gola da due giorni.|Jeg har haft ondt i halsen i to dage.|Da: det er stadig i gang.|ho mal di gola da 2 giorni
 Prenda queste compresse.|Tag de her tabletter.|Prenda er bydeform til en, man siger De til.
 Due volte al giorno, dopo i pasti.|To gange om dagen, efter måltiderne.|Al giorno er «om dagen».|2 volte al giorno dopo i pasti
-Sono allergico alle noci.|Jeg er allergisk over for nødder.|Allergico a + le = alle.
+Sono allergico alle noci.|Jeg er allergisk over for valnødder.|Allergico a + le = alle. Nødder i almindelighed er la frutta a guscio.
 Ha bisogno di una ricetta.|De har brug for en recept.|Avere bisogno di. Ricetta er både recept og opskrift.
 Deve restare a letto.|De skal blive i sengen.|Deve + grundform.
 Spero di guarire presto.|Jeg håber, jeg snart bliver rask.|Sperare di + grundform, når det er den samme person.`),

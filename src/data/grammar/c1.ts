@@ -224,7 +224,7 @@ Hun sagde ja. Og dog virkede hun i tvivl.|Ha detto di sì, ___ sembrava in dubbi
 Eftersom loven er ændret, skal De søge igen. (formelt)|___ la legge è cambiata, deve ripresentare la domanda.|poiché / giacché / siccome / dato che|En grund først i sætningen i formel stil: poiché.
 Forfatteren samt oversætteren var til stede. (formelt)|Era presente l’autore, ___ il traduttore.|nonché|«Samt» er nonché.
 Det sker i weekenden, det vil sige lørdag og søndag.|Avviene nel fine settimana, ___ sabato e domenica.|cioè / ovvero / vale a dire / ossia|En præcisering: cioè, eller mere formelt ovvero.
-Skønt resultaterne er gode, er der tvivl. (benché)|___ i risultati siano buoni, restano dei dubbi.|benché / sebbene / nonostante / malgrado|Siano er congiuntivo, så det er et ord som benché.
+Skønt resultaterne er gode, er der stadig tvivl.|___ i risultati siano buoni, restano dei dubbi.|benché / sebbene / nonostante / malgrado|Siano er congiuntivo, så det er et ord som benché.
 Hvad angår prisen, er vi enige.|Per ___ riguarda il prezzo, siamo d’accordo.|quanto / quel che|«Hvad angår» er per quanto riguarda.
 Med andre ord: vi må begynde forfra.|In altre ___, dobbiamo ricominciare.|parole|«Med andre ord» er in altre parole.
 På den ene side er det dyrt, på den anden side er det godt.|Da un ___ è caro, dall’altro è buono.|lato / canto|«På den ene side» er da un lato, og «på den anden» er dall’altro.`,
@@ -369,7 +369,7 @@ Jeg tvivler på hans ord. (le sue parole)|Dubito ___ sue parole.|delle|Dubitare 
   },
   {
     id: 'registro', title: 'Det rigtige tonefald: fra snak til skrift', sub: 'roba, cosa, questione',
-    short: 'Samme ting kan siges afslappet, neutralt eller formelt. Til en ven siger du «non ho capito un tubo», i en mail «non mi è chiaro».',
+    short: 'Samme ting kan siges afslappet, neutralt eller formelt. Til en ven siger du «non ho capito un tubo» (jeg fattede ikke en brik), i en mail «non mi è chiaro» (det står mig ikke klart).',
     steps: ['Hvem taler du til? Ven, fremmed eller myndighed?', 'Vælg ét niveau, og hold det hele vejen igennem.', 'På skrift: undgå fare, dire, cosa og roba. Find et mere præcist ord.', 'Til folk, du er De’s med: brug Lei, condizionale og per cortesia.'],
     table: `I tale|Neutralt|Formelt
 i soldi|il denaro|la somma
@@ -381,16 +381,16 @@ anche|inoltre|altresì`,
     examples: `Mi dispiace, non posso.|Jeg er ked af det, jeg kan ikke. (neutralt)
 Sono spiacente di non poter partecipare.|Jeg beklager, at jeg ikke kan deltage. (formelt)`,
     more: ['Roba er «sager, ting» i daglig tale: che roba è? Skriv det ikke i en formel mail.', 'Korte verber bliver tit til mere præcise: fare una foto → scattare una foto, fare un errore → commettere un errore.', 'For meget kontorsprog gør teksten tung. Klart sprog er også godt sprog.'],
-    ex: `Begå en fejl. (i stedet for fare)|Ho ___ un errore.|commesso|«Fare un errore» bliver mere præcist til commettere: commesso.
-Tage et billede. (i stedet for fare)|Ha ___ una foto.|scattato|«Fare una foto» bliver mere præcist til scattare: scattato.
-Føre en samtale. (i stedet for avere, «holde»)|Il professore ha ___ un discorso.|tenuto / pronunciato|«Fare un discorso» bliver mere præcist til tenere: tenuto.
+    ex: `Jeg har begået en fejl. (i stedet for fare)|Ho ___ un errore.|commesso|«Fare un errore» bliver mere præcist til commettere: commesso.
+Hun har taget et billede. (i stedet for fare)|Ha ___ una foto.|scattato|«Fare una foto» bliver mere præcist til scattare: scattato.
+Professoren har holdt en tale. (i stedet for fatto)|Il professore ha ___ un discorso.|tenuto / pronunciato|«Fare un discorso» bliver mere præcist til tenere: tenuto.
 Vi beklager ulejligheden. (formelt)|Siamo ___ per il disagio.|spiacenti|Den formelle udgave af «mi dispiace» er sono spiacente, i flertal spiacenti.
 Jeg ville være Dem taknemmelig for et svar. (formelt)|Le ___ grato per una risposta.|sarei|Condizionale gør det høfligt: Le sarei grato.
 Vær så venlig at sætte Dem. (formelt)|Prego, si ___.|accomodi|Høflig bydeform: si accomodi.
-Skrive en roman færdig på et år. (i stedet for finire, «afslutte»)|Ha ___ il romanzo in un anno.|terminato / concluso / ultimato|En mere formel udgave af finire er terminare: terminato.
-Pengene (neutralt i stedet for i soldi)|Il ___ non basta.|denaro|«I soldi» hører til i tale. Neutralt: il denaro.
-Derefter (formelt i stedet for dopo)|La riunione si è svolta ___.|successivamente / in seguito|«Dopo» bliver formelt til successivamente.
-At udfylde en rolle. (i stedet for fare, «spille»)|La scuola ___ un ruolo importante.|svolge / ricopre / riveste / gioca|Det faste udtryk er svolgere un ruolo: svolge.`,
+Hun har skrevet romanen færdig på et år. (i stedet for finire, «afslutte»)|Ha ___ il romanzo in un anno.|terminato / concluso / ultimato|En mere formel udgave af finire er terminare: terminato.
+Pengene slår ikke til. (neutralt i stedet for i soldi)|Il ___ non basta.|denaro|«I soldi» hører til i tale. Neutralt: il denaro.
+Mødet blev holdt derefter. (formelt i stedet for dopo)|La riunione si è svolta ___.|successivamente / in seguito|«Dopo» bliver formelt til successivamente.
+Skolen spiller en vigtig rolle. (i stedet for fare)|La scuola ___ un ruolo importante.|svolge / ricopre / riveste / gioca|Det faste udtryk er svolgere un ruolo: svolge.`,
   },
   {
     id: 'siciliano-regionale', title: 'Italiensk på Sicilien', sub: 'Det, du hører i Palermo',
