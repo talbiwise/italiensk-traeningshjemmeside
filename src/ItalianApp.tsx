@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { pronounHelpSub } from './data/pronounUses'
-import { FORM_ITEMS, ITEM_BY_ID, ITEMS, TENSES, type Area, type Item, type Tense } from './lib/items'
+import { FORM_ITEMS, itemsIn, ITEM_BY_ID, ITEMS, TENSES, type Area, type Item, type Tense } from './lib/items'
+import { metItems, talkRound, talkRow } from './lib/talkItems'
 import { buildSession, shuffle } from './lib/srs'
 import { itemLevel } from './data/itemLevels'
 import { COMMON_VERBS } from './data/tenses'
@@ -75,6 +76,7 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
   const doneTalks = DIALOGUES.filter((d) => progress[talkKey(d.id)]).map((d) => d.id)
 
   function start(sel: Selection) {
+    const met = new Set(DIALOGUES.flatMap((d) => metItems(d, itemsIn('dialoghi', d.id), progress, talkKey(d.id))).map((i) => i.id))
     const pool = ITEMS.filter(
       (i) =>
         (!sel.area || i.area === sel.area) &&
@@ -83,7 +85,7 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
         // Verber øves kun i de tider, der er introduceret.
         (i.area !== 'verbi' || introduced.includes(i.sub as Tense)) &&
         // Svar fra samtaler øves kun, når samtalen er gennemført.
-        (i.area !== 'dialoghi' || doneTalks.includes(i.sub)) &&
+        (i.area !== 'dialoghi' || met.has(i.id)) &&
         // Ord fra læsning øves kun fra kapitler, der er læst.
         (i.area !== 'letture' || readChapters.includes(i.sub)) &&
         // «Øv alle» i Grammatik og Ordforråd tager de lektioner, der er begyndt.
@@ -120,9 +122,10 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
 
   /** Markerer samtalen som gennemført og starter en runde med dens svar. */
   function finishTalk(id: string) {
-    saveMarker(talkKey(id))
-    const items = shuffle(ITEMS.filter((i) => i.area === 'dialoghi' && i.sub === id))
-    setView({ name: 'practice', title: DIALOGUE_BY_ID.get(id)!.title, items, key: Date.now() })
+    const talk = DIALOGUE_BY_ID.get(id)!
+    saveRow(talkRow(talkKey(id), talk))
+    const items = talkRound(itemsIn('dialoghi', id), progress)
+    setView({ name: 'practice', title: talk.title, items, key: Date.now() })
   }
 
   return (
