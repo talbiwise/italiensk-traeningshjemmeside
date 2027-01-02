@@ -76,7 +76,7 @@ export function SrPractice({ initial, progress, store, onProgress, onExit, onExp
         {item.read
           ? <><div className="task cyr" lang="sr-Cyrl">{item.task}</div>{given && <div className="task">{given}</div>}</>
           : <div className="task" lang="sr">{before}{given || <span className="gap">_____</span>}{after}</div>}
-        {item.base && !result && <p className="muted">Grundform: <strong lang="sr">{item.base}</strong></p>}
+        {item.base && !result && <p className="muted">{item.choice ? 'Vælg mellem' : 'Grundform'}: <strong lang="sr">{item.choice ?? item.base}</strong></p>}
       </div>
 
       {!result && (

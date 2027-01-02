@@ -107,9 +107,11 @@ export function parseUnits(level: CefrLevel, source: string): SrUnit[] {
       const g = gap(sentence)
       const last = g.answers[g.answers.length - 1]
       const at = last.indexOf('<')
-      const base = at >= 0 ? last.slice(at + 1).trim() : undefined
+      // «<a eller b=b»: opgaven viser valget mellem to verber, og bøjningen efter svaret er den rigtiges.
+      const [choice, right] = at >= 0 ? last.slice(at + 1).split('=').map((x) => x.trim()) : []
+      const base = right ?? choice
       if (at >= 0) g.answers[g.answers.length - 1] = last.slice(0, at).trim()
-      u.items.push({ id: `sr:${level.toLowerCase()}:${id}:${key}`, area: u.area, sub: id, level, da, task: g.task, answers: g.answers, display: g.answers[0], explain, tip, base, vocabulary })
+      u.items.push({ id: `sr:${level.toLowerCase()}:${id}:${key}`, area: u.area, sub: id, level, da, task: g.task, answers: g.answers, display: g.answers[0], explain, tip, base, choice: right ? choice : undefined, vocabulary })
     }
     for (const line of lines.slice(1)) {
       const rest = line.slice(2).trim()

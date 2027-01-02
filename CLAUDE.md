@@ -67,7 +67,7 @@ Kør test og build før hvert push.
   Fælles: runden (`src/lib/useRound.ts`, `Round.tsx`), rammen (`Frame.tsx`), forsidens dele (`HomeParts.tsx`), `Reader`, `Conversation`, `StatsView`, `HeroGallery` og `Flag`.
 - **Valget** (`src/lib/levels.ts`, `Choose.tsx`) gemmes i brugerens egen status som `lang:current` og `level:<sprog>`; tallet står i `correct`, så rækkefølgen i listerne må ikke ændres.
   Brugere fra før januar 2027 lærer italiensk og bliver spurgt om niveau én gang.
-- **Niveauerne er A0, A1, A2, B1, B2 og C1.** Kun niveauer med indhold kan vælges (italiensk A0–C1); resten vises som «Kommer senere». Nyt indhold på et niveau: tilføj det i `LANGUAGES`.
+- **Niveauerne er A0, A1, A2, B1, B2 og C1.** Kun niveauer med indhold kan vælges (italiensk A0–C1, serbisk A0–C1); resten vises som «Kommer senere». Nyt indhold på et niveau: tilføj det i `LANGUAGES`.
 - **Niveauet styrer kun det nye.** Dagens repetition tager alt, man er begyndt på i sproget. Forsiden viser det valgte niveau, og man kan kigge tilbage på de lavere.
   Appen foreslår næste niveau, når 70 % er lært (`READY`), men brugeren bestemmer.
 - **Italienske øvelsers niveau** regnes ud i `src/data/itemLevels.ts` (tid, del, regel eller kapitel). Det er Claudes forslag. En ny samtale skal have et niveau i `TALK_LEVEL` (testet).
@@ -88,7 +88,14 @@ Kør test og build før hvert push.
 
 - **Alle id'er begynder med `sr:`** og må ikke ændres. Ekavisk, som i Beograd. Øvelserne skrives med latinske bogstaver; den kyrilliske udgave regnes ud (`script.ts`) og vises under svaret.
   Begge alfabeter godtages, undtagen når opgaven er at læse kyrillisk. Manglende tegn (č, ć, đ, š, ž) er en fejl, som accenter på italiensk.
-- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 38 samtaler og 8 små historier om Ida og Marko. Kasus begynder på A1, som ikke er skrevet.
+- A0: bogstaver og lyde, de første ord (hilsner, tal, køn, spørgeord), at være, 38 samtaler og 8 små historier om Ida og Marko. 
+- A1: 24 lektioner (nutid, modalverber, akkusativ, lokativ, genitiv, vokativ, flertal, pronominer, klokken, temaer med ord), 32 samtaler og «Ida i novi stan» i 6 kapitler. Kun nutid; perfekt og futur hører til A2.
+- A2: 22 lektioner (perfekt, futur, bydeform, aspekt, dativ, instrumentalis, lokativ, genitiv flertal, tillægsord i kasus, sammenligning, rækkefølgen af de små ord), 32 samtaler og «Pismo iz lifta» i 6 kapitler. Datid i «jeg»-form røber kønnet, så svarene i samtalerne bruger «vi», nutid eller fremtid.
+- B1: 24 lektioner (aspekt i fortællinger, kondicional, bevægelsesverber, se som «man», svoj/sebe, koji, ako/kad/da, tidssætninger, indirekte tale, rektion, samletal og ordforråd), 32 samtaler og «Knjižara na uglu» i 6 kapitler (ca. 300–370 ord).
+- B2: 24 lektioner (passiv, futur II, formerne på -ći og -vši, «skulle have», prefikser, -ivati, årsag og formål, smatrati, tal i kasus, konnektorer, indirekte tale, små ord som baš og ma, aorist til læsning, orddannelse og ordforråd), 30 samtaler og «Vasina harmonika» i 6 kapitler. Serbisk B2 og op er skrevet uden kontrol fra en, der har sproget som modersmål; sig det til brugeren.
+- C1: 22 lektioner (førdatid, imperfekt til læsning, modale nuancer, rektion, sammensatte præpositioner, kontorsprog, argumentation, ordstilling, register, kollokationer, ijekavisk, kroatiske ord, ordsprog og ordforråd), 30 samtaler og «Koverat bez marke» i 6 kapitler (ca. 420–600 ord). Brevet i historien er med vilje på ijekavisk.
+- Skal man vælge mellem to verber (aspekt), skrives grundformen `<čitati eller pročitati=pročitati`, så opgaven viser valget og ikke svaret.
+- **Kontrol af nye niveauer:** ordformerne i `src/sr/lex/<niveau>.ts` er lavet ud fra en bøjningsordbog, og kasus efter præposition er slået op samme sted. Værktøjet ligger i projektets filer, `noter/serbisk-vaerktoej/`, ikke i repoet.
 - **Samtaler** (brugerens ønske 1/1-2027: mange, som i en lærebog, ikke 3 eller 12): de står som tekst i `src/sr/talks/<niveau>.ts`, samlet i emner, og formatet er forklaret i `src/sr/dsl.ts`.
   Alle skal kunne ses på forsiden under emnerne, og kortet «Næste samtale» har et link til dem. Brugerens svar skal passe uanset køn.
   Billedet vælges i lageret `src/sr/pool.ts` (filer `lager-<nøgle>.webp`), som også kan bruges i historierne.

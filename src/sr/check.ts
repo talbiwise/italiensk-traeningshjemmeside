@@ -98,7 +98,7 @@ function wayTo(item: SrItem): Hint {
   if (item.vocabulary) return { title: 'Find ordet', short: `Der mangler ordet for «${item.vocabulary[1]}». Det skal måske bøjes, så det passer i sætningen.`, letters: firstLetters(item.display) }
   if (unit) {
     return {
-      title: unit.title, short: item.tip ?? unit.tip ?? unit.short, steps: unit.steps.length > 0 ? unit.steps : undefined,
+      title: unit.title, short: item.tip ?? unit.tip ?? unit.short, steps: unit.steps.length > 0 ? unit.steps.map((s) => s.replace(/\p{L}{3,}/gu, (w) => (item.answers.includes(w.toLowerCase()) ? '?' : w))) : undefined,
       table: unit.table && { ...unit.table, rows: unit.table.rows.map((row) => row.map((c, i) => (i > 0 && item.answers.includes(c) ? '?' : c))) }, letters: firstLetters(item.display),
     }
   }
