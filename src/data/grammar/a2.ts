@@ -198,7 +198,7 @@ Teatro Massimo er det største teater i Italien.|Il Teatro Massimo è ___ grande
 Maden er rigtig god. (buono)|Il cibo è ___.|buonissimo / ottimo|Rigtig god: buonissimo. Ottimo betyder det samme.
 Værelserne er rigtig små. (piccolo)|Le camere sono ___.|piccolissime|Camere er hunkøn flertal: piccolissime.
 Hun er den yngste i familien.|È la più giovane ___ famiglia.|della|Efter «den mest» er «i» di: di + la = della.
-Det er den bedste is i byen. (buono)|È il ___ gelato della città.|miglior / migliore|Den bedste er il migliore. Foran navneordet siger man tit miglior.
+Det er den bedste is i byen. (buono)|È il ___ gelato della città.|miglior / migliore / più buono|Den bedste er il migliore. Foran navneordet siger man tit miglior. Om smag siger man også il più buono.
 Tusind tak, jeg har det rigtig godt. (bene)|Grazie mille, sto ___.|benissimo|Bene bliver til benissimo.
 Gaden er rigtig lang. (lungo)|La strada è ___.|lunghissima|Strada er hunkøn ental, og h’et holder g hårdt: lunghissima.
 Det er det billigste hotel. (mindst dyrt)|È l’albergo ___ caro.|meno|«Mindst dyrt» er meno caro. Artiklen står allerede foran albergo.
@@ -287,7 +287,7 @@ Hver morgen løber jeg en tur.|___ mattina vado a correre.|ogni|Hver = ogni, og 
 Vi har været på stranden hele dagen.|Siamo stati in spiaggia ___ il giorno.|tutto|Hele dagen = tutto il giorno. Artiklen står efter tutto.
 Alle butikkerne er lukkede.|___ i negozi sono chiusi.|tutti|Alle + navneord: tutti i. Negozi er hankøn flertal.
 Hun har boet her hele livet.|Ha abitato qui ___ la vita.|tutta|Vita er hunkøn ental: tutta la vita.
-Er der nogen?|C’è ___?|qualcuno|Nogen om en person er qualcuno.
+Er der nogen?|C’è ___?|qualcuno / nessuno|Nogen om en person er qualcuno. Kalder man ud i et tomt rum, siger man også C’è nessuno?
 Vil du have noget at drikke?|Vuoi ___ da bere?|qualcosa|Noget = qualcosa. Foran et verbum følger da.
 Alle ved det. (alle mennesker)|Lo sanno ___.|tutti|Alle mennesker er bare tutti, uden artikel, og verbet står i flertal.
 En kaffe til, tak!|Un ___ caffè, per favore!|altro|«En til» er un altro, ordret «en anden».

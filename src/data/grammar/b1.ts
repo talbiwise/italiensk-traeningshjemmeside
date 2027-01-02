@@ -178,7 +178,7 @@ La cena viene servita alle otto.|Aftensmaden bliver serveret klokken otte.`,
     more: ['Venire viser, at noget sker: la porta viene chiusa (døren bliver lukket). Essere kan også beskrive en tilstand: la porta è chiusa (døren er lukket).', 'Venire bruges kun i de enkle tider, ikke i passato prossimo.', 'Italiensk bruger passiv mindre end dansk. Tit siger man det med si: si vendono libri.', 'Kun verber med akkusativ kan stå i passiv. «Jeg blev spurgt» hedder mi hanno chiesto.'],
     ex: `Kirken blev bygget af normannerne. (costruire)|La chiesa è stata ___ dai Normanni.|costruita|Participiet retter sig efter la chiesa, hunkøn ental: costruita.
 Bogen er skrevet af en journalist.|Il libro è stato scritto ___ una giornalista.|da|Den, der gør noget i passiv, står med da.
-Husene blev solgt i fjor. (vendere)|Le case ___ l’anno scorso. (passato prossimo)|sono state vendute|Le case er hunkøn flertal, så både stato og venduto retter sig: sono state vendute.
+Husene blev solgt i fjor. (vendere, passato prossimo)|Le case ___ l’anno scorso.|sono state vendute|Le case er hunkøn flertal, så både stato og venduto retter sig: sono state vendute.
 Morgenmaden serveres klokken syv. (venire, servire)|La colazione ___ servita alle sette.|viene / è|Noget, der sker hver dag, hedder tit viene servita.
 Maleriet blev stjålet i 1969. (rubare)|Il quadro è stato ___ nel 1969.|rubato|Il quadro er hankøn ental: rubato.
 Festen organiseres af kommunen.|La festa è organizzata ___ Comune.|dal|Agens står med da, og da + il bliver til dal.

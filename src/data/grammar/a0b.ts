@@ -38,7 +38,21 @@ Hvordan siger man, at der er to ens bogstaver?|Anna: a, ___ enne, a.|doppia|Dopp
 Hvad hedder bogstavet t?|Torta: ___, o, erre, ti, a.|ti|T hedder ti.
 Hvad hedder bogstavet k?|Karen si scrive con la ___.|cappa|K hedder cappa. Det er ikke et italiensk bogstav, men alle kender navnet.
 Hvordan staves det?|Come si ___?|scrive|Come si scrive? er ordret «hvordan skriver man det?».
-Hvad hedder bogstavet y?|Ida Nybo: enne, ___, bi, o.|ipsilon / i greca|Y hedder ipsilon.`,
+Hvad hedder bogstavet y?|Ida Nybo: enne, ___, bi, o.|ipsilon / i greca|Y hedder ipsilon.
+Hvad hedder bogstavet c?|Casa: ___, a, esse, a.|ci|C hedder ci og udtales «tji».
+Hvad hedder bogstavet d?|Dina: ___, i, enne, a.|di|D hedder di.
+Hvad hedder bogstavet f?|Foto: ___, o, ti, o.|effe|F hedder effe, med en vokal på begge sider.
+Hvad hedder bogstavet g?|Gatto: ___, a, doppia ti, o.|gi|G hedder gi og udtales «dji».
+Hvad hedder bogstavet l?|Luna: ___, u, enne, a.|elle|L hedder elle.
+Hvad hedder bogstavet m?|Mare: ___, a, erre, e.|emme|M hedder emme.
+Hvad hedder bogstavet n?|Nave: ___, a, vu, e.|enne|N hedder enne.
+Hvad hedder bogstavet p?|Pane: ___, a, enne, e.|pi|P hedder pi.
+Hvad hedder bogstavet q?|Qui: ___, u, i.|cu|Q hedder cu og lyder som «ku». Det står altid sammen med u.
+Hvad hedder bogstavet v?|Vino: ___, i, enne, o.|vu / vi|V hedder vu. Nogle siger vi.
+Hvad hedder bogstavet j?|Jens: ___, e, enne, esse.|i lunga / jay|J hedder i lunga, det lange i.
+Hvad hedder bogstavet w?|Web: ___, e, bi.|doppia vu / doppio vu / vu doppia|W hedder doppia vu, dobbelt v. En hjemmeside begynder med tre af dem, og så siger man bare «vu vu vu».
+Hvad hedder bogstavet x?|Taxi: ti, a, ___, i.|ics|X hedder ics.
+Hvordan staver man en mailadresse? @|ida ___ posta punto it|chiocciola|@ hedder chiocciola, som betyder «snegl». Punktum hedder punto.`,
   },
   {
     id: 'accento', title: 'Tryk, r, s, z og dobbelte bogstaver', sub: 'Sådan lyder du italiensk',
@@ -61,7 +75,7 @@ caro (dyr)|carro (vogn)`,
     examples: `Ho sete.|Jeg er tørstig.
 Sono le sette.|Klokken er syv.
 La cassa è in casa.|Kassen er i huset.`,
-    more: ['Nogle ord har trykket længere fremme: TAvola, MACchina, TElefono. Hør dem, og lær dem med lyden.', 'I Sicilien lyder mange dobbelte konsonanter endnu længere, og r høres tydeligt.', 'Accenten skrives kun på den sidste vokal. Andre steder skal man vide, hvor trykket er.'],
+    more: ['Nogle ord har trykket længere fremme: TAvola, MACchina, teLEfono. Hør dem, og lær dem med lyden.', 'I Sicilien lyder mange dobbelte konsonanter endnu længere, og r høres tydeligt.', 'Accenten skrives kun på den sidste vokal. Andre steder skal man vide, hvor trykket er.'],
     ex: `Jeg er tørstig. (ét eller to t’er?)|Ho ___.|sete|Tørst er sete med ét t. Sette med to er tallet syv.
 Klokken er syv. (ét eller to t’er?)|Sono le ___.|sette|Syv er sette med to t’er, der holdes længe. Sete er tørst.
 Jeg er hjemme. (ét eller to s’er?)|Sono a ___.|casa|Hus og hjem er casa med ét s. Cassa er en kasse.
@@ -99,17 +113,26 @@ Taler I italiensk? (parlare)|___ italiano?|parlate|I-formen ender på -ate: parl
 Marco køber frugt. (comprare)|Marco ___ la frutta.|compra|Marco er «han», og den form ender på -a: compra.
 Jeg lærer italiensk. (studiare)|___ l’italiano.|studio|Jeg-formen ender på -o: studio. I’et hører til ordet og bliver stående.
 Spiser du kød? (mangiare)|___ la carne?|mangi|Du-formen ender på -i, og der er kun ét i: mangi.
-Hvor arbejder De? (lavorare, til en fremmed)|Dove ___?|lavora|Til én, man siger De til, bruger man formen for hun: lavora.`,
+Hvor arbejder De? (lavorare, til en fremmed)|Dove ___?|lavora|Til én, man siger De til, bruger man formen for hun: lavora.
+Vi bor i Aarhus. (abitare)|___ ad Aarhus.|abitiamo|Vi-formen ender på -iamo: abitiamo.
+Vi taler lidt italiensk. (parlare)|___ un po’ d’italiano.|parliamo|Vi-formen ender på -iamo: parliamo.
+Hvor arbejder I? (lavorare)|Dove ___?|lavorate|I-formen ender på -ate: lavorate.
+Spiser I her? (mangiare)|___ qui?|mangiate|I-formen ender på -ate: mangiate.
+Luca og Sara bor i Rom. (abitare)|Luca e Sara ___ a Roma.|abitano|To personer er «de», og den form ender på -ano: abitano.
+Mine venner taler dansk. (parlare)|I miei amici ___ danese.|parlano|De-formen ender på -ano: parlano.`,
   },
   {
-    id: 'verbi-utili', title: 'Seks verber, du får brug for med det samme', sub: 'vado, faccio, voglio, posso, bevo, capisco',
+    id: 'verbi-utili', title: 'Ni verber, du får brug for med det samme', sub: 'vado, faccio, sto, voglio, posso, devo …',
     short: 'De mest brugte verber er uregelmæssige. På A0 er det nok at kunne jeg, du og han/hun. Lær dem som små ord, ikke som regler.',
     steps: ['Find verbet i tabellen.', 'Vælg kolonnen: jeg, du eller han/hun.', 'Kommer der et andet verbum bagefter, står det i grundform: voglio mangiare.'],
     table: `Verbum|io (jeg)|tu (du)|lui, lei (han, hun)
 andare (gå, tage hen)|vado|vai|va
+venire (komme)|vengo|vieni|viene
 fare (gøre, lave)|faccio|fai|fa
+stare (have det, blive)|sto|stai|sta
 volere (ville have)|voglio|vuoi|vuole
 potere (kunne, må)|posso|puoi|può
+dovere (skulle, være nødt til)|devo|devi|deve
 bere (drikke)|bevo|bevi|beve
 capire (forstå)|capisco|capisci|capisce`,
     examples: `Vado al mare.|Jeg tager til havet.
@@ -127,7 +150,22 @@ Jeg drikker vand. (bere)|___ l’acqua.|bevo|Bere i jeg-formen er bevo.
 Marco drikker en øl. (bere)|Marco ___ una birra.|beve|Bere for han og hun er beve.
 Forstår du italiensk? (capire)|___ l’italiano?|capisci|Capire i du-formen er capisci. Her lyder sc som «sj».
 Det er koldt. (fare, om vejret)|___ freddo.|fa|Om vejret bruger italiensk fare: fa freddo.
-Kan De gentage? (potere, til en fremmed)|___ ripetere?|può|Til én, man siger De til, bruger man formen for hun: può, med accent.`,
+Kan De gentage? (potere, til en fremmed)|___ ripetere?|può|Til én, man siger De til, bruger man formen for hun: può, med accent.
+Jeg laver kaffen. (fare)|___ il caffè.|faccio|Fare i jeg-formen er faccio, med to c’er.
+Jeg vil have en is. (volere, bestemt)|___ un gelato.|voglio|Volere i jeg-formen er voglio. Vorrei er mere høfligt.
+Marco vil gerne sove. (volere)|Marco ___ dormire.|vuole|Volere for han og hun er vuole.
+Kan du komme i aften? (potere)|___ venire stasera?|puoi|Potere i du-formen er puoi.
+Hvad drikker du? (bere)|Che cosa ___?|bevi|Bere i du-formen er bevi.
+Anna forstår alt. (capire)|Anna ___ tutto.|capisce|Capire for han og hun er capisce. Her lyder sc som «sj».
+Jeg har det godt. (stare)|___ bene.|sto|Om helbred og humør bruger man stare, ikke essere: sto bene.
+Hej Luca, hvordan har du det? (stare)|Ciao Luca, come ___?|stai|Stare i du-formen er stai.
+Hvordan har De det, fru Bruni? (stare)|Come ___, signora Bruni?|sta|Til en fremmed bruger man formen for hun: sta.
+Jeg kommer i morgen. (venire)|___ domani.|vengo|Venire i jeg-formen er vengo.
+Kommer du i aften? (venire)|___ stasera?|vieni|Venire i du-formen er vieni.
+Sofia kommer fra Milano. (venire)|Sofia ___ da Milano.|viene|Venire for han og hun er viene.
+Jeg er nødt til at gå nu. (dovere)|Adesso ___ andare.|devo|Dovere i jeg-formen er devo. Det næste verbum står i grundform.
+Du skal købe en billet. (dovere)|___ comprare un biglietto.|devi|Dovere i du-formen er devi.
+Marco skal arbejde i dag. (dovere)|Oggi Marco ___ lavorare.|deve|Dovere for han og hun er deve.`,
   },
   {
     id: 'frasi-fisse', title: 'Mi chiamo, mi piace, vorrei, c’è', sub: 'Fire vendinger, der bærer en samtale',
@@ -151,13 +189,20 @@ Jeg vil gerne have en is.|___ un gelato.|vorrei|Vorrei er den høflige måde at 
 Er der en elevator?|___ un ascensore?|c'è|Én ting: c'è, som er ci + è.
 Der er to hunde.|___ due cani.|ci sono|Flere ting: ci sono.
 Jeg kan ikke lide mælk.|___ mi piace il latte.|non|Non står foran hele vendingen: non mi piace.
-Hvad hedder De?|Come ___?|si chiama|Til en fremmed bruger man formen for hun: si chiama.`,
+Hvad hedder De?|Come ___?|si chiama|Til en fremmed bruger man formen for hun: si chiama.
+Kan De lide kaffen? (til en fremmed)|___ il caffè?|le piace|Til en fremmed bruger man le i stedet for ti: le piace.
+Kan du lide blomsterne?|Ti ___ i fiori?|piacciono|Blomsterne er flere, så verbet er i flertal: piacciono.
+Jeg kan ikke lide katte.|Non mi ___ i gatti.|piacciono|Kattene er flere: piacciono. Non står forrest.
+Hun hedder Carla.|___ Carla.|si chiama|Han og hun hedder: si chiama.
+Er der toiletter her?|___ bagni qui?|ci sono|Flere ting: ci sono, også i spørgsmål.
+Der er ikke noget problem.|Non ___ problema.|c'è|Én ting: c'è. Non står foran: non c'è problema.
+Jeg vil gerne betale.|___ pagare.|vorrei|Efter vorrei kan der også stå et verbum i grundform: vorrei pagare.`,
   },
   {
-    id: 'numeri-regola', title: 'Tal fra 0 til 100', sub: 'undici, ventidue, trentuno',
+    id: 'numeri-regola', title: 'Sådan bygger du alle tal', sub: 'ventidue, trentuno, duecento, duemila',
     short: 'Lær 0 til 20 og tierne udenad. Resten bygger du selv: først tieren, så tallet, i ét ord. Tres og to er sessantadue.',
     steps: ['Sig tieren først: trenta (30).', 'Sæt tallet lige efter: trentadue (32).', 'Er tallet uno eller otto, falder tierens sidste vokal væk: trentuno, trentotto.', 'Ender tallet på tre, får det accent: trentatré.'],
-    table: `0–10|11–20
+    table: `0–10|11–21
 0 zero|11 undici
 1 uno|12 dodici
 2 due|13 tredici
@@ -169,20 +214,21 @@ Hvad hedder De?|Come ___?|si chiama|Til en fremmed bruger man formen for hun: si
 8 otto|19 diciannove
 9 nove|20 venti
 10 dieci|21 ventuno`,
-    table2: `#Tierne
-Tal|Italiensk
-30|trenta
-40|quaranta
-50|cinquanta
-60|sessanta
-70|settanta
-80|ottanta
-90|novanta
-100|cento`,
+    table2: `#Tiere, hundreder og tusinder
+Tier|Hundrede|Tusind
+20 venti|100 cento|1.000 mille
+30 trenta|200 duecento|2.000 duemila
+40 quaranta|300 trecento|3.000 tremila
+50 cinquanta|400 quattrocento|10.000 diecimila
+60 sessanta|500 cinquecento|
+70 settanta|600 seicento|
+80 ottanta|700 settecento|
+90 novanta|800 ottocento|
+100 cento|900 novecento|`,
     examples: `Ho trentadue anni.|Jeg er toogtredive år.
 Costa cinquanta euro.|Det koster halvtreds euro.
 Abito al numero undici.|Jeg bor i nummer elleve.`,
-    more: ['Dansk siger «to-og-tredive», italiensk siger «tredive-to». Tænk tallet, som det skrives med cifre.', 'Sessanta er 60 og settanta er 70. Hør efter s eller t i midten.', 'Hundreder sættes også sammen: duecento, trecentocinquanta. Mille bliver til mila i flertal: duemila.'],
+    more: ['Dansk siger «to-og-tredive», italiensk siger «tredive-to». Tænk tallet, som det skrives med cifre.', 'Sessanta er 60 og settanta er 70. Hør efter s eller t i midten.', 'Hundreder sættes også sammen: duecento, trecentocinquanta. Mille bliver til mila i flertal: duemila.', 'Årstal siges som ét stort tal: 1980 er millenovecentottanta, og 2027 er duemilaventisette.', '100.000 er centomila. En million er un milione, og to millioner er due milioni.', 'Italiensk skriver punktum ved tusinder og komma ved decimaler, som på dansk: 1.500 og 3,50. Komma hedder virgola.'],
     ex: `elleve|11: ___|undici|11 til 16 ender på -dici: undici.
 fjorten|14: ___|quattordici|Quattro bliver til quattor-: quattordici.
 sytten|17: ___|diciassette|Fra 17 vender det: dici + sette, skrevet diciassette.
@@ -194,7 +240,31 @@ tres|60: ___|sessanta|60 er sessanta med s i midten. Settanta er 70.
 halvfjerds|70: ___|settanta|70 er settanta, af sette (syv). Sessanta er 60.
 femoghalvfems|95: ___|novantacinque|Først halvfems, så fem: novantacinque.
 Jeg er fyrre år.|Ho ___ anni.|quaranta|Quattro bliver til quaranta (40).
-treogtredive (husk accenten)|33: ___|trentatré|Tal, der ender på tre, får accent: trentatré.`,
+treogtredive (husk accenten)|33: ___|trentatré|Tal, der ender på tre, får accent: trentatré.
+femten|15: ___|quindici|Cinque bliver til quin-: quindici.
+seksten|16: ___|sedici|Sei bliver til se-: sedici.
+atten|18: ___|diciotto|Først ti, så otte: diciotto.
+nitten|19: ___|diciannove|Først ti, så ni, med to n’er: diciannove.
+tredive|30: ___|trenta|30 er trenta, af tre. Det er den eneste tier, der ender på -enta.
+fyrre|40: ___|quaranta|40 er quaranta, af quattro.
+firs|80: ___|ottanta|80 er ottanta, af otto.
+halvfems|90: ___|novanta|90 er novanta, af nove.
+fireogtredive|34: ___|trentaquattro|Først tredive, så fire: trentaquattro.
+seksogfyrre|46: ___|quarantasei|Først fyrre, så seks: quarantasei.
+enoghalvtreds|51: ___|cinquantuno|Cinquanta mister a’et foran uno: cinquantuno.
+syvogtres|67: ___|sessantasette|Først tres, så syv: sessantasette.
+otteoghalvfjerds|78: ___|settantotto|Settanta mister a’et foran otto: settantotto.
+treogfirs (husk accenten)|83: ___|ottantatré|Ottanta + tre, og tre får accent til sidst: ottantatré.
+nioghalvfems|99: ___|novantanove|Først halvfems, så ni: novantanove.
+hundrede og en|101: ___|centouno / centuno|Cento + uno i ét ord: centouno. Her bliver o’et som regel stående.
+hundrede og tyve|120: ___|centoventi|Cento + venti i ét ord, uden «og»: centoventi.
+tre hundrede|300: ___|trecento|Tre + cento, og cento ændrer sig ikke: trecento.
+fire hundrede og halvtreds|450: ___|quattrocentocinquanta|Det største først, alt i ét ord: quattrocentocinquanta.
+seks hundrede|600: ___|seicento|Sei + cento: seicento.
+ni hundrede|900: ___|novecento|Nove mister ikke noget: novecento.
+tre tusind|3.000: ___|tremila|Mille bliver til mila i flertal: tremila.
+Jeg er født i nitten hundrede og firs. (1980)|Sono del ___.|millenovecentottanta|Årstal siges som ét stort tal, «tusind ni hundrede firs»: millenovecentottanta.
+Vi er i to tusind og syvogtyve. (2027)|Siamo nel ___.|duemilaventisette|Duemila + ventisette i ét ord: duemilaventisette.`,
   },
   {
     id: 'plurale-facile', title: 'Endelser: én eller flere', sub: 'un libro, due libri',
@@ -219,7 +289,15 @@ Jeg køber fem blomster. (fiore)|Compro cinque ___.|fiori|-e bliver til -i: fior
 To hunde sover. (cane)|Due ___ dormono.|cani|-e bliver til -i: cani.
 Jeg bliver her i tre nætter. (notte)|Resto qui tre ___.|notti|-e bliver til -i, også ved hunkønsord som la notte: notti.
 Hun har to tasker. (borsa)|Ha due ___.|borse|-a bliver til -e: borse.
-Seks æbler, tak. (mela)|Sei ___, per favore.|mele|-a bliver til -e: mele.`,
+Seks æbler, tak. (mela)|Sei ___, per favore.|mele|-a bliver til -e: mele.
+Jeg har to veninder. (amica)|Ho due ___.|amiche|-a bliver til -e, og der skal et h ind for at holde k-lyden: amiche.
+Der er to barer her. (bar)|Ci sono due ___ qui.|bar|Ord, der ender på en konsonant, ændrer sig ikke: bar.
+Palermo og Catania er to byer. (città)|Palermo e Catania sono due ___.|città|Ord med accent til sidst ændrer sig ikke: città.
+Det koster ti euro. (euro)|Costa dieci ___.|euro|Euro er ens i ental og flertal: euro.
+Fem nøgler. (chiave)|Cinque ___.|chiavi|-e bliver til -i, også i hunkøn: chiavi.
+Tre borde. (tavolo)|Tre ___.|tavoli|-o bliver til -i: tavoli.
+Vi har to børn. (figlio)|Abbiamo due ___.|figli|Figlio ender på -io. Der bliver kun ét i: figli.
+To stole. (sedia)|Due ___.|sedie|-a bliver til -e: sedie.`,
   },
   {
     id: 'endelser', title: 'Hankøn eller hunkøn? Se på endelsen', sub: '-o, -a, -e, -zione, -ore',
@@ -317,6 +395,73 @@ Børnene leger i parken.|___ bambini giocano nel parco.|i|Il bambino → i bambi
 Rygsækkene er tunge.|___ zaini sono pesanti.|gli|Lo zaino → gli zaini, fordi ordet begynder med z.
 Nøglerne er i tasken.|___ chiavi sono nella borsa.|le|La chiave er hunkøn → le chiavi.
 Hundene gør.|___ cani abbaiano.|i|Il cane er hankøn → i cani.
-Æggene er friske.|___ uova sono fresche.|le|Uovo skifter køn i flertal: le uova er hunkøn.`,
+Æggene er friske.|___ uova sono fresche.|le|Uovo skifter køn i flertal: le uova er hunkøn.
+Billetterne er dyre.|___ biglietti sono cari.|i|Il biglietto → i biglietti.
+Træerne er grønne.|___ alberi sono verdi.|gli|L’albero er hankøn foran vokal → gli alberi.
+Stolene er optaget.|___ sedie sono occupate.|le|La sedia → le sedie.
+Mine onkler og tanter bor i Rom. (ordret «onklerne»)|___ zii abitano a Roma.|gli|Lo zio → gli zii, fordi ordet begynder med z.
+Øerne er smukke.|___ isole sono belle.|le|L’isola er hunkøn → le isole, uden apostrof.
+Blomsterne er røde.|___ fiori sono rossi.|i|Il fiore er hankøn → i fiori.`,
+  },
+  {
+    id: 'aggettivi-a0', title: 'Tillægsord: rosso, rossa, rossi, rosse', sub: 'Ordet følger det, det beskriver',
+    short: 'På dansk siger man «en rød bog» og «et rødt hus». På italiensk retter tillægsordet sig også efter køn og tal: il libro rosso, la casa rossa.',
+    steps: ['Find det ord, der bliver beskrevet. Er det hankøn eller hunkøn, én eller flere?', 'Ender tillægsordet på -o, har det fire former: -o, -a, -i, -e.', 'Ender det på -e, har det kun to: -e for én og -i for flere.', 'Farver og nationaliteter står efter ordet: una borsa nera.'],
+    table: `Tillægsord|Hankøn|Hunkøn
+rosso, én|il libro rosso|la casa rossa
+rosso, flere|i libri rossi|le case rosse
+grande, én|il libro grande|la casa grande
+grande, flere|i libri grandi|le case grandi`,
+    examples: `La borsa è nera.|Tasken er sort.
+I ragazzi sono stanchi.|Drengene er trætte.
+Una birra fredda.|En kold øl.`,
+    more: ['En mand siger sono stanco, og en kvinde siger sono stanca.', 'Er gruppen blandet, bruger man hankøn: Marco e Anna sono stanchi.', 'Blu, rosa og viola ændrer sig aldrig.', 'Bello, buono, grande og piccolo står tit foran: una bella città.'],
+    ex: `Bogen er rød. (rosso)|Il libro è ___.|rosso|Libro er hankøn ental: rosso.
+Døren er rød. (rosso)|La porta è ___.|rossa|Porta er hunkøn ental, så -o bliver til -a: rossa.
+Bøgerne er røde. (rosso)|I libri sono ___.|rossi|Libri er hankøn flertal: rossi.
+Dørene er røde. (rosso)|Le porte sono ___.|rosse|Porte er hunkøn flertal: rosse.
+Byen er stor. (grande)|La città è ___.|grande|Ord på -e er ens i hankøn og hunkøn: grande.
+Byerne er store. (grande)|Le città sono ___.|grandi|I flertal bliver -e til -i, også i hunkøn: grandi.
+En kold øl, tak. (freddo)|Una birra ___, per favore.|fredda|Birra er hunkøn ental: fredda.
+Nora er træt. (stanco)|Nora è ___.|stanca|Nora er en kvinde: stanca.
+Børnene er trætte. (stanco)|I bambini sono ___.|stanchi|Hankøn flertal. Der skal et h ind for at holde k-lyden: stanchi.
+Jeg køber en sort taske. (nero)|Compro una borsa ___.|nera|Borsa er hunkøn ental: nera. Farven står efter tasken.
+Der er to små hunde. (piccolo)|Ci sono due cani ___.|piccoli|Cani er hankøn flertal: piccoli.
+Blomsterne er hvide. (bianco)|I fiori sono ___.|bianchi|Hankøn flertal, og h holder k-lyden: bianchi.
+Sofia er dansk. (danese)|Sofia è ___.|danese|Ord på -e er ens for mænd og kvinder: danese.
+Mine venner er danske. (danese)|I miei amici sono ___.|danesi|I flertal bliver -e til -i: danesi.
+Husene er gamle. (vecchio)|Le case sono ___.|vecchie|Case er hunkøn flertal: vecchie.
+Værelset er rent. (pulito)|La camera è ___.|pulita|På italiensk er camera hunkøn, selv om «værelset» er intetkøn på dansk: pulita.`,
+  },
+  {
+    id: 'imperativo-a0', title: 'Vent, kom, hør! Korte beskeder', sub: 'aspetta, vieni, scusi',
+    short: 'Nogle korte beskeder hører du hele tiden. Lær dem som faste ord: én form til en ven og én til en fremmed.',
+    steps: ['Taler du til en ven? Så brug den første form: aspetta!', 'Taler du til en fremmed? Så brug den anden: aspetti!', 'Skal nogen lade være, siger man non foran grundformen til en ven: non entrare!'],
+    table: `Dansk|Til en ven|Til en fremmed
+vent|aspetta|aspetti
+kom|vieni|venga
+hør|senti|senta
+se|guarda|guardi
+undskyld|scusa|scusi
+sig|dimmi|mi dica
+giv mig|dammi|mi dia
+tag, værsgo|prendi|prenda
+drej|gira|giri`,
+    examples: `Aspetta un momento!|Vent lige et øjeblik!
+Senta, scusi!|Hør, undskyld! (når man kalder på tjeneren)
+Giri a destra.|Drej til højre.`,
+    more: ['I butikken siger ekspedienten mi dica eller dica: «hvad kan jeg hjælpe med?»', 'Til flere på én gang: aspettate, venite, sentite, guardate.', 'Reglerne bag formerne får du på A2. Her er det nok at kende dem.'],
+    ex: `Vent, Marco! (aspettare)|___, Marco!|aspetta|Til en ven: aspetta.
+Vent et øjeblik, hr. Rossi! (aspettare)|___ un momento, signor Rossi!|aspetti|Til en fremmed: aspetti.
+Kom her, Anna! (venire)|___ qui, Anna!|vieni|Til en ven: vieni.
+Undskyld, hvor er banken? (til en fremmed)|___, dov’è la banca?|scusi / mi scusi|Til en fremmed: scusi. Til en ven er det scusa.
+Hør, Luca, hvor er du? (sentire)|___, Luca, dove sei?|senti / ascolta|Til en ven: senti.
+Se, hvor smukt! (guardare, til en ven)|___ che bello!|guarda|Til en ven: guarda.
+Drej til venstre. (girare, til en fremmed)|___ a sinistra.|giri|Til en fremmed: giri. Til en ven er det gira.
+Giv mig nøglen, Paolo. (dare)|___ la chiave, Paolo.|dammi|Giv mig er dammi, når man taler til en ven.
+Sig mig, hvad vil du? (dire, til en ven)|___, che cosa vuoi?|dimmi|Sig mig er dimmi til en ven. Til en fremmed: mi dica.
+Kom, børn! (venire, til flere)|___, bambini!|venite|Til flere: venite.
+Tag bussen, Sara. (prendere)|___ l’autobus, Sara.|prendi|Til en ven: prendi.
+Lad være med at gå ind, Nino! (entrare)|Non ___, Nino!|entrare|Til en ven siger man non og grundformen: non entrare.`,
   },
 ])

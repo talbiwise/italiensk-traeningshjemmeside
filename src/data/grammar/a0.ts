@@ -39,7 +39,18 @@ Goddag! (dj-lyd foran o)|Buon___orno!|gi|Foran o skal der et i til for at gøre 
 Jeg vil gerne have en kaffe. (husk accenten)|Vorrei un ___.|caffè|Caffè har to f’er, og trykket ligger på den sidste stavelse. Derfor skrives der accent.
 Byen er smuk. (husk accenten)|La ___ è bella.|città|Città har to t’er og tryk på sidste stavelse, så der skal accent på a’et.
 Min bedstefar hedder Carlo. (enkelt eller dobbelt?)|Mio no___o si chiama Carlo.|nn|Nonno (bedstefar) har to n’er, der holdes længe: nn. Med ét n står der nono, og det betyder «niende».
-Pizzaen er god. (er eller og?)|La pizza ___ buona.|è|«Er» hedder è med accent. Uden accent betyder e «og».`,
+Pizzaen er god. (er eller og?)|La pizza ___ buona.|è|«Er» hedder è med accent. Uden accent betyder e «og».
+Vi spiser aftensmad klokken otte. (tj-lyd)|La ___na è alle otto.|ce|Foran e er c blødt: cena lyder «tjena», så der skrives kun ce uden h.
+Hej Marco! (tj-lyd foran a)|___ao, Marco!|ci|Foran a skal der et i til for at gøre c blødt: ci. Uden i ville det lyde som «k».
+Et kilo appelsiner. (k-lyd foran i)|Un ___lo di arance.|chi|Foran i skal der h til for at få k-lyden: chi.
+Isen er god. (dj-lyd foran e)|Il ___lato è buono.|ge|Foran e er g blødt: gelato lyder «djelato», så der skrives kun ge uden h.
+Katten sover. (hårdt g foran a)|Il ___tto dorme.|ga|Foran a er g hårdt af sig selv: ga. Der skal ikke noget h til.
+Her er nøglen. (k-lyd foran i)|Ecco la ___ave.|chi|Foran i skal der h til for at få k-lyden: chi. Sådan begynder også chiesa.
+Jeg køber sko. (sk-lyd foran a)|Compro le ___rpe.|sca|Foran a er sc hårdt: sca lyder «ska». Foran e og i ville det være «sj».
+Familien er stor. (lj-lyd)|La fami___a è grande.|gli|Lyden «lj» skrives gli: famiglia.
+Bjerget er højt. (nj-lyd)|La monta___a è alta.|gn|Lyden «nj» skrives gn: montagna.
+Jeg går ned. (sj-lyd foran e)|___ndo.|sce|Foran e lyder sc som «sj»: scendo skrives med sce.
+Masken er smuk. (sk-lyd foran e)|La ma___ra è bella.|sche|Foran e skal der h til for at holde sk-lyden: sche.`,
   },
   {
     id: 'essere', title: 'At være: essere', sub: 'sono, sei, è …',
@@ -70,7 +81,17 @@ Luca og Anna er i Italien.|Luca e Anna ___ in Italia.|sono|To personer er «de»
 Kaffen er varm.|Il caffè ___ caldo.|è|Ting bruger samme form som han og hun: è.
 Hvor er du fra?|Di dove ___?|sei|Man taler til én, man siger du til: sei. Di dove betyder «hvorfra».
 Mine venner er trætte.|I miei amici ___ stanchi.|sono|Vennerne er flere, altså «de»: sono.
-Det er sandt!|___ vero!|è|«Det er» hedder bare è. Der er ikke noget ord for «det».`,
+Det er sandt!|___ vero!|è|«Det er» hedder bare è. Der er ikke noget ord for «det».
+I er meget venlige.|___ molto gentili.|siete|I = voi, og formen er siete.
+Vi er i Palermo.|___ a Palermo.|siamo|Vi = noi, og formen er siamo.
+Er De fru Bruni?|___ la signora Bruni?|è|Siger man De til én person, bruger man formen for hun: è.
+Nøglerne er i tasken.|Le chiavi ___ nella borsa.|sono|Flere ting er «de»: sono.
+Er du italiener?|___ italiano?|sei|Du = tu, og formen er sei.
+Vi er ikke trætte.|Non ___ stanchi.|siamo|Vi = noi: siamo. Non står lige foran.
+Jeg er træt i dag. (en kvinde taler)|Oggi ___ stanca.|sono|Jeg = io, og formen er sono.
+Jeg er på stranden.|___ in spiaggia.|sono|Jeg = io, og formen er sono.
+Hvor er I?|Dove ___?|siete|I = voi, og formen er siete.
+Vennerne er på restaurant.|Gli amici ___ al ristorante.|sono|Vennerne er «de»: sono.`,
   },
   {
     id: 'genere', title: 'En, et: un, uno, una', sub: 'Hankøn og hunkøn',
@@ -99,7 +120,13 @@ Jeg køber en rygsæk.|Compro ___ zaino.|uno|Zaino er hankøn og begynder med z.
 Der er et problem.|C’è ___ problema.|un|Problema ender på -a, men er hankøn: un. Det samme gælder programma og clima.
 Jeg vil gerne have en øl.|Vorrei ___ birra.|una|Birra ender på -a og er hunkøn: una.
 Det er en station.|È ___ stazione.|una|Ord på -zione er hunkøn: una.
-Det er en god idé.|È ___idea buona.|un'|Idea er hunkøn og begynder med en vokal, så una bliver til un' med apostrof.`,
+Det er en god idé.|È ___idea buona.|un'|Idea er hunkøn og begynder med en vokal, så una bliver til un' med apostrof.
+Vi har en onkel i Milano.|Abbiamo ___ zio a Milano.|uno|Zio er hankøn og begynder med z: uno.
+Jeg spiser en appelsin.|Mangio ___arancia.|un'|Arancia er hunkøn og begynder med en vokal: un' med apostrof.
+Der er et hotel.|C’è ___ albergo.|un|Albergo er hankøn. Foran vokal er det stadig un, uden apostrof.
+Jeg har en nøgle.|Ho ___ chiave.|una|Chiave ender på -e og er hunkøn: una.
+Et brød, tak.|___ pane, per favore.|un|Pane ender på -e og er hankøn: un.
+Det er en by på Sicilien.|È ___ città in Sicilia.|una|Ord på -tà er hunkøn: una.`,
   },
   {
     id: 'articoli', title: 'Bogen, huset: il, lo, la, l’', sub: 'Den bestemte artikel i ental',
@@ -129,7 +156,13 @@ Rygsækken er tung.|___ zaino è pesante.|lo|Zaino er hankøn og begynder med z:
 Hunden sover.|___ cane dorme.|il|Cane ender på -e og er hankøn: il.
 Nøglen er på bordet.|___ chiave è sul tavolo.|la|Chiave ender på -e og er hunkøn: la.
 Hotellet er tæt på.|___hotel è vicino.|l'|H høres ikke, så ordet begynder med en vokallyd: l'.
-Sukkeret er på bordet.|___ zucchero è sul tavolo.|lo|Zucchero er hankøn og begynder med z: lo.`,
+Sukkeret er på bordet.|___ zucchero è sul tavolo.|lo|Zucchero er hankøn og begynder med z: lo.
+Øen er lille.|___isola è piccola.|l'|Isola er hunkøn og begynder med en vokal: l'.
+Træet er højt.|___albero è alto.|l'|Albero er hankøn og begynder med en vokal: l'.
+Solen er varm.|___ sole è caldo.|il|Sole er hankøn, og s er fulgt af en vokal: il.
+Onklen bor her.|___ zio abita qui.|lo|Zio er hankøn og begynder med z: lo.
+Natten er varm.|___ notte è calda.|la|Notte ender på -e og er hunkøn: la.
+Spejlet er stort. (specchio)|___ specchio è grande.|lo|Specchio er hankøn og begynder med s + konsonant: lo.`,
   },
   {
     id: 'avere', title: 'At have: avere', sub: 'ho, hai, ha … og «jeg er sulten»',
@@ -163,7 +196,17 @@ De har en hund.|___ un cane.|hanno|De = loro: hanno, med to n’er. Anno uden h 
 Jeg er sulten. (avere)|___ fame.|ho|På italiensk «har» man sult: ho fame.
 Hvor gammel er du?|Quanti anni ___?|hai|Man «har» sine år på italiensk, og der spørges med du: hai.
 Min far er tres år.|Mio padre ___ sessant’anni.|ha|Alder siges med avere, og min far er «han»: ha.
-Børnene er tørstige.|I bambini ___ sete.|hanno|At være tørstig hedder avere sete, og børnene er «de»: hanno.`,
+Børnene er tørstige.|I bambini ___ sete.|hanno|At være tørstig hedder avere sete, og børnene er «de»: hanno.
+Jeg fryser. (avere)|___ freddo.|ho|Man «har» kulde på italiensk: ho freddo.
+Er du søvnig? (avere)|___ sonno?|hai|Man «har» søvn: hai sonno?
+Du har ret. (avere)|___ ragione.|hai|At have ret hedder avere ragione, og du-formen er hai.
+Vi har travlt. (avere)|___ fretta.|abbiamo|At have travlt hedder avere fretta, og vi-formen er abbiamo.
+Er I sultne? (avere)|___ fame?|avete|Man «har» sult, og I-formen er avete.
+Katten er bange. (avere)|Il gatto ___ paura.|ha|At være bange hedder avere paura, og katten er «den»: ha.
+Vi har to billetter.|___ due biglietti.|abbiamo|Vi = noi: abbiamo, med to b’er.
+Har I børn?|___ figli?|avete|I = voi: avete.
+Mine naboer har en kat.|I miei vicini ___ un gatto.|hanno|Naboerne er «de»: hanno, med h og to n’er.
+Min søster har et stort hus.|Mia sorella ___ una casa grande.|ha|Min søster er «hun»: ha.`,
   },
   {
     id: 'domande', title: 'Spørg: hvem, hvad, hvor', sub: 'chi, che cosa, dove, quando …',
@@ -191,7 +234,15 @@ Hvordan har du det?|___ stai?|come|Hvordan = come. Om hvordan man har det, bruge
 Hvorfor lærer du italiensk?|___ studi l’italiano?|perché|En grund: perché. Det betyder også «fordi».
 Hvad koster en kaffe?|___ costa un caffè?|quanto|Dansk siger «hvad koster», men italiensk siger «hvor meget»: quanto.
 Hvor er du fra?|Di ___ sei?|dove|«Hvorfra» er di dove. Præpositionen står forrest.
-Hvor er toilettet?|___ il bagno?|dov'è / dove è|Dove + è trækkes sammen til dov'è.`,
+Hvor er toilettet?|___ il bagno?|dov'è / dove è|Dove + è trækkes sammen til dov'è.
+Hvilken is vil du have?|___ gelato vuoi?|quale / che|Vælger man mellem flere: quale. Mange siger også che.
+Hvor mange billetter vil du have?|___ biglietti vuoi?|quanti|Biglietti er hankøn flertal, og quanto retter sig efter det: quanti.
+Hvor mange personer er I?|___ persone siete?|quante|Persone er hunkøn flertal: quante.
+Hvor meget pasta vil du have?|___ pasta vuoi?|quanta|Pasta er hunkøn ental: quanta.
+Hvem er du sammen med?|Con ___ sei?|chi|En person: chi. Præpositionen står forrest: con chi.
+Hvad betyder «mare»?|___ significa «mare»?|che cosa / cosa / che|Hvad = che cosa, eller bare cosa.
+Hvornår har du fødselsdag?|___ è il tuo compleanno?|quando|Et tidspunkt: quando.
+Hvor er nøglerne?|___ sono le chiavi?|dove|Et sted: dove. Det bliver kun til dov’ foran è.`,
   },
   {
     id: 'non', title: 'Ja, nej og ikke', sub: 'non foran verbet',

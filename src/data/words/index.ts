@@ -10,9 +10,13 @@ import type { Theme } from './types'
 
 export type { Theme, Word } from './types'
 
+/** A0 i den rækkefølge, grammatikken kræver: fx tillægsordets endelser før farver, og verbernes endelser før de første verber (se `A0_ORDER` i `grammar/index.ts`). */
+const A0_ORDER = 'saluti numeri flere-tal overlevelse personer lande-sprog smaa-ord giorni ugen-og-uret famiglia mangiare maaltider arbejde-foerst steder farver foerste-verber hvordan-er-det maaneder ordenstal'.split(' ')
+const A0_ALL = [...WORDS_A0, ...WORDS_A0B, ...WORDS_A0C].sort((a, b) => A0_ORDER.indexOf(a.id) - A0_ORDER.indexOf(b.id))
+
 /** Ordforråd efter tema, fra A0 til C1. */
 export const THEMES: Theme[] = [
-  ...WORDS_A0, ...WORDS_A0B, ...WORDS_A0C, ...WORDS_A1, ...WORDS_A1B, ...WORDS_A2, ...WORDS_A2B, ...WORDS_B1, ...WORDS_B1B, ...WORDS_B2, ...WORDS_C1,
+  ...A0_ALL, ...WORDS_A1, ...WORDS_A1B, ...WORDS_A2, ...WORDS_A2B, ...WORDS_B1, ...WORDS_B1B, ...WORDS_B2, ...WORDS_C1,
 ]
 
 export const THEME_BY_ID = new Map(THEMES.map((t) => [t.id, t]))

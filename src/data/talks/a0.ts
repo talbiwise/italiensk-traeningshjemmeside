@@ -5,7 +5,7 @@ export const TALKS_A0 = talks('A0', [
     id: 'ciao', photo: 'incontro', title: 'Ciao!', da: 'Hils på en ny ven', who: 'Giulia',
     setting: 'Du møder Giulia til en fest. I er jævnaldrende og siger tu.',
     turns: `Ciao! Io sono Giulia.|Hej! Jeg er Giulia.|Hils, og sig, at du hedder Tonny.|Ciao! [Mi chiamo] Tonny.|Hej! Jeg hedder Tonny.|Mi chiamo betyder ordret «jeg kalder mig». Man kan også bare sige sono.|ciao=hej; mi chiamo=jeg hedder|Mi chiamo + navnet. Der er ikke brug for et ord for «jeg».|Ciao! Sono Tonny. // Ciao, io sono Tonny. // Ciao, sono Tonny.
-Piacere! Di dove sei?|Rart at møde dig! Hvor er du fra?|Sig «rart at møde dig», og sig, at du er fra Danmark.|Piacere! Sono [danese].|Rart at møde dig! Jeg er dansk.|Danese er både «dansk» og «dansker». Ordet er ens for mænd og kvinder og skrives med lille.|piacere=rart at møde dig; sono=jeg er; danese=dansk|Man siger helst «jeg er dansk» i stedet for «jeg er fra Danmark».|Piacere! Vengo dalla Danimarca. // Piacere, sono danese.
+Piacere! Di dove sei?|Rart at møde dig! Hvor er du fra?|Sig «rart at møde dig», og sig, at du er dansk.|Piacere! Sono [danese].|Rart at møde dig! Jeg er dansk.|Danese er både «dansk» og «dansker». Ordet er ens for mænd og kvinder og skrives med lille.|piacere=rart at møde dig; sono=jeg er; danese=dansk|Man siger helst «jeg er dansk» i stedet for «jeg er fra Danmark».|Piacere! Vengo dalla Danimarca. // Piacere, sono danese.
 Ah, bello! Parli italiano?|Nå, dejligt! Taler du italiensk?|Sig: lidt.|Sì, [un po’ / un poco].|Ja, lidt.|Un po’ er «lidt». Apostroffen viser, at poco er forkortet.|sì=ja; un po’=lidt|Et kort svar er nok.|Un po’. // Solo un po’. // Sì, parlo un po’ d’italiano.
 Complimenti! E come stai?|Flot! Og hvordan har du det?|Sig, at du har det godt, sig tak, og spørg igen.|Bene, grazie. [E tu]?|Godt, tak. Og du?|E tu? er «og du?». Siger man De, hedder det e Lei?|bene=godt; grazie=tak; e=og; tu=du|Du behøver ikke sige «jeg har det»: bene er nok.|Sto bene, grazie. E tu? // Bene, e tu? // Benissimo, grazie. E tu?`,
     end: 'Bene anch’io! Andiamo a bere qualcosa!|Også godt! Lad os få noget at drikke!',
@@ -76,7 +76,7 @@ Come si chiama?|Hvad hedder den?|Sig, at den hedder Mozart.|[Si chiama] Mozart.|
     id: 'numero', photo: 'telefono', title: 'Il numero di telefono', da: 'Byt telefonnumre', who: 'Giulia',
     setting: 'I vil ses igen. I siger tu.',
     turns: `Ci vediamo domani? Hai un cellulare?|Skal vi ses i morgen? Har du en mobil?|Sig ja, selvfølgelig.|Sì, [certo / certamente].|Ja, selvfølgelig.|Certo er «selvfølgelig» og bruges hele tiden.|sì=ja; certo=selvfølgelig|To ord er nok.|Certo! // Sì!
-Qual è il tuo numero?|Hvad er dit nummer?|Sig: nul fire, fem, tyve, tredive.|Zero quattro, cinque, venti, [trenta].|Nul fire, fem, tyve, tredive.|Trenta er tredive, og tre er tre.|zero=nul; quattro=fire; cinque=fem; venti=tyve; trenta=tredive|Man siger cifrene ét for ét eller to ad gangen.
+Qual è il tuo numero?|Hvad er dit nummer?|Sig: fyrre, tolv, tyve, tredive.|Quaranta, dodici, venti, [trenta].|Fyrre, tolv, tyve, tredive.|Trenta er tredive, og tre er tre.|quaranta=fyrre; dodici=tolv; venti=tyve; trenta=tredive|Man kan sige to cifre ad gangen som på dansk, eller ét ad gangen.
 Perfetto. Ti chiamo domani.|Perfekt. Jeg ringer til dig i morgen.|Spørg: Hvornår?|[Quando / A che ora]?|Hvornår?|Quando er «hvornår». Vil man have klokkeslættet, siger man a che ora?|quando=hvornår|Et spørgeord kan stå alene.|Domani quando?
 Alle dieci, va bene?|Klokken ti, er det i orden?|Sig, at det er fint, og sig «vi ses i morgen».|Va bene. [A domani]!|Det er fint. Vi ses i morgen!|A domani er «til i morgen», altså «vi ses i morgen».|va bene=det er fint; a domani=vi ses i morgen|A + tidspunkt: a domani, a stasera.|Perfetto, a domani! // Sì, a domani!`,
     end: 'A domani, ciao!|Vi ses i morgen, hej!',
@@ -123,9 +123,9 @@ Allora, è buono?|Nå, er den god?|Sig, at den er meget god.|Sì, è [molto] buo
     tip: 'Kaktusfigner har bitte små torne i skallen. Lad sælgeren skrælle dem for dig.',
   },
   {
-    id: 'hotel-arrivo', photo: 'hotel', title: 'Buonasera, ho una camera', da: 'Ankomst på hotellet', who: 'Receptionist',
+    id: 'hotel-arrivo', photo: 'hotel', title: 'Buonasera, ho una prenotazione', da: 'Ankomst på hotellet', who: 'Receptionist',
     setting: 'Du kommer til hotellet om aftenen. I siger Lei.',
-    turns: `Buonasera, prego.|Godaften, værsgo.|Hils, og sig, at du har et værelse.|Buonasera, [ho] una camera.|Godaften, jeg har et værelse.|Ho er «jeg har». Det er samme ord, når man har bestilt noget.|buonasera=godaften; ho=jeg har; una camera=et værelse|Ho + en ting.|Buonasera! Ho una prenotazione. // Buonasera. Ho prenotato una camera.
+    turns: `Buonasera, prego.|Godaften, værsgo.|Hils, og sig, at du har en reservation.|Buonasera, [ho] una prenotazione.|Godaften, jeg har en reservation.|Ho er «jeg har». Una prenotazione er det, man har bestilt i forvejen.|buonasera=godaften; ho=jeg har; una prenotazione=en reservation|Ho + en ting.|Buonasera. Ho prenotato una camera. // Ho una prenotazione.
 Il Suo nome?|Deres navn?|Sig dit efternavn: Jensen.|[Mi chiamo / Sono] Jensen.|Jeg hedder Jensen.|Mi chiamo er «jeg hedder». Man kan også nøjes med navnet.|mi chiamo=jeg hedder|Navnet alene er også et fint svar.|Jensen.
 Ecco, due notti. Il passaporto, per favore.|Her er det, to nætter. Passet, tak.|Ræk det frem, og sig værsgo.|[Ecco / Prego].|Værsgo.|Ecco er «her er det» og siges, når man rækker noget frem.|ecco=værsgo, her er det|Ét ord er nok.|Ecco a Lei. // Eccolo. // Sì, ecco.
 Grazie. La camera è la dodici.|Tak. Værelset er nummer tolv.|Gentag tallet, og spørg, hvor det er.|Dodici. E [dov’è / dove è]?|Tolv. Og hvor er det?|Dov’è er dove + è. «Det» siges ikke.|dodici=tolv; e=og; dov’è=hvor er det|Gentag tal højt, så du er sikker.|Dov’è? // Grazie. Dov’è?

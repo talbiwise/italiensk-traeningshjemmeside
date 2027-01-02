@@ -60,7 +60,7 @@ Scusi, questo posto è libero?|Undskyld, er den her plads ledig?|Posto er en pla
 Abbiamo lasciato i bagagli in albergo.|Vi har efterladt bagagen på hotellet.|Lasciare med sj-lyd. Gli lyder «lji» i bagagli.`),
   group('a-tavola', 'På restaurant', 'Tjeneren spørger hurtigt. Hør spørgeordet og det første verbum.', `
 Avete prenotato?|Har I bestilt bord?|Avete viser «I».
-Come primo prendo la pasta alla norma.|Til forret tager jeg pasta alla norma.|Primo er den første ret, ofte pasta.
+Come primo prendo la pasta alla norma.|Som første ret tager jeg pasta alla norma.|Primo er den første ret, ofte pasta.
 E da bere?|Og at drikke?|Da + grundform: «noget at drikke».
 Un litro di vino della casa.|En liter af husets vin.|Di + la = della.|1 litro di vino della casa
 Che cosa ci consiglia?|Hvad anbefaler De os?|Gli lyder «lj» i consiglia.
