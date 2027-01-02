@@ -302,7 +302,11 @@ Forskning om historier og ordindlæring (læst december 2026):
 
 ## Samtaler (hverdagen i Palermo)
 
-- Område `dialoghi`, 111 samtaler fra A0 til C1, visning i `src/components/Conversation.tsx`. De første 8 står i `src/data/dialogues.ts`, resten i `src/data/talks/<niveau>.ts` i et kort tekstformat, forklaret i `talks/types.ts`.
+- Område `dialoghi`, 111 samtaler fra A0 til C1, visning i `src/components/Conversation.tsx`. De første 8 står i `src/data/talks/first.ts`, resten i `src/data/talks/<niveau>.ts` i et kort tekstformat, forklaret i `talks/types.ts`.
+- **Samtalerne skal være lange** (brugerens ønske 2/1-2027: 4-6 replikker er «alt for korte»). Claudes mål for begge sprog: A0 10, A1 12, A2 14, B1 16, B2 18 og C1 20 svar fra brugeren.
+  De skal have et rigtigt forløb: åbning, et emne, der udvikler sig, et lille problem eller en overraskelse, og en afslutning. Den anden reagerer på svaret og fortæller også selv, og brugeren stiller selv spørgsmål.
+  En replik, der sættes ind senere, skal have sit eget nummer (`#7 ` forrest, på serbisk `T #7 …`), så øvelsernes id'er og status ikke flytter sig (`turnNumbers`). Numre må ikke genbruges.
+  Går man fra en samtale, huskes svarene på enheden, til den er færdig (`src/lib/talkDraft.ts`).
   Nye samtaler skal stå under et emne i `TALK_TOPICS` (testet) og vælge et billede i `TALK_PHOTOS` (`photos.ts`, filer `tema-<nøgle>.webp`).
 - Hvert svar har `help`: ordene med dansk og gerne `build`, hvordan sætningen er bygget. På A0 og A1 skal alle ord i svaret være med (testet).
 - Først spilles samtalen: den anden taler, og brugeren skriver selv hele svaret ud fra en dansk besked. `src/lib/reply.ts`

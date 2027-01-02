@@ -6,6 +6,7 @@ import { Say, SlowToggle } from './Say'
 import { WordList } from './HintBox'
 import { StepTubes } from './Tubes'
 import { firstLetters } from '../lib/letters'
+import { loadDraft, saveDraft } from '../lib/talkDraft'
 import { checkReply, type ReplyResult } from '../lib/reply'
 
 const VERDICT: Record<ReplyResult, string> = {
@@ -58,7 +59,10 @@ const same = (s: string) => s
 
 /** Spiller en samtale: den anden taler, og brugeren skriver selv hele svaret. */
 export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDone, onBack }: Props) {
-  const [replies, setReplies] = useState<string[]>([])
+  const draft = `${lang}:${d.id}`
+  // En færdig samtale gemmes ikke, så den begynder altid forfra.
+  const [replies, setReplies] = useState<string[]>(() => loadDraft(draft).slice(0, d.turns.length - 1))
+  const [resumed, setResumed] = useState(replies.length > 0)
   const [input, setInput] = useState('')
   const [hint, setHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -73,6 +77,8 @@ export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDo
     inputRef.current?.focus({ preventScroll: true })
     bottomRef.current?.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [replies.length])
+
+  useEffect(() => saveDraft(draft, replies.length < d.turns.length ? replies : []), [draft, replies, d.turns.length])
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -91,6 +97,9 @@ export function Conversation({ dialogue: d, lang = 'it', read = same, done, onDo
       <h1 lang={lang}>{d.title}</h1>
       <p className="muted small">{d.setting}</p>
       <SlowToggle />
+      {resumed && turn && (
+        <p className="small">Du fortsætter, hvor du slap. <button type="button" className="link" onClick={() => { setReplies([]); setResumed(false) }}>Begynd forfra</button></p>
+      )}
 
       <div className="chat">
         {d.turns.slice(0, replies.length + 1).map((t, i) => (
