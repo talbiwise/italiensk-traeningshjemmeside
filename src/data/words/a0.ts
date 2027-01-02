@@ -134,7 +134,7 @@ il succo|saften|Jeg drikker en appelsinjuice.|Bevo un ___ d’arancia.|succo`,
 #giorni:6 domani|i morgen|I morgen tager vi til stranden.|___ andiamo al mare.|domani
 #giorni:12 dopodomani|i overmorgen|Jeg rejser i overmorgen.|Parto ___.|dopodomani|Dopo (efter) og domani (i morgen) i ét ord.
 #giorni:7 ieri|i går|I går var det koldt.|___ faceva freddo.|ieri
-#giorni:13 l’altro ieri|i forgårs|I forgårs var jeg i Rom.|___ ero a Roma.|l'altro ieri / ieri l'altro / avantieri|Ordret «den anden i går».
+#giorni:13 l’altro ieri|i forgårs|Festen var i forgårs, ikke i går.|La festa è stata ___, non ieri.|l'altro ieri / ieri l'altro / avantieri|Ordret «den anden i går».
 #giorni:14 stamattina|i morges, her til formiddag|I morges var det koldt.|___ faceva freddo.|stamattina / questa mattina / stamani|Sta- er en kort form af questa.
 #giorni:15 stasera|i aften|Hvad laver du i aften?|Che cosa fai ___?|stasera / questa sera
 #giorni:11 la settimana|ugen|Jeg bliver her en uge.|Resto qui una ___.|settimana

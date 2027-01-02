@@ -15,7 +15,26 @@ la finestra|vinduet|Kan du åbne vinduet?|Puoi aprire la ___?|finestra|Et bilvin
 la porta|døren|Døren er lukket.|La ___ è chiusa.|porta
 l’armadio|skabet|Jakken er i skabet.|La giacca è nell’___.|armadio|I flertal: gli armadi, med ét i.
 il frigorifero|køleskabet|Mælken er i køleskabet.|Il latte è nel ___.|frigorifero / frigo|Frigo er den korte form og helt almindelig.
-l’ascensore|elevatoren|Elevatoren virker ikke.|L’___ non funziona.|ascensore|Hankøn: un ascensore, uden apostrof.`,
+l’ascensore|elevatoren|Elevatoren virker ikke.|L’___ non funziona.|ascensore|Hankøn: un ascensore, uden apostrof.
+l’appartamento|lejligheden|Lejligheden har tre værelser.|L’___ ha tre stanze.|appartamento
+il divano|sofaen|Katten sover på sofaen.|Il gatto dorme sul ___.|divano
+la lampada|lampen|Lampen står på bordet.|La ___ è sul tavolo.|lampada
+lo specchio|spejlet|Spejlet er på badeværelset.|Lo ___ è in bagno.|specchio
+il tappeto|tæppet|Tæppet er rødt.|Il ___ è rosso.|tappeto
+la lavatrice|vaskemaskinen|Vaskemaskinen virker ikke.|La ___ non funziona.|lavatrice|Lavare er «vaske».
+la doccia|bruseren, badet|Jeg tager et bad.|Faccio la ___.|doccia|Italiensk siger «laver bruser»: fare la doccia.
+il balcone|altanen|Vi spiser på altanen.|Mangiamo sul ___.|balcone / terrazzo
+il giardino|haven|Børnene leger i haven.|I bambini giocano in ___.|giardino
+le scale|trappen|Jeg tager trappen.|Prendo le ___.|scale|Trappen er flertal på italiensk, når den går fra etage til etage.
+il piano|etagen|Vi bor på tredje etage.|Abitiamo al terzo ___.|piano
+il muro|muren, væggen|Væggen er hvid.|Il ___ è bianco.|muro
+il tetto|taget|Der er en kat på taget.|C’è un gatto sul ___.|tetto
+il cuscino|puden|Jeg vil gerne have en pude mere.|Vorrei un altro ___.|cuscino
+la coperta|dynen, tæppet|Jeg fryser, jeg vil gerne have et tæppe.|Ho freddo, vorrei una ___.|coperta
+l’asciugamano|håndklædet|Der mangler et håndklæde.|Manca un ___.|asciugamano|Ordret «tør-hånd», af asciugare og mano.
+il sapone|sæben|Der er ikke noget sæbe på badeværelset.|In bagno non c’è il ___.|sapone
+il vicino|naboen|Min nabo er meget venlig.|Il mio ___ è molto gentile.|vicino|Samme ord som «tæt på».
+pulire|gøre rent|Om lørdagen gør jeg rent.|Il sabato ___ la casa.|pulisco`,
   },
   {
     id: 'mercato', title: 'Frugt, grønt og indkøb', sub: 'På markedet og i butikken',
@@ -31,7 +50,28 @@ l’uovo|ægget|Der er seks æg i køleskabet.|Nel frigo ci sono sei ___.|uova|U
 la bottiglia|flasken|En flaske vand.|Una ___ d’acqua.|bottiglia
 la spesa|indkøbet|Om lørdagen køber vi ind.|Il sabato facciamo la ___.|spesa|Fare la spesa er at købe dagligvarer.
 il prezzo|prisen|Prisen er for høj.|Il ___ è troppo alto.|prezzo|Il pezzo uden r betyder «stykket».
-fresco|frisk|Er fisken frisk?|Il pesce è ___?|fresco|Fresco er også «køligt» om vejret.`,
+fresco|frisk|Er fisken frisk?|Il pesce è ___?|fresco|Fresco er også «køligt» om vejret.
+la carota|guleroden|Et kilo gulerødder, tak.|Un chilo di ___, per favore.|carote
+l’aglio|hvidløget|Jeg kan ikke lide hvidløg.|Non mi piace l’___.|aglio
+la melanzana|auberginen|To auberginer til caponata.|Due ___ per la caponata.|melanzane
+il peperone|peberfrugten|En rød peberfrugt.|Un ___ rosso.|peperone|Peberoncino er chili. Peperone er den søde peberfrugt.
+la zucchina|squashen|Jeg køber tre squash.|Compro tre ___.|zucchine / zucchini
+il fungo|svampen|Pizzaen er med svampe.|La pizza è con i ___.|funghi
+la banana|bananen|Bananerne er gule.|Le ___ sono gialle.|banane
+la pera|pæren|To pærer, tak.|Due ___, per favore.|pere
+la pesca|ferskenen|En moden fersken.|Una ___ matura.|pesca|Pesca betyder også «fiskeri».
+la fragola|jordbærret|Jordbærrene er søde.|Le ___ sono dolci.|fragole
+l’uva|druerne|Druerne er hvide.|L’___ è bianca.|uva|Ental på italiensk: l’uva er alle druerne.
+l’anguria|vandmelonen|Om sommeren spiser vi vandmelon.|In estate mangiamo l’___.|anguria|På Sicilien siger mange også il mellone.
+il prosciutto|skinken|100 gram skinke, tak.|Un etto di ___, per favore.|prosciutto
+la farina|melet|Jeg skal bruge mel til kagen.|Per la torta mi serve la ___.|farina
+maturo|moden|Tomaterne er modne.|I pomodori sono ___.|maturi
+pesare|veje|Hvor meget vejer den her melon?|Quanto ___ questo melone?|pesa
+il sacchetto|posen|En pose, tak.|Un ___, per favore.|sacchetto / busta
+la bancarella|boden|Boden med fisk er der.|La ___ del pesce è lì.|bancarella
+la panetteria|bageren (butikken)|Jeg køber brød hos bageren.|Compro il pane in ___.|panetteria|Mange siger også il panificio.
+la macelleria|slagteren (butikken)|Slagteren er lukket om mandagen.|La ___ è chiusa il lunedì.|macelleria
+basta così|det er det hele|Nej tak, det er det hele.|No, grazie, ___.|basta così / basta`,
   },
   {
     id: 'citta', title: 'I byen', sub: 'Find vej',
@@ -47,7 +87,27 @@ a sinistra|til venstre|Apoteket er til venstre.|La farmacia è a ___.|sinistra
 dritto|ligeud|Gå ligeud i fem minutter.|Vai ___ per cinque minuti.|dritto / diritto|Man siger også sempre dritto, «hele tiden ligeud».
 vicino|tæt på|Baren er tæt på stationen.|Il bar è ___ alla stazione.|vicino|Vicino a betyder «tæt på». Il vicino er også «naboen».
 lontano|langt væk|Er stranden langt væk?|La spiaggia è ___?|lontana / lontano|Det retter sig efter stranden: lontana. Som i «er det langt?» kan man også sige lontano.
-attraversare|gå over|Vi går over gaden.|___ la strada.|attraversiamo|Vi-formen: attraversiamo. Der er ingen præposition.`,
+attraversare|gå over|Vi går over gaden.|___ la strada.|attraversiamo|Vi-formen: attraversiamo. Der er ingen præposition.
+l’angolo|hjørnet|Baren er på hjørnet.|Il bar è all’___.|angolo
+l’incrocio|krydset|Drej til højre ved krydset.|All’___ gira a destra.|incrocio
+il semaforo|lyskrydset, trafiklyset|Stop ved trafiklyset.|Si fermi al ___.|semaforo
+il ponte|broen|Floden er under broen.|Il fiume è sotto il ___.|ponte
+il porto|havnen|Skibet er i havnen.|La nave è nel ___.|porto
+il parcheggio|parkeringspladsen|Der er ikke plads på parkeringspladsen.|Non c’è posto nel ___.|parcheggio
+la metropolitana|metroen|Vi tager metroen.|Prendiamo la ___.|metropolitana / metro
+il tram|sporvognen|Sporvognen kører hvert tiende minut.|Il ___ passa ogni dieci minuti.|tram
+la fontana|springvandet|Der er et springvand midt på pladsen.|In mezzo alla piazza c’è una ___.|fontana
+il parco|parken|Vi går en tur i parken.|Facciamo una passeggiata nel ___.|parco
+la biblioteca|biblioteket|Jeg læser på biblioteket.|Studio in ___.|biblioteca|Libreria er en boghandel, ikke et bibliotek.
+la libreria|boghandlen|Jeg køber en roman i boghandlen.|Compro un romanzo in ___.|libreria
+l’edicola|kiosken med aviser|Jeg køber avisen i kiosken.|Compro il giornale in ___.|edicola
+il cinema|biografen|I aften går vi i biografen.|Stasera andiamo al ___.|cinema
+il teatro|teatret|Teatro Massimo er et stort teater.|Il Massimo è un grande ___.|teatro
+la polizia|politiet|Ring til politiet!|Chiami la ___!|polizia
+girare|dreje|Drej til venstre, Marco!|___ a sinistra, Marco!|gira
+di fronte|over for|Hotellet er over for stationen.|L’albergo è ___ alla stazione.|di fronte / davanti
+la mappa|kortet|Jeg har et kort over byen.|Ho una ___ della città.|mappa / cartina / piantina
+il quartiere|kvarteret|Det er et roligt kvarter.|È un ___ tranquillo.|quartiere`,
   },
   {
     id: 'vestiti', title: 'Tøj og farver', sub: 'I tøjbutikken',
@@ -63,7 +123,27 @@ la taglia|størrelsen|Hvilken størrelse bruger De?|Che ___ porta?|taglia|Om sko
 nero|sort|En sort taske.|Una borsa ___.|nera|Borsa er hunkøn: nero → nera.
 verde|grøn|Grønne øjne.|Gli occhi ___.|verdi|Ord på -e får -i i flertal: verde → verdi.
 azzurro|lyseblå|Himlen er blå.|Il cielo è ___.|azzurro / blu|Italiensk har to ord for blå: azzurro er himmelblå, og blu er mørkeblå.
-il camerino|prøverummet|Hvor er prøverummet?|Dov’è il ___?|camerino`,
+il camerino|prøverummet|Hvor er prøverummet?|Dov’è il ___?|camerino
+il cappotto|frakken|Om vinteren har jeg en tung frakke på.|In inverno porto un ___ pesante.|cappotto
+il maglione|sweateren|En varm sweater.|Un ___ caldo.|maglione
+i jeans|cowboybukserne|Mine cowboybukser er gamle.|I miei ___ sono vecchi.|jeans
+il cappello|hatten|Solen er stærk, tag en hat på.|Il sole è forte, metti il ___.|cappello
+la sciarpa|halstørklædet|Et halstørklæde af uld.|Una ___ di lana.|sciarpa
+i guanti|handskerne|Det er koldt, hvor er mine handsker?|Fa freddo, dove sono i miei ___?|guanti
+la cintura|bæltet|Bæltet er for langt.|La ___ è troppo lunga.|cintura
+le calze|strømperne|Et par strømper.|Un paio di ___.|calze / calzini
+gli stivali|støvlerne|Jeg køber et par støvler.|Compro un paio di ___.|stivali
+i sandali|sandalerne|Om sommeren går jeg med sandaler.|In estate porto i ___.|sandali
+il costume da bagno|badetøjet|Badetøjet er i tasken.|Il ___ è nella borsa.|costume da bagno / costume
+l’ombrello|paraplyen|Det regner, tag paraplyen.|Piove, prendi l’___.|ombrello
+la tasca|lommen|Nøglerne er i min lomme.|Ho le chiavi in ___.|tasca
+provare|prøve|Må jeg prøve de her bukser?|Posso ___ questi pantaloni?|provare / provarmi
+stretto|stram, smal|Kjolen er for stram.|Il vestito è troppo ___.|stretto
+largo|vid, bred|Bukserne er for vide.|I pantaloni sono troppo ___.|larghi
+comodo|behagelig|De her sko er behagelige.|Queste scarpe sono ___.|comode
+elegante|elegant|En elegant jakke.|Una giacca ___.|elegante
+i saldi|udsalget|Udsalget begynder i januar.|I ___ cominciano a gennaio.|saldi|Flertal på italiensk.
+la cassa|kassen|Man betaler ved kassen.|Si paga alla ___.|cassa`,
   },
   {
     id: 'giornata', title: 'Min dag', sub: 'Fra morgen til aften',
@@ -79,7 +159,22 @@ riposarsi|hvile sig|Om eftermiddagen hviler vi os.|Il pomeriggio ci ___.|riposia
 presto|tidligt, snart|Jeg står tidligt op.|Mi alzo ___.|presto|Presto er både «tidligt» og «snart»: a presto! (vi ses snart).
 tardi|sent|Det er sent.|È ___.|tardi|Tardi er klokken. Er man forsinket, hedder det in ritardo.
 insieme|sammen|Vi spiser altid sammen.|Mangiamo sempre ___.|insieme
-la doccia|brusebadet|Jeg tager et bad.|Faccio la ___.|doccia|Man «gør» et bad: fare la doccia. La doccia er hunkøn.`,
+la doccia|brusebadet|Jeg tager et bad.|Faccio la ___.|doccia|Man «gør» et bad: fare la doccia. La doccia er hunkøn.
+alzarsi|stå op|Jeg står op klokken syv.|___ alle sette.|mi alzo
+lavarsi|vaske sig|Børnene vasker hænder.|I bambini ___ le mani.|si lavano|Refleksivt: «vasker sig hænderne».
+vestirsi|tage tøj på|Hun tager hurtigt tøj på.|___ in fretta.|si veste
+pranzare|spise frokost|Vi spiser frokost klokken et.|___ all’una.|pranziamo / mangiamo
+cenare|spise aftensmad|De spiser aftensmad sent.|___ tardi.|cenano / mangiano
+cucinare|lave mad|I aften laver jeg mad.|Stasera ___ io.|cucino
+fare la spesa|købe ind|Om lørdagen køber vi ind.|Il sabato ___ la spesa.|facciamo
+lavare i piatti|vaske op|Jeg laver maden, og du vasker op.|Io cucino e tu ___ i piatti.|lavi
+uscire|gå ud|Om aftenen går de altid ud.|La sera ___ sempre.|escono
+andare a letto|gå i seng|Jeg går i seng klokken elleve.|___ a letto alle undici.|vado
+addormentarsi|falde i søvn|Jeg falder hurtigt i søvn.|___ subito.|mi addormento
+la sveglia|vækkeuret|Vækkeuret ringer klokken seks.|La ___ suona alle sei.|sveglia
+il tempo libero|fritiden|I min fritid læser jeg.|Nel ___ leggo.|tempo libero
+essere in ritardo|være forsinket|Undskyld, jeg er forsinket!|Scusate, sono in ___!|ritardo
+avere fretta|have travlt|Jeg kan ikke tale, jeg har travlt.|Non posso parlare, ho ___.|fretta`,
   },
   {
     id: 'lavoro', title: 'Arbejde og fritid', sub: 'Hvad laver du?',
@@ -95,6 +190,24 @@ leggere|læse|Jeg læser avisen om morgenen.|La mattina ___ il giornale.|leggo|J
 giocare|spille, lege|De spiller fodbold om søndagen.|La domenica ___ a calcio.|giocano|Spil og sport: giocare a. De-formen: giocano.
 suonare|spille et instrument|Spiller du klaver?|___ il pianoforte?|suoni|Musik er suonare, og spil er giocare. Du-formen: suoni.
 nuotare|svømme|Jeg kan lide at svømme i havet.|Mi piace ___ nel mare.|nuotare|Efter mi piace står verbet i grundform.
-la gita|udflugten|I morgen tager vi på udflugt til Cefalù.|Domani facciamo una ___ a Cefalù.|gita|En gita er en tur på en dag eller to. Il viaggio er en længere rejse.`,
+la gita|udflugten|I morgen tager vi på udflugt til Cefalù.|Domani facciamo una ___ a Cefalù.|gita|En gita er en tur på en dag eller to. Il viaggio er en længere rejse.
+l’orario|arbejdstiden, køreplanen|Hvad er din arbejdstid?|Qual è il tuo ___ di lavoro?|orario
+il capo|chefen|Min chef er venlig.|Il mio ___ è gentile.|capo
+le ferie|ferien (fra arbejde)|Jeg har ferie i august.|Sono in ___ ad agosto.|ferie|Altid flertal. Skoleelever har vacanze.
+lo sport|sporten|Hvilken sport dyrker du?|Che ___ fai?|sport
+il calcio|fodbold|Hun spiller fodbold.|Gioca a ___.|calcio
+la partita|kampen|Kampen begynder klokken ni.|La ___ comincia alle nove.|partita
+la squadra|holdet|Palermos hold spiller i lyserødt.|La ___ del Palermo gioca in rosa.|squadra
+la palestra|fitnesscentret|Jeg går i fitnesscenter to gange om ugen.|Vado in ___ due volte alla settimana.|palestra
+correre|løbe|Jeg løber i parken.|___ nel parco.|corro
+ballare|danse|De danser hele natten.|___ tutta la notte.|ballano
+disegnare|tegne|Barnet tegner et hus.|Il bambino ___ una casa.|disegna
+viaggiare|rejse|Jeg elsker at rejse.|Amo ___.|viaggiare
+la chitarra|guitaren|Luca spiller guitar.|Luca suona la ___.|chitarra|Et instrument spiller man med suonare, en sport med giocare a.
+la musica|musikken|Jeg lytter til musik.|Ascolto la ___.|musica
+il concerto|koncerten|Koncerten er på lørdag.|Il ___ è sabato.|concerto
+il gioco|spillet, legen|Det er et spil for børn.|È un ___ per bambini.|gioco
+la passeggiata|gåturen|Vi går en tur ved havet.|Facciamo una ___ sul mare.|passeggiata
+fotografare|fotografere|Jeg fotograferer kirkerne.|___ le chiese.|fotografo`,
   },
 ])

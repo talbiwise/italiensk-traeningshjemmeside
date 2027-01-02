@@ -52,6 +52,8 @@ export function shuffle<T>(a: T[]): T[] {
 export interface HasId { id: string }
 
 export interface SessionOptions<T extends HasId> {
+  /** Nye øvelser tages i den rækkefølge, de står i, og blandes først bagefter. */
+  inOrder?: boolean
   size?: number
   maxNew?: number
   /** Fordel nye øvelser på skift mellem grupper (fx tider), så de blandes. */
@@ -89,7 +91,8 @@ export function buildSession<T extends HasId>(items: T[], progress: ProgressMap,
     let fresh = items.filter((i) => !progress[i.id])
     if (opts.interleaveBy) fresh = roundRobin(fresh, opts.interleaveBy)
     // Nye øvelser tages i rækkefølge (grundlæggende først), men lidt blandet.
-    const pool = fresh.slice(0, maxNew * 3)
+    // I én lektion tages de næste i rækkefølge, så rækker som tallene bliver lært fra en ende af.
+    const pool = fresh.slice(0, opts.inOrder ? maxNew : maxNew * 3)
     picked.push(...shuffle(pool).slice(0, Math.min(maxNew, size - picked.length)))
   }
   if (picked.length === 0) {

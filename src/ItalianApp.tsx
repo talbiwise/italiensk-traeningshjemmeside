@@ -93,6 +93,7 @@ export default function ItalianApp({ progress, store, level, saveRow, saveMarker
     const items = buildSession(pool, progress, Date.now(), {
       size: Math.min(sel.size ?? 20, 20),
       maxNew: !sel.area ? 0 : isLessonArea(sel.area) && sel.sub ? 12 : 8,
+      inOrder: isLessonArea(sel.area) && !!sel.sub,
       // Nye øvelser fordeles på skift mellem delene (tider, præpositioner …), så det ikke kun er de første.
       interleaveBy: sel.area && !sel.sub ? (i) => i.sub : undefined,
     })
