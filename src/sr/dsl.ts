@@ -8,6 +8,7 @@ import { glossary, glossOf, wordsIn } from './lexicon'
 //
 //   # id | titel | dansk titel | den anden | foto | situationen
 //   T replik | dansk           den andens replik
+//   T #7 replik | dansk        en replik, der er sat ind senere, har sit faste nummer, så status ikke flytter sig
 //   C besked                   hvad brugeren skal sige
 //   R svar med [hul|andet ord] | dansk
 //   A andet helt svar ; endnu et
@@ -44,7 +45,7 @@ export function parseTalks(level: CefrLevel, topic: string, source: string): SrT
       const rest = line.slice(2).trim()
       const turn = talk.turns[talk.turns.length - 1]
       switch (line[0]) {
-        case 'T': { const [them, themDa] = split(rest); talk.turns.push({ them, themDa, cue: '', reply: '', replyDa: '', task: '', answers: [], explain: '' }); break }
+        case 'T': { const nr = /^#(\d+) /.exec(rest); const [them, themDa] = split(rest.slice(nr?.[0].length ?? 0)); talk.turns.push({ ...(nr && { nr: Number(nr[1]) }), them, themDa, cue: '', reply: '', replyDa: '', task: '', answers: [], explain: '' }); break }
         case 'C': turn.cue = rest; break
         case 'R': {
           const [sr, replyDa] = split(rest.replace(/\[[^\]]*\]/, (m) => m.replace(/\|/g, '¦')))

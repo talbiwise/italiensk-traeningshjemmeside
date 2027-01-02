@@ -4,6 +4,7 @@ import type { Dialogue, Turn } from '../dialogues'
 // Samtaler i kort skriveform. Hver linje er én replik og brugerens svar, med | mellem felterne:
 // den anden siger | dansk | hvad brugeren skal sige | svaret med [hullet / andre svar i hullet] | dansk |
 // forklaring af hullet | ord=dansk; ord=dansk | sådan bygges det | andre hele svar, adskilt af //
+// «#7 » forrest er replikkens faste nummer. Det skal stå på alle replikker, der er sat ind senere, så status ikke flytter sig.
 // De sidste to felter må udelades. Et felt med «Navn: …» forrest skifter, hvem der taler.
 
 export interface Talk extends Dialogue {
@@ -32,13 +33,15 @@ export function withCommon(words: [string, string][], reply: string): [string, s
 }
 
 function turn(line: string): Turn {
-  const c = line.split('|').map((x) => x.trim())
+  const nr = /^#(\d+) /.exec(line)
+  const c = line.slice(nr?.[0].length ?? 0).split('|').map((x) => x.trim())
   if (c.length < 7 || c.length > 9) throw new Error(`Forventede syv til ni felter: ${line}`)
   const gap = /\[([^\]]+)\]/.exec(c[3])
   if (!gap) throw new Error(`Hullet mangler: ${line}`)
   const answers = gap[1].split(' / ')
   const who = /^([^:]{2,24}): (.+)$/.exec(c[0])
   return {
+    ...(nr && { nr: Number(nr[1]) }),
     ...(who && { who: who[1] }),
     them: who ? who[2] : c[0], themDa: c[1], cue: c[2],
     reply: c[3].replace(gap[0], answers[0]), replyDa: c[4],

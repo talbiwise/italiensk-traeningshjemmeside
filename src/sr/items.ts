@@ -1,3 +1,4 @@
+import { turnNumbers } from '../data/dialogues'
 import type { SrArea, SrItem } from './data'
 import { glossary } from './lexicon'
 import { SR_LISTENING, SR_LISTENING_ITEMS } from './listening'
@@ -7,7 +8,7 @@ import { SR_UNITS } from './units'
 
 /** Ét hul fra hvert svar i samtalerne, når samtalen er spillet. */
 const talks: SrItem[] = SR_TALKS.flatMap((d) => d.turns.map((t, i): SrItem => ({
-  id: `sr:dl:${d.id}:${i}`, area: 'razgovori', sub: d.id, level: d.level, da: `«${t.them}» ${t.cue}`, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain,
+  id: `sr:dl:${d.id}:${turnNumbers(d.turns)[i]}`, area: 'razgovori', sub: d.id, level: d.level, da: `«${t.them}» ${t.cue}`, task: t.task, answers: t.answers, display: t.answers[0], explain: t.explain,
   tip: `Det, der mangler, betyder «${glossary(t.answers[0]).map(([, da]) => da.replace(/ \(.*\)/, '')).join(' ')}».`,
 })))
 
