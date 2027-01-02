@@ -1,3 +1,4 @@
+import { ALL_LEVELS } from '../lib/levels'
 import { LISTENING } from '../data/listening'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AREAS, FORM_ITEMS, PERSONS, TENSES, type Area, type Tense } from '../lib/items'
@@ -605,7 +606,12 @@ function Lytning() {
         <li>Er du et sted, hvor du ikke kan lytte, så tryk på «Jeg kan ikke lytte nu». Så får du den danske sætning og oversætter den.</li>
       </ol>
       <h3>Hør efter det her</h3>
-      <ul className="plain">{LISTENING.map((g) => <li key={g.id}><strong>{g.title}:</strong> {g.tip}</li>)}</ul>
+      {ALL_LEVELS.map((l) => (
+        <details key={l} className="more">
+          <summary>{l}</summary>
+          <ul className="plain">{LISTENING.filter((g) => g.level === l).map((g) => <li key={g.id}><strong>{g.title}:</strong> {g.tip}</li>)}</ul>
+        </details>
+      ))}
       <p className="muted small">Stemmen er telefonens egen, ikke en italiener, der er optaget.</p>
     </>
   )

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { LISTENING } from './listening'
+import { ALL_LEVELS } from '../lib/levels'
 import { checkAnswer } from '../lib/check'
 import { hintFor } from '../lib/hint'
 import { ITEMS } from '../lib/items'
@@ -9,6 +11,11 @@ const items = ITEMS.filter((i) => i.area === 'ascolto')
 const byText = (s: string) => items.find((i) => i.display.startsWith(s))!
 
 describe('lytteøvelser', () => {
+  it('findes på alle niveauer, med hver sin sætning', () => {
+    for (const l of ALL_LEVELS) expect(LISTENING.filter((g) => g.level === l).length, l).toBeGreaterThanOrEqual(5)
+    expect(new Set(LISTENING.map((g) => g.id)).size).toBe(LISTENING.length)
+    expect(new Set(items.map((i) => i.display.toLowerCase())).size).toBe(items.length)
+  })
   it('godtager sætningen med og uden tegn og store bogstaver', () => {
     for (const i of items) {
       for (const s of [i.display, `${i.display}.`, i.display.toLowerCase().replace(/[.,!?]/g, '')]) expect(checkAnswer(i, s).correct, `${i.id} ${s}`).toBe(true)
