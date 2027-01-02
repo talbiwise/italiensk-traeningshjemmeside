@@ -33,6 +33,7 @@ quindi=derfor / så|dormendo=sovende (i gang med)|uscendo=på vej ud (i gang med
 prossima=næste
 ordinato=bestilt|contare=at tælle / regne med|sbrigarci=at skynde os|riposati=hvil dig|proiettato=vist (om film)|caduta=faldet|alzare=at løfte / stå op|presta=låner ud|mostro=jeg viser|spedita=sendt|raccontata=fortalt|prestate=lånt ud
 proposta=forslag|cambiato=ændret / skiftet|tramite=gennem|appartamenti=lejligheder|codice=kode / nummer|bidone=affaldsspand|cambiamento=forandring|preoccupa=bekymrer|pannelli=paneler|protegge=beskytter|selvatici=vilde|bruciata=brændt|domande=spørgsmål|scrittrice=forfatter (kvinde)|trasmettono=de sender (i tv)|ultima=sidste|serie=serie|tema=emne|radio=radio|apparteneva=tilhørte|scappato=stukket af|carro=vogn|autostrada=motorvej|caso=tilfælde|esami=prøver / eksamener|profonda=dyb|profondamente=dybt|preferita=yndlings-|severo=streng|vulcani=vulkaner|mandato=sendt|olive=oliven|gialli=gule|vendono=de sælger|fragole=jordbær|portato=bragt|coltiva=dyrker|voti=du stemmer / karakterer|interessa=interesserer|vigili=betjente|spento=slukket|firmato=skrevet under
+solare=sol- (crema solare: solcreme)|quadrati=kvadrat- (metri quadrati: kvadratmeter)
 `
 
 export const WORD_LIST: [string, string][] = [SMALL, MORE].flatMap((s) => s.trim().split(/\s*[|\n]\s*/).map((l) => {
