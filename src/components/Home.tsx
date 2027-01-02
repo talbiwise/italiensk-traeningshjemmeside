@@ -1,7 +1,9 @@
 import { useState } from 'react'
-import { AREAS, ITEMS, type Area, type Tense } from '../lib/items'
+import { AREAS, ITEMS, itemsIn, type Area, type Tense } from '../lib/items'
 import { counts, stats, type Progress, type ProgressMap } from '../lib/srs'
 import { lowerLevels, type CefrLevel } from '../lib/levels'
+import { TALK_TOPICS } from '../data/talks'
+import { isLessonArea, lessonsAt, lessonStarted, type LessonArea } from '../lib/lessons'
 import { itemLevel, TALK_LEVEL, TENSE_LEVEL } from '../data/itemLevels'
 import { AreaRow, LangPill, Legend, LevelCard, LevelTabs } from './HomeParts'
 import { StatusTubes } from './Tubes'
@@ -11,7 +13,7 @@ import { HeroGallery } from './HeroGallery'
 import { AREA_PHOTO, PHOTO_CREDITS, TALK_PHOTO } from '../data/photos'
 import { daysLeft, greeting, tripRow, tripText, TRIP_KEY } from '../lib/trip'
 import { MIXED_NOTE } from './Practice'
-import { DIALOGUES } from '../data/dialogues'
+import { DIALOGUE_BY_ID } from '../data/dialogues'
 import { STORIES } from '../data/stories'
 
 export interface Selection {
@@ -32,6 +34,9 @@ const AREA_SUB: Record<Area, string> = {
   riflessivi: 'mi, ti, si, ci, vi, si',
   pronomi: 'lo, la, gli, me, Lei, ne, ci, il mio',
   preposizioni: 'a, in, di, da, su, per, con, tra og de tunge',
+  grammatica: 'Lektioner med regel, tabel og øvelser',
+  lessico: 'De vigtigste ord, emne for emne',
+  ascolto: 'Hør en sætning, og skriv den',
   dialoghi: 'Hverdagen i Palermo',
   letture: 'Noveller og Storie di Palermo',
 }
@@ -49,8 +54,15 @@ interface Props {
   onRead: (chapterId: string) => void
   doneTalks: string[]
   onTalk: (dialogueId: string) => void
+  /** Åbner en lektion i Grammatik eller Ordforråd. */
+  onLesson: (area: LessonArea, id: string) => void
   onTrip: (p: Progress) => void
 }
+
+/** Niveauets samtaler samlet i emner. */
+const talksAt = (level: CefrLevel) => TALK_TOPICS
+  .map(([topic, ids]) => ({ topic, talks: ids.split(' ').filter((id) => TALK_LEVEL[id] === level).map((id) => DIALOGUE_BY_ID.get(id)!) }))
+  .filter((t) => t.talks.length > 0)
 
 function TalkBody({ level, progress, now, doneTalks, onTalk, onStart, onHelp }: {
   level: CefrLevel
@@ -61,9 +73,8 @@ function TalkBody({ level, progress, now, doneTalks, onTalk, onStart, onHelp }: 
   onStart: (s: Selection) => void
   onHelp: (area: Area) => void
 }) {
-  const all = ITEMS.filter((i) => i.area === 'dialoghi')
-  const talks = DIALOGUES.filter((d) => TALK_LEVEL[d.id] === level)
-  const items = all.filter((i) => doneTalks.includes(i.sub))
+  const items = doneTalks.flatMap((id) => itemsIn('dialoghi', id))
+  const topics = talksAt(level)
   const s = stats(items, progress, now)
   return (
     <>
@@ -75,23 +86,27 @@ function TalkBody({ level, progress, now, doneTalks, onTalk, onStart, onHelp }: 
       </div>
       <p className="muted small">Hverdagen i Palermo. Skriv selv dine svar i samtalen, og øv dem så bagefter.</p>
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
-      <div className="subs">
-        {talks.length === 0 && <p className="muted">Der er ingen samtaler på {level} endnu. Vælg et andet niveau ovenfor for at se resten.</p>}
-        {talks.map((d) => {
-          const done = doneTalks.includes(d.id)
-          const ds = stats(all.filter((i) => i.sub === d.id), progress, now)
-          return (
-            <button key={d.id} className="sub" onClick={() => onTalk(d.id)}>
-              <span className="sub-label">
-                <span lang="it">{d.title}</span>
-                {done && ds.due > 0 && <span className="due">{ds.due}</span>}
-              </span>
-              <span className="muted small">{d.da}</span>
-              {done && <StatusTubes s={ds} n={5} />}
-            </button>
-          )
-        })}
-      </div>
+      {topics.map(({ topic, talks }) => (
+        <div key={topic}>
+          <h3>{topic}</h3>
+          <div className="chapter-list">
+            {talks.map((d) => {
+              const done = doneTalks.includes(d.id)
+              const ds = stats(itemsIn('dialoghi', d.id), progress, now)
+              return (
+                <button key={d.id} className="sub" onClick={() => onTalk(d.id)}>
+                  <span className="sub-label">
+                    <span>{d.da}</span>
+                    {done && ds.due > 0 && <span className="due">{ds.due}</span>}
+                  </span>
+                  <span className="muted small" lang="it">{d.title}</span>
+                  {done && <StatusTubes s={ds} n={d.turns.length} />}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ))}
     </>
   )
 }
@@ -117,7 +132,6 @@ function ReadingBody({ level, progress, now, readChapters, onRead, onStart, onHe
         <button className="link" onClick={() => onHelp('letture')}>Hjælp</button>
       </div>
       <p className="muted small">Noveller med de samme personer. Læs et kapitel, og øv så nøgleordene.</p>
-      {stories.length === 0 && <p className="muted">Der er ingen historier på {level} endnu. {level === 'A1' ? 'De begynder på A2.' : 'Vælg et andet niveau ovenfor for at se resten.'}</p>}
       {items.length > 0 && <p className="muted small">{counts(s)}</p>}
       {stories.map(({ st, chapters }) => (
         <div key={st.id}>
@@ -165,7 +179,7 @@ function Trip({ progress, now, onTrip }: { progress: ProgressMap; now: number; o
   )
 }
 
-export function Home({ level, onSettings, onLevel, progress, introduced, onStart, onTense, onHelp, readChapters, onRead, doneTalks, onTalk, onTrip }: Props) {
+export function Home({ level, onSettings, onLevel, progress, introduced, onStart, onTense, onHelp, readChapters, onRead, doneTalks, onTalk, onLesson, onTrip }: Props) {
   const [now] = useState(() => Date.now())
   const [open, setOpen] = useState<Area | null>(() => sessionStorage.getItem(OPEN_KEY) as Area | null)
   const all = stats(ITEMS, progress, now)
@@ -173,7 +187,17 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
   // Områderne viser ét niveau ad gangen. Det er det valgte, men man kan kigge tilbage på de lavere.
   const [shown, setShown] = useState(level)
   const visible = [...lowerLevels('it', level), level]
-  const nextTalk = [...visible].reverse().flatMap((l) => DIALOGUES.filter((d) => TALK_LEVEL[d.id] === l)).find((d) => !doneTalks.includes(d.id))
+  const ownTalks = talksAt(level).flatMap((t) => t.talks)
+  const nextTalk = ownTalks.find((d) => !doneTalks.includes(d.id))
+  const nextLesson = lessonsAt(level).find((l) => !lessonStarted(l.area, l.id, progress))
+
+  /** Folder alle samtalerne ud og ruller derned. */
+  function showTalks() {
+    setShown(level)
+    setOpen('dialoghi')
+    sessionStorage.setItem(OPEN_KEY, 'dialoghi')
+    requestAnimationFrame(() => document.getElementById('area-dialoghi')?.parentElement?.scrollIntoView({ block: 'start' }))
+  }
   const levelStats = stats(ITEMS.filter((i) => itemLevel(i) === level), progress, now)
 
   function toggle(id: Area) {
@@ -205,11 +229,24 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
           <img className="card-photo" src={TALK_PHOTO[nextTalk.id]} alt="" width="1024" height="666" loading="lazy" />
           <div className="area-head">
             <h2>Næste samtale</h2>
-            <span className="muted small">{doneTalks.length} af {DIALOGUES.length} klaret</span>
+            <span className="muted small">{ownTalks.filter((d) => doneTalks.includes(d.id)).length} af {ownTalks.length} klaret</span>
           </div>
           <p className="next-title" lang="it">{nextTalk.title}</p>
           <p className="muted">{nextTalk.da}</p>
           <button className={goal.today > 0 ? 'secondary wide' : 'primary wide'} onClick={() => onTalk(nextTalk.id)}>Tag samtalen</button>
+          <button className="link give-up" onClick={showTalks}>Se alle {ownTalks.length} samtaler</button>
+        </section>
+      )}
+
+      {nextLesson && (
+        <section className="card">
+          <div className="area-head">
+            <h2>Næste lektion</h2>
+            <span className="muted small">{nextLesson.area === 'lessico' ? 'Ordforråd' : 'Grammatik'}</span>
+          </div>
+          <p className="next-title">{nextLesson.title}</p>
+          <p className="muted">{nextLesson.sub}</p>
+          <button className="secondary wide" onClick={() => onLesson(nextLesson.area, nextLesson.id)}>Åbn lektionen</button>
         </section>
       )}
 
@@ -219,12 +256,15 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
       <div className="areas">
         {AREAS.map((area) => {
           const isVerbs = area.id === 'verbi'
+          const lessons = isLessonArea(area.id) ? area.id : undefined
           // Verberne øves blandet på tværs af de tider, man har lært. De andre områder viser det valgte niveau.
           const areaItems = ITEMS.filter((i) => i.area === area.id && (isVerbs ? introduced.includes(i.sub as Tense) : itemLevel(i) === shown))
-          const here = (sub: string) => ITEMS.filter((i) => i.area === area.id && i.sub === sub && itemLevel(i) === shown)
+          const here = (sub: string) => itemsIn(area.id, sub).filter((i) => itemLevel(i) === shown)
           const subs = Object.entries(area.subs).filter(([sub]) => (isVerbs ? TENSE_LEVEL[sub as Tense] === shown : here(sub).length > 0))
+          // Er der intet på niveauet, vises området ikke, så en begynder kun ser det, der kan bruges.
+          if (subs.length === 0) return null
           const s = stats(areaItems, progress, now)
-          const disabled = isVerbs && introduced.length === 0
+          const disabled = isVerbs ? introduced.length === 0 : !!lessons && s.fresh === s.total
           return (
             <AreaRow key={area.id} id={area.id} photo={AREA_PHOTO[area.id]} label={area.label} sub={AREA_SUB[area.id]} s={s} open={open === area.id} onToggle={() => toggle(area.id)}>
               {area.id === 'dialoghi' ? (
@@ -250,6 +290,7 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
                         : MIXED_NOTE}
                     </p>
                   )}
+                  {lessons && disabled && <p className="muted small">Vælg en lektion. Første gang ser du {lessons === 'lessico' ? 'ordene' : 'reglen'}, og så øver du {lessons === 'lessico' ? 'dem' : 'den'}.</p>}
                   {areaItems.length > 0 && <p className="muted small">{counts(s)}</p>}
                   <div className="subs">
                     {subs.map(([sub, label]) => {
@@ -260,7 +301,7 @@ export function Home({ level, onSettings, onLevel, progress, introduced, onStart
                           key={sub}
                           className="sub"
                           onClick={() =>
-                            isVerbs ? onTense(sub as Tense) : onStart({ area: area.id, sub, level: shown, label: `${area.label}: ${label}` })
+                            isVerbs ? onTense(sub as Tense) : lessons && !lessonStarted(lessons, sub, progress) ? onLesson(lessons, sub) : onStart({ area: area.id, sub, level: shown, label: `${area.label}: ${label}` })
                           }
                         >
                           <span className="sub-label">

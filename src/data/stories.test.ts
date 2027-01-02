@@ -1,6 +1,8 @@
 import { BASE_FORMS, lemmaFor } from './lemmas'
 import { describe, expect, it } from 'vitest'
-import { CHAPTERS, chaptersAt, STORIES } from './stories'
+import { ALL_LEVELS } from '../lib/levels'
+import { chapterLevel, CHAPTERS, chaptersAt, STORIES } from './stories'
+import { NOVELLA_BASE } from './novelle/types'
 import { PALERMO_B1 } from './palermoB1'
 import { conjForms, wrongPerson } from '../lib/conjugation'
 import { STORY_PHOTOS, storyPhotoSrc } from './storyPhotos'
@@ -92,14 +94,26 @@ describe('noveller', () => {
     }
   })
 
-  it('A2/B1-valget gælder også de enkelte Palermo-kapitler', () => {
+  it('hvert kapitel hører til ét niveau', () => {
     for (const s of STORIES) {
-      const a2 = chaptersAt(s, 'A2')
-      const b1 = chaptersAt(s, 'B1')
-      expect(a2.length + b1.length, s.id).toBe(s.chapters.length)
-      expect(a2.every((c) => (c.level ?? s.level) === 'A2'), s.id).toBe(true)
-      expect(b1.every((c) => (c.level ?? s.level) === 'B1'), s.id).toBe(true)
+      const per = ALL_LEVELS.map((l) => chaptersAt(s, l))
+      expect(per.flat().length, s.id).toBe(s.chapters.length)
+      ALL_LEVELS.forEach((l, i) => expect(per[i].every((c) => (c.level ?? s.level) === l), s.id).toBe(true))
     }
+    for (const l of ALL_LEVELS) expect(STORIES.flatMap((s) => chaptersAt(s, l)).length, l).toBeGreaterThanOrEqual(2)
+  })
+
+  it('på A0 og A1 har hvert ord en forklaring', () => {
+    const NAMES = ['Nora', 'Pina', 'Cannolo', 'Luca', 'Anna', 'Milano', 'Roma', 'Danimarca', 'Marco', 'Palermo', 'Mondello', 'Clara', 'Nino', 'Sara', 'Salvatore', 'Rosalia', 'Pellegrino', 'Massimo']
+    const bad = CHAPTERS.filter((c) => chapterLevel(c) === 'A0' || chapterLevel(c) === 'A1').flatMap((c) => {
+      let text = ` ${c.paragraphs.join(' ')} `
+      for (const n of NAMES) text = text.replaceAll(n, ' ')
+      text = ` ${text.toLowerCase().replace(/[^a-zà-ÿ’]+/g, '  ')} `
+      const known = [...Object.keys(c.glosses), ...c.keys.flatMap((k) => k.forms)].sort((a, b) => b.length - a.length)
+      for (const k of known) text = text.replaceAll(` ${k.toLowerCase().replace(/ /g, '  ')} `, '  ').replaceAll(` l’${k.toLowerCase()} `, '  ').replaceAll(` un’${k.toLowerCase()} `, '  ').replaceAll(` all’${k.toLowerCase()} `, '  ')
+      return [...new Set(text.split(/ +/).filter(Boolean))].map((w) => `${c.id}: ${w}`)
+    })
+    expect(bad).toEqual([])
   })
 
   it('hvert afsnit har en dansk oversættelse', () => {
@@ -130,7 +144,7 @@ describe('noveller', () => {
   })
 
   it('viser grundformen til alle bøjede ord i ordforklaringerne', () => {
-    const base = new Set(BASE_FORMS)
+    const base = new Set([...BASE_FORMS, ...NOVELLA_BASE])
     const missing = CHAPTERS.flatMap((c) => Object.entries(c.glosses)
       .filter(([form, da]) => !lemmaFor(form, da) && !base.has(form.toLowerCase()))
       .map(([form]) => `${c.id}: ${form}`))

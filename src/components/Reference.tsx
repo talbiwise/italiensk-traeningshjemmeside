@@ -1,3 +1,4 @@
+import { LISTENING } from '../data/listening'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AREAS, FORM_ITEMS, PERSONS, TENSES, type Area, type Tense } from '../lib/items'
 import { TENSE_INTROS } from '../data/tenses'
@@ -14,6 +15,7 @@ import { AGENT_PAIR, DA_TRA_PAIRS, GIVE_PAIR, PATTERN_PAIR } from '../data/verbP
 import { Say } from './Say'
 import { PairBox } from './PairBox'
 import { AreaRules } from './RuleBox'
+import { LessonGuide } from './Lesson'
 import { InfinitiveVerbs } from './InfinitiveVerbs'
 import { INFINITIVE_VERBS_TITLE } from '../data/infinitiveVerbs'
 import { NUMBER_NOTES } from '../data/numberNotes'
@@ -584,12 +586,31 @@ function Praepositioner({ focus }: { focus?: string }) {
 interface Props {
   area: Area
   tense?: Tense
-  /** Præpositionen eller pronomendelen, siden skal åbne ved. */
+  /** Lektionen, præpositionen eller pronomendelen, siden skal åbne ved. */
   prep?: string
   onClose: () => void
 }
 
 /** Én hjælpeside per område, vist oven på den aktuelle side. */
+/** Lytning: sådan gør man, og hvad man skal høre efter i hver gruppe. */
+function Lytning() {
+  return (
+    <>
+      <p>Du hører en sætning og skriver den. Det træner øret og stavningen på samme tid.</p>
+      <h3>Sådan gør du</h3>
+      <ol className="plain">
+        <li>Tryk på «Hør sætningen». Du kan høre den lige så mange gange, du vil.</li>
+        <li>Er det for hurtigt, så tryk på «Langsomt».</li>
+        <li>Skriv det, du hører. Store bogstaver, komma og punktum tæller ikke. Accenter og apostroffer tæller.</li>
+        <li>Er du et sted, hvor du ikke kan lytte, så tryk på «Jeg kan ikke lytte nu». Så får du den danske sætning og oversætter den.</li>
+      </ol>
+      <h3>Hør efter det her</h3>
+      <ul className="plain">{LISTENING.map((g) => <li key={g.id}><strong>{g.title}:</strong> {g.tip}</li>)}</ul>
+      <p className="muted small">Stemmen er telefonens egen, ikke en italiener, der er optaget.</p>
+    </>
+  )
+}
+
 export function Reference({ area: initialArea, tense, prep, onClose }: Props) {
   const [area, setArea] = useState<Area>(initialArea)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -617,8 +638,10 @@ export function Reference({ area: initialArea, tense, prep, onClose }: Props) {
         </div>
         {area === 'verbi' && <Verber focus={tense} />}
         {area === 'riflessivi' && <Riflessivi />}
+        {area === 'ascolto' && <Lytning />}
         {area === 'dialoghi' && <Samtaler />}
         {area === 'letture' && <Laesning />}
+        {(area === 'grammatica' || area === 'lessico') && <LessonGuide key={area} area={area} focus={area === initialArea ? prep : undefined} />}
         {area === 'pronomi' && <Pronominer focus={prep} />}
         {area === 'preposizioni' && <Praepositioner focus={prep} />}
       </div>

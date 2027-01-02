@@ -5,9 +5,12 @@
 
 import { PALERMO } from './palermo'
 import { PALERMO_B1 } from './palermoB1'
+import type { CefrLevel } from '../lib/levels'
+import { NOVELLA_A0, NOVELLA_A1 } from './novelle/begynder'
+import { NOVELLA_B2, NOVELLA_C1 } from './novelle/oevet'
 
 /** Niveauer med historier. */
-export type Level = 'A2' | 'B1'
+export type Level = CefrLevel
 
 export interface KeyWord {
   /** Grundform, som den vises i ordlisten. */
@@ -432,6 +435,10 @@ export const STORIES: Story[] = [
       },
     ],
   },
+  NOVELLA_A0,
+  NOVELLA_A1,
+  NOVELLA_B2,
+  NOVELLA_C1,
 ]
 
 export const CHAPTERS: (Chapter & { story: Story; index: number })[] = STORIES.flatMap((s) =>

@@ -99,7 +99,7 @@ export const VERB_PAIRS: VerbPair[] = [
       { verb: 'per', takes: 'hvor længe det varede eller skal vare («i»)', examples: [['Ho lavorato lì per un mese.', 'Jeg arbejdede der i en måned (det er slut).']] },
     ],
     tip: 'Her ser da tilbage til begyndelsen, og tra ser frem fra nu. Men er det en start i fremtiden, bruges også da: da domani (fra i morgen). Fra betyder det samme som tra.',
-    ids: 'pp:da3 pp:da12 pp:da13 pp:da26 pp:da27 pp:da28 pp:t1 pp:t2 pp:t8 pp:t12 pp:t14 pp:t16 pp:p3 pp:p10 pp:p21 pp:p31 dl:farmacia:1',
+    ids: 'pp:da3 pp:da12 pp:da13 pp:da26 pp:da27 pp:da28 pp:t1 pp:t2 pp:t8 pp:t12 pp:t14 pp:t16 pp:p3 pp:p10 pp:p21 pp:p31 dl:farmacia:1 dl:dove-abiti:0 dl:scusa-ritardo:3',
   },
   {
     title: 'Da eller a om den, der gør det?',
